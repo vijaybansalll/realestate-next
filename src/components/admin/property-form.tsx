@@ -514,6 +514,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   };
 
   const currentImages = formData.images || [];
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  const supabaseProjectRef =
+    supabaseUrl.match(/^https:\/\/([^.]+)\.supabase\.co/i)?.[1] || "";
 
   if (isLoadingProperty) {
     return (
@@ -631,17 +634,27 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     <code className="rounded bg-neutral-200/80 px-1.5 py-0.5 font-mono text-amber-800 dark:bg-neutral-900/80 dark:text-amber-300">
                       public.properties
                     </code>{" "}
-                    does not exist yet in your Supabase project (
-                    <code className="font-mono text-neutral-600 dark:text-neutral-400">
-                      wjxxmqkuhjhurpvyngxq
-                    </code>
-                    ).
+                    does not exist yet in your Supabase project
+                    {supabaseProjectRef ? (
+                      <>
+                        {" "}(
+                        <code className="font-mono text-neutral-600 dark:text-neutral-400">
+                          {supabaseProjectRef}
+                        </code>
+                        )
+                      </>
+                    ) : null}
+                    .
                   </>
                 )}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
                 <a
-                  href="https://supabase.com/dashboard/project/wjxxmqkuhjhurpvyngxq/sql/new"
+                  href={
+                    supabaseProjectRef
+                      ? `https://supabase.com/dashboard/project/${supabaseProjectRef}/sql/new`
+                      : "https://supabase.com/dashboard"
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-amber-600 underline underline-offset-4 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"

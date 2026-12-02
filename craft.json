@@ -6,10 +6,10 @@
     "kind": "none"
   },
   "stack": "Next.js + TypeScript",
-  "status": "ready",
-  "note": "Ready: all 2 checks pass.",
+  "status": "building",
+  "note": "Improving the build…",
   "created_ms": 1796194022109,
-  "updated_ms": 1796194726331,
+  "updated_ms": 1796197055497,
   "checks": [
     {
       "round": 1,
@@ -28,6 +28,24 @@
       "note": "No tests ran: package.json has no `test` script to run.",
       "artifacts": [],
       "at_ms": 1796194726317
+    },
+    {
+      "round": 2,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796196817048
+    },
+    {
+      "round": 2,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "No tests ran: package.json has no `test` script to run.",
+      "artifacts": [],
+      "at_ms": 1796196817052
     }
   ],
   "agent_session": "2346213c-4c0d-4392-9617-e324d0624e5b",
@@ -35,7 +53,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "The linter passed with zero errors, and the production build is finishing now.\nI updated the admin pin-point picker, the property details location map, and the home and properties page portfolio maps to use Google Maps with light/dark styling, a map/satellite toggle, and Google Geocoder address lookup. Because no Google Maps API key is currently configured in your environment, the property details page automatically displays an embedded Google Map while the interactive admin pin-picker and multi-property explorer fall back cleanly until you add a key. Both the linter and production build pass after these changes, though live Google Maps rendering with an API key remains unverified until a key is added and opened in a browser.",
+  "last_reply": "The linter passed with zero errors and zero warnings; the production build is finishing now.\nI removed unused folders, dead components, unused packages, and over a hundred obsolete media and logo files so only active code and assets remain. I also improved efficiency and production readiness by scoping heavy 3D model preloading to the home page, deduplicating concurrent property fetches, enabling package import optimization, disabling the framework header, tightening inquiry validation and error boundaries, and eliminating all linter warnings. Both the linter and full production build pass with zero errors or warnings, while automated visual comparison via `rebuild_check` was not available in this environment.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

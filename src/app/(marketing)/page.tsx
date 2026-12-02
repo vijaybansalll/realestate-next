@@ -14,6 +14,19 @@ import { PORTFOLIO_GALLERY_ITEMS } from "@/data";
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-neutral-50 font-sans text-neutral-900 transition-colors duration-200 selection:bg-amber-500 selection:text-neutral-950 dark:bg-neutral-950 dark:text-neutral-100">
+      <link
+        rel="preload"
+        href="/media/rooms/exterior.webp"
+        as="image"
+        type="image/webp"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        href="/models/alder-house.glb"
+        as="fetch"
+        crossOrigin="anonymous"
+      />
       <HouseWalkthrough />
 
       <div className="container mx-auto">

@@ -277,3 +277,193 @@
 06:58:46 done  Check own-tests: No tests ran: package.json has no `test` script to run.
 06:58:46 stage Ready: all 2 checks pass.
 06:58:46 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-02 07:27:06 UTC ---
+07:27:06 stage Getting the builder ready…
+07:27:06 stage Improving the build…
+07:27:07 note  Asking Antigravity…
+07:27:23 start update steps
+07:27:23 done  update steps: Created At: 2026-12-02T12:57:22+05:30 Completed At: 2026-12-02T12:57:23+05:30 OK
+07:27:23 start run command
+07:27:26 done  run command (2 s): Created At: 2026-12-02T12:57:22+05:30 Completed At: 2026-12-02T12:57:26+05:30 Command exited with code 0. Command output: Name Mode ---- ---- .git
+07:27:26 start run command
+07:27:29 done  run command (2 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/2346213c-4c0d-4392-9617-e324d0624e5b/.system_gener
+07:27:29 start read file
+07:27:29 done  read file: 34 lines, 670 bytes
+07:27:29 start read file
+07:27:29 done  read file: 19 lines, 501 bytes
+07:27:35 start run command
+07:27:37 done  run command (1 s): Created At: 2026-12-02T12:57:34+05:30 Completed At: 2026-12-02T12:57:37+05:30 Command exited with code 0. No output from the command.
+07:27:37 start run command
+07:27:40 done  run command (2 s): Created At: 2026-12-02T12:57:34+05:30 Completed At: 2026-12-02T12:57:40+05:30 Command exited with code 1. Command output: rg : The term 'rg' is not recognized as the name of a cmdlet, function, scrip
+07:27:40 start run command
+07:27:42 done  run command (2 s): Created At: 2026-12-02T12:57:34+05:30 Completed At: 2026-12-02T12:57:42+05:30 Command exited with code 1. Command output: The string is missing the terminator: ". + CategoryInfo : Parse
+07:27:51 start run command
+07:27:54 done  run command (2 s): Created At: 2026-12-02T12:57:50+05:30 Completed At: 2026-12-02T12:57:53+05:30 Command exited with code 1. Command output: The string is missing the terminator: ". + CategoryInfo : Parse
+07:28:03 start write file
+07:28:05 done  write file (2 s)
+07:28:05 start run command
+07:28:07 done  run command (2 s): Created At: 2026-12-02T12:58:02+05:30 Completed At: 2026-12-02T12:58:07+05:30 Command exited with code 0. Command output: UNUSED_DEPS: [] UNUSED_PUBLIC: [ "/apple-touch-icon.png", "/draco/draco_d
+07:28:20 start read file
+07:28:20 done  read file: 39 lines, 1187 bytes
+07:28:20 start read file
+07:28:20 done  read file: 4 lines, 104 bytes
+07:28:20 start read file
+07:28:20 done  read file: 281 lines, 16410 bytes
+07:28:20 start read file
+07:28:20 done  read file: 168 lines, 5797 bytes
+07:28:20 start read file
+07:28:20 done  read file: 355 lines, 10552 bytes
+07:28:20 start write file
+07:28:23 done  write file (2 s)
+07:28:23 start run command
+07:28:25 done  run command (2 s): Created At: 2026-12-02T12:58:19+05:30 Completed At: 2026-12-02T12:58:25+05:30 Command exited with code 0. Command output: SUSPECT_UNUSED_SRC_FILES: [ { "file": "src/components/sections/hero-wal
+07:28:37 start read file
+07:28:37 done  read file: 162 lines, 4869 bytes
+07:28:37 start read file
+07:28:37 done  read file: 6 lines, 169 bytes
+07:28:37 start read file
+07:28:37 done  read file: 41 lines, 1146 bytes
+07:28:37 start read file
+07:28:37 done  read file: 325 lines, 10343 bytes
+07:28:37 start write file
+07:28:40 done  write file (2 s)
+07:28:40 start run command
+07:28:42 done  run command (2 s): Created At: 2026-12-02T12:58:36+05:30 Completed At: 2026-12-02T12:58:42+05:30 Command exited with code 0. Command output: UNUSED_MODULE_FILES: [ { "file": "src/app/actions/inquiries.ts", "e
+07:28:48 start read file
+07:28:48 done  read file: 3 lines, 145 bytes
+07:28:48 start read file
+07:28:48 done  read file: 180 lines, 6792 bytes
+07:28:48 start read file
+07:28:48 done  read file: 62 lines, 2736 bytes
+07:28:48 start read file
+07:28:48 done  read file: 328 lines, 12073 bytes
+07:28:48 start read file
+07:28:48 done  read file: 218 lines, 6479 bytes
+07:29:01 start write file
+07:29:02 done  write file (1 s)
+07:29:02 start run command
+07:29:04 done  run command (1 s): Created At: 2026-12-02T12:59:00+05:30 Completed At: 2026-12-02T12:59:04+05:30 Command exited with code 0. Command output: UNREACHABLE_SRC_FILES: [ "src/app/actions/inquiries.ts", "src/components/
+07:29:15 start write file
+07:29:16 done  write file (1 s)
+07:29:16 start run command
+07:29:18 done  run command (1 s): Created At: 2026-12-02T12:59:14+05:30 Completed At: 2026-12-02T12:59:18+05:30 Command exited with code 0. Command output: UNREACHABLE_FROM_ENTRYPOINTS: [ "src/app/actions/inquiries.ts", "src/comp
+07:29:25 start write file
+07:29:26 done  write file (1 s)
+07:29:26 start run command
+07:29:28 done  run command (1 s): Created At: 2026-12-02T12:59:24+05:30 Completed At: 2026-12-02T12:59:28+05:30 Command exited with code 0. Command output: DEAD_CANDIDATES: [ { "file": "src/components/sections/hero-walkthrough/
+07:29:40 start write file
+07:29:41 done  write file (1 s)
+07:29:41 start run command
+07:29:42 done  run command (1 s): Created At: 2026-12-02T12:59:39+05:30 Completed At: 2026-12-02T12:59:42+05:30 Command exited with code 0. Command output: NEVER_IMPORTED_NON_APP_FILES: [ "src/components/sections/hero-walkthrough/f
+07:29:48 start run command
+07:29:50 done  run command (1 s): Created At: 2026-12-02T12:59:48+05:30 Completed At: 2026-12-02T12:59:50+05:30 Command exited with code 1. Command output: 2 | import fs from fs; ^ error: Expected string but found
+07:29:55 start write file
+07:29:56 done  write file (1 s)
+07:29:56 start run command
+07:29:58 done  run command (1 s): Created At: 2026-12-02T12:59:54+05:30 Completed At: 2026-12-02T12:59:58+05:30 Command exited with code 0. Command output: NO_DIRECT_PATH_REF: src/components/admin/layout/app-shell.tsx NO_DIRECT_PATH_
+07:30:03 start read file
+07:30:03 done  read file: 5 lines, 252 bytes
+07:30:03 start read file
+07:30:03 done  read file: 19 lines, 353 bytes
+07:30:03 start read file
+07:30:03 done  read file: 99 lines, 2299 bytes
+07:30:03 start read file
+07:30:03 done  read file: 34 lines, 1141 bytes
+07:30:03 start read file
+07:30:03 done  read file: 30 lines, 874 bytes
+07:30:15 start write file
+07:30:16 done  write file (1 s)
+07:30:16 start run command
+07:30:19 done  run command (2 s): Created At: 2026-12-02T13:00:15+05:30 Completed At: 2026-12-02T13:00:19+05:30 Command exited with code 0. Command output: src/hooks/use-hover-capable.ts -> [ "src/components/sections/spatial-transfor
+07:30:34 start read file
+07:30:34 done  read file: 48 lines, 1340 bytes
+07:30:34 start read file
+07:30:34 done  read file: 8 lines, 536 bytes
+07:30:34 start run command
+07:30:35 done  run command (1 s): Created At: 2026-12-02T13:00:33+05:30 Completed At: 2026-12-02T13:00:35+05:30 Command exited with code 1. Command output: 2 | import fs from fs; ^ error: Expected string but found
+07:30:42 start run command
+07:30:43 done  run command (1 s): Created At: 2026-12-02T13:00:41+05:30 Completed At: 2026-12-02T13:00:43+05:30 Command exited with code 0. Command output: Path
+07:30:43 start read file
+07:30:43 done  read file: 49 lines, 1384 bytes
+07:30:43 start read file
+07:30:43 done  read file: 14 lines, 596 bytes
+07:30:50 start run command
+07:30:52 done  run command (1 s): Created At: 2026-12-02T13:00:49+05:30 Completed At: 2026-12-02T13:00:52+05:30 Command exited with code 0. Command output: Path
+07:30:52 start read file
+07:30:52 done  read file: 47 lines, 1808 bytes
+07:30:52 start read file
+07:30:52 done  read file: 218 lines, 6479 bytes
+07:31:14 start update steps
+07:31:14 done  update steps: Created At: 2026-12-02T13:01:04+05:30 Completed At: 2026-12-02T13:01:14+05:30 OK
+07:31:14 start run command
+07:31:21 done  run command (7 s): Created At: 2026-12-02T13:01:05+05:30 Completed At: 2026-12-02T13:01:21+05:30 Command exited with code 0. No output from the command.
+07:31:21 start edit file
+07:31:23 done  edit file (1 s)
+07:31:23 start edit file
+07:31:24 done  edit file (1 s)
+07:31:28 start run command
+07:31:30 done  run command (1 s): Created At: 2026-12-02T13:01:28+05:30 Completed At: 2026-12-02T13:01:30+05:30 Command exited with code 1. Command output: At line:1 char:136 + ... OutputEncoding = $OutputEncoding } catch {}; bun re
+07:31:36 start run command
+07:31:39 done  run command (2 s): Created At: 2026-12-02T13:01:35+05:30 Completed At: 2026-12-02T13:01:39+05:30 Command exited with code 0. Command output: [0.13ms] ".env" bun remove v1.4.4 (38afee6c8) Saved lockfile 1 package insta
+07:31:49 start update steps
+07:31:49 done  update steps: Created At: 2026-12-02T13:01:45+05:30 Completed At: 2026-12-02T13:01:49+05:30 OK
+07:31:49 start edit file
+07:31:50 done  edit file (1 s)
+07:31:50 start edit file
+07:31:51 done  edit file (1 s)
+07:31:51 start edit file
+07:31:52 done  edit file (1 s)
+07:31:52 start edit file
+07:31:53 done  edit file (1 s)
+07:31:53 start edit file
+07:31:55 done  edit file (1 s)
+07:31:55 start edit file
+07:31:56 done  edit file (1 s)
+07:32:00 start read file
+07:32:01 done  read file: 727 lines, 24451 bytes
+07:32:01 start read file
+07:32:01 done  read file: 727 lines, 24451 bytes
+07:32:01 start read file
+07:32:01 done  read file: 1306 lines, 55453 bytes
+07:32:17 start edit file
+07:32:18 done  edit file (1 s)
+07:32:18 start edit file
+07:32:20 done  edit file (1 s)
+07:32:20 start write file
+07:32:21 done  write file
+07:32:21 start edit file
+07:32:22 done  edit file (1 s)
+07:32:22 start edit file
+07:32:23 done  edit file (1 s)
+07:32:23 start write file
+07:32:24 done  write file (1 s)
+07:32:24 start write file
+07:32:26 done  write file (1 s)
+07:32:30 start read file
+07:32:30 done  read file: 1322 lines, 56135 bytes
+07:32:34 start edit file
+07:32:35 done  edit file (1 s)
+07:32:35 start update steps
+07:32:35 done  update steps: Created At: 2026-12-02T13:02:33+05:30 Completed At: 2026-12-02T13:02:35+05:30 OK
+07:32:39 start run command
+07:32:49 done  run command (9 s): Created At: 2026-12-02T13:02:38+05:30 Completed At: 2026-12-02T13:02:48+05:30 Command exited with code 0. Command output: $ bun eslint
+07:32:49 start run command
+07:33:03 out   root agent idle; waiting for 1 background task(s) to finish
+07:33:10 done  run command (21 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 29ms - Cache Components enabled - Partial Prefetching enab
+07:33:10 said  The linter passed with zero errors and zero warnings; the production build is finishing now.
+07:33:17 start run command
+07:33:18 done  run command (1 s): Created At: 2026-12-02T13:03:16+05:30 Completed At: 2026-12-02T13:03:18+05:30 Command exited with code 0. Command output: UNREACHABLE_FROM_ENTRYPOINTS: []
+07:33:18 start update steps
+07:33:19 done  update steps: Created At: 2026-12-02T13:03:16+05:30 Completed At: 2026-12-02T13:03:18+05:30 OK
+07:33:24 said  I removed unused folders, dead components, unused packages, and over a hundred obsolete media and logo files so only active code and assets remain. I also improved efficiency and production readiness by scoping heavy 3D model preloading to the home page, deduplicating concurrent property fetches, enabling package import optimization, disabling the framework header, tightening inquiry validation and error boundaries, and eliminating all linter warnings. Both the linter and full production build pass with zero errors or warnings, while automated visual comparison via `rebuild_check` was not avai…
+07:33:26 note  The builder's turn ended (15027106 tokens in, 141922 out)
+07:33:26 stage Checking the build…
+07:33:26 stage Checking the build (1 of 2): build…
+07:33:37 stage Checking the build (2 of 2): own-tests…
+07:33:37 done  Check build: `npm run build --if-present` passed.
+07:33:37 done  Check own-tests: No tests ran: package.json has no `test` script to run.
+07:33:37 stage Ready: all 2 checks pass.
+07:33:37 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-02 07:37:35 UTC ---
+07:37:35 stage Getting the builder ready…
+07:37:35 stage Improving the build…

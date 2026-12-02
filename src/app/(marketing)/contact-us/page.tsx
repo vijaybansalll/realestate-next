@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, ShieldCheck, Compass, Sparkles } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { ContactSection } from "@/components/contact";
 import { SectionHeader } from "@/components/common";
 import { siteConfig } from "@/config/site";

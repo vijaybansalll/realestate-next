@@ -97,7 +97,7 @@ export async function sendInquiryEmail(
   payload: ContactEmailPayload,
   options: SendInquiryOptions = { sendClientConfirmation: true }
 ) {
-  const { name, email } = payload;
+  const { email } = payload;
   const transporter = getTransporter();
 
   // Deliver notification to EMAIL_USER and CONTACT_RECIPIENT_EMAIL

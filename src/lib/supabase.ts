@@ -400,11 +400,15 @@ export function initSupabaseRealtime() {
   }
 }
 
-export async function fetchProperties(): Promise<{
+type FetchPropertiesResult = {
   data: Property[];
   isLiveSupabase: boolean;
   error?: string;
-}> {
+};
+
+let inFlightFetchProperties: Promise<FetchPropertiesResult> | null = null;
+
+async function fetchPropertiesInternal(): Promise<FetchPropertiesResult> {
   const supabase = getSupabaseClient();
 
   if (supabase) {
@@ -417,13 +421,13 @@ export async function fetchProperties(): Promise<{
       if (error) {
         console.warn("Supabase query failed, falling back to local dataset:", error.message);
         return {
-          data: inMemoryProperties,
+          data: getInitialProperties(),
           isLiveSupabase: false,
           error: error.message,
         };
       }
 
-      if (!error && data) {
+      if (data) {
         const mapped = data.map(mapRowToProperty);
         savePropertiesToCache(mapped);
         return { data: mapped, isLiveSupabase: true };
@@ -434,11 +438,24 @@ export async function fetchProperties(): Promise<{
     }
   }
 
-  const currentList = getInitialProperties();
   return {
-    data: currentList,
+    data: getInitialProperties(),
     isLiveSupabase: false,
   };
+}
+
+export async function fetchProperties(): Promise<FetchPropertiesResult> {
+  if (typeof window === "undefined") {
+    return fetchPropertiesInternal();
+  }
+
+  if (!inFlightFetchProperties) {
+    inFlightFetchProperties = fetchPropertiesInternal().finally(() => {
+      inFlightFetchProperties = null;
+    });
+  }
+
+  return inFlightFetchProperties;
 }
 
 export async function fetchPropertyById(
@@ -624,31 +641,30 @@ export async function deleteProperty(
   id: string
 ): Promise<{ success: boolean; isLiveSupabase: boolean; error?: string }> {
   const supabase = getSupabaseClient();
+  const currentList = getInitialProperties();
+  const removeFromLocal = () => {
+    const updatedList = currentList.filter((p) => p.id !== id);
+    notifyPropertiesChanged(updatedList);
+  };
 
   if (supabase) {
     try {
       const { error } = await supabase.from("properties").delete().eq("id", id);
+      removeFromLocal();
       if (!error) {
-        const updatedList = inMemoryProperties.filter((p) => p.id !== id);
-        notifyPropertiesChanged(updatedList);
         return { success: true, isLiveSupabase: true };
-      } else {
-        console.warn("Supabase delete failed:", error.message);
-        const updatedList = inMemoryProperties.filter((p) => p.id !== id);
-        notifyPropertiesChanged(updatedList);
-        return { success: true, isLiveSupabase: false, error: error.message };
       }
+      console.warn("Supabase delete failed:", error.message);
+      return { success: true, isLiveSupabase: false, error: error.message };
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       console.warn("Supabase delete exception:", message);
-      const updatedList = inMemoryProperties.filter((p) => p.id !== id);
-      notifyPropertiesChanged(updatedList);
+      removeFromLocal();
       return { success: true, isLiveSupabase: false, error: message };
     }
   }
 
-  const updatedList = inMemoryProperties.filter((p) => p.id !== id);
-  notifyPropertiesChanged(updatedList);
+  removeFromLocal();
   return { success: true, isLiveSupabase: false, error: "Supabase client not configured" };
 }
 

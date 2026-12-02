@@ -15,7 +15,6 @@ export function renderEmailBaseLayout({
   title,
   previewText,
   badgeText,
-  badgeVariant = "gold",
   bannerImageUrl,
   contentHtml,
   options = {},

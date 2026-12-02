@@ -1,25 +1,45 @@
 import { NextResponse } from "next/server";
 import { sendInquiryEmail, type ContactEmailPayload } from "@/lib/email";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
+  let body: ContactEmailPayload;
   try {
-    const body = (await request.json()) as ContactEmailPayload;
+    body = (await request.json()) as ContactEmailPayload;
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Invalid request payload." },
+      { status: 400 }
+    );
+  }
 
-    if (!body.name || !body.name.trim()) {
-      return NextResponse.json(
-        { success: false, error: "Full name is required." },
-        { status: 400 }
-      );
-    }
+  if (!body?.name || typeof body.name !== "string" || !body.name.trim()) {
+    return NextResponse.json(
+      { success: false, error: "Full name is required." },
+      { status: 400 }
+    );
+  }
 
-    if (!body.email || !body.email.trim() || !body.email.includes("@")) {
-      return NextResponse.json(
-        { success: false, error: "A valid email address is required." },
-        { status: 400 }
-      );
-    }
+  if (
+    !body?.email ||
+    typeof body.email !== "string" ||
+    !EMAIL_PATTERN.test(body.email.trim())
+  ) {
+    return NextResponse.json(
+      { success: false, error: "A valid email address is required." },
+      { status: 400 }
+    );
+  }
 
-    const result = await sendInquiryEmail(body);
+  try {
+    const result = await sendInquiryEmail({
+      ...body,
+      name: body.name.trim(),
+      email: body.email.trim(),
+      phone: body.phone?.trim(),
+      message: body.message?.trim(),
+    });
 
     return NextResponse.json({
       success: true,
@@ -28,12 +48,10 @@ export async function POST(request: Request) {
     });
   } catch (error: unknown) {
     console.error("API /api/inquiries error:", error);
-    const message =
-      error instanceof Error ? error.message : "Failed to deliver inquiry email.";
     return NextResponse.json(
       {
         success: false,
-        error: message,
+        error: "Unable to deliver inquiry right now. Please try again shortly.",
       },
       { status: 500 }
     );
