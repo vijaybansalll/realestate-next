@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ALL_PROPERTIES } from "@/data/properties";
+import { hasValidCoordinates, resolvePropertyCoordinates } from "@/lib/geo";
 import type { Property } from "@/types";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
@@ -109,10 +110,41 @@ export async function uploadPropertyImagesToSupabase(
 
 // Map DB row (snake_case) to Property type (camelCase)
 export function mapRowToProperty(row: Record<string, unknown>): Property {
+  const rawSpecs =
+    row.specs && typeof row.specs === "object"
+      ? ({ ...(row.specs as Record<string, unknown>) } as Record<string, unknown>)
+      : undefined;
+
+  const rawLat =
+    row.latitude !== undefined && row.latitude !== null
+      ? Number(row.latitude)
+      : rawSpecs?.__latitude !== undefined
+        ? Number(rawSpecs.__latitude)
+        : undefined;
+  const rawLng =
+    row.longitude !== undefined && row.longitude !== null
+      ? Number(row.longitude)
+      : rawSpecs?.__longitude !== undefined
+        ? Number(rawSpecs.__longitude)
+        : undefined;
+
+  if (rawSpecs) {
+    delete rawSpecs.__latitude;
+    delete rawSpecs.__longitude;
+  }
+
+  const id = String(row.id);
+  const location = (row.location as string) || "Unknown Location";
+  const resolved = hasValidCoordinates(rawLat, rawLng)
+    ? { lat: rawLat!, lng: rawLng! }
+    : resolvePropertyCoordinates({ id, location });
+
   return {
-    id: String(row.id),
+    id,
     title: (row.title as string) || "Untitled Property",
-    location: (row.location as string) || "Unknown Location",
+    location,
+    latitude: resolved.lat,
+    longitude: resolved.lng,
     purpose: row.purpose === "rent" ? "rent" : "buy",
     type: (row.type as Property["type"]) || "estate",
     bhk: Number(row.bhk) || 3,
@@ -130,12 +162,15 @@ export function mapRowToProperty(row: Record<string, unknown>): Property {
     description: (row.description as string) || "",
     features: Array.isArray(row.features) ? (row.features as string[]) : [],
     featured: Boolean(row.featured),
-    specs: (row.specs as Property["specs"]) || undefined,
+    specs: (rawSpecs as unknown as Property["specs"]) || undefined,
   };
 }
 
 // Map Property (camelCase) to DB row (snake_case)
-export function mapPropertyToRow(property: Partial<Property>) {
+export function mapPropertyToRow(
+  property: Partial<Property>,
+  options: { embedCoordsInSpecs?: boolean } = {}
+) {
   const imagesList = property.images && property.images.length > 0 
     ? property.images 
     : (property.image ? [property.image] : []);
@@ -148,6 +183,12 @@ export function mapPropertyToRow(property: Partial<Property>) {
 
   if (property.title !== undefined) row.title = property.title;
   if (property.location !== undefined) row.location = property.location;
+  if (!options.embedCoordsInSpecs) {
+    if (hasValidCoordinates(property.latitude, property.longitude)) {
+      row.latitude = Number(property.latitude);
+      row.longitude = Number(property.longitude);
+    }
+  }
   if (property.purpose !== undefined) row.purpose = property.purpose;
   if (property.type !== undefined) row.type = property.type;
   if (property.bhk !== undefined) row.bhk = Number(property.bhk);
@@ -175,9 +216,24 @@ export function mapPropertyToRow(property: Partial<Property>) {
   if (property.description !== undefined) row.description = property.description;
   if (property.features !== undefined) row.features = property.features;
   if (property.featured !== undefined) row.featured = Boolean(property.featured);
-  if (property.specs !== undefined) row.specs = property.specs;
+  if (property.specs !== undefined || (options.embedCoordsInSpecs && hasValidCoordinates(property.latitude, property.longitude))) {
+    const specsPayload: Record<string, unknown> = {
+      ...((property.specs as unknown as Record<string, unknown>) || {}),
+    };
+    if (options.embedCoordsInSpecs && hasValidCoordinates(property.latitude, property.longitude)) {
+      specsPayload.__latitude = Number(property.latitude);
+      specsPayload.__longitude = Number(property.longitude);
+    }
+    row.specs = specsPayload;
+  }
 
   return row;
+}
+
+function isMissingCoordinateColumnError(message?: string): boolean {
+  if (!message) return false;
+  const lower = message.toLowerCase();
+  return lower.includes("latitude") || lower.includes("longitude");
 }
 
 // In-Memory & Local Storage Cache with Reactive Event Bus
@@ -438,7 +494,21 @@ export async function createProperty(
         id: newId,
         ...mapPropertyToRow(newProperty),
       };
-      const { data, error } = await supabase.from("properties").insert([row]).select().single();
+      let { data, error } = await supabase.from("properties").insert([row]).select().single();
+
+      if (error && isMissingCoordinateColumnError(error.message)) {
+        const fallbackRow = {
+          id: newId,
+          ...mapPropertyToRow(newProperty, { embedCoordsInSpecs: true }),
+        };
+        const retryRes = await supabase
+          .from("properties")
+          .insert([fallbackRow])
+          .select()
+          .single();
+        data = retryRes.data;
+        error = retryRes.error;
+      }
 
       if (error) {
         console.warn("Supabase create failed, saving to local state:", error.message);
@@ -487,12 +557,26 @@ export async function updateProperty(
   if (supabase) {
     try {
       const rowUpdates = mapPropertyToRow(updates);
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from("properties")
         .update(rowUpdates)
         .eq("id", id)
         .select()
         .single();
+
+      if (error && isMissingCoordinateColumnError(error.message)) {
+        const fallbackUpdates = mapPropertyToRow(updates, {
+          embedCoordsInSpecs: true,
+        });
+        const retryRes = await supabase
+          .from("properties")
+          .update(fallbackUpdates)
+          .eq("id", id)
+          .select()
+          .single();
+        data = retryRes.data;
+        error = retryRes.error;
+      }
 
       if (error) {
         console.warn("Supabase update failed:", error.message);

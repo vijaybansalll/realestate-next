@@ -1,0 +1,279 @@
+--- Craft Anything 0.6.1: a run started 2026-12-02 06:47:02 UTC ---
+06:47:02 stage Getting the builder ready…
+06:47:02 stage Building the first version…
+06:47:02 note  Asking Antigravity…
+06:47:16 start read file
+06:47:16 done  read file: 67 lines, 1746 bytes
+06:47:16 start run command
+06:47:17 done  run command (1 s): Created At: 2026-12-02T12:17:15+05:30 Completed At: 2026-12-02T12:17:17+05:30 Command exited with code 0. Command output: D:\vijay\realestate-next\src\proxy.ts D:\vijay\realestate-next\src\app\apple
+06:47:17 start run command
+06:47:19 done  run command (2 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/2346213c-4c0d-4392-9617-e324d0624e5b/.system_gener
+06:47:24 start read file
+06:47:24 done  read file: 36 lines, 1450 bytes
+06:47:24 start read file
+06:47:24 done  read file: 39 lines, 675 bytes
+06:47:24 start read file
+06:47:24 done  read file: 99 lines, 2148 bytes
+06:47:24 start run command
+06:47:26 done  run command (2 s): Created At: 2026-12-02T12:17:24+05:30 Completed At: 2026-12-02T12:17:26+05:30 Command exited with code 0. Command output: D:\vijay\realestate-next\supabase\schema.sql
+06:47:31 start read file
+06:47:31 done  read file: 241 lines, 26442 bytes
+06:47:31 start read file
+06:47:31 done  read file: 643 lines, 21689 bytes
+06:47:31 start read file
+06:47:31 done  read file: 682 lines, 25198 bytes
+06:47:31 start read file
+06:47:31 done  read file: 604 lines, 19706 bytes
+06:47:35 start read file
+06:47:35 done  read file: 85 lines, 2223 bytes
+06:47:35 start read file
+06:47:35 done  read file: 81 lines, 2782 bytes
+06:47:35 start read file
+06:47:35 done  read file: 31 lines, 1258 bytes
+06:47:35 start read file
+06:47:35 done  read file: 242 lines, 10883 bytes
+06:47:35 start read file
+06:47:35 done  read file: 95 lines, 2812 bytes
+06:47:35 start read file
+06:47:35 done  read file: 1234 lines, 52256 bytes
+06:47:39 start read file
+06:47:39 done  read file: 682 lines, 25198 bytes
+06:47:39 start read file
+06:47:39 done  read file: 1234 lines, 52256 bytes
+06:47:39 start read file
+06:47:39 done  read file: 1234 lines, 52256 bytes
+06:47:39 start read file
+06:47:39 done  read file: 389 lines, 10820 bytes
+06:47:39 start read file
+06:47:39 done  read file: 154 lines, 4868 bytes
+06:47:39 start read file
+06:47:39 done  read file: 217 lines, 7029 bytes
+06:47:45 start read file
+06:47:45 done  read file: 60 lines, 2131 bytes
+06:47:45 start read file
+06:47:45 done  read file: 141 lines, 5515 bytes
+06:47:45 start read file
+06:47:45 done  read file: 204 lines, 8565 bytes
+06:47:45 start read file
+06:47:45 done  read file: 11 lines, 430 bytes
+06:47:45 start read file
+06:47:45 done  read file: 268 lines, 6752 bytes
+06:47:45 start read file
+06:47:45 done  read file: 39 lines, 1458 bytes
+06:47:50 start read file
+06:47:50 done  read file: 59 lines, 1938 bytes
+06:47:50 start read file
+06:47:50 done  read file: 306 lines, 14796 bytes
+06:47:50 start read file
+06:47:50 done  read file: 617 lines, 31804 bytes
+06:48:04 start read file
+06:48:04 done  read file: 28 lines, 540 bytes
+06:48:04 start read file
+06:48:04 done  read file: 11 lines, 424 bytes
+06:48:04 start read file
+06:48:04 done  read file: 22 lines, 568 bytes
+06:48:04 start run command
+06:48:06 done  run command (2 s): Created At: 2026-12-02T12:18:03+05:30 Completed At: 2026-12-02T12:18:06+05:30 Command exited with code 0. Command output: 1.4.4
+06:48:13 start update steps
+06:48:13 done  update steps: Created At: 2026-12-02T12:18:12+05:30 Completed At: 2026-12-02T12:18:13+05:30 OK
+06:48:13 start run command
+06:48:16 done  run command (3 s): Created At: 2026-12-02T12:18:12+05:30 Completed At: 2026-12-02T12:18:16+05:30 Command exited with code 0. Command output: [0.12ms] ".env" bun add v1.4.4 (38afee6c8) Resolving dependencies Resolved, d
+06:48:21 start read file
+06:48:22 done  read file: 156 lines, 9329 bytes
+06:48:22 start read file
+06:48:22 done  read file: 30 lines, 726 bytes
+06:48:22 start read file
+06:48:22 done  read file: 9 lines, 321 bytes
+06:48:49 start run command
+06:49:07 done  run command (17 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 1055ms - Cache Components enabled - Partial Prefetching en
+06:49:15 start edit file
+06:49:16 done  edit file (1 s)
+06:49:16 start write file
+06:49:17 done  write file (1 s)
+06:49:24 start edit file
+06:49:25 done  edit file (1 s)
+06:49:25 start edit file
+06:49:26 done  edit file (1 s)
+06:49:26 start edit file
+06:49:28 done  edit file (1 s)
+06:49:28 start edit file
+06:49:30 done  edit file (1 s)
+06:49:30 start edit file
+06:49:31 done  edit file (1 s)
+06:49:31 start edit file
+06:49:32 done  edit file (1 s)
+06:49:39 start edit file
+06:49:40 done  edit file (1 s)
+06:49:40 start edit file
+06:49:42 done  edit file (1 s)
+06:49:42 start edit file
+06:49:43 done  edit file (1 s)
+06:49:43 start edit file
+06:49:45 done  edit file (1 s)
+06:49:45 start edit file
+06:49:46 done  edit file (1 s)
+06:49:46 start edit file
+06:49:47 done  edit file (1 s)
+06:49:47 start edit file
+06:49:49 done  edit file (2 s)
+06:49:49 start edit file
+06:49:50 done  edit file (1 s)
+06:49:55 start edit file
+06:49:56 done  edit file
+06:49:56 start edit file
+06:49:58 done  edit file (1 s)
+06:49:58 start edit file
+06:50:00 done  edit file (2 s)
+06:50:15 start edit file
+06:50:15 done  edit file
+06:50:15 start edit file
+06:50:17 done  edit file (1 s)
+06:50:17 start edit file
+06:50:18 done  edit file (1 s)
+06:50:25 start edit file
+06:50:26 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+06:50:30 start read file
+06:50:30 done  read file: 247 lines, 26734 bytes
+06:50:36 start write file
+06:50:37 done  write file (1 s)
+06:51:01 start update steps
+06:51:01 done  update steps: Created At: 2026-12-02T12:20:44+05:30 Completed At: 2026-12-02T12:21:01+05:30 OK
+06:51:01 start write file
+06:51:02 done  write file (1 s)
+06:51:02 start write file
+06:51:03 done  write file (1 s)
+06:51:27 start write file
+06:51:28 done  write file
+06:51:39 start edit file
+06:51:41 done  edit file (1 s)
+06:51:41 start edit file
+06:51:42 done  edit file (1 s)
+06:51:42 start edit file
+06:51:43 done  edit file (1 s)
+06:51:43 start edit file
+06:51:45 done  edit file (1 s)
+06:51:45 start edit file
+06:51:46 done  edit file (1 s)
+06:52:04 start update steps
+06:52:04 done  update steps: Created At: 2026-12-02T12:21:52+05:30 Completed At: 2026-12-02T12:22:03+05:30 OK
+06:52:04 start write file
+06:52:05 done  write file (1 s)
+06:52:05 start edit file
+06:52:07 done  edit file (1 s)
+06:52:07 start edit file
+06:52:08 done  edit file (1 s)
+06:52:08 start edit file
+06:52:09 done  edit file
+06:52:48 start update steps
+06:52:48 done  update steps: Created At: 2026-12-02T12:22:19+05:30 Completed At: 2026-12-02T12:22:48+05:30 OK
+06:52:48 start write file
+06:52:49 done  write file (1 s)
+06:52:49 start write file
+06:52:51 done  write file (1 s)
+06:53:05 start write file
+06:53:06 done  write file (1 s)
+06:53:06 start write file
+06:53:07 done  write file
+06:53:07 start edit file
+06:53:08 done  edit file (1 s)
+06:53:08 start edit file
+06:53:09 done  edit file (1 s)
+06:53:09 start edit file
+06:53:10 done  edit file (1 s)
+06:53:10 start edit file
+06:53:11 done  edit file (1 s)
+06:53:11 start edit file
+06:53:13 done  edit file (1 s)
+06:53:13 start edit file
+06:53:14 done  edit file (1 s)
+06:53:14 start edit file
+06:53:15 done  edit file (1 s)
+06:53:24 start edit file
+06:53:25 done  edit file (1 s)
+06:53:25 start edit file
+06:53:27 done  edit file (1 s)
+06:53:27 start update steps
+06:53:27 done  update steps: Created At: 2026-12-02T12:23:23+05:30 Completed At: 2026-12-02T12:23:27+05:30 OK
+06:53:31 start run command
+06:53:57 out   root agent idle; waiting for 2 background task(s) to finish
+06:53:59 done  run command (28 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 35ms - Cache Components enabled - Partial Prefetching enab
+06:53:59 start run command
+06:54:06 done  run command (7 s): Command exited with code 1. Command output: $ bun eslint D:\vijay\realestate-next\src\app\(marketing)\contact-us\page.tsx 3:21 warning 'Clock' is defined but never used @typescript-eslint
+06:54:06 said  Running the production build and linter to verify all pages and map components compile cleanly.
+06:54:06 start manage task
+06:54:06 done  manage task: Created At: 2026-12-02T12:24:03+05:30 Completed At: 2026-12-02T12:24:04+05:30 Task: 2346213c-4c0d-4392-9617-e324d0624e5b/task-126 Status: RUNNING Log: file:///C:/Users/vijay/.gemini/antigravity-cli/br
+06:54:08 start run command
+06:54:09 done  run command: Created At: 2026-12-02T12:24:08+05:30 Completed At: 2026-12-02T12:24:09+05:30 Command exited with code 0. Command output: M bun.lock M package.json M src/app/(marketing)/page.tsx M src/app/(marke
+06:54:09 start manage task
+06:54:09 done  manage task: Created At: 2026-12-02T12:24:08+05:30 Completed At: 2026-12-02T12:24:09+05:30 Task: 2346213c-4c0d-4392-9617-e324d0624e5b/task-126 Status: DONE Log: file:///C:/Users/vijay/.gemini/antigravity-cli/brain
+06:54:24 start edit file
+06:54:25 done  edit file (1 s)
+06:54:25 start edit file
+06:54:26 done  edit file (1 s)
+06:54:26 start edit file
+06:54:27 done  edit file (1 s)
+06:54:27 start edit file
+06:54:29 done  edit file (1 s)
+06:54:29 start edit file
+06:54:30 done  edit file (1 s)
+06:54:30 start edit file
+06:54:31 done  edit file (1 s)
+06:54:31 start edit file
+06:54:32 done  edit file (1 s)
+06:54:37 start run command
+06:54:49 done  run command (11 s): Command exited with code 0. Command output: $ bun eslint D:\vijay\realestate-next\src\app\(marketing)\contact-us\page.tsx 3:21 warning 'Clock' is defined but never used @typescript-eslint
+06:54:49 start run command
+06:55:01 done  run command (12 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 30ms - Cache Components enabled - Partial Prefetching enab
+06:55:04 start manage task
+06:55:04 done  manage task: Created At: 2026-12-02T12:25:04+05:30 Completed At: 2026-12-02T12:25:04+05:30 Task: 2346213c-4c0d-4392-9617-e324d0624e5b/task-145 Status: DONE Log: file:///C:/Users/vijay/.gemini/antigravity-cli/brain
+06:55:08 start update steps
+06:55:08 done  update steps: Created At: 2026-12-02T12:25:08+05:30 Completed At: 2026-12-02T12:25:08+05:30 OK
+06:55:13 said  I added an interactive map pin-pointer to the admin property form where you can search for a neighborhood, click anywhere on the map, or drag the marker to set the exact coordinates of a listing, along with a dedicated location map and Google Maps link on every property details page. I also added an interactive portfolio map section to both the home page and the properties catalog page showing price pins for all listed estates alongside region quick-jump filters and a clickable property list that flies the map to each location. The production build and linter pass after the final edits, while …
+06:55:16 note  The builder's turn ended (4662451 tokens in, 68623 out)
+06:55:16 note  You added: use google map
+06:55:16 stage Reading what you added…
+06:55:16 stage Building the first version…
+06:55:16 note  Asking Antigravity…
+06:55:26 start run command
+06:55:32 done  run command (5 s): Created At: 2026-12-02T12:25:25+05:30 Completed At: 2026-12-02T12:25:32+05:30 Command exited with code 0. Command output: USERID USERPASSWORD NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_SUPABASE_ANON_K
+06:55:44 start update steps
+06:55:44 done  update steps: Created At: 2026-12-02T12:25:42+05:30 Completed At: 2026-12-02T12:25:44+05:30 OK
+06:55:44 start run command
+06:55:46 done  run command (2 s): Created At: 2026-12-02T12:25:43+05:30 Completed At: 2026-12-02T12:25:46+05:30 Command exited with code 0. Command output: [0.10ms] ".env" bun add v1.4.4 (38afee6c8) Resolving dependencies Resolved, d
+06:56:17 start update steps
+06:56:17 done  update steps: Created At: 2026-12-02T12:25:56+05:30 Completed At: 2026-12-02T12:26:17+05:30 OK
+06:56:17 start write file
+06:56:19 done  write file (1 s)
+06:56:19 start write file
+06:56:20 done  write file (1 s)
+06:56:54 start write file
+06:56:55 done  write file (1 s)
+06:56:55 start write file
+06:56:56 done  write file (1 s)
+06:57:32 start write file
+06:57:33 done  write file (1 s)
+06:57:33 start write file
+06:57:34 done  write file (1 s)
+06:57:39 start edit file
+06:57:41 done  edit file (1 s)
+06:57:41 start edit file
+06:57:42 done  edit file (1 s)
+06:57:42 start update steps
+06:57:42 done  update steps: Created At: 2026-12-02T12:27:39+05:30 Completed At: 2026-12-02T12:27:42+05:30 OK
+06:57:47 start run command
+06:57:58 done  run command (11 s): Command exited with code 0. Command output: $ bun eslint D:\vijay\realestate-next\src\app\(marketing)\contact-us\page.tsx 3:21 warning 'Clock' is defined but never used @typescript-eslint
+06:57:58 start run command
+06:58:14 out   root agent idle; waiting for 1 background task(s) to finish
+06:58:19 done  run command (20 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 32ms - Cache Components enabled - Partial Prefetching enab
+06:58:19 said  The linter passed with zero errors, and the production build is finishing now.
+06:58:27 start update steps
+06:58:27 done  update steps: Created At: 2026-12-02T12:28:26+05:30 Completed At: 2026-12-02T12:28:27+05:30 OK
+06:58:32 said  I updated the admin pin-point picker, the property details location map, and the home and properties page portfolio maps to use Google Maps with light/dark styling, a map/satellite toggle, and Google Geocoder address lookup. Because no Google Maps API key is currently configured in your environment, the property details page automatically displays an embedded Google Map while the interactive admin pin-picker and multi-property explorer fall back cleanly until you add a key. Both the linter and production build pass after these changes, though live Google Maps rendering with an API key remains …
+06:58:37 note  The builder's turn ended (6698540 tokens in, 99797 out)
+06:58:37 stage Checking the build…
+06:58:37 stage Checking the build (1 of 2): build…
+06:58:46 stage Checking the build (2 of 2): own-tests…
+06:58:46 done  Check build: `npm run build --if-present` passed.
+06:58:46 done  Check own-tests: No tests ran: package.json has no `test` script to run.
+06:58:46 stage Ready: all 2 checks pass.
+06:58:46 stage Ready: all 2 checks pass.

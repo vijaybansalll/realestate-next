@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS public.properties (
     id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
     title TEXT NOT NULL,
     location TEXT NOT NULL,
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
     purpose TEXT NOT NULL CHECK (purpose IN ('buy', 'rent')),
     type TEXT NOT NULL CHECK (type IN ('estate', 'villa', 'penthouse', 'townhouse', 'apartment')),
     bhk INTEGER NOT NULL DEFAULT 3,
@@ -30,6 +32,10 @@ CREATE TABLE IF NOT EXISTS public.properties (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
+
+-- Ensure coordinate columns exist on pre-existing deployments
+ALTER TABLE public.properties ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION;
+ALTER TABLE public.properties ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION;
 
 -- 2. Grant Table & Schema Privileges to anon and authenticated roles
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
@@ -239,3 +245,20 @@ INSERT INTO public.properties (
   16900000, '$16,900,000', true, 740, 1600, '740 m² (7,965 sq ft)',
   'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80', ARRAY['https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80']::TEXT[], 'Timeless classical architectural estate renovated to contemporary passive-house standards with uninterrupted views of the Golden Gate Bridge.', ARRAY['Golden Gate Bridge Views', 'Private Courtyard', 'Wine Tasting Lounge']::TEXT[], true, '{"homeAreaSqM":740,"landAreaSqM":1600,"bedrooms":5,"bathrooms":6,"livingRooms":4,"pantry":"Yes (Catering Scullery & Pantry)","alfrescoOutdoor":"Large alfresco + courtyard","garage":3,"garden":"Yes (Formal Parterre Courtyard Garden)","pool":false,"wineCellar":"Yes (Tasting Room & Cellar)","smartHome":"Yes (Passive House Energy Management)"}'::jsonb
 ) ON CONFLICT (id) DO NOTHING;
+
+
+-- 7. Backfill Coordinates for Seeded Estates
+UPDATE public.properties SET latitude = 34.0901, longitude = -118.4065 WHERE id = 'prop-1' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 34.0259, longitude = -118.7798 WHERE id = 'prop-2' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 40.7163, longitude = -74.0086 WHERE id = 'prop-3' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 33.5312, longitude = -111.9426 WHERE id = 'prop-4' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 39.1911, longitude = -106.8175 WHERE id = 'prop-5' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 33.4942, longitude = -111.9261 WHERE id = 'prop-6' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 40.7233, longitude = -74.0030 WHERE id = 'prop-7' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 33.9850, longitude = -118.4695 WHERE id = 'prop-8' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 51.4875, longitude = -0.1687 WHERE id = 'prop-9' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 40.7178, longitude = -74.0431 WHERE id = 'prop-10' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 34.1002, longitude = -118.4595 WHERE id = 'prop-11' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 30.2672, longitude = -97.7431 WHERE id = 'prop-12' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 34.0489, longitude = -118.5264 WHERE id = 'prop-13' AND (latitude IS NULL OR longitude IS NULL);
+UPDATE public.properties SET latitude = 37.7885, longitude = -122.4581 WHERE id = 'prop-14' AND (latitude IS NULL OR longitude IS NULL);

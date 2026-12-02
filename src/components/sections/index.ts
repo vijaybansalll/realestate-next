@@ -5,6 +5,7 @@ export {
   BeforeAfterSlider,
 } from "./spatial-transformation";
 export { FeaturedProperties } from "./featured-properties";
+export { PropertiesMapSection } from "./properties-map";
 export { StickyShowcase } from "./sticky-showcase";
 export { Stats } from "./stats";
 export { CTA } from "./cta";

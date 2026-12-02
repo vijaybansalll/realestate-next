@@ -10,6 +10,7 @@ import { PropertiesActiveChips } from "./properties-active-chips";
 import { PropertiesGrid } from "./properties-grid";
 import { PropertiesEmptyState } from "./properties-empty-state";
 import { PropertyInquiryModal } from "./property-inquiry-modal";
+import { PropertiesMapSection } from "@/components/sections/properties-map";
 
 export function PropertiesCatalog() {
   const {
@@ -82,6 +83,17 @@ export function PropertiesCatalog() {
           onOpenSheet={() => setFilterSheetOpen(true)}
         />
       )}
+
+      {/* Interactive Portfolio Location Map Section */}
+      <PropertiesMapSection
+        id="properties-map"
+        properties={filteredProperties}
+        onInquire={(prop) => setSelectedProperty(prop)}
+        onResetFilters={handleReset}
+        showSearchAndPurpose={false}
+        showViewAllButton={false}
+        className="mt-14 border-t border-neutral-200/80 px-0 pt-12 pb-4 sm:px-0 sm:py-12 lg:px-0 dark:border-neutral-800/80"
+      />
 
       {/* Inquiry Sheet Modal */}
       <PropertyInquiryModal

@@ -26,6 +26,8 @@ export interface Property {
   id: string;
   title: string;
   location: string;
+  latitude?: number;
+  longitude?: number;
   purpose: PropertyPurpose;
   type: PropertyType;
   bhk: number;

@@ -3,6 +3,7 @@ import {
   AccordionGallery,
   SpatialTransformation,
   FeaturedProperties,
+  PropertiesMapSection,
   StickyShowcase,
   Stats,
   CTA,
@@ -57,6 +58,8 @@ export default function Home() {
         <SpatialTransformation />
 
         <FeaturedProperties />
+
+        <PropertiesMapSection id="locations-map" />
 
         <section id="showcase" className="relative w-full py-8 sm:py-12">
           <div className="mb-0 px-4 text-center">

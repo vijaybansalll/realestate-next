@@ -13,6 +13,7 @@ import { PropertyGridGallery } from "@/components/properties/property-grid-galle
 import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyDetailInquiryForm } from "@/components/properties/property-detail-inquiry-form";
+import { PropertyDetailMap } from "@/components/maps/property-detail-map";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -139,9 +140,17 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               {property.title}
             </h1>
 
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
-              <MapPin className="size-4 shrink-0 text-amber-500 dark:text-amber-400" />
-              <span>{property.location}</span>
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600 sm:text-sm dark:text-neutral-300">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="size-4 shrink-0 text-amber-500 dark:text-amber-400" />
+                <span>{property.location}</span>
+              </span>
+              <a
+                href="#property-location-map"
+                className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 transition-colors hover:bg-amber-500/20 dark:border-amber-400/30 dark:text-amber-300"
+              >
+                View on Map
+              </a>
             </p>
           </div>
 
@@ -184,6 +193,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
             {/* Specifications & Amenities Grid: icon + title + count or boolean */}
             <section className="rounded-2xl border border-neutral-200 bg-white/80 p-6 shadow-sm backdrop-blur-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900/50">
               <PropertySpecsGrid property={property} />
+            </section>
+
+            {/* Exact Location Map */}
+            <section
+              id="property-location-map"
+              className="scroll-mt-28 rounded-2xl border border-neutral-200 bg-white/80 p-6 shadow-sm backdrop-blur-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900/50"
+            >
+              <PropertyDetailMap property={property} />
             </section>
           </div>
 

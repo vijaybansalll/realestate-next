@@ -47,6 +47,7 @@ import {
   Waves,
   Wine,
   ShieldCheck,
+  MapPin,
 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import {
@@ -56,6 +57,13 @@ import {
   fetchPropertyById,
   testSupabaseConnection,
 } from "@/lib/supabase";
+import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
+import {
+  DEFAULT_MAP_CENTER,
+  formatCoordinates,
+  hasValidCoordinates,
+  resolvePropertyCoordinates,
+} from "@/lib/geo";
 import type {
   Property,
   PropertyPurpose,
@@ -109,6 +117,8 @@ const AMENITY_CONFIGS: {
 const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   title: "",
   location: "",
+  latitude: DEFAULT_MAP_CENTER.lat,
+  longitude: DEFAULT_MAP_CENTER.lng,
   purpose: "buy",
   type: "estate",
   price: 5500000,
@@ -245,8 +255,11 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     ) || false,
             };
 
+            const resolvedCoords = resolvePropertyCoordinates(propData);
             setFormData({
               ...propData,
+              latitude: resolvedCoords.lat,
+              longitude: resolvedCoords.lng,
               featured: Boolean(propData.featured),
               isLuxury: Boolean(propData.isLuxury),
               images: existingImages,
@@ -440,8 +453,20 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         smartHome: formData.specs?.smartHome ?? false,
       };
 
+      const resolvedCoords = hasValidCoordinates(
+        formData.latitude,
+        formData.longitude
+      )
+        ? { lat: Number(formData.latitude), lng: Number(formData.longitude) }
+        : resolvePropertyCoordinates({
+            id: propertyId || "new",
+            location: formData.location || "",
+          });
+
       const payload: Partial<Property> = {
         ...formData,
+        latitude: resolvedCoords.lat,
+        longitude: resolvedCoords.lng,
         featured: Boolean(formData.featured),
         isLuxury: Boolean(formData.isLuxury),
         specs: specsData,
@@ -951,6 +976,53 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   className="w-full rounded-md border border-neutral-200 bg-white p-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:border-amber-500/80 focus-visible:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:border-amber-400/80"
                 />
               </div>
+            </CardContent>
+          </Card>
+
+          {/* SECTION 2B: INTERACTIVE MAP PIN-POINT PICKER */}
+          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
+            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                    <MapPin className="size-4 text-amber-500 dark:text-amber-400" />
+                    Precise Map Pin-Point Location
+                  </CardTitle>
+                  <CardDescription className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                    Search an area, click on the map, or drag the marker to
+                    pinpoint the exact property coordinates shown to buyers.
+                  </CardDescription>
+                </div>
+                {hasValidCoordinates(formData.latitude, formData.longitude) && (
+                  <Badge
+                    variant="outline"
+                    className="self-start border-amber-500/30 font-mono text-[11px] text-amber-700 sm:self-auto dark:border-amber-400/30 dark:text-amber-300"
+                  >
+                    {formatCoordinates(
+                      Number(formData.latitude),
+                      Number(formData.longitude)
+                    )}
+                  </Badge>
+                )}
+              </div>
+            </CardHeader>
+
+            <CardContent className="pt-4">
+              <PropertyLocationPicker
+                latitude={formData.latitude}
+                longitude={formData.longitude}
+                locationText={formData.location}
+                onChange={({ latitude: lat, longitude: lng }) => {
+                  setFormData((prev) => ({
+                    ...prev,
+                    latitude: lat,
+                    longitude: lng,
+                  }));
+                }}
+                onLocationTextSuggest={(suggested) => {
+                  handleChange("location", suggested);
+                }}
+              />
             </CardContent>
           </Card>
 

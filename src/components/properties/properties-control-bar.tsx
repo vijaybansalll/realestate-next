@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, X, ArrowUpDown, RotateCcw } from "lucide-react";
+import { Search, X, ArrowUpDown, RotateCcw, MapPin } from "lucide-react";
 import type { PropertyFilters } from "@/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,6 +78,21 @@ export function PropertiesControlBar({
           open={filterSheetOpen}
           onOpenChange={onFilterSheetOpenChange}
         />
+
+        {/* Jump to Interactive Map Section */}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            const el = document.getElementById("properties-map");
+            el?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          className="cursor-pointer gap-1.5 rounded-xl border-amber-500/30 bg-amber-500/10 text-xs font-medium text-amber-700 hover:bg-amber-500/20 dark:border-amber-400/30 dark:text-amber-300"
+        >
+          <MapPin className="size-3.5" />
+          <span>Explore Map</span>
+        </Button>
 
         {/* Active Chip Count Reset */}
         {activeChipsCount > 0 && (
