@@ -71,9 +71,11 @@ export default function Home() {
         <SpatialTransformation />
 
         <FeaturedProperties />
+      </div>
 
-        <PropertiesMapSection id="locations-map" />
+      <PropertiesMapSection id="locations-map" />
 
+      <div className="container mx-auto">
         <section id="showcase" className="relative w-full py-8 sm:py-12">
           <div className="mb-0 px-4 text-center">
             <span className="text-xs font-semibold tracking-[0.25em] text-amber-500 uppercase dark:text-amber-400">

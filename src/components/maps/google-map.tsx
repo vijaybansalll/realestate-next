@@ -40,15 +40,18 @@ export function createGooglePricePillOverlay(
   options: {
     position: Coordinates;
     priceLabel: string;
+    tooltip?: string;
     active?: boolean;
     isDark?: boolean;
     onClick?: () => void;
+    onHoverChange?: (hovered: boolean) => void;
   }
 ): PricePillOverlayHandle {
-  const { position, priceLabel, onClick } = options;
+  const { position, priceLabel, tooltip, onClick, onHoverChange } = options;
   let currentActive = Boolean(options.active);
   let currentDark = options.isDark !== false;
   const safePrice = escapeHtml(priceLabel);
+  const safeTooltip = tooltip ? escapeHtml(tooltip) : "";
   const latLng = new maps.LatLng(position.lat, position.lng);
 
   class PricePillOverlay extends maps.OverlayView {
@@ -67,7 +70,12 @@ export function createGooglePricePillOverlay(
 
       this.div.style.zIndex = currentActive ? "500" : "10";
       this.div.innerHTML = `
-        <div style="display:flex;flex-direction:column;align-items:center;transform:${scale};transform-origin:bottom center;transition:transform 0.18s ease;cursor:pointer;">
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:${scale};transform-origin:bottom center;transition:transform 0.18s ease;cursor:pointer;">
+          ${
+            currentActive && safeTooltip
+              ? `<div style="position:absolute;bottom:100%;margin-bottom:6px;padding:4px 10px;border-radius:8px;background:rgba(10,10,10,0.92);color:#fafafa;border:1px solid rgba(245,158,11,0.45);font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,0.4);">${safeTooltip}</div>`
+              : ""
+          }
           <div style="padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1.5px solid ${border};font-size:11px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.32);">
             ${safePrice}
           </div>
@@ -81,6 +89,13 @@ export function createGooglePricePillOverlay(
       div.style.position = "absolute";
       div.style.transform = "translate(-50%, -100%)";
       div.style.userSelect = "none";
+      if (tooltip) {
+        div.title = tooltip;
+      }
+      if (onHoverChange) {
+        div.addEventListener("mouseenter", () => onHoverChange(true));
+        div.addEventListener("mouseleave", () => onHoverChange(false));
+      }
       if (onClick) {
         div.addEventListener("click", (e) => {
           e.stopPropagation();

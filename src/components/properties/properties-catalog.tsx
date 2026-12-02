@@ -36,63 +36,64 @@ export function PropertiesCatalog() {
   );
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      {/* Header with Breadcrumb & Walkthrough link */}
-      <PropertiesHeader totalCount={totalCount} />
+    <>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header with Breadcrumb & Walkthrough link */}
+        <PropertiesHeader totalCount={totalCount} />
 
-      {/* Control Bar: Search + Filter Sheet Trigger + Sort */}
-      <PropertiesControlBar
-        filters={filters}
-        onFilterChange={handleFilterChange}
-        onPurposeChange={handlePurposeChange}
-        onReset={handleReset}
-        totalCount={totalCount}
-        filteredCount={filteredCount}
-        activeChipsCount={activeChips.length}
-        filterSheetOpen={filterSheetOpen}
-        onFilterSheetOpenChange={setFilterSheetOpen}
-      />
-
-      {/* Active Filter Chips */}
-      <PropertiesActiveChips
-        chips={activeChips}
-        onOpenSheet={() => setFilterSheetOpen(true)}
-      />
-
-      {/* Estates Grid with Pagination or Empty State */}
-      {filteredProperties.length > 0 ? (
-        <div className="space-y-8">
-          <PropertiesGrid
-            properties={paginatedProperties}
-            onInquire={(prop) => setSelectedProperty(prop)}
-          />
-
-          <PropertiesPagination
-            currentPage={page}
-            pageSize={pageSize}
-            totalItems={filteredProperties.length}
-            onPageChange={setPage}
-            onPageSizeChange={setPageSize}
-            pageSizeOptions={[6, 9, 12, 18]}
-            label="Estates per page:"
-          />
-        </div>
-      ) : (
-        <PropertiesEmptyState
+        {/* Control Bar: Search + Filter Sheet Trigger + Sort */}
+        <PropertiesControlBar
+          filters={filters}
+          onFilterChange={handleFilterChange}
+          onPurposeChange={handlePurposeChange}
           onReset={handleReset}
+          totalCount={totalCount}
+          filteredCount={filteredCount}
+          activeChipsCount={activeChips.length}
+          filterSheetOpen={filterSheetOpen}
+          onFilterSheetOpenChange={setFilterSheetOpen}
+        />
+
+        {/* Active Filter Chips */}
+        <PropertiesActiveChips
+          chips={activeChips}
           onOpenSheet={() => setFilterSheetOpen(true)}
         />
-      )}
 
-      {/* Interactive Portfolio Location Map Section */}
+        {/* Estates Grid with Pagination or Empty State */}
+        {filteredProperties.length > 0 ? (
+          <div className="space-y-8">
+            <PropertiesGrid
+              properties={paginatedProperties}
+              onInquire={(prop) => setSelectedProperty(prop)}
+            />
+
+            <PropertiesPagination
+              currentPage={page}
+              pageSize={pageSize}
+              totalItems={filteredProperties.length}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+              pageSizeOptions={[6, 9, 12, 18]}
+              label="Estates per page:"
+            />
+          </div>
+        ) : (
+          <PropertiesEmptyState
+            onReset={handleReset}
+            onOpenSheet={() => setFilterSheetOpen(true)}
+          />
+        )}
+      </div>
+
+      {/* Full-Width Interactive Portfolio Location Map Section */}
       <PropertiesMapSection
         id="properties-map"
         properties={filteredProperties}
-        onInquire={(prop) => setSelectedProperty(prop)}
         onResetFilters={handleReset}
         showSearchAndPurpose={false}
         showViewAllButton={false}
-        className="mt-14 border-t border-neutral-200/80 px-0 pt-12 pb-4 sm:px-0 sm:py-12 lg:px-0 dark:border-neutral-800/80"
+        className="mt-14 border-t border-neutral-200/80 pt-12 pb-4 sm:py-12 dark:border-neutral-800/80"
       />
 
       {/* Inquiry Sheet Modal */}
@@ -100,7 +101,7 @@ export function PropertiesCatalog() {
         property={selectedProperty}
         onClose={() => setSelectedProperty(null)}
       />
-    </div>
+    </>
   );
 }
 

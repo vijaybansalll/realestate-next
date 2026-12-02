@@ -467,3 +467,38 @@
 --- Craft Anything 0.6.1: a run started 2026-12-02 07:37:35 UTC ---
 07:37:35 stage Getting the builder ready…
 07:37:35 stage Improving the build…
+07:37:37 note  Asking Antigravity…
+07:38:01 start read file
+07:38:01 done  read file: 97 lines, 3167 bytes
+07:38:01 start read file
+07:38:01 done  read file: 107 lines, 3341 bytes
+07:38:41 start update steps
+07:38:41 done  update steps: Created At: 2026-12-02T13:08:09+05:30 Completed At: 2026-12-02T13:08:41+05:30 OK
+07:38:41 start edit file
+07:38:42 done  edit file
+07:38:42 start write file
+07:38:43 done  write file (1 s)
+07:38:43 start write file
+07:38:44 done  write file (1 s)
+07:38:44 start edit file
+07:38:46 done  edit file (1 s)
+07:38:46 start edit file
+07:38:47 done  edit file (1 s)
+07:38:53 start update steps
+07:38:53 done  update steps: Created At: 2026-12-02T13:08:52+05:30 Completed At: 2026-12-02T13:08:53+05:30 OK
+07:38:53 start run command
+07:39:03 done  run command (9 s): Created At: 2026-12-02T13:08:52+05:30 Completed At: 2026-12-02T13:09:02+05:30 Command exited with code 0. Command output: $ bun eslint
+07:39:03 start run command
+07:39:15 done  run command (12 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 29ms - Cache Components enabled - Partial Prefetching enab
+07:39:18 said  The linter passed with zero errors and warnings; the production build is finishing now.
+07:39:23 start update steps
+07:39:23 done  update steps: Created At: 2026-12-02T13:09:22+05:30 Completed At: 2026-12-02T13:09:23+05:30 OK
+07:39:27 said  I updated the portfolio map section on both the home page and properties page to span the full width of the screen and removed the side property list from the map view. Clicking any pinned property marker now redirects straight to that property's details page, while hovering over a pin shows its name and location. The linter and production build pass with zero errors or warnings, while automated visual verification via `rebuild_check` was not available in this environment.
+07:39:32 note  The builder's turn ended (16974439 tokens in, 158151 out)
+07:39:32 stage Checking the build…
+07:39:32 stage Checking the build (1 of 2): build…
+07:39:40 stage Checking the build (2 of 2): own-tests…
+07:39:40 done  Check build: `npm run build --if-present` passed.
+07:39:40 done  Check own-tests: No tests ran: package.json has no `test` script to run.
+07:39:40 stage Ready: all 2 checks pass.
+07:39:40 stage Ready: all 2 checks pass.
