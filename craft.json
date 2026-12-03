@@ -6,10 +6,10 @@
     "kind": "none"
   },
   "stack": "Next.js + TypeScript",
-  "status": "building",
-  "note": "Improving the build…",
+  "status": "ready",
+  "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796301655649,
+  "updated_ms": 1796302154141,
   "checks": [
     {
       "round": 1,
@@ -208,6 +208,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796301255227
+    },
+    {
+      "round": 12,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796302152105
+    },
+    {
+      "round": 12,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796302154119
     }
   ],
   "agent_session": "2346213c-4c0d-4392-9617-e324d0624e5b",
@@ -215,7 +233,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "Running the tests, linter, and production build now.\nUpdated the hero section headline in the bottom-left corner from \"Refined Residences\" to \"Custom Home Builders\" to position the homepage as a custom home building company. Kept the rest of the hero focused solely on that title over the scroll-driven walkthrough animation. Rebuilt the app and verified that all tests, linting, and the production build passed without errors.",
+  "last_reply": "Auditing the codebase for unused files, folders, dependencies, and dead exports before cleaning up and optimizing.\nRunning the test suite, linter, and production build to verify the cleanup and optimizations.\nFixed the missing type import in the comparison page and re-running the test suite, linter, and production build.\nRemoved the unused 3D walkthrough scene, tour data, GLB models and Draco decoder folders, uninstalled the unused Three.js packages, and deleted dead components and unused exports across the codebase. Consolidated duplicated property loading, subscription, and lookup code into a shared hook with map-based ID lookups, and scoped smooth scrolling to marketing pages so admin and login routes avoid loading it unnecessarily. Verified that all 23 tests, ESLint, and the production Next.js build pass cleanly with no errors.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,
@@ -241,6 +259,5 @@
     "supabase",
     "tsconfig.json",
     "tsconfig.tsbuildinfo"
-  ],
-  "awaiting_check": true
+  ]
 }

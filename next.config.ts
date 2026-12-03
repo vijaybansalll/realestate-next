@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
-    optimizePackageImports: ["lucide-react", "three", "@react-three/drei"],
+    optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
     return [

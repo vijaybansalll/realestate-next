@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Carousel,
@@ -9,8 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { fetchProperties, subscribeToProperties } from "@/lib/supabase";
-import { ALL_PROPERTIES } from "@/data";
+import { useProperties } from "@/hooks";
 import type { Property } from "@/types";
 import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
@@ -22,52 +21,19 @@ interface FeaturedPropertiesProps {
 export function FeaturedProperties({
   properties: propList,
 }: FeaturedPropertiesProps) {
-  const getFeaturedList = (list: Property[]) => {
-    const featured = list.filter((p) => Boolean(p.featured));
-    return featured.length > 0 ? featured : list;
-  };
-
-  const [properties, setProperties] = useState<Property[]>(() => {
-    if (propList) return propList;
-    // Keep server and first client render identical; browser cache updates in the effect.
-    return getFeaturedList(ALL_PROPERTIES);
+  const { properties: sourceProperties } = useProperties({
+    externalProperties: propList,
+    refreshOnFocus: true,
   });
+
+  const properties = useMemo(() => {
+    const featured = sourceProperties.filter((p) => Boolean(p.featured));
+    return featured.length > 0 ? featured : sourceProperties;
+  }, [sourceProperties]);
+
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
     null
   );
-
-  useEffect(() => {
-    if (!propList) {
-      let isMounted = true;
-      fetchProperties().then((res) => {
-        if (isMounted && res.data) {
-          setProperties(getFeaturedList(res.data));
-        }
-      });
-
-      // Reactive update: update carousel cards when properties are added, edited, or deleted
-      const unsubscribe = subscribeToProperties((updatedList) => {
-        if (isMounted) {
-          setProperties(getFeaturedList(updatedList));
-        }
-      });
-
-      const handleFocus = () => {
-        fetchProperties().then((res) => {
-          if (isMounted && res.data) {
-            setProperties(getFeaturedList(res.data));
-          }
-        });
-      };
-      window.addEventListener("focus", handleFocus);
-
-      return () => {
-        isMounted = false;
-        unsubscribe();
-        window.removeEventListener("focus", handleFocus);
-      };
-    }
-  }, [propList]);
 
   return (
     <section

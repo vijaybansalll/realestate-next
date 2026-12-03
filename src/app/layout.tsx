@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Instrument_Sans, Inter } from "next/font/google";
-import { SmoothScroll } from "@/components/layout";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -63,7 +62,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen overflow-x-clip bg-background font-sans text-foreground transition-colors duration-200"
       >
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
         <Toaster />
       </body>
     </html>

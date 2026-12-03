@@ -1,44 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { GitCompareArrows, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ALL_PROPERTIES } from "@/data/properties";
-import { fetchProperties, getInitialProperties } from "@/lib/supabase";
+import { selectPropertiesByIds, useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
-import type { Property } from "@/types";
 
 export function CompareTrayBar() {
   const { compareIds, removeCompare, clearCompare } = useVisitorPreferences();
-  const [properties, setProperties] = useState<Property[]>(ALL_PROPERTIES);
+  const { properties } = useProperties({ enabled: compareIds.length > 0 });
 
-  useEffect(() => {
-    if (compareIds.length === 0) return;
-    let mounted = true;
-    Promise.resolve().then(() => {
-      const cached = getInitialProperties();
-      if (mounted && cached.length > 0) {
-        setProperties(cached);
-      }
-    });
-    fetchProperties().then((res) => {
-      if (mounted && res.data.length > 0) {
-        setProperties(res.data);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [compareIds.length]);
+  const selected = useMemo(
+    () => selectPropertiesByIds(compareIds, properties),
+    [compareIds, properties]
+  );
 
-  if (compareIds.length === 0) return null;
-
-  const selected = compareIds
-    .map((id) => properties.find((p) => p.id === id))
-    .filter((p): p is Property => Boolean(p));
-
-  if (selected.length === 0) return null;
+  if (compareIds.length === 0 || selected.length === 0) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-16 z-40 flex justify-center px-4 md:bottom-4">

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DashboardStats } from "./dashboard-stats";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,12 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  fetchProperties,
-  getInitialProperties,
-  subscribeToProperties,
-} from "@/lib/supabase";
-import type { Property } from "@/types";
+import { useProperties } from "@/hooks";
 import { cn } from "@/lib/utils";
 import {
   Building2,
@@ -28,46 +22,9 @@ import {
 } from "lucide-react";
 
 export function AdminOverview() {
-  const [allProperties, setAllProperties] = useState<Property[]>(() =>
-    getInitialProperties()
-  );
-
-  useEffect(() => {
-    let isMounted = true;
-    async function loadData() {
-      try {
-        const res = await fetchProperties();
-        if (isMounted) {
-          setAllProperties(res.data);
-        }
-      } catch (err) {
-        console.error("Failed to load overview properties", err);
-      }
-    }
-    loadData();
-
-    // Reactive subscription to sync dashboard overview immediately
-    const unsubscribe = subscribeToProperties((updatedList) => {
-      if (isMounted) {
-        setAllProperties(updatedList);
-      }
-    });
-
-    const handleFocus = () => {
-      fetchProperties().then((res) => {
-        if (isMounted && res.data) {
-          setAllProperties(res.data);
-        }
-      });
-    };
-    window.addEventListener("focus", handleFocus);
-
-    return () => {
-      isMounted = false;
-      unsubscribe();
-      window.removeEventListener("focus", handleFocus);
-    };
-  }, []);
+  const { properties: allProperties } = useProperties({
+    refreshOnFocus: true,
+  });
 
   const recentProperties = allProperties.slice(0, 6);
 

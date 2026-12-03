@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { Clock, MapPin } from "lucide-react";
-import { ALL_PROPERTIES } from "@/data/properties";
-import { fetchProperties, getInitialProperties } from "@/lib/supabase";
+import { selectPropertiesByIds, useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import type { Property } from "@/types";
 
@@ -18,35 +17,17 @@ export function RecentlyViewedSection({
   properties: externalProperties,
 }: RecentlyViewedSectionProps) {
   const { recentIds } = useVisitorPreferences();
-  const [internalProperties, setInternalProperties] =
-    useState<Property[]>(ALL_PROPERTIES);
+  const { properties: source } = useProperties({
+    externalProperties,
+    enabled: recentIds.length > 0,
+  });
 
-  useEffect(() => {
-    if (externalProperties) return;
-    let mounted = true;
-    Promise.resolve().then(() => {
-      const cached = getInitialProperties();
-      if (mounted && cached.length > 0) {
-        setInternalProperties(cached);
-      }
-    });
-    fetchProperties().then((res) => {
-      if (mounted && res.data.length > 0) {
-        setInternalProperties(res.data);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [externalProperties]);
-
-  const source = externalProperties ?? internalProperties;
-  const visibleIds = recentIds.filter((id) => id !== excludePropertyId);
-
-  const recentProperties = visibleIds
-    .map((id) => source.find((p) => p.id === id))
-    .filter((p): p is Property => Boolean(p))
-    .slice(0, 4);
+  const recentProperties = useMemo(() => {
+    const visibleIds = recentIds
+      .filter((id) => id !== excludePropertyId)
+      .slice(0, 4);
+    return selectPropertiesByIds(visibleIds, source);
+  }, [recentIds, excludePropertyId, source]);
 
   if (recentProperties.length === 0) return null;
 

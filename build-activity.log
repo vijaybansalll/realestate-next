@@ -2333,3 +2333,183 @@
 12:42:29 start write file
 12:42:30 done  write file (1 s)
 12:42:30 start run command
+12:42:55 out   root agent idle; waiting for 1 background task(s) to finish
+12:43:04 done  run command (33 s): Command exited with code 0. Command output: === POTENTIALLY UNUSED FILES (no external non-barrel references) === src/components/admin/quick-actions.tsx (exports: QuickActions) src/components/auth/ind
+12:43:04 start read file
+12:43:04 done  read file: 3 lines, 43 bytes
+12:43:04 start read file
+12:43:04 done  read file: 343 lines, 10136 bytes
+12:43:04 start read file
+12:43:04 done  read file: 604 lines, 19706 bytes
+12:43:04 said  Auditing the codebase for unused files, folders, dependencies, and dead exports before cleaning up and optimizing.
+12:43:09 start read file
+12:43:09 done  read file: 246 lines, 6419 bytes
+12:43:09 start read file
+12:43:09 done  read file: 105 lines, 3040 bytes
+12:43:09 start read file
+12:43:09 done  read file: 26 lines, 609 bytes
+12:43:09 start read file
+12:43:09 done  read file: 54 lines, 1120 bytes
+12:43:18 start run command
+12:43:20 done  run command (2 s): Created At: 2026-12-03T18:13:17+05:30 Completed At: 2026-12-03T18:13:20+05:30 Command exited with code 1. Command output: 2 | import { readdirSync, readFileSync, statSync } from fs;
+12:43:26 start write file
+12:43:28 done  write file (1 s)
+12:43:28 start run command
+12:43:30 done  run command (2 s): Created At: 2026-12-03T18:13:26+05:30 Completed At: 2026-12-03T18:13:30+05:30 Command exited with code 0. Command output: QuickActions: src\components\admin\index.ts, src\components\admin\quick-actio
+12:43:35 start read file
+12:43:35 done  read file: 99 lines, 2162 bytes
+12:43:35 start read file
+12:43:35 done  read file: 19 lines, 353 bytes
+12:43:35 start read file
+12:43:35 done  read file: 7 lines, 330 bytes
+12:43:35 start read file
+12:43:35 done  read file: 1 lines, 30 bytes
+12:43:35 start read file
+12:43:35 done  read file: 2 lines, 103 bytes
+12:43:35 start read file
+12:43:35 done  read file: 5 lines, 142 bytes
+12:43:41 start write file
+12:43:42 done  write file (1 s)
+12:43:42 start run command
+12:43:44 done  run command (2 s): Created At: 2026-12-03T18:13:40+05:30 Completed At: 2026-12-03T18:13:44+05:30 Command exited with code 0. Command output: === src/components/ui === === src/components/common === 0 direct imports:
+12:43:49 start run command
+12:43:51 done  run command (1 s): Created At: 2026-12-03T18:13:49+05:30 Completed At: 2026-12-03T18:13:51+05:30 Command exited with code 1. Command output: 2 | import { readdirSync, readFileSync, statSync } from fs;
+12:43:51 start read file
+12:43:51 done  read file: 5 lines, 252 bytes
+12:43:56 start write file
+12:43:57 done  write file (1 s)
+12:43:57 start run command
+12:43:59 done  run command (1 s): Created At: 2026-12-03T18:13:55+05:30 Completed At: 2026-12-03T18:13:59+05:30 Command exited with code 0. Command output: === BARREL IMPORTS === src\app\(auth)\login\page.tsx <- import { Suspense } f
+12:44:10 start read file
+12:44:10 done  read file: 11 lines, 347 bytes
+12:44:10 start read file
+12:44:10 done  read file: 71 lines, 1748 bytes
+12:44:10 start read file
+12:44:10 done  read file: 27 lines, 800 bytes
+12:44:10 start read file
+12:44:10 done  read file: 90 lines, 2574 bytes
+12:44:15 start write file
+12:44:17 done  write file (1 s)
+12:44:17 start run command
+12:44:19 done  run command (2 s): Created At: 2026-12-03T18:14:15+05:30 Completed At: 2026-12-03T18:14:19+05:30 Command exited with code 0. Command output: @/components/ui/badge: 11 (src\app\(marketing)\compare\page.tsx, src\app\admi
+12:44:23 start read file
+12:44:23 done  read file: 97 lines, 3190 bytes
+12:44:23 start read file
+12:44:23 done  read file: 89 lines, 4060 bytes
+12:44:23 start read file
+12:44:23 done  read file: 243 lines, 6841 bytes
+12:44:23 start run command
+12:44:25 done  run command (1 s): Created At: 2026-12-03T18:14:23+05:30 Completed At: 2026-12-03T18:14:25+05:30 Command exited with code 0. Command output: FullName
+12:44:32 start read file
+12:44:32 done  read file: 28 lines, 540 bytes
+12:44:32 start read file
+12:44:32 done  read file: 145 lines, 4483 bytes
+12:44:32 start read file
+12:44:32 done  read file: 118 lines, 3314 bytes
+12:44:32 start read file
+12:44:32 done  read file: 987 lines, 27491 bytes
+12:44:39 start read file
+12:44:39 done  read file: 330 lines, 13819 bytes
+12:44:39 start read file
+12:44:39 done  read file: 455 lines, 14277 bytes
+12:44:39 start read file
+12:44:39 done  read file: 455 lines, 14277 bytes
+12:44:39 start read file
+12:44:39 done  read file: 389 lines, 10820 bytes
+12:44:50 start write file
+12:44:52 done  write file (1 s)
+12:44:52 start run command
+12:44:53 done  run command (1 s): Created At: 2026-12-03T18:14:50+05:30 Completed At: 2026-12-03T18:14:53+05:30 Command exited with code 0. Command output: === src/lib/auth.ts === constantTimeEqual: 3 occurrences in file (used int
+12:44:58 start read file
+12:44:58 done  read file: 55 lines, 1600 bytes
+12:44:58 start read file
+12:44:58 done  read file: 471 lines, 14064 bytes
+12:44:58 start run command
+12:45:00 done  run command (1 s): Created At: 2026-12-03T18:14:58+05:30 Completed At: 2026-12-03T18:15:00+05:30 Command exited with code 1. Command output: rg : The term 'rg' is not recognized as the name of a cmdlet, function, scrip
+12:45:04 start run command
+12:45:05 done  run command (1 s): Created At: 2026-12-03T18:15:03+05:30 Completed At: 2026-12-03T18:15:05+05:30 Command exited with code 0. Command output: src\app\(marketing)\compare\page.tsx:17:import { fetchProperties, getInitia
+12:45:16 start read file
+12:45:16 done  read file: 554 lines, 18201 bytes
+12:45:16 start read file
+12:45:16 done  read file: 303 lines, 10261 bytes
+12:45:16 start read file
+12:45:16 done  read file: 136 lines, 4865 bytes
+12:45:16 start read file
+12:45:16 done  read file: 100 lines, 3710 bytes
+12:45:16 start read file
+12:45:16 done  read file: 108 lines, 3918 bytes
+12:45:16 start read file
+12:45:16 done  read file: 169 lines, 5888 bytes
+12:45:31 start run command
+12:45:32 done  run command (1 s): Created At: 2026-12-03T18:15:30+05:30 Completed At: 2026-12-03T18:15:32+05:30 Command exited with code 0. Command output: src\components\layout\navbar\navbar.tsx:7:import { useLenis } from "lenis/r
+12:45:32 start update steps
+12:45:33 done  update steps: Created At: 2026-12-03T18:15:30+05:30 Completed At: 2026-12-03T18:15:32+05:30 OK
+12:45:48 start run command
+12:45:51 done  run command (3 s): Created At: 2026-12-03T18:15:39+05:30 Completed At: 2026-12-03T18:15:51+05:30 Command exited with code 0. Command output: [0.14ms] ".env" bun remove v1.4.4 (38afee6c8) Saved lockfile - three - @type
+12:45:51 start edit file
+12:45:52 done  edit file (1 s)
+12:45:52 start edit file
+12:45:54 done  edit file (1 s)
+12:45:54 start edit file
+12:45:55 done  edit file (1 s)
+12:45:55 start edit file
+12:45:56 done  edit file (1 s)
+12:46:06 start edit file
+12:46:07 done  edit file (1 s)
+12:46:07 start edit file
+12:46:09 done  edit file (1 s)
+12:46:09 start update steps
+12:46:09 done  update steps: Created At: 2026-12-03T18:16:06+05:30 Completed At: 2026-12-03T18:16:09+05:30 OK
+12:46:21 start write file
+12:46:22 done  write file (1 s)
+12:46:22 start edit file
+12:46:23 done  edit file (1 s)
+12:46:37 start edit file
+12:46:38 done  edit file (1 s)
+12:46:38 start edit file
+12:46:41 done  edit file (2 s)
+12:46:41 start edit file
+12:46:42 done  edit file (1 s)
+12:46:42 start edit file
+12:46:44 done  edit file (1 s)
+12:47:00 start edit file
+12:47:01 done  edit file (1 s)
+12:47:01 start edit file
+12:47:03 done  edit file (1 s)
+12:47:03 start edit file
+12:47:04 done  edit file (1 s)
+12:47:04 start edit file
+12:47:05 done  edit file (1 s)
+12:47:05 start edit file
+12:47:07 done  edit file (1 s)
+12:47:14 start edit file
+12:47:15 done  edit file (1 s)
+12:47:15 start edit file
+12:47:17 done  edit file (1 s)
+12:47:17 start edit file
+12:47:19 done  edit file (1 s)
+12:47:19 start update steps
+12:47:19 done  update steps: Created At: 2026-12-03T18:17:13+05:30 Completed At: 2026-12-03T18:17:19+05:30 OK
+12:47:22 start update steps
+12:47:22 done  update steps: Created At: 2026-12-03T18:17:21+05:30 Completed At: 2026-12-03T18:17:22+05:30 OK
+12:47:22 start run command
+12:48:10 done  run command (48 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+12:48:10 said  Running the test suite, linter, and production build to verify the cleanup and optimizations.
+12:48:14 start read file
+12:48:14 done  read file: 289 lines, 9826 bytes
+12:48:18 start edit file
+12:48:20 done  edit file (1 s)
+12:48:20 start run command
+12:48:51 done  run command (31 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+12:48:51 said  Fixed the missing type import in the comparison page and re-running the test suite, linter, and production build.
+12:48:54 start update steps
+12:48:54 done  update steps: Created At: 2026-12-03T18:18:54+05:30 Completed At: 2026-12-03T18:18:54+05:30 OK
+12:49:00 said  Removed the unused 3D walkthrough scene, tour data, GLB models and Draco decoder folders, uninstalled the unused Three.js packages, and deleted dead components and unused exports across the codebase. Consolidated duplicated property loading, subscription, and lookup code into a shared hook with map-based ID lookups, and scoped smooth scrolling to marketing pages so admin and login routes avoid loading it unnecessarily. Verified that all 23 tests, ESLint, and the production Next.js build pass cleanly with no errors.
+12:49:01 note  The builder's turn ended (110547524 tokens in, 943407 out)
+12:49:01 stage Checking the build…
+12:49:01 stage Checking the build (1 of 2): build…
+12:49:12 stage Checking the build (2 of 2): own-tests…
+12:49:14 done  Check build: `npm run build --if-present` passed.
+12:49:14 done  Check own-tests: `npm test` passed.
+12:49:14 stage Ready: all 2 checks pass.
+12:49:14 stage Ready: all 2 checks pass.

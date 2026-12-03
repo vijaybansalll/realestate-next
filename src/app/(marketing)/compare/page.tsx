@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -13,8 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ALL_PROPERTIES } from "@/data/properties";
-import { fetchProperties, getInitialProperties } from "@/lib/supabase";
+import { selectPropertiesByIds, useProperties } from "@/hooks";
 import {
   MAX_COMPARE_ITEMS,
   useVisitorPreferences,
@@ -30,30 +29,18 @@ function formatAmenityValue(val: unknown): string {
 export default function ComparePropertiesPage() {
   const { compareIds, toggleCompare, removeCompare, clearCompare } =
     useVisitorPreferences();
-  const [properties, setProperties] = useState<Property[]>(ALL_PROPERTIES);
+  const { properties } = useProperties();
   const [addSelectValue, setAddSelectValue] = useState("");
 
-  useEffect(() => {
-    let mounted = true;
-    Promise.resolve().then(() => {
-      const cached = getInitialProperties();
-      if (mounted && cached.length > 0) setProperties(cached);
-    });
-    fetchProperties().then((res) => {
-      if (mounted && res.data.length > 0) {
-        setProperties(res.data);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const compared = useMemo(
+    () => selectPropertiesByIds(compareIds, properties),
+    [compareIds, properties]
+  );
 
-  const compared = compareIds
-    .map((id) => properties.find((p) => p.id === id))
-    .filter((p): p is Property => Boolean(p));
-
-  const availableToAdd = properties.filter((p) => !compareIds.includes(p.id));
+  const availableToAdd = useMemo(() => {
+    const selectedSet = new Set(compareIds);
+    return properties.filter((p) => !selectedSet.has(p.id));
+  }, [properties, compareIds]);
 
   const handleAddProperty = () => {
     if (!addSelectValue) return;

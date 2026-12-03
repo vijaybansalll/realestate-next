@@ -6,7 +6,7 @@ import { Compass, Globe, MapPin, Search, X } from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ALL_PROPERTIES } from "@/data/properties";
+import { useProperties } from "@/hooks";
 import {
   DEFAULT_MAP_CENTER,
   extractRegionLabel,
@@ -14,11 +14,6 @@ import {
   resolvePropertyCoordinates,
 } from "@/lib/geo";
 import { isGoogleMapsConfigured } from "@/lib/google-maps";
-import {
-  fetchProperties,
-  getInitialProperties,
-  subscribeToProperties,
-} from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 import type { Property } from "@/types";
 import {
@@ -52,51 +47,13 @@ export function PropertiesExplorerMap({
   className,
 }: PropertiesExplorerMapProps) {
   const router = useRouter();
-  const [internalProperties, setInternalProperties] =
-    useState<Property[]>(ALL_PROPERTIES);
+  const { properties: sourceProperties } = useProperties({
+    externalProperties,
+    refreshOnFocus: true,
+  });
   const [googleFailed, setGoogleFailed] = useState(false);
 
   const useGoogle = isGoogleMapsConfigured() && !googleFailed;
-
-  useEffect(() => {
-    if (externalProperties) {
-      return;
-    }
-
-    let isMounted = true;
-    const cached = getInitialProperties();
-
-    fetchProperties().then((res) => {
-      if (isMounted && res.data) {
-        setInternalProperties(res.data);
-      } else if (isMounted && cached.length > 0) {
-        setInternalProperties(cached);
-      }
-    });
-
-    const unsubscribe = subscribeToProperties((updated) => {
-      if (isMounted) {
-        setInternalProperties(updated);
-      }
-    });
-
-    const handleFocus = () => {
-      fetchProperties().then((res) => {
-        if (isMounted && res.data) {
-          setInternalProperties(res.data);
-        }
-      });
-    };
-    window.addEventListener("focus", handleFocus);
-
-    return () => {
-      isMounted = false;
-      unsubscribe();
-      window.removeEventListener("focus", handleFocus);
-    };
-  }, [externalProperties]);
-
-  const sourceProperties = externalProperties ?? internalProperties;
 
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
   const [purposeFilter, setPurposeFilter] = useState<"all" | "buy" | "rent">(

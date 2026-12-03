@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Bookmark, GitCompareArrows, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,14 +8,13 @@ import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
 import { RecentlyViewedSection } from "@/components/properties/recently-viewed-section";
 import { ListingAlertsWidget } from "@/components/properties/listing-alerts-widget";
 import { PropertyQuickViewSheet } from "@/components/properties/property-quick-view-sheet";
-import { ALL_PROPERTIES } from "@/data/properties";
-import { fetchProperties, getInitialProperties } from "@/lib/supabase";
+import { selectPropertiesByIds, useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import type { Property } from "@/types";
 
 export default function SavedPropertiesPage() {
   const { savedIds, clearSaved } = useVisitorPreferences();
-  const [properties, setProperties] = useState<Property[]>(ALL_PROPERTIES);
+  const { properties } = useProperties();
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
     null
   );
@@ -23,25 +22,10 @@ export default function SavedPropertiesPage() {
     null
   );
 
-  useEffect(() => {
-    let mounted = true;
-    Promise.resolve().then(() => {
-      const cached = getInitialProperties();
-      if (mounted && cached.length > 0) setProperties(cached);
-    });
-    fetchProperties().then((res) => {
-      if (mounted && res.data.length > 0) {
-        setProperties(res.data);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  const savedProperties = savedIds
-    .map((id) => properties.find((p) => p.id === id))
-    .filter((p): p is Property => Boolean(p));
+  const savedProperties = useMemo(
+    () => selectPropertiesByIds(savedIds, properties),
+    [savedIds, properties]
+  );
 
   return (
     <main className="min-h-screen bg-background pt-24 pb-24 text-foreground transition-colors duration-200">
