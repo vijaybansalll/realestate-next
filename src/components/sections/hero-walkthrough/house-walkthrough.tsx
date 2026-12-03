@@ -1,19 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useLenis } from "lenis/react";
-import { streamMp4Bitmaps } from "@/lib/mp4-frames";
+import { streamMp4BlobsInWorker } from "@/lib/mp4-frames";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
+const MAX_BITMAP_CACHE = 48;
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
-}
-
-function easeOutCubic(t: number): number {
-  return 1 - Math.pow(1 - t, 3);
 }
 
 function drawBitmapCover(
@@ -39,19 +34,15 @@ function drawBitmapCover(
 }
 
 /**
- * Scroll-driven architectural video hero backed exclusively by /video/home-walkthrough.mp4.
- * Pre-decodes evenly spaced ImageBitmaps into GPU memory via WebCodecs with optical
- * sub-frame blending and an on-demand RAF loop synced cleanly with Lenis.
+ * Full-bleed scroll-driven architectural walkthrough hero backed exclusively by /video/home-walkthrough.mp4.
+ * Decodes all native frames off the main thread via a WebCodecs worker and draws crisp 1:1 frames onto
+ * a Retina canvas without cross-frame ghosting blur or background photos.
  */
 export function HouseWalkthrough() {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const openingOverlayRef = useRef<HTMLDivElement>(null);
-  const closingOverlayRef = useRef<HTMLDivElement>(null);
-  const scrollHintRef = useRef<HTMLDivElement>(null);
-  const progressLineRef = useRef<HTMLDivElement>(null);
 
   const wakeLoopRef = useRef<(() => void) | null>(null);
 
@@ -76,16 +67,20 @@ export function HouseWalkthrough() {
 
     let objectVideoUrl: string | null = null;
     let totalSlots = 0;
-    const frameSlots: (ImageBitmap | undefined)[] = [];
-    let hasFirstCanvasFrame = false;
+    const frameBlobs: (Blob | undefined)[] = [];
+    const bitmapCache = new Map<number, ImageBitmap>();
+    const pendingDecodes = new Map<number, Promise<void>>();
+    let lastFallbackBitmap: ImageBitmap | null = null;
 
+    let hasFirstCanvasFrame = false;
     let rafId = 0;
     let isRunning = false;
     let lastTimestamp = performance.now();
     let targetProgress = 0;
     let dampedProgress = 0;
-    let lastRenderedSlotFloat = -1;
-    let lastRenderedTypography = -1;
+    let prevProgress = 0;
+    let lastDrawnIdx = -1;
+    let lastWarmedIdx = -1;
     let lastVideoSeekTarget = -1;
     let canvasW = 0;
     let canvasH = 0;
@@ -98,7 +93,7 @@ export function HouseWalkthrough() {
 
     const syncCanvasSize = () => {
       const rect = sticky.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const nextW = Math.max(2, Math.round(rect.width * dpr));
       const nextH = Math.max(2, Math.round(rect.height * dpr));
       if (canvas.width !== nextW || canvas.height !== nextH) {
@@ -109,41 +104,137 @@ export function HouseWalkthrough() {
       canvasH = nextH;
     };
 
-    const findNearestSlot = (targetIdx: number): number => {
-      if (frameSlots[targetIdx]) return targetIdx;
-      for (let dist = 1; dist < frameSlots.length; dist++) {
-        const down = targetIdx - dist;
-        if (down >= 0 && frameSlots[down]) return down;
-        const up = targetIdx + dist;
-        if (up < frameSlots.length && frameSlots[up]) return up;
+    const touchBitmapCache = (idx: number, bitmap: ImageBitmap) => {
+      if (bitmapCache.has(idx)) {
+        bitmapCache.delete(idx);
       }
-      return -1;
+      bitmapCache.set(idx, bitmap);
+      while (bitmapCache.size > MAX_BITMAP_CACHE) {
+        const oldestKey = bitmapCache.keys().next().value;
+        if (oldestKey === undefined) break;
+        const evicted = bitmapCache.get(oldestKey);
+        bitmapCache.delete(oldestKey);
+        if (evicted && evicted !== lastFallbackBitmap) {
+          evicted.close();
+        }
+      }
+    };
+
+    const ensureFrameDecoded = (idx: number): Promise<void> => {
+      if (idx < 0 || idx >= totalSlots) return Promise.resolve();
+      const blob = frameBlobs[idx];
+      if (!blob) return Promise.resolve();
+
+      const existing = bitmapCache.get(idx);
+      if (existing) {
+        touchBitmapCache(idx, existing);
+        return Promise.resolve();
+      }
+
+      const inFlight = pendingDecodes.get(idx);
+      if (inFlight) return inFlight;
+
+      const task = createImageBitmap(blob)
+        .then((bmp) => {
+          if (abortController.signal.aborted) {
+            bmp.close();
+            return;
+          }
+          touchBitmapCache(idx, bmp);
+        })
+        .catch(() => {
+          // Skip transient abort during cleanup
+        })
+        .finally(() => {
+          pendingDecodes.delete(idx);
+        });
+
+      pendingDecodes.set(idx, task);
+      return task;
+    };
+
+    const findNearestCachedBitmap = (targetIdx: number): ImageBitmap | null => {
+      const exact = bitmapCache.get(targetIdx);
+      if (exact) return exact;
+
+      let nearest: ImageBitmap | null = null;
+      let minDist = Infinity;
+      for (const [k, bmp] of bitmapCache) {
+        const dist = Math.abs(k - targetIdx);
+        if (dist < minDist) {
+          minDist = dist;
+          nearest = bmp;
+        }
+      }
+      return nearest || lastFallbackBitmap;
+    };
+
+    const warmWindowAround = (centerIdx: number, direction: 1 | -1) => {
+      if (centerIdx === lastWarmedIdx) return;
+      lastWarmedIdx = centerIdx;
+
+      void ensureFrameDecoded(centerIdx);
+      for (let offset = 1; offset <= 14; offset++) {
+        const ahead = centerIdx + offset * direction;
+        if (ahead >= 0 && ahead < totalSlots) {
+          void ensureFrameDecoded(ahead);
+        }
+        if (offset <= 6) {
+          const behind = centerIdx - offset * direction;
+          if (behind >= 0 && behind < totalSlots) {
+            void ensureFrameDecoded(behind);
+          }
+        }
+      }
     };
 
     const drawCanvasAtProgress = (progress: number, force = false) => {
       if (!ctx || !hasFirstCanvasFrame || totalSlots <= 0) return;
 
-      const exact = clamp(progress, 0, 1) * Math.max(0, totalSlots - 1);
-      if (!force && Math.abs(exact - lastRenderedSlotFloat) < 0.015) return;
-      lastRenderedSlotFloat = exact;
+      const targetIdx = clamp(
+        Math.round(progress * (totalSlots - 1)),
+        0,
+        totalSlots - 1
+      );
+      const direction: 1 | -1 = progress >= prevProgress ? 1 : -1;
+      prevProgress = progress;
 
-      const idxA = clamp(Math.floor(exact), 0, totalSlots - 1);
-      const idxB = clamp(idxA + 1, 0, totalSlots - 1);
-      const frac = exact - idxA;
+      warmWindowAround(targetIdx, direction);
 
-      const slotA = findNearestSlot(idxA);
-      if (slotA < 0) return;
-      const bmpA = frameSlots[slotA]!;
+      if (targetIdx === lastDrawnIdx && !force) return;
 
-      ctx.globalAlpha = 1;
-      drawBitmapCover(ctx, bmpA, canvasW, canvasH);
-
-      const bmpB = idxB !== idxA ? frameSlots[idxB] : undefined;
-      if (bmpB && slotA === idxA && frac > 0.03) {
-        ctx.globalAlpha = frac;
-        drawBitmapCover(ctx, bmpB, canvasW, canvasH);
+      const exactBmp = bitmapCache.get(targetIdx);
+      if (exactBmp) {
         ctx.globalAlpha = 1;
+        drawBitmapCover(ctx, exactBmp, canvasW, canvasH);
+        lastDrawnIdx = targetIdx;
+        lastFallbackBitmap = exactBmp;
+        return;
       }
+
+      const fallbackBmp = findNearestCachedBitmap(targetIdx);
+      if (fallbackBmp) {
+        ctx.globalAlpha = 1;
+        drawBitmapCover(ctx, fallbackBmp, canvasW, canvasH);
+      }
+
+      void ensureFrameDecoded(targetIdx).then(() => {
+        if (abortController.signal.aborted) return;
+        const currentIdx = clamp(
+          Math.round(dampedProgress * (totalSlots - 1)),
+          0,
+          totalSlots - 1
+        );
+        if (currentIdx === targetIdx) {
+          const decodedBmp = bitmapCache.get(targetIdx);
+          if (decodedBmp && ctx) {
+            ctx.globalAlpha = 1;
+            drawBitmapCover(ctx, decodedBmp, canvasW, canvasH);
+            lastDrawnIdx = targetIdx;
+            lastFallbackBitmap = decodedBmp;
+          }
+        }
+      });
     };
 
     const flushVideoSeek = () => {
@@ -167,42 +258,6 @@ export function HouseWalkthrough() {
       }
     };
 
-    const applyTypographyAndChrome = (progress: number, force = false) => {
-      if (!force && Math.abs(progress - lastRenderedTypography) < 0.0003) {
-        return;
-      }
-      lastRenderedTypography = progress;
-
-      if (openingOverlayRef.current) {
-        const fade = clamp((progress - 0.04) / 0.26, 0, 1);
-        const eased = easeOutCubic(fade);
-        const opacity = Math.max(0, 1 - eased);
-        openingOverlayRef.current.style.transform = `translate3d(0, ${(-28 * eased).toFixed(1)}px, 0)`;
-        openingOverlayRef.current.style.opacity = opacity.toFixed(3);
-        openingOverlayRef.current.style.pointerEvents =
-          opacity < 0.2 ? "none" : "auto";
-      }
-
-      if (scrollHintRef.current) {
-        const hintOpacity = Math.max(0, 1 - clamp(progress / 0.14, 0, 1));
-        scrollHintRef.current.style.opacity = hintOpacity.toFixed(3);
-        scrollHintRef.current.style.transform = `translate3d(0, ${(-12 * (1 - hintOpacity)).toFixed(1)}px, 0)`;
-      }
-
-      if (closingOverlayRef.current) {
-        const reveal = clamp((progress - 0.74) / 0.22, 0, 1);
-        const eased = easeOutCubic(reveal);
-        closingOverlayRef.current.style.transform = `translate3d(0, ${(22 * (1 - eased)).toFixed(1)}px, 0)`;
-        closingOverlayRef.current.style.opacity = eased.toFixed(3);
-        closingOverlayRef.current.style.pointerEvents =
-          eased > 0.2 ? "auto" : "none";
-      }
-
-      if (progressLineRef.current) {
-        progressLineRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
-      }
-    };
-
     const tick = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTimestamp) / 1000));
       lastTimestamp = now;
@@ -210,14 +265,12 @@ export function HouseWalkthrough() {
       measureTargetProgress();
 
       const diff = targetProgress - dampedProgress;
-      const alpha = 1 - Math.exp(-20 * dt);
-      if (Math.abs(diff) < 0.00025) {
+      const alpha = 1 - Math.exp(-22 * dt);
+      if (Math.abs(diff) < 0.0002) {
         dampedProgress = targetProgress;
       } else {
         dampedProgress += diff * alpha;
       }
-
-      applyTypographyAndChrome(dampedProgress);
 
       if (hasFirstCanvasFrame) {
         drawCanvasAtProgress(dampedProgress);
@@ -225,7 +278,7 @@ export function HouseWalkthrough() {
         flushVideoSeek();
       }
 
-      if (Math.abs(targetProgress - dampedProgress) >= 0.00025) {
+      if (Math.abs(targetProgress - dampedProgress) >= 0.0002) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         isRunning = false;
@@ -259,7 +312,6 @@ export function HouseWalkthrough() {
 
     measureTargetProgress();
     dampedProgress = targetProgress;
-    applyTypographyAndChrome(dampedProgress, true);
 
     if (!reducedMotion) {
       fetch(WALKTHROUGH_VIDEO, { signal: abortController.signal })
@@ -270,7 +322,7 @@ export function HouseWalkthrough() {
         .then(async (buffer) => {
           if (abortController.signal.aborted) return;
 
-          // Keep in-memory Blob URL for <video> until canvas finishes warming
+          // Keep in-memory Blob URL for <video> fallback before/if WebCodecs finishes
           objectVideoUrl = URL.createObjectURL(
             new Blob([buffer], { type: "video/mp4" })
           );
@@ -289,37 +341,46 @@ export function HouseWalkthrough() {
           }
 
           const isMobile = window.innerWidth < 768;
-          await streamMp4Bitmaps(buffer, {
-            targetFrames: isMobile ? 96 : 120,
-            maxWidth: isMobile ? 640 : 854,
+          await streamMp4BlobsInWorker(buffer, {
+            maxFrames: isMobile ? 240 : 360,
+            maxWidth: isMobile ? 960 : 1280,
+            quality: isMobile ? 0.88 : 0.9,
             signal: abortController.signal,
-            onFrame: (slotIndex, bitmap, slotsTotal) => {
-              if (abortController.signal.aborted) {
-                bitmap.close();
-                return;
-              }
+            onFrame: (slot, blob, slotsTotal) => {
+              if (abortController.signal.aborted) return;
               totalSlots = slotsTotal;
-              frameSlots[slotIndex] = bitmap;
+              frameBlobs[slot] = blob;
 
-              if (!hasFirstCanvasFrame) {
-                hasFirstCanvasFrame = true;
-                canvas.style.opacity = "1";
-                video.style.opacity = "0";
-                video.pause();
-                drawCanvasAtProgress(dampedProgress, true);
-              } else {
-                const targetSlot = Math.round(
-                  dampedProgress * Math.max(0, totalSlots - 1)
-                );
-                if (Math.abs(targetSlot - slotIndex) <= 1) {
+              const activeSlot = clamp(
+                Math.round(dampedProgress * Math.max(0, totalSlots - 1)),
+                0,
+                Math.max(0, totalSlots - 1)
+              );
+
+              if (!hasFirstCanvasFrame && (slot === activeSlot || slot === 0)) {
+                void ensureFrameDecoded(slot).then(() => {
+                  if (abortController.signal.aborted || hasFirstCanvasFrame) return;
+                  hasFirstCanvasFrame = true;
+                  canvas.style.opacity = "1";
+                  video.style.opacity = "0";
+                  video.pause();
                   drawCanvasAtProgress(dampedProgress, true);
-                }
+                });
+              } else if (
+                hasFirstCanvasFrame &&
+                Math.abs(activeSlot - slot) <= 10
+              ) {
+                void ensureFrameDecoded(slot).then(() => {
+                  if (!abortController.signal.aborted && slot === activeSlot) {
+                    drawCanvasAtProgress(dampedProgress, true);
+                  }
+                });
               }
             },
           });
         })
         .catch(() => {
-          // Seek-locked Blob <video> remains active if WebCodecs is unavailable
+          // Seek-locked Blob <video> remains active cleanly
         });
     }
 
@@ -331,10 +392,15 @@ export function HouseWalkthrough() {
       window.removeEventListener("scroll", handleNativeScroll);
       video.removeEventListener("seeked", flushVideoSeek);
 
-      for (const bmp of frameSlots) {
-        bmp?.close();
+      for (const bmp of bitmapCache.values()) {
+        bmp.close();
       }
-      frameSlots.length = 0;
+      bitmapCache.clear();
+      if (lastFallbackBitmap) {
+        lastFallbackBitmap.close();
+        lastFallbackBitmap = null;
+      }
+      frameBlobs.length = 0;
 
       if (objectVideoUrl) {
         URL.revokeObjectURL(objectVideoUrl);
@@ -352,7 +418,7 @@ export function HouseWalkthrough() {
         ref={stickyRef}
         className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-[#171716]"
       >
-        {/* Background Video / Canvas Animation Only */}
+        {/* Walkthrough Animation Background Only */}
         <video
           ref={videoRef}
           src={WALKTHROUGH_VIDEO}
@@ -360,100 +426,26 @@ export function HouseWalkthrough() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200"
         />
 
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-200"
         />
 
-        {/* Restrained Contrast Gradient for Editorial Legibility */}
+        {/* Subtle Bottom Contrast Scrim Behind Title Only */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171716]/70 via-transparent to-[#171716]/25"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#171716]/60 to-transparent"
         />
 
-        {/* Opening Editorial Title & Single Action */}
-        <div
-          ref={openingOverlayRef}
-          className="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 will-change-transform sm:px-10 sm:pb-16 lg:px-16 lg:pb-20"
-        >
-          <div className="max-w-2xl space-y-5">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#B59A70]" />
-              <span className="text-[11px] font-medium tracking-[0.2em] text-[#AAA49A] uppercase">
-                CN Estates · Architectural Portfolio
-              </span>
-            </div>
-
-            <h1 className="font-heading text-5xl leading-[0.95] font-normal tracking-tight text-[#F1EEE8] sm:text-7xl lg:text-[5.25rem]">
-              Refined Residences
-            </h1>
-
-            <p className="max-w-md text-sm leading-relaxed text-[#DDD8CE] sm:text-base">
-              Private residences selected for natural light, material craft, and architectural poise.
-            </p>
-
-            <div className="pt-1">
-              <Link
-                href="/properties"
-                className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#F1EEE8] px-6 text-xs font-semibold tracking-wide text-[#171716] transition-colors hover:bg-[#DDD8CE]"
-              >
-                <span>Explore Portfolio</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Quiet Scroll Cue */}
-        <div
-          ref={scrollHintRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute right-6 bottom-12 z-10 hidden items-center gap-3 text-[11px] font-medium tracking-[0.18em] text-[#DDD8CE] uppercase will-change-transform sm:flex lg:right-16 lg:bottom-20"
-        >
-          <span>Scroll to tour</span>
-          <span className="h-px w-10 bg-[#B59A70]" />
-        </div>
-
-        {/* Closing Chapter Reveal */}
-        <div
-          ref={closingOverlayRef}
-          style={{ opacity: 0, pointerEvents: "none" }}
-          className="absolute inset-x-0 bottom-0 z-10 px-6 pb-12 will-change-transform sm:px-10 sm:pb-16 lg:px-16 lg:pb-20"
-        >
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div className="space-y-2">
-              <span className="text-[11px] font-medium tracking-[0.2em] text-[#B59A70] uppercase">
-                Inside the Residence
-              </span>
-              <h2 className="font-heading text-3xl leading-tight font-normal tracking-tight text-[#F1EEE8] sm:text-5xl">
-                Crafted Around Daylight &amp; Scale
-              </h2>
-            </div>
-
-            <Link
-              href="/properties"
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[4px] border border-[#F1EEE8]/30 bg-[#171716]/65 px-5 text-xs font-medium text-[#F1EEE8] backdrop-blur-sm transition-colors hover:border-[#B59A70] hover:text-[#B59A70]"
-            >
-              <span>View Residences</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Fine Bottom Walkthrough Progress Rule */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-[#F1EEE8]/15"
-        >
-          <div
-            ref={progressLineRef}
-            style={{ transform: "scaleX(0)" }}
-            className="h-full w-full origin-left bg-[#B59A70] will-change-transform"
-          />
+        {/* Title Only at Bottom Left */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-6 pb-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
+          <h1 className="font-heading text-5xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-7xl lg:text-8xl">
+            Custom Home Builders
+          </h1>
         </div>
       </div>
     </section>

@@ -179,7 +179,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
   const codec = `avc1.${profile}${compat}${level}`;
   const description = new Uint8Array(buffer.slice(avcC.dataStart, avcC.end));
 
-  // Sample sizes (stsz)
   const constantSampleSize = view.getUint32(stsz.dataStart + 4);
   const sampleCount = view.getUint32(stsz.dataStart + 8);
   const sizes = new Uint32Array(sampleCount);
@@ -191,7 +190,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
     }
   }
 
-  // Chunk offsets (stco or co64)
   const chunkOffsets: number[] = [];
   if (stco) {
     const count = view.getUint32(stco.dataStart + 4);
@@ -205,7 +203,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
     }
   }
 
-  // Sample-to-chunk offsets (stsc)
   const stscCount = view.getUint32(stsc.dataStart + 4);
   const stscRuns: { firstChunk: number; samplesPerChunk: number }[] = [];
   for (let i = 0; i < stscCount; i++) {
@@ -218,7 +215,11 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
 
   const offsets = new Float64Array(sampleCount);
   let sampleCursor = 0;
-  for (let cIdx = 0; cIdx < chunkOffsets.length && sampleCursor < sampleCount; cIdx++) {
+  for (
+    let cIdx = 0;
+    cIdx < chunkOffsets.length && sampleCursor < sampleCount;
+    cIdx++
+  ) {
     const chunkNumber = cIdx + 1;
     let runIdx = 0;
     while (
@@ -236,7 +237,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
     }
   }
 
-  // Decode durations & DTS (stts)
   const sttsCount = view.getUint32(stts.dataStart + 4);
   const durations = new Uint32Array(sampleCount);
   let sttsIdx = 0;
@@ -249,7 +249,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
     }
   }
 
-  // Composition offsets (ctts)
   const ctsOffsets = new Int32Array(sampleCount);
   if (ctts) {
     const cttsVer = bytes[ctts.dataStart];
@@ -266,7 +265,6 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
     }
   }
 
-  // Sync / Keyframes (stss)
   const keyframeSet = new Set<number>();
   if (stss) {
     const count = view.getUint32(stss.dataStart + 4);
@@ -303,152 +301,207 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
   };
 }
 
-/**
- * Streams evenly spaced pre-decoded ImageBitmaps straight from an MP4 buffer via WebCodecs
- * with zero intermediate JPEG encode/decode overhead so scroll scrubbing runs at 60/120fps.
- */
-export async function streamMp4Bitmaps(
-  buffer: ArrayBuffer,
-  options: {
-    targetFrames?: number;
-    maxWidth?: number;
-    signal?: AbortSignal;
-    onFrame?: (slotIndex: number, bitmap: ImageBitmap, totalSlots: number) => void;
-  } = {}
-): Promise<{ width: number; height: number; totalSlots: number } | null> {
-  if (
-    typeof VideoDecoder === "undefined" ||
-    typeof EncodedVideoChunk === "undefined" ||
-    typeof createImageBitmap === "undefined"
-  ) {
-    return null;
-  }
-
-  const track = parseMp4VideoTrack(buffer);
-  if (!track || track.samples.length === 0) return null;
-
-  const {
-    targetFrames = 120,
-    maxWidth = 854,
-    signal,
-    onFrame,
-  } = options;
-
-  const support = await VideoDecoder.isConfigSupported({
-    codec: track.codec,
-    description: track.description,
-    codedWidth: track.width,
-    codedHeight: track.height,
-  });
-  if (!support.supported) return null;
-
-  const scale = Math.min(1, maxWidth / track.width);
-  const targetWidth = Math.max(2, Math.round(track.width * scale));
-  const targetHeight = Math.max(2, Math.round(track.height * scale));
-
-  const totalSamples = track.samples.length;
-  const totalSlots = Math.min(totalSamples, targetFrames);
-  const slotBySample = new Map<number, number>();
-  for (let slot = 0; slot < totalSlots; slot++) {
-    const sampleIdx =
-      totalSlots === 1
-        ? 0
-        : Math.min(
-            totalSamples - 1,
-            Math.round((slot * (totalSamples - 1)) / (totalSlots - 1))
-          );
-    slotBySample.set(sampleIdx, slot);
-  }
-
-  let emittedIndex = 0;
-  let inFlightFrames = 0;
-  let decoderError: unknown = null;
-  const pendingBitmapTasks: Promise<void>[] = [];
-
-  const decoder = new VideoDecoder({
-    output: (frame) => {
-      const idx = emittedIndex++;
-      const slot = slotBySample.get(idx);
-
-      if (slot === undefined || signal?.aborted) {
-        frame.close();
-        return;
-      }
-
-      inFlightFrames += 1;
-      const task = createImageBitmap(frame, {
-        resizeWidth: targetWidth,
-        resizeHeight: targetHeight,
-        resizeQuality: "medium",
-      })
-        .then((bitmap) => {
-          if (signal?.aborted) {
-            bitmap.close();
-            return;
-          }
-          onFrame?.(slot, bitmap, totalSlots);
-        })
-        .catch(() => {
-          // Ignore aborted bitmap snapshots during teardown
-        })
-        .finally(() => {
-          frame.close();
-          inFlightFrames -= 1;
-        });
-
-      pendingBitmapTasks.push(task);
-    },
-    error: (err) => {
-      decoderError = err;
-    },
-  });
-
-  decoder.configure({
-    codec: track.codec,
-    description: track.description,
-    codedWidth: track.width,
-    codedHeight: track.height,
-    optimizeForLatency: false,
-  });
-
-  const bytes = new Uint8Array(buffer);
+const WORKER_SCRIPT = `
+self.onmessage = async (e) => {
+  const { buffer, track, maxFrames, maxWidth, quality } = e.data;
   try {
-    for (const sample of track.samples) {
-      if (signal?.aborted || decoderError) break;
+    if (typeof VideoDecoder === "undefined" || typeof OffscreenCanvas === "undefined") {
+      self.postMessage({ type: "unsupported" });
+      return;
+    }
 
-      while (
-        (decoder.decodeQueueSize > 8 || inFlightFrames > 6) &&
-        !signal?.aborted &&
-        !decoderError
-      ) {
-        await new Promise((resolve) => setTimeout(resolve, 4));
+    const support = await VideoDecoder.isConfigSupported({
+      codec: track.codec,
+      description: track.description,
+      codedWidth: track.width,
+      codedHeight: track.height,
+    });
+    if (!support.supported) {
+      self.postMessage({ type: "unsupported" });
+      return;
+    }
+
+    const scale = Math.min(1, maxWidth / track.width);
+    const targetW = Math.max(2, Math.round(track.width * scale));
+    const targetH = Math.max(2, Math.round(track.height * scale));
+    const totalSamples = track.samples.length;
+    const totalSlots = Math.min(totalSamples, maxFrames);
+
+    const slotBySample = new Map();
+    for (let slot = 0; slot < totalSlots; slot++) {
+      const sampleIdx = totalSlots === 1 ? 0 : Math.min(totalSamples - 1, Math.round((slot * (totalSamples - 1)) / (totalSlots - 1)));
+      slotBySample.set(sampleIdx, slot);
+    }
+
+    const freeCanvases = [];
+    const acquireCanvas = () => {
+      if (freeCanvases.length > 0) return freeCanvases.pop();
+      const c = new OffscreenCanvas(targetW, targetH);
+      return { canvas: c, ctx: c.getContext("2d", { alpha: false }) };
+    };
+
+    let emittedIndex = 0;
+    let inFlight = 0;
+    let err = null;
+    const tasks = [];
+
+    const decoder = new VideoDecoder({
+      output: (frame) => {
+        const idx = emittedIndex++;
+        const slot = slotBySample.get(idx);
+        if (slot === undefined) {
+          frame.close();
+          return;
+        }
+
+        const workerCanvas = acquireCanvas();
+        inFlight++;
+
+        workerCanvas.ctx.drawImage(frame, 0, 0, targetW, targetH);
+        frame.close();
+
+        const task = workerCanvas.canvas
+          .convertToBlob({ type: "image/jpeg", quality })
+          .then((blob) => {
+            self.postMessage({ type: "frame", slot, blob, totalSlots });
+          })
+          .finally(() => {
+            freeCanvases.push(workerCanvas);
+            inFlight--;
+          });
+        tasks.push(task);
+      },
+      error: (ex) => {
+        err = ex;
+      },
+    });
+
+    decoder.configure({
+      codec: track.codec,
+      description: track.description,
+      codedWidth: track.width,
+      codedHeight: track.height,
+      optimizeForLatency: false,
+    });
+
+    const bytes = new Uint8Array(buffer);
+    for (let i = 0; i < totalSamples; i++) {
+      if (err) break;
+      while ((decoder.decodeQueueSize > 8 || inFlight > 3) && !err) {
+        await new Promise((r) => setTimeout(r, 2));
       }
-
-      if (signal?.aborted || decoderError) break;
-
+      if (err) break;
+      const s = track.samples[i];
       decoder.decode(
         new EncodedVideoChunk({
-          type: sample.isKeyframe ? "key" : "delta",
-          timestamp: Math.round((sample.pts / track.timescale) * 1_000_000),
-          duration: Math.round((sample.duration / track.timescale) * 1_000_000),
-          data: bytes.subarray(sample.offset, sample.offset + sample.size),
+          type: s.isKeyframe ? "key" : "delta",
+          timestamp: Math.round((s.pts / track.timescale) * 1000000),
+          duration: Math.round((s.duration / track.timescale) * 1000000),
+          data: bytes.subarray(s.offset, s.offset + s.size),
         })
       );
     }
 
-    if (!signal?.aborted && !decoderError) {
-      await decoder.flush();
+    if (!err) await decoder.flush();
+    await Promise.all(tasks);
+    if (decoder.state !== "closed") decoder.close();
+
+    if (err) {
+      self.postMessage({ type: "unsupported" });
+    } else {
+      self.postMessage({ type: "done", totalSlots });
     }
-    await Promise.all(pendingBitmapTasks);
-  } finally {
-    if (decoder.state !== "closed") {
-      decoder.close();
-    }
+  } catch {
+    self.postMessage({ type: "unsupported" });
+  }
+};
+`;
+
+/**
+ * Decodes all MP4 walkthrough frames off the main thread in a Web Worker using WebCodecs
+ * and streams full-resolution JPEG Blobs progressively so scrolling stays crisp at 60/120fps.
+ */
+export async function streamMp4BlobsInWorker(
+  buffer: ArrayBuffer,
+  options: {
+    maxFrames?: number;
+    maxWidth?: number;
+    quality?: number;
+    signal?: AbortSignal;
+    onFrame: (slot: number, blob: Blob, totalSlots: number) => void;
+    onFallback?: () => void;
+  }
+): Promise<void> {
+  if (typeof Worker === "undefined") {
+    options.onFallback?.();
+    return;
   }
 
-  if (signal?.aborted || decoderError) {
-    return null;
+  const track = parseMp4VideoTrack(buffer);
+  if (!track || track.samples.length === 0) {
+    options.onFallback?.();
+    return;
   }
 
-  return { width: targetWidth, height: targetHeight, totalSlots };
+  const workerBlob = new Blob([WORKER_SCRIPT], { type: "text/javascript" });
+  const workerUrl = URL.createObjectURL(workerBlob);
+  const worker = new Worker(workerUrl);
+
+  const cleanup = () => {
+    worker.terminate();
+    URL.revokeObjectURL(workerUrl);
+  };
+
+  if (options.signal?.aborted) {
+    cleanup();
+    return;
+  }
+
+  return new Promise<void>((resolve) => {
+    const onAbort = () => {
+      cleanup();
+      resolve();
+    };
+    options.signal?.addEventListener("abort", onAbort, { once: true });
+
+    worker.onmessage = (evt: MessageEvent) => {
+      const msg = evt.data as
+        | { type: "frame"; slot: number; blob: Blob; totalSlots: number }
+        | { type: "done"; totalSlots: number }
+        | { type: "unsupported" };
+
+      if (msg.type === "frame") {
+        options.onFrame(msg.slot, msg.blob, msg.totalSlots);
+      } else if (msg.type === "done") {
+        options.signal?.removeEventListener("abort", onAbort);
+        cleanup();
+        resolve();
+      } else if (msg.type === "unsupported") {
+        options.signal?.removeEventListener("abort", onAbort);
+        cleanup();
+        options.onFallback?.();
+        resolve();
+      }
+    };
+
+    worker.onerror = () => {
+      options.signal?.removeEventListener("abort", onAbort);
+      cleanup();
+      options.onFallback?.();
+      resolve();
+    };
+
+    // Pass a copy of buffer so caller can still retain its Blob fallback if needed
+    const transferBuf = buffer.slice(0);
+    worker.postMessage(
+      {
+        buffer: transferBuf,
+        track,
+        maxFrames: options.maxFrames ?? 360,
+        maxWidth: options.maxWidth ?? 1280,
+        quality: options.quality ?? 0.9,
+      },
+      [transferBuf]
+    );
+  });
 }
