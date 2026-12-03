@@ -48,28 +48,28 @@ export function LiquidPurposeSelector({
     <div
       ref={containerRef}
       className={cn(
-        "relative isolate w-full rounded-2xl border border-neutral-200 bg-neutral-100 p-1 select-none dark:border-neutral-800 dark:bg-neutral-900/80",
+        "relative isolate w-full rounded-[4px] border border-border bg-secondary/50 p-1 select-none",
         className
       )}
     >
       <Liquid
-        blur={6}
-        contrast={18}
+        blur={4}
+        contrast={14}
         fill="currentColor"
-        edgeColor="#f59e0b"
-        edgeOpacity={0.25}
+        edgeColor="#8A704B"
+        edgeOpacity={0.2}
         edgeWidth={1}
-        className="h-9 w-full text-neutral-200 dark:text-neutral-800"
+        className="h-9 w-full text-secondary"
       >
         <LiquidItem
           x={x}
           y={0}
           width={itemWidth}
           height={height}
-          radius={12}
-          transition={{ duration: 320, ease: [0.22, 1.25, 0.71, 1] }}
+          radius={4}
+          transition={{ duration: 240, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="size-full rounded-xl border border-amber-500/40 bg-white shadow-sm dark:border-amber-400/40 dark:bg-neutral-800" />
+          <div className="size-full rounded-[3px] border border-border bg-card" />
         </LiquidItem>
       </Liquid>
 
@@ -86,8 +86,8 @@ export function LiquidPurposeSelector({
               className={cn(
                 "h-full border-0 bg-transparent text-xs shadow-none hover:bg-transparent",
                 isSelected
-                  ? "font-semibold text-amber-600 dark:text-amber-300"
-                  : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {item.label}

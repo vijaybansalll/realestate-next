@@ -66,33 +66,32 @@ const InstagramIcon = () => (
 
 export function Footer() {
   return (
-    <footer className="border-t border-neutral-200 bg-neutral-100/90 py-8 sm:py-10 dark:border-neutral-900 dark:bg-neutral-950/80">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-16">
+    <footer className="border-t border-border bg-card py-8 sm:py-10">
+      <div className="w-full px-5 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-6 sm:gap-10">
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-12">
             <div className="sm:col-span-2 lg:col-span-5">
-              <div className="flex animate-in flex-col gap-6 delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
+              <div className="flex flex-col gap-6">
                 {/* Brand Logo */}
                 <Link
                   href="/"
                   className="flex items-center gap-2"
                   aria-label={siteConfig.name}
                 >
-                  <Logo className="h-8 sm:h-9 w-auto text-neutral-900 dark:text-neutral-100" />
+                  <Logo className="h-8 w-auto text-foreground sm:h-9" />
                 </Link>
 
-                <p className="text-sm leading-relaxed font-normal text-muted-foreground">
-                  Crafting exceptional architectural estates and bespoke living
-                  spaces. Discover iconic residences designed for timeless
-                  luxury.
+                <p className="max-w-sm text-sm leading-relaxed font-normal text-muted-foreground">
+                  Architectural residences and private estates selected for
+                  material craft, light, and enduring setting.
                 </p>
 
                 {/* Social links */}
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2">
                   <Button
-                    variant="secondary"
+                    variant="outline"
                     size="icon-sm"
-                    className="rounded-full"
+                    className="rounded-[4px]"
                     render={
                       <a
                         href={siteConfig.social.twitter}
@@ -105,9 +104,9 @@ export function Footer() {
                     <TwitterIcon />
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="outline"
                     size="icon-sm"
-                    className="rounded-full"
+                    className="rounded-[4px]"
                     render={
                       <a
                         href={siteConfig.social.linkedin}
@@ -120,9 +119,9 @@ export function Footer() {
                     <LinkedinIcon />
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="outline"
                     size="icon-sm"
-                    className="rounded-full"
+                    className="rounded-[4px]"
                     render={
                       <a
                         href={siteConfig.social.instagram}
@@ -139,10 +138,7 @@ export function Footer() {
             </div>
 
             {FOOTER_SECTIONS.map(({ title, links }) => (
-              <div
-                key={title}
-                className="sm:col-span-1 lg:col-span-2"
-              >
+              <div key={title} className="sm:col-span-1 lg:col-span-2">
                 <div className="flex animate-in flex-col gap-4 delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
                   <p className="text-sm font-semibold tracking-wider text-foreground uppercase">
                     {title}

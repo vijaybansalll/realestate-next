@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   CheckCircle2,
@@ -9,6 +9,8 @@ import {
   User,
   MessageSquare,
   Loader2,
+  Calendar,
+  Clock,
 } from "lucide-react";
 import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -19,6 +21,12 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import {
+  getAvailableViewingSchedule,
+  type ViewingDateOption,
+} from "@/lib/viewing-slots";
+import { FormProgressSteps } from "@/components/common/form-progress-steps";
+import { cn } from "@/lib/utils";
 
 interface PropertyInquiryModalProps {
   property: Property | null;
@@ -30,12 +38,38 @@ export function PropertyInquiryModal({
   onClose,
 }: PropertyInquiryModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [confirmationCode, setConfirmationCode] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [schedule, setSchedule] = useState<ViewingDateOption[]>([]);
+  const [selectedDate, setSelectedDate] = useState<string>("");
+  const [selectedSlot, setSelectedSlot] = useState<string>("");
+
+  useEffect(() => {
+    let mounted = true;
+    const id = property?.id || "default";
+    Promise.resolve().then(() => {
+      if (mounted) {
+        setSchedule(getAvailableViewingSchedule(id));
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [property?.id]);
+
+  const effectiveDate = selectedDate || schedule[0]?.isoDate || "";
+  const activeDay =
+    schedule.find((d) => d.isoDate === effectiveDate) || schedule[0];
+  const effectiveSlot =
+    selectedSlot ||
+    activeDay?.slots.find((s) => s.available)?.label ||
+    "10:00 AM";
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    date: "",
     notes: "",
   });
 
@@ -63,8 +97,11 @@ export function PropertyInquiryModal({
           name: formData.name.trim(),
           email: formData.email.trim(),
           phone: formData.phone.trim(),
-          preferredDate: formData.date.trim(),
+          preferredDate: effectiveDate,
+          preferredTimeSlot: effectiveSlot,
+          viewingMode: "in-person",
           message: formData.notes.trim(),
+          propertyId: property.id,
           propertyTitle: property.title,
           propertyLocation: property.location,
           propertyPrice: property.formattedPrice,
@@ -73,19 +110,22 @@ export function PropertyInquiryModal({
         }),
       });
 
-      const res = await response.json();
+      const res = (await response.json()) as {
+        success?: boolean;
+        confirmationCode?: string;
+        error?: string;
+      };
 
       if (response.ok && res.success) {
+        setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
         setSubmitted(true);
-        toast.success("Inquiry Transmitted Successfully", {
-          description: `Thank you, ${formData.name || "Client"}. Our concierge will contact you regarding ${property.title}.`,
+        toast.success("Viewing Appointment Confirmed", {
+          description: `Scheduled ${effectiveDate} at ${effectiveSlot} for ${property.title}.`,
         });
         setTimeout(() => {
-          setTimeout(() => {
-            setSubmitted(false);
-            onClose();
-          }, 1800);
-        }, 200);
+          setSubmitted(false);
+          onClose();
+        }, 2000);
       } else {
         toast.error("Transmission Failed", {
           description: res?.error || "Failed to transmit inquiry.",
@@ -110,32 +150,51 @@ export function PropertyInquiryModal({
     <Sheet open={!!property} onOpenChange={(open) => !open && onClose()}>
       <SheetContent
         side="right"
-        className="w-full! max-w-lg overflow-y-auto border-l border-neutral-200 bg-white p-6 text-neutral-900 sm:max-w-md dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
+        className="w-full! max-w-lg overflow-y-auto border-l border-border bg-popover p-6 text-popover-foreground sm:max-w-md"
       >
-        <SheetHeader className="mb-5 border-b border-neutral-200/80 p-0 pb-4 dark:border-neutral-800/80">
-          <SheetTitle className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+        <SheetHeader className="mb-5 border-b border-border p-0 pb-4">
+          <SheetTitle className="text-base font-semibold text-foreground">
             Private Estate Inquiry
           </SheetTitle>
         </SheetHeader>
 
         {submitted ? (
-          <div className="flex flex-col items-center justify-center space-y-4 py-16 text-center">
-            <div className="flex size-14 items-center justify-center rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
-              <CheckCircle2 className="size-8" />
+          <div className="space-y-4">
+            <FormProgressSteps
+              steps={["Select Slot", "Your Details", "Confirmed"]}
+              currentStep={3}
+              isCompleted={true}
+            />
+            <div className="flex flex-col items-center justify-center space-y-4 py-12 text-center">
+              <div className="flex size-14 items-center justify-center rounded-full border border-success/30 bg-success/10 text-success">
+                <CheckCircle2 className="size-8" />
+              </div>
+              <h3 className="text-xl font-medium text-foreground">
+                Viewing Confirmed
+              </h3>
+              {confirmationCode && (
+                <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
+                  Ref: {confirmationCode}
+                </span>
+              )}
+              <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+                Your appointment for {property.title} is confirmed on{" "}
+                <strong>{effectiveDate}</strong> at{" "}
+                <strong>{effectiveSlot}</strong>.
+              </p>
             </div>
-            <h3 className="text-xl font-medium text-neutral-900 dark:text-neutral-100">
-              Inquiry Received
-            </h3>
-            <p className="max-w-xs text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Our private client concierge will contact you within 2 business
-              hours to coordinate an exclusive showing of {property.title}.
-            </p>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-5">
+            <FormProgressSteps
+              steps={["Select Slot", "Your Details", "Confirmed"]}
+              currentStep={
+                formData.name.trim() || formData.email.trim() ? 2 : 1
+              }
+            />
             {/* Property Summary Card */}
-            <div className="flex items-center gap-3.5 rounded-xl border border-neutral-200 bg-neutral-100/70 p-3 dark:border-neutral-800 dark:bg-neutral-900/70">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-950">
+            <div className="flex items-center gap-3.5 rounded-[2px] border border-border bg-secondary/40 p-3">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-[2px] bg-secondary">
                 <Image
                   src={property.image}
                   alt={property.title}
@@ -144,13 +203,13 @@ export function PropertyInquiryModal({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <h4 className="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                <h4 className="truncate text-sm font-medium text-foreground">
                   {property.title}
                 </h4>
-                <p className="truncate text-xs text-neutral-600 dark:text-neutral-400">
+                <p className="truncate text-xs text-muted-foreground">
                   {property.location}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                <p className="mt-1 text-xs font-medium text-foreground">
                   {property.formattedPrice} • {property.bhk} BHK (
                   {property.homeAreaSqM} m²)
                 </p>
@@ -160,11 +219,11 @@ export function PropertyInquiryModal({
             {/* Inquiry Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                <label className="mb-1 block text-xs font-medium text-foreground">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+                  <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     required
                     type="text"
@@ -173,17 +232,17 @@ export function PropertyInquiryModal({
                       setFormData({ ...formData, name: e.target.value })
                     }
                     placeholder="Lord / Lady / Dr. Harrison"
-                    className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pr-3 pl-9 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-amber-400"
+                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                <label className="mb-1 block text-xs font-medium text-foreground">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+                  <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     required
                     type="email"
@@ -192,17 +251,17 @@ export function PropertyInquiryModal({
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="harrison@estate-family.com"
-                    className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pr-3 pl-9 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-amber-400"
+                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                <label className="mb-1 block text-xs font-medium text-foreground">
                   Phone Number
                 </label>
                 <div className="relative">
-                  <Phone className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+                  <Phone className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="tel"
                     value={formData.phone}
@@ -210,17 +269,79 @@ export function PropertyInquiryModal({
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     placeholder="+1 (555) 019-2834"
-                    className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pr-3 pl-9 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-amber-400"
+                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Calendar className="size-3.5 text-accent" />
+                  Available Viewing Date
+                </span>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {schedule.slice(0, 4).map((day) => (
+                    <button
+                      key={day.isoDate}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDate(day.isoDate);
+                        const firstFree = day.slots.find((s) => s.available);
+                        if (firstFree) setSelectedSlot(firstFree.label);
+                      }}
+                      className={cn(
+                        "cursor-pointer rounded-[4px] border px-1.5 py-1.5 text-center transition-colors",
+                        effectiveDate === day.isoDate
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-card text-foreground hover:bg-secondary"
+                      )}
+                    >
+                      <span className="block text-[10px] uppercase opacity-75">
+                        {day.dayLabel}
+                      </span>
+                      <span className="block text-[11px] font-semibold">
+                        {day.dateLabel}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {activeDay && (
+                <div>
+                  <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
+                    <Clock className="size-3.5 text-accent" />
+                    Available Time Slot
+                  </span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {activeDay.slots.map((slot) => (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        disabled={!slot.available}
+                        onClick={() => setSelectedSlot(slot.label)}
+                        className={cn(
+                          "rounded-[4px] border px-2 py-1.5 text-xs font-medium transition-colors",
+                          !slot.available
+                            ? "cursor-not-allowed border-border/60 bg-secondary/40 text-muted-foreground/60 line-through"
+                            : effectiveSlot === slot.label
+                              ? "cursor-pointer border-primary bg-primary font-semibold text-primary-foreground"
+                              : "cursor-pointer border-border bg-card text-foreground hover:bg-secondary"
+                        )}
+                      >
+                        {slot.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-foreground">
                   Special Inquiries or Confidential Requirements
                 </label>
                 <div className="relative">
-                  <MessageSquare className="absolute top-3 left-3 size-4 text-neutral-400 dark:text-neutral-500" />
+                  <MessageSquare className="absolute top-3 left-3 size-4 text-muted-foreground" />
                   <textarea
                     rows={3}
                     value={formData.notes}
@@ -228,7 +349,7 @@ export function PropertyInquiryModal({
                       setFormData({ ...formData, notes: e.target.value })
                     }
                     placeholder="Discuss helicopter transfer, spatial staging, or NDA requirements..."
-                    className="w-full rounded-xl border border-neutral-200 bg-white py-2.5 pr-3 pl-9 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-amber-400"
+                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
                   />
                 </div>
               </div>

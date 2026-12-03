@@ -1,14 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
 import { Layers, Minus, Plus } from "lucide-react";
 import type { Coordinates } from "@/lib/geo";
-import {
-  GOOGLE_MAPS_DARK_STYLE,
-  GOOGLE_MAPS_LIGHT_STYLE,
-  loadGoogleMapsApi,
-} from "@/lib/google-maps";
+import { GOOGLE_MAPS_LIGHT_STYLE, loadGoogleMapsApi } from "@/lib/google-maps";
 import { cn } from "@/lib/utils";
 import { escapeHtml } from "./leaflet-map";
 
@@ -26,7 +21,7 @@ export interface GoogleMapProps {
 }
 
 export interface PricePillOverlayHandle {
-  setActive: (active: boolean, isDark: boolean) => void;
+  setActive: (active: boolean) => void;
   remove: () => void;
   getPosition: () => google.maps.LatLng;
 }
@@ -42,14 +37,12 @@ export function createGooglePricePillOverlay(
     priceLabel: string;
     tooltip?: string;
     active?: boolean;
-    isDark?: boolean;
     onClick?: () => void;
     onHoverChange?: (hovered: boolean) => void;
   }
 ): PricePillOverlayHandle {
   const { position, priceLabel, tooltip, onClick, onHoverChange } = options;
   let currentActive = Boolean(options.active);
-  let currentDark = options.isDark !== false;
   const safePrice = escapeHtml(priceLabel);
   const safeTooltip = tooltip ? escapeHtml(tooltip) : "";
   const latLng = new maps.LatLng(position.lat, position.lng);
@@ -59,13 +52,9 @@ export function createGooglePricePillOverlay(
 
     private applyStyles() {
       if (!this.div) return;
-      const bg = currentActive ? "#f59e0b" : currentDark ? "#171717" : "#ffffff";
-      const fg = currentActive ? "#0a0a0a" : currentDark ? "#fafafa" : "#171717";
-      const border = currentActive
-        ? "#fbbf24"
-        : currentDark
-          ? "rgba(245,158,11,0.55)"
-          : "rgba(212,212,212,1)";
+      const bg = currentActive ? "#242321" : "#FBFAF7";
+      const fg = currentActive ? "#FBFAF7" : "#242321";
+      const border = currentActive ? "#8A704B" : "#DDD8CE";
       const scale = currentActive ? "scale(1.12)" : "scale(1)";
 
       this.div.style.zIndex = currentActive ? "500" : "10";
@@ -73,7 +62,7 @@ export function createGooglePricePillOverlay(
         <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:${scale};transform-origin:bottom center;transition:transform 0.18s ease;cursor:pointer;">
           ${
             currentActive && safeTooltip
-              ? `<div style="position:absolute;bottom:100%;margin-bottom:6px;padding:4px 10px;border-radius:8px;background:rgba(10,10,10,0.92);color:#fafafa;border:1px solid rgba(245,158,11,0.45);font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,0.4);">${safeTooltip}</div>`
+              ? `<div style="position:absolute;bottom:100%;margin-bottom:6px;padding:4px 10px;border-radius:4px;background:#FBFAF7;color:#242321;border:1px solid #DDD8CE;font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(36,35,33,0.18);">${safeTooltip}</div>`
               : ""
           }
           <div style="padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1.5px solid ${border};font-size:11px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.32);">
@@ -126,9 +115,8 @@ export function createGooglePricePillOverlay(
       this.div = null;
     }
 
-    updateState(active: boolean, isDark: boolean) {
+    updateState(active: boolean) {
       currentActive = active;
-      currentDark = isDark;
       this.applyStyles();
     }
   }
@@ -137,8 +125,8 @@ export function createGooglePricePillOverlay(
   overlay.setMap(map);
 
   return {
-    setActive: (active: boolean, isDark: boolean) => {
-      overlay.updateState(active, isDark);
+    setActive: (active: boolean) => {
+      overlay.updateState(active);
     },
     remove: () => {
       overlay.setMap(null);
@@ -161,10 +149,6 @@ export function GoogleMap({
   const onMapReadyRef = useRef(onMapReady);
   const onLoadErrorRef = useRef(onLoadError);
 
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
-  const isDarkRef = useRef(isDark);
-
   const [isReady, setIsReady] = useState(false);
   const [mapType, setMapType] = useState<"roadmap" | "hybrid">("roadmap");
 
@@ -175,15 +159,6 @@ export function GoogleMap({
   useEffect(() => {
     onLoadErrorRef.current = onLoadError;
   }, [onLoadError]);
-
-  useEffect(() => {
-    isDarkRef.current = isDark;
-    if (mapRef.current && mapType === "roadmap") {
-      mapRef.current.setOptions({
-        styles: isDark ? GOOGLE_MAPS_DARK_STYLE : GOOGLE_MAPS_LIGHT_STYLE,
-      });
-    }
-  }, [isDark, mapType]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -214,9 +189,7 @@ export function GoogleMap({
           gestureHandling: scrollWheelZoom ? "greedy" : "cooperative",
           clickableIcons: true,
           mapTypeId: "roadmap",
-          styles: isDarkRef.current
-            ? GOOGLE_MAPS_DARK_STYLE
-            : GOOGLE_MAPS_LIGHT_STYLE,
+          styles: GOOGLE_MAPS_LIGHT_STYLE,
         });
 
         mapRef.current = map;
@@ -251,12 +224,7 @@ export function GoogleMap({
     if (mapRef.current) {
       mapRef.current.setMapTypeId(nextType);
       mapRef.current.setOptions({
-        styles:
-          nextType === "roadmap"
-            ? isDark
-              ? GOOGLE_MAPS_DARK_STYLE
-              : GOOGLE_MAPS_LIGHT_STYLE
-            : null,
+        styles: nextType === "roadmap" ? GOOGLE_MAPS_LIGHT_STYLE : null,
       });
     }
   };
@@ -277,15 +245,15 @@ export function GoogleMap({
 
   return (
     <div
-      data-lenis-prevent
+      data-lenis-prevent={scrollWheelZoom ? "" : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950",
+        "relative w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
         className
       )}
     >
       <div
         ref={containerRef}
-        className="h-full w-full min-h-[260px]"
+        className="h-full min-h-[260px] w-full"
         aria-label="Interactive Google Map"
       />
 
@@ -300,20 +268,20 @@ export function GoogleMap({
                 ? "Switch to Satellite View"
                 : "Switch to Map View"
             }
-            className="pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-xl border border-neutral-200/90 bg-white/90 px-2.5 py-1.5 text-[11px] font-medium text-neutral-700 shadow-md backdrop-blur-md transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+            className="pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-border bg-popover/95 px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md transition-colors hover:bg-secondary"
           >
-            <Layers className="size-3.5 text-amber-500" />
+            <Layers className="size-3.5 text-accent" />
             <span>{mapType === "roadmap" ? "Satellite" : "Map"}</span>
           </button>
 
           {/* Custom Theme-Matched Zoom Controls */}
-          <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-xl border border-neutral-200/90 bg-white/90 shadow-lg backdrop-blur-md dark:border-neutral-700/80 dark:bg-neutral-900/90">
+          <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md">
             <button
               type="button"
               onClick={handleZoomIn}
               aria-label="Zoom in"
               title="Zoom in"
-              className="flex size-8 cursor-pointer items-center justify-center border-b border-neutral-200/80 text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700/80 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+              className="flex size-8 cursor-pointer items-center justify-center border-b border-border text-popover-foreground transition-colors hover:bg-secondary"
             >
               <Plus className="size-4" />
             </button>
@@ -322,7 +290,7 @@ export function GoogleMap({
               onClick={handleZoomOut}
               aria-label="Zoom out"
               title="Zoom out"
-              className="flex size-8 cursor-pointer items-center justify-center text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+              className="flex size-8 cursor-pointer items-center justify-center text-popover-foreground transition-colors hover:bg-secondary"
             >
               <Minus className="size-4" />
             </button>

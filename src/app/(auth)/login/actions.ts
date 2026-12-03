@@ -1,6 +1,13 @@
 "use server";
 
 import { cookies } from "next/headers";
+import {
+  ADMIN_SESSION_COOKIE,
+  DEFAULT_SESSION_TTL_SECONDS,
+  createAdminSessionToken,
+  verifyAdminCredentials,
+  verifyAdminSessionToken,
+} from "@/lib/auth";
 
 export interface LoginResult {
   success: boolean;
@@ -11,20 +18,23 @@ export async function loginAction(credentials: {
   userId: string;
   userPassword: string;
 }): Promise<LoginResult> {
-  const envUserId = (process.env.USERID || "admin").trim();
-  const envUserPassword = (process.env.USERPASSWORD || "password123").trim();
-
   const inputUserId = (credentials.userId || "").trim();
   const inputUserPassword = (credentials.userPassword || "").trim();
 
-  if (inputUserId === envUserId && inputUserPassword === envUserPassword) {
+  const isValid = await verifyAdminCredentials(inputUserId, inputUserPassword);
+
+  if (isValid) {
+    const token = await createAdminSessionToken(
+      inputUserId,
+      DEFAULT_SESSION_TTL_SECONDS
+    );
     const cookieStore = await cookies();
-    cookieStore.set("admin_session", "authenticated", {
+    cookieStore.set(ADMIN_SESSION_COOKIE, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 30, // 30 days persistent session
+      maxAge: DEFAULT_SESSION_TTL_SECONDS,
     });
 
     return { success: true };
@@ -38,11 +48,12 @@ export async function loginAction(credentials: {
 
 export async function logoutAction(): Promise<void> {
   const cookieStore = await cookies();
-  cookieStore.delete("admin_session");
+  cookieStore.delete(ADMIN_SESSION_COOKIE);
 }
 
 export async function checkAuthStatus(): Promise<boolean> {
   const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session");
-  return session?.value === "authenticated";
+  const sessionToken = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+  const session = await verifyAdminSessionToken(sessionToken);
+  return session !== null;
 }

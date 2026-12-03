@@ -33,31 +33,31 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
     return [
       {
         label: "Portfolio Valuation",
-        value: count > 0 ? formatCurrency(totalValue) : "$0.00",
+        value: count > 0 ? formatCurrency(totalValue) : "$0",
         delta: count > 0 ? 14.2 : 0,
-        hint: count > 0 ? "live inventory value" : "add estates to value",
-        icon: <DollarSign className="size-5 text-amber-400" />,
+        hint: count > 0 ? "Live inventory value" : "Add estates to value",
+        icon: <DollarSign className="size-4 text-accent" />,
       },
       {
         label: "Active Residences",
-        value: `${count} Estates`,
+        value: `${count}`,
         delta: count > 0 ? 8.5 : 0,
-        hint: count > 0 ? "live in catalog" : "awaiting first listing",
-        icon: <Building2 className="size-5 text-blue-400" />,
+        hint: count > 0 ? "Live in catalog" : "Awaiting first listing",
+        icon: <Building2 className="size-4 text-muted-foreground" />,
       },
       {
-        label: "Acquisition (For Sale)",
-        value: `${forSaleCount} Listed`,
+        label: "For Acquisition",
+        value: `${forSaleCount}`,
         delta: forSaleCount > 0 ? 12.0 : 0,
-        hint: `${forSaleCount} freehold estates`,
-        icon: <TrendingUp className="size-5 text-emerald-400" />,
+        hint: "Freehold & estate sales",
+        icon: <TrendingUp className="size-4 text-muted-foreground" />,
       },
       {
-        label: "Exclusive Leases",
-        value: `${forLeaseCount} Available`,
+        label: "Private Leases",
+        value: `${forLeaseCount}`,
         delta: forLeaseCount > 0 ? 5.8 : 0,
-        hint: `${forLeaseCount} luxury rentals`,
-        icon: <KeyRound className="size-5 text-purple-400" />,
+        hint: "Seasonal & annual rentals",
+        icon: <KeyRound className="size-4 text-muted-foreground" />,
       },
     ];
   }, [properties]);
@@ -67,21 +67,22 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
       {stats.map((s) => (
         <Card
           key={s.label}
-          className="border-neutral-200 bg-white shadow-xs transition-shadow hover:shadow-md dark:border-neutral-800/80 dark:bg-neutral-900/60"
+          size="sm"
+          className="border-border bg-card shadow-none"
         >
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+          <CardHeader className="flex flex-row items-center justify-between pb-1.5">
+            <CardTitle className="font-sans text-xs font-medium text-muted-foreground">
               {s.label}
             </CardTitle>
-            <div className="flex size-8 items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800">
+            <div className="flex size-7 items-center justify-center rounded-[4px] border border-border bg-secondary/60">
               {s.icon}
             </div>
           </CardHeader>
-          <CardContent className="space-y-1.5">
-            <div className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          <CardContent className="space-y-1">
+            <div className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl tabular-nums">
               {s.value}
             </div>
-            <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>{s.hint}</span>
               {s.delta !== 0 ? (
                 <Delta value={s.delta} variant="default">

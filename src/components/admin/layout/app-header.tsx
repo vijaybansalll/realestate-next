@@ -6,7 +6,6 @@ import { AppBreadcrumbs } from "./app-breadcrumbs";
 import { CustomSidebarTrigger } from "./custom-sidebar-trigger";
 import { navLinks } from "./app-shared";
 import { LayoutGridIcon, BuildingIcon } from "lucide-react";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function AppHeader({ pathname }: { pathname?: string }) {
   let activeItem = navLinks.find((item) => item.path === pathname);
@@ -27,7 +26,7 @@ export function AppHeader({ pathname }: { pathname?: string }) {
   }
 
   return (
-    <header className={cn("mb-4 sm:mb-6 flex items-center justify-between gap-2 px-1 sm:px-2")}>
+    <header className={cn("mb-4 flex items-center gap-2 px-1 sm:mb-6 sm:px-2")}>
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <CustomSidebarTrigger />
         <Separator
@@ -35,10 +34,6 @@ export function AppHeader({ pathname }: { pathname?: string }) {
           orientation="vertical"
         />
         <AppBreadcrumbs page={activeItem} />
-      </div>
-
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        <ThemeToggle />
       </div>
     </header>
   );

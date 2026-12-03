@@ -6,10 +6,10 @@
     "kind": "none"
   },
   "stack": "Next.js + TypeScript",
-  "status": "ready",
-  "note": "Ready: all 2 checks pass.",
+  "status": "building",
+  "note": "Improving the build…",
   "created_ms": 1796194022109,
-  "updated_ms": 1796197180592,
+  "updated_ms": 1796298230313,
   "checks": [
     {
       "round": 1,
@@ -64,6 +64,132 @@
       "note": "No tests ran: package.json has no `test` script to run.",
       "artifacts": [],
       "at_ms": 1796197180582
+    },
+    {
+      "round": 4,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796279748805
+    },
+    {
+      "round": 4,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796279750547
+    },
+    {
+      "round": 5,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796280501521
+    },
+    {
+      "round": 5,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796280503101
+    },
+    {
+      "round": 6,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796281486773
+    },
+    {
+      "round": 6,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796281488457
+    },
+    {
+      "round": 7,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796282443886
+    },
+    {
+      "round": 7,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796282445603
+    },
+    {
+      "round": 8,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796283840427
+    },
+    {
+      "round": 8,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796283842014
+    },
+    {
+      "round": 9,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796296909760
+    },
+    {
+      "round": 9,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796296911522
+    },
+    {
+      "round": 10,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796298071143
+    },
+    {
+      "round": 10,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796298073060
     }
   ],
   "agent_session": "2346213c-4c0d-4392-9617-e324d0624e5b",
@@ -71,7 +197,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "The linter passed with zero errors and warnings; the production build is finishing now.\nI updated the portfolio map section on both the home page and properties page to span the full width of the screen and removed the side property list from the map view. Clicking any pinned property marker now redirects straight to that property's details page, while hovering over a pin shows its name and location. The linter and production build pass with zero errors or warnings, while automated visual verification via `rebuild_check` was not available in this environment.",
+  "last_reply": "Tests passed across all 6 test files; the linter and production build are finishing now.\nRemoved the hero background image and its preload tag so only the house walkthrough animation appears in the hero background from load onward. Rebuilt the frame decoder to stream pre-decoded bitmaps directly into GPU memory without JPEG re-encoding or scroll-time decoding, added subtle sub-frame blending with on-demand animation frames, and removed full-screen scaling transforms and double scroll damping so scrubbing rolls smoothly without lag or jitter. Verified all 23 automated tests, the linter with zero errors or warnings, and the production build across all routes.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

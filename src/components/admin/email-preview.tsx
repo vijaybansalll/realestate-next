@@ -11,8 +11,6 @@ import {
   Code,
   FileText,
   Eye,
-  Sun,
-  Moon,
   Sparkles,
   Building,
   Calendar,
@@ -83,7 +81,7 @@ export function EmailPreviewClient() {
   const [selectedTemplate, setSelectedTemplate] =
     useState<EmailTemplateType>("inquiry-notification");
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const theme = "light" as const;
   const [showBanner, setShowBanner] = useState<boolean>(true);
   const [viewMode, setViewMode] = useState<"preview" | "text" | "html">("preview");
 
@@ -153,21 +151,21 @@ export function EmailPreviewClient() {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="flex flex-col gap-4 rounded-xl border border-neutral-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800/80 dark:bg-neutral-900/80">
+      <div className="flex flex-col gap-4 rounded-[2px] border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+            <h1 className="font-sans text-2xl font-semibold tracking-tight text-foreground">
               Email Templates
             </h1>
             <Badge
               variant="outline"
-              className="border-amber-600/30 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400"
+              className="border-border bg-secondary text-muted-foreground"
             >
-              Minimal Luxury &bull; High DPI Logo
+              Client &amp; Concierge System
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-            Preview, test, and inspect the responsive luxury email system built for Villa Lumina Concierge.
+          <p className="mt-1 text-sm text-muted-foreground">
+            Preview, test, and inspect the responsive email system for CN Estates concierge communications.
           </p>
         </div>
 
@@ -184,10 +182,11 @@ export function EmailPreviewClient() {
               onChange={(e) => setTestEmailAddress(e.target.value)}
               className="h-9 pr-8 text-xs"
             />
-            <Mail className="absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-neutral-400" />
+            <Mail className="absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           </div>
           <Button
             type="submit"
+            variant="primary"
             size="sm"
             disabled={isSendingTest || !testEmailAddress}
             className="h-9 gap-1.5 px-3 text-xs"
@@ -219,39 +218,39 @@ export function EmailPreviewClient() {
               key={key}
               onClick={() => setSelectedTemplate(key)}
               className={cn(
-                "group relative flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-all duration-200",
+                "group relative flex cursor-pointer flex-col items-start gap-2 rounded-[2px] border p-4 text-left transition-colors",
                 isSelected
-                  ? "border-amber-600/60 bg-amber-500/5 shadow-sm ring-1 ring-amber-500/40 dark:border-amber-500/50 dark:bg-amber-500/10"
-                  : "border-neutral-200/80 bg-white hover:border-neutral-300 dark:border-neutral-800/80 dark:bg-neutral-900 dark:hover:border-neutral-700"
+                  ? "border-accent bg-surface-raised ring-1 ring-accent/40"
+                  : "border-border bg-card hover:bg-secondary/40"
               )}
             >
               <div className="flex w-full items-center justify-between">
                 <div
                   className={cn(
-                    "flex size-8 items-center justify-center rounded-lg transition-colors",
+                    "flex size-8 items-center justify-center rounded-[4px] border transition-colors",
                     isSelected
-                      ? "bg-amber-600 text-white dark:bg-amber-500"
-                      : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                      ? "border-accent bg-accent text-accent-foreground"
+                      : "border-border bg-secondary text-muted-foreground"
                   )}
                 >
                   <Icon className="size-4" />
                 </div>
                 <span
                   className={cn(
-                    "text-[10px] font-semibold uppercase tracking-wider",
+                    "text-[10px] font-semibold tracking-wider uppercase",
                     isSelected
-                      ? "text-amber-700 dark:text-amber-400"
-                      : "text-neutral-400"
+                      ? "text-accent"
+                      : "text-muted-foreground"
                   )}
                 >
                   {meta.target}
                 </span>
               </div>
               <div>
-                <h3 className="font-heading text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <h3 className="text-sm font-semibold text-foreground">
                   {meta.name}
                 </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                   {meta.description}
                 </p>
               </div>
@@ -261,7 +260,7 @@ export function EmailPreviewClient() {
       </div>
 
       {/* Control Bar & Options */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200/80 bg-white/80 p-3 shadow-sm dark:border-neutral-800/80 dark:bg-neutral-900/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-border bg-card p-3">
         {/* Left: View Mode Toggle */}
         <div className="flex items-center gap-1">
           <Button
@@ -298,16 +297,16 @@ export function EmailPreviewClient() {
           {viewMode === "preview" && (
             <>
               {/* Viewport Width */}
-              <div className="flex items-center rounded-lg border border-neutral-200 p-0.5 dark:border-neutral-800">
+              <div className="flex items-center rounded-[4px] border border-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewport("desktop")}
                   title="Desktop View (640px)"
                   className={cn(
-                    "flex items-center gap-1 rounded px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
                     viewport === "desktop"
-                      ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                      ? "bg-secondary font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   <Monitor className="size-3.5" />
@@ -318,10 +317,10 @@ export function EmailPreviewClient() {
                   onClick={() => setViewport("mobile")}
                   title="Mobile View (375px)"
                   className={cn(
-                    "flex items-center gap-1 rounded px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
                     viewport === "mobile"
-                      ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                      ? "bg-secondary font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   <Smartphone className="size-3.5" />
@@ -329,49 +328,17 @@ export function EmailPreviewClient() {
                 </button>
               </div>
 
-              {/* Theme Canvas Toggle */}
-              <div className="flex items-center rounded-lg border border-neutral-200 p-0.5 dark:border-neutral-800">
-                <button
-                  type="button"
-                  onClick={() => setTheme("light")}
-                  title="Light Canvas"
-                  className={cn(
-                    "flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors",
-                    theme === "light"
-                      ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                  )}
-                >
-                  <Sun className="size-3.5" />
-                  <span>Light</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTheme("dark")}
-                  title="Dark Canvas"
-                  className={cn(
-                    "flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors",
-                    theme === "dark"
-                      ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                  )}
-                >
-                  <Moon className="size-3.5" />
-                  <span>Dark</span>
-                </button>
-              </div>
-
               {/* House Banner Toggle */}
-              <div className="flex items-center rounded-lg border border-neutral-200 p-0.5 dark:border-neutral-800">
+              <div className="flex items-center rounded-[4px] border border-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setShowBanner(!showBanner)}
                   title={showBanner ? "Hide House Banner" : "Show House Banner"}
                   className={cn(
-                    "flex items-center gap-1.5 rounded px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
                     showBanner
-                      ? "bg-amber-500/10 font-medium text-amber-700 dark:bg-amber-400/10 dark:text-amber-400"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                      ? "bg-accent/15 font-medium text-accent"
+                      : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   <Building className="size-3.5" />
@@ -401,8 +368,8 @@ export function EmailPreviewClient() {
           >
             {isCopied ? (
               <>
-                <Check className="size-3.5 text-emerald-500" />
-                <span className="text-emerald-500">Copied!</span>
+                <Check className="size-3.5 text-success" />
+                <span className="text-success">Copied!</span>
               </>
             ) : (
               <>
@@ -416,13 +383,13 @@ export function EmailPreviewClient() {
 
       {/* Editable Sample Data Drawer / Panel */}
       {isEditingData && (
-        <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-5 dark:border-neutral-800 dark:bg-neutral-900/60">
+        <div className="rounded-[2px] border border-border bg-card p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
+              <h4 className="text-xs font-semibold tracking-wider text-foreground uppercase">
                 Customize Sample Payload Values
               </h4>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-muted-foreground">
                 Changes update the preview in real-time.
               </p>
             </div>
@@ -430,7 +397,7 @@ export function EmailPreviewClient() {
               variant="ghost"
               size="sm"
               onClick={resetSampleData}
-              className="h-7 gap-1 text-xs text-neutral-500"
+              className="h-7 gap-1 text-xs text-muted-foreground"
             >
               <RefreshCw className="size-3" />
               <span>Reset Defaults</span>
@@ -525,11 +492,11 @@ export function EmailPreviewClient() {
       )}
 
       {/* Main Preview Screen */}
-      <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100/80 shadow-inner dark:border-neutral-800/80 dark:bg-neutral-950/80">
+      <div className="overflow-hidden rounded-[2px] border border-border bg-secondary/40">
         {/* Subject Bar Display */}
-        <div className="flex items-center gap-2 border-b border-neutral-200/80 bg-white px-4 py-2.5 text-xs dark:border-neutral-800/80 dark:bg-neutral-900">
-          <span className="font-semibold text-neutral-400">Subject:</span>
-          <span className="font-mono text-neutral-800 dark:text-neutral-200">
+        <div className="flex items-center gap-2 border-b border-border bg-card px-4 py-2.5 text-xs">
+          <span className="font-semibold text-muted-foreground">Subject:</span>
+          <span className="font-mono text-foreground">
             {rendered.subject}
           </span>
         </div>
@@ -537,17 +504,14 @@ export function EmailPreviewClient() {
         {/* View Mode: Interactive Iframe Preview */}
         {viewMode === "preview" && (
           <div
-            className={cn(
-              "flex min-h-[720px] items-start justify-center p-4 sm:p-8 transition-colors",
-              theme === "dark" ? "bg-[#090807]" : "bg-[#f2f2ef]"
-            )}
+            className="flex min-h-[720px] items-start justify-center bg-background p-4 transition-colors sm:p-8"
           >
             <div
               className={cn(
-                "overflow-hidden rounded-xl transition-all duration-300",
+                "overflow-hidden rounded-[2px] transition-all duration-300",
                 viewport === "desktop"
-                  ? "w-full max-w-[640px] shadow-2xl"
-                  : "w-[375px] shadow-2xl ring-8 ring-neutral-800"
+                  ? "w-full max-w-[640px] shadow-xl"
+                  : "w-[375px] shadow-xl ring-8 ring-[#282724]"
               )}
             >
               <iframe
@@ -563,10 +527,10 @@ export function EmailPreviewClient() {
         {/* View Mode: Plain Text Fallback */}
         {viewMode === "text" && (
           <div className="p-6">
-            <div className="mb-2 text-xs font-semibold text-neutral-500">
+            <div className="mb-2 text-xs font-semibold text-muted-foreground">
               Plain Text Fallback (Used by screen readers, smart watches, and text-only clients):
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-lg border border-neutral-200 bg-white p-5 font-mono text-xs leading-relaxed text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+            <pre className="max-h-[600px] overflow-auto rounded-[2px] border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.text}
             </pre>
           </div>
@@ -575,17 +539,17 @@ export function EmailPreviewClient() {
         {/* View Mode: HTML Source Code */}
         {viewMode === "html" && (
           <div className="p-6">
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-neutral-500">
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
               <span>Inline Styled Responsive HTML:</span>
               <button
                 type="button"
                 onClick={handleCopyHtml}
-                className="text-amber-600 hover:underline dark:text-amber-400"
+                className="cursor-pointer text-accent hover:underline"
               >
                 Copy Full Markup
               </button>
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-lg border border-neutral-200 bg-neutral-950 p-5 font-mono text-xs leading-relaxed text-emerald-400 dark:border-neutral-800">
+            <pre className="max-h-[600px] overflow-auto rounded-[2px] border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.html}
             </pre>
           </div>

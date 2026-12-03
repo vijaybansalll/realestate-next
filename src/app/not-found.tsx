@@ -4,20 +4,20 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 px-4 py-24 text-center text-neutral-900 transition-colors duration-200 dark:bg-neutral-950 dark:text-neutral-100">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-24 text-center text-foreground transition-colors duration-200">
       <div className="mx-auto max-w-md space-y-5">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400">
-          <Building2 className="size-7" />
+        <div className="mx-auto flex size-14 items-center justify-center rounded-[4px] border border-border bg-card text-accent">
+          <Building2 className="size-6" />
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-semibold tracking-[0.25em] text-amber-500 uppercase dark:text-amber-400">
+          <p className="text-[11px] font-medium tracking-[0.22em] text-muted-foreground uppercase">
             404 • Residence Not Found
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
             Page Unavailable
           </h1>
-          <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             The architectural listing or page you requested could not be found
             or has been moved.
           </p>

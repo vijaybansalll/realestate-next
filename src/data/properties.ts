@@ -19,17 +19,15 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 650,
     landAreaSqM: 2200,
     size: "650 m² (7,000 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/canyon-ridge-estate.jpg",
     images: [
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-luxury.jpg",
+      "/property-built-after.png",
     ],
     description:
-      "A benchmark architectural masterpiece situated on an elevated ridge with panoramic valley horizons, bespoke stone accents, and an infinity pool.",
+      "Elevated above Coldwater Canyon with limestone terraces, bronze window framing, dual reception galleries, and a southern horizon saltwater pool.",
     features: [
       "Infinity Pool",
       "Panoramic Valley View",
@@ -37,6 +35,8 @@ export const ALL_PROPERTIES: Property[] = [
       "Smart Home",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 650,
       landAreaSqM: 2200,
@@ -70,17 +70,15 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 820,
     landAreaSqM: 3500,
     size: "820 m² (8,826 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    image: "/property-built-after.png",
     images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+      "/property-built-after.png",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/portfolio-luxury.jpg",
     ],
     description:
-      "Direct Pacific oceanfront villa featuring dramatic cantilevered teak decks, private tidal beach access, and floor-to-ceiling structural glass.",
+      "Perched directly above Carbon Beach with cantilevered teak decks, sliding structural glass, radiant stone floors, and private sandy cove stairs.",
     features: [
       "Private Beach Access",
       "Cantilevered Terrace",
@@ -88,6 +86,8 @@ export const ALL_PROPERTIES: Property[] = [
       "Wellness Spa",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 820,
       landAreaSqM: 3500,
@@ -121,17 +121,15 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 340,
     landAreaSqM: 400,
     size: "340 m² (3,660 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+    image: "/portfolio-townhouse.jpg",
     images: [
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+      "/portfolio-townhouse.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/media/rooms/exterior.webp",
+      "/portfolio-custom-homes.jpg",
     ],
     description:
-      "Tri-level crown penthouse with private keyed elevator access, 360-degree skyline vistas, wrap-around bronze terrace, and rooftop plunge pool.",
+      "Full-floor triplex crown residence with keyed private elevator access, wrap-around bronze loggias, wood-burning hearths, and Hudson River sightlines.",
     features: [
       "Private Keyed Elevator",
       "Rooftop Plunge Pool",
@@ -139,6 +137,8 @@ export const ALL_PROPERTIES: Property[] = [
       "360° Glass Facade",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 340,
       landAreaSqM: 400,
@@ -172,23 +172,23 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 460,
     landAreaSqM: 1800,
     size: "460 m² (4,950 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    image: "/portfolio-luxury.jpg",
     images: [
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "/portfolio-luxury.jpg",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/images/canadian-wooden-house.jpg",
     ],
     description:
-      "Desert modernism brought to life with rammed earth walls, shaded courtyards, reflective water bodies, and custom acoustic ceiling timber.",
+      "Low-profile Sonoran compound constructed with rammed earth walls, deep overhanging eaves, shaded reflection courts, and western cedar ceilings.",
     features: [
       "Desert Mountain Scenery",
       "Courtyard Water Features",
       "Solar Microgrid",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 460,
       landAreaSqM: 1800,
@@ -222,17 +222,15 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 710,
     landAreaSqM: 4200,
     size: "710 m² (7,640 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/alpine-timber-retreat.jpg",
     images: [
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/alpine-timber-retreat.jpg",
+      "/images/canadian-wooden-house.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-custom-homes.jpg",
     ],
     description:
-      "Iconic alpine timber-and-glass retreat with ski-in/ski-out privileges, stone fireplaces, radiant heat flagstone, and year-round mountain views.",
+      "Ski-in timber and stacked quartzite residence facing Ajax Mountain, arranged around double-height hearth rooms, radiant slate floors, and heated balconies.",
     features: [
       "Ski-in/Ski-out",
       "Heated Driveway",
@@ -240,6 +238,8 @@ export const ALL_PROPERTIES: Property[] = [
       "Library Hearth",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 710,
       landAreaSqM: 4200,
@@ -273,17 +273,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 390,
     landAreaSqM: 1400,
     size: "390 m² (4,200 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/canyon-ridge-estate.jpg",
     images: [
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/portfolio-luxury.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
     ],
     description:
-      "A serene desert sanctuary crafted with polished aggregate floors, expansive shaded loggias, integrated outdoor kitchen, and infinity spa.",
+      "Single-level desert pavilion built in travertine and weathered steel, opening onto deep shaded verandas, desert gardens, and lap pool terrace.",
     features: [
       "Zero-edge Pool",
       "Chef's Scullery",
@@ -291,6 +288,8 @@ export const ALL_PROPERTIES: Property[] = [
       "Bespoke Staging",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 390,
       landAreaSqM: 1400,
@@ -324,17 +323,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 95,
     landAreaSqM: 95,
     size: "95 m² (1,022 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/limestone-living-gallery.jpg",
     images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-townhouse.jpg",
+      "/portfolio-custom-homes.jpg",
     ],
     description:
-      "Sun-drenched authentic cast-iron loft with soaring 14-foot ceilings, bespoke custom walnut millwork, and top-tier Miele appliances.",
+      "Fifth-floor cast-iron loft with 14-foot timber ceilings, tall street-facing arched windows, smoked oak millwork, and private masonry study.",
     features: [
       "Cast Iron Columns",
       "Exposed Brick",
@@ -374,17 +370,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 88,
     landAreaSqM: 110,
     size: "88 m² (947 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
+    image: "/portfolio-custom-homes.jpg",
     images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+      "/portfolio-custom-homes.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/property-built-after.png",
     ],
     description:
-      "Architecturally refined modern coastal studio with a private balcony, polished microcement floors, and sustainable cross-laminated timber beams.",
+      "Canal-side courtyard residence in Venice featuring cross-laminated cedar beams, waxed microcement flooring, and an upper sleeping loft.",
     features: ["Private Balcony", "Walk to Canals", "Polished Terrazzo"],
     featured: false,
     specs: {
@@ -420,17 +413,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 145,
     landAreaSqM: 180,
     size: "145 m² (1,560 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/limestone-living-gallery.jpg",
     images: [
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-townhouse.jpg",
+      "/images/estates/canyon-ridge-estate.jpg",
     ],
     description:
-      "Period elegance meets contemporary minimalism overlooking private communal gardens with 24-hour uniformed concierge service.",
+      "Grade II stucco-fronted Georgian terrace opening directly onto private residents' gardens, arranged with tall drawing-room proportions and marble hearths.",
     features: [
       "Private Garden Access",
       "High Ceilings",
@@ -471,17 +461,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 160,
     landAreaSqM: 160,
     size: "160 m² (1,722 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
+    image: "/portfolio-townhouse.jpg",
     images: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
+      "/portfolio-townhouse.jpg",
+      "/media/rooms/exterior.webp",
+      "/images/estates/limestone-living-gallery.jpg",
     ],
     description:
-      "Modern dual-aspect corner residence boasting panoramic views of Manhattan skyline, marble waterfall kitchen island, and dedicated private parking.",
+      "Dual-aspect corner residence framed in curtain-wall glass overlooking the Hudson waterfront, finished in honed marble, oak cabinetry, and private garage.",
     features: [
       "River Views",
       "Floor-to-Ceiling Glass",
@@ -522,17 +509,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 310,
     landAreaSqM: 950,
     size: "310 m² (3,336 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/estates/canyon-ridge-estate.jpg",
     images: [
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-luxury.jpg",
     ],
     description:
-      "Intimate architectural gem shielded by mature olive groves with an indoor-outdoor seamless glass pocket door system and heated saltwater lap pool.",
+      "Set among mature coastal olive trees on a quiet Bel Air lane, anchored by board-formed concrete walls, pocket glass doors, and a saline lap pool.",
     features: ["Lap Pool", "Architectural Concrete", "Olive Grove Patio"],
     featured: false,
     specs: {
@@ -568,17 +552,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 260,
     landAreaSqM: 420,
     size: "260 m² (2,798 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/canadian-wooden-house.jpg",
     images: [
-      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
+      "/images/canadian-wooden-house.jpg",
+      "/portfolio-custom-homes.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
     ],
     description:
-      "Three-story architectural townhouse bordering greenbelt nature reserves with a panoramic private rooftop deck and smart energy storage.",
+      "Three-level limestone and cedar townhouse bordering Westlake greenbelt trails, topped by a private cedar roof terrace and integrated solar storage.",
     features: ["Rooftop Deck", "Greenbelt Access", "Smart Lock Automation"],
     featured: false,
     specs: {
@@ -614,17 +595,14 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 520,
     landAreaSqM: 1950,
     size: "520 m² (5,597 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+    image: "/property-built-after.png",
     images: [
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+      "/property-built-after.png",
+      "/images/estates/canyon-ridge-estate.jpg",
+      "/images/estates/limestone-living-gallery.jpg",
     ],
     description:
-      "Sublime coastal compound poised above Santa Monica bay featuring private gated drive, limestone floors, dual master retreats, and curated sculpture gardens.",
+      "Blufftop compound set behind cedar gates above Santa Monica Bay, with honed limestone galleries, twin primary wings, and walled sculpture gardens.",
     features: [
       "Ocean Breezes",
       "Infinity Edge Hot Tub",
@@ -665,23 +643,22 @@ export const ALL_PROPERTIES: Property[] = [
     homeAreaSqM: 740,
     landAreaSqM: 1600,
     size: "740 m² (7,965 sq ft)",
-    image:
-      "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
+    image: "/media/rooms/exterior.webp",
     images: [
-      "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
+      "/media/rooms/exterior.webp",
+      "/images/estates/limestone-living-gallery.jpg",
+      "/portfolio-luxury.jpg",
     ],
     description:
-      "Timeless classical architectural estate renovated to contemporary passive-house standards with uninterrupted views of the Golden Gate Bridge.",
+      "Restored classical Presidio residence rebuilt to passive-house thermal standards with wide-plank oak floors and unobstructed Bay sightlines.",
     features: [
       "Golden Gate Bridge Views",
       "Private Courtyard",
       "Wine Tasting Lounge",
     ],
     featured: true,
+    verified: true,
+    verifiedNote: "Deed & Survey Verified",
     specs: {
       homeAreaSqM: 740,
       landAreaSqM: 1600,

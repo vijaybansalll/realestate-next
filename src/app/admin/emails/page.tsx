@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { EmailPreviewClient } from "@/components/admin/email-preview";
 
 export const metadata: Metadata = {
-  title: "Email Templates | Villa Lumina Real Estate Admin",
+  title: "Email Templates | Private Office | CN Estates",
   description:
-    "Preview, customize, and test the luxury minimal responsive email templates with embedded brand identity.",
+    "Preview, customize, and test responsive email templates for CN Estates client communications.",
 };
 
 export default function AdminEmailsPage() {

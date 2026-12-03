@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -10,11 +9,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import {
-  fetchProperties,
-  getInitialProperties,
-  subscribeToProperties,
-} from "@/lib/supabase";
+import { fetchProperties, subscribeToProperties } from "@/lib/supabase";
+import { ALL_PROPERTIES } from "@/data";
 import type { Property } from "@/types";
 import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
@@ -33,8 +29,8 @@ export function FeaturedProperties({
 
   const [properties, setProperties] = useState<Property[]>(() => {
     if (propList) return propList;
-    const initial = getInitialProperties();
-    return getFeaturedList(initial);
+    // Keep server and first client render identical; browser cache updates in the effect.
+    return getFeaturedList(ALL_PROPERTIES);
   });
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
     null
@@ -76,44 +72,41 @@ export function FeaturedProperties({
   return (
     <section
       id="residences"
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8"
+      className="w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
     >
       <SectionHeader
         align="between"
-        badge="Signature Residences"
-        title="Featured Architectural Estates"
-        description="Explore our curated portfolio of prime coastal retreats, hill sanctuaries, and modern penthouses."
+        badge="Selected Works"
+        title="Featured Residences"
+        description="Private homes available for acquisition and seasonal lease, selected for material honesty and natural light."
         action={
-          <Button
-            className="max-sm:hidden"
-            size="sm"
-            variant="secondary"
-            render={<Link href="/properties" />}
+          <Link
+            href="/properties"
+            className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
           >
-            View more
-          </Button>
+            View all residences
+          </Link>
         }
       />
 
       {properties.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-dashed border-neutral-200 bg-neutral-100/60 p-12 text-center dark:border-neutral-800 dark:bg-neutral-900/30">
-          <p className="text-sm font-medium text-neutral-800 dark:text-neutral-300">No estates listed currently.</p>
-          <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-            Properties added in the admin console will automatically appear here.
+        <div className="mt-8 border-y border-border/70 py-12 text-center">
+          <p className="text-sm text-muted-foreground">
+            No residences are currently published.
           </p>
         </div>
       ) : (
         <Carousel
-          className="mt-6 w-full"
+          className="mt-10 w-full"
           opts={{ loop: properties.length > 1, align: "start" }}
         >
           <CarouselContent>
             {properties.map((property) => (
               <CarouselItem
-                className="basis-[88%] sm:basis-1/2 lg:basis-1/3"
+                className="basis-[90%] sm:basis-1/2"
                 key={property.id}
               >
-                <div className="h-full p-1">
+                <div className="h-full p-2">
                   <PropertyCard
                     property={property}
                     onInquire={(prop) => setSelectedProperty(prop)}
@@ -130,14 +123,12 @@ export function FeaturedProperties({
               <CarouselNext className="static translate-y-0" />
             </div>
 
-            <Button
-              className="sm:hidden"
-              size="sm"
-              variant="secondary"
-              render={<Link href="/properties" />}
+            <Link
+              href="/properties"
+              className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:hidden"
             >
-              View more
-            </Button>
+              View all residences
+            </Link>
           </div>
         </Carousel>
       )}

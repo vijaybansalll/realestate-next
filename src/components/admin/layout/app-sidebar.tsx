@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { LogoIcon } from "@/components/layout";
+import { Logo } from "@/components/layout";
 import {
   Sidebar,
   SidebarContent,
@@ -61,10 +61,7 @@ export function AppSidebar({ pathname }: AppSidebarProps) {
             />
           }
         >
-          <LogoIcon className="size-6 text-amber-500" />
-          <span className="font-semibold text-sm tracking-wide text-neutral-900 dark:text-neutral-100">
-            Villa Lumina
-          </span>
+          <Logo className="text-[1.35rem] text-sidebar-foreground" />
         </SidebarMenuButton>
       </SidebarHeader>
 
@@ -80,7 +77,7 @@ export function AppSidebar({ pathname }: AppSidebarProps) {
             <SidebarMenuButton
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="text-red-500 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400 dark:hover:bg-red-500/20"
+              className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
             >
               <LogOut className="size-4" />
               <span>{isLoggingOut ? "Signing out..." : "Sign Out"}</span>

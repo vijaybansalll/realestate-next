@@ -13,87 +13,78 @@ import { PORTFOLIO_GALLERY_ITEMS } from "@/data";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-neutral-50 font-sans text-neutral-900 transition-colors duration-200 selection:bg-amber-500 selection:text-neutral-950 dark:bg-neutral-950 dark:text-neutral-100">
-      <link
-        rel="preload"
-        href="/media/rooms/exterior.webp"
-        as="image"
-        type="image/webp"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        href="/models/alder-house.glb"
-        as="fetch"
-        crossOrigin="anonymous"
-      />
+    <main className="relative min-h-screen bg-background font-sans text-foreground transition-colors duration-200">
       <HouseWalkthrough />
 
-      <div className="container mx-auto">
+      <div className="bg-background">
+        <FeaturedProperties />
+
+        <Stats />
+
         <section
           id="properties"
-          className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8"
+          className="w-full scroll-mt-24 border-y border-border/70 bg-secondary/20 px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
         >
-          <SectionHeader
-            align="center"
-            badge="Curated Portfolio"
-            title="Featured Architectural Estates"
-            size="lg"
-            description="Explore our handpicked collection of modern residences, prime coastal retreats, and architectural masterpieces."
-            className="mb-8 sm:mb-12"
-          />
+          <div className="w-full">
+            <SectionHeader
+              align="center"
+              badge="Residential Categories"
+              title="Homes Defined by Proportion & Material"
+              size="lg"
+              description="Coastal glass pavilions, hillside limestone houses, and timber residences positioned for light and natural shelter."
+              className="mb-10 sm:mb-14"
+            />
 
-          <AccordionGallery
-            items={PORTFOLIO_GALLERY_ITEMS}
-            defaultIndex={0}
-            expandRatio={0.52}
-            trigger="hover"
-            accentColor="#f5f5f5"
-            overlayColor="#0a0a0a"
-            textColor="#f5f5f5"
-            grayscale
-            showLabels
-            duration={0.6}
-            ease="power3.out"
-            parallax={0.5}
-            tilt={8}
-            stagger={0.06}
-            height={460}
-            gap={10}
-            radius={16}
-            orientation="horizontal"
-            autoPlay={true}
-            autoPlayInterval={2000}
-            pauseOnHover={true}
-          />
-        </section>
-        <Stats />
-        <SpatialTransformation />
-
-        <FeaturedProperties />
-      </div>
-
-      <PropertiesMapSection id="locations-map" />
-
-      <div className="container mx-auto">
-        <section id="showcase" className="relative w-full py-8 sm:py-12">
-          <div className="mb-0 px-4 text-center">
-            <span className="text-xs font-semibold tracking-[0.25em] text-amber-500 uppercase dark:text-amber-400">
-              Interactive Showcase
-            </span>
-            <h2 className="mt-3 text-2xl font-medium tracking-tight text-neutral-900 sm:text-4xl md:text-5xl dark:text-neutral-100">
-              Architectural Perspectives
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-xs text-neutral-600 sm:mt-4 sm:text-sm md:text-base dark:text-neutral-400">
-              Scroll to explore our layered portfolio of bespoke residences and
-              transformations.
-            </p>
+            <AccordionGallery
+              items={PORTFOLIO_GALLERY_ITEMS}
+              defaultIndex={0}
+              expandRatio={0.52}
+              trigger="hover"
+              accentColor="#8A704B"
+              overlayColor="#FBFAF7"
+              textColor="#242321"
+              grayscale={false}
+              showLabels
+              className="residential-categories-gallery"
+              duration={0.45}
+              ease="power2.out"
+              parallax={0.2}
+              tilt={0}
+              stagger={0.04}
+              height={460}
+              gap={12}
+              radius={2}
+              orientation="horizontal"
+              autoPlay={false}
+              pauseOnHover={true}
+            />
           </div>
-          <StickyShowcase />
         </section>
 
-        <CTA />
+        <SpatialTransformation />
       </div>
+
+      <PropertiesMapSection
+        id="locations-map"
+        className="bg-card/50 py-16 sm:py-24"
+      />
+
+      <section
+        id="showcase"
+        className="w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
+      >
+        <SectionHeader
+          align="center"
+          badge="Material Studies"
+          title="Architectural Perspectives"
+          description="Completed commissions alongside early site plans and structural timber studies."
+          size="lg"
+          className="mb-10 sm:mb-14"
+        />
+        <StickyShowcase />
+      </section>
+
+      <CTA />
     </main>
   );
 }

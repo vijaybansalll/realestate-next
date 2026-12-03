@@ -10,7 +10,7 @@ export async function generateMetadata({
 }: EditPropertyPageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Edit Property (${id}) | Villa Lumina Real Estate Admin`,
+    title: `Edit Estate (${id}) | Private Office | CN Estates`,
   };
 }
 

@@ -1,10 +1,22 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/auth";
 
-export function proxy(request: NextRequest) {
-  const session = request.cookies.get("admin_session");
-  const isAuthenticated = session?.value === "authenticated";
+export async function proxy(request: NextRequest) {
+  const sessionToken = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
+  const session = await verifyAdminSessionToken(sessionToken);
+  const isAuthenticated = session !== null;
   const { pathname } = request.nextUrl;
+
+  // Protect all /api/admin endpoints
+  if (pathname.startsWith("/api/admin")) {
+    if (!isAuthenticated) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+  }
 
   // Protect all /admin routes
   if (pathname.startsWith("/admin")) {
@@ -26,5 +38,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/api/admin/:path*", "/login"],
 };

@@ -56,18 +56,18 @@ export function createPinMarkerIcon(
       <div style="position:relative;width:36px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;">
         ${
           pulsing
-            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(245,158,11,0.35);animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span>`
+            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(181,154,112,0.35);animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span>`
             : ""
         }
         ${
           safeLabel
-            ? `<span style="position:absolute;bottom:44px;white-space:nowrap;padding:2px 8px;border-radius:9999px;background:#171717;color:#fafafa;border:1px solid rgba(245,158,11,0.5);font-size:11px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,0.35);">${safeLabel}</span>`
+            ? `<span style="position:absolute;bottom:44px;white-space:nowrap;padding:2px 8px;border-radius:4px;background:#FBFAF7;color:#242321;border:1px solid #DDD8CE;font-size:11px;font-weight:600;box-shadow:0 6px 16px rgba(36,35,33,0.18);">${safeLabel}</span>`
             : ""
         }
         <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.4));">
-          <path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#F59E0B" stroke="#171717" stroke-width="2"/>
-          <circle cx="17" cy="16" r="5.5" fill="#171717"/>
-          <circle cx="17" cy="16" r="2.2" fill="#FBBF24"/>
+          <path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#8A704B" stroke="#242321" stroke-width="2"/>
+          <circle cx="17" cy="16" r="5.5" fill="#242321"/>
+          <circle cx="17" cy="16" r="2.2" fill="#FBFAF7"/>
         </svg>
       </div>
     `,
@@ -79,17 +79,13 @@ export function createPinMarkerIcon(
  */
 export function createPricePillMarkerIcon(
   L: LeafletModule,
-  options: { priceLabel: string; active?: boolean; isDark?: boolean }
+  options: { priceLabel: string; active?: boolean }
 ) {
-  const { priceLabel, active = false, isDark = true } = options;
+  const { priceLabel, active = false } = options;
   const safePrice = escapeHtml(priceLabel);
-  const bg = active ? "#f59e0b" : isDark ? "#171717" : "#ffffff";
-  const fg = active ? "#0a0a0a" : isDark ? "#fafafa" : "#171717";
-  const border = active
-    ? "#fbbf24"
-    : isDark
-      ? "rgba(245,158,11,0.5)"
-      : "rgba(212,212,212,1)";
+  const bg = active ? "#242321" : "#FBFAF7";
+  const fg = active ? "#FBFAF7" : "#242321";
+  const border = active ? "#8A704B" : "#DDD8CE";
   const scale = active ? "scale(1.12)" : "scale(1)";
 
   return L.divIcon({
@@ -199,27 +195,27 @@ export function LeafletMap({
 
   return (
     <div
-      data-lenis-prevent
+      data-lenis-prevent={scrollWheelZoom ? "" : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950",
+        "relative w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
         className
       )}
     >
       <div
         ref={containerRef}
-        className="h-full w-full min-h-[260px]"
+        className="h-full min-h-[260px] w-full"
         aria-label="Interactive property map"
       />
 
       {/* Custom Theme-Matched Zoom Controls */}
       {isReady && (
-        <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-xl border border-neutral-200/90 bg-white/90 shadow-lg backdrop-blur-md dark:border-neutral-700/80 dark:bg-neutral-900/90">
+        <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md">
           <button
             type="button"
             onClick={handleZoomIn}
             aria-label="Zoom in"
             title="Zoom in"
-            className="flex size-8 cursor-pointer items-center justify-center border-b border-neutral-200/80 text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700/80 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+            className="flex size-8 cursor-pointer items-center justify-center border-b border-border text-foreground transition-colors hover:bg-secondary"
           >
             <Plus className="size-4" />
           </button>
@@ -228,7 +224,7 @@ export function LeafletMap({
             onClick={handleZoomOut}
             aria-label="Zoom out"
             title="Zoom out"
-            className="flex size-8 cursor-pointer items-center justify-center text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+            className="flex size-8 cursor-pointer items-center justify-center text-foreground transition-colors hover:bg-secondary"
           >
             <Minus className="size-4" />
           </button>

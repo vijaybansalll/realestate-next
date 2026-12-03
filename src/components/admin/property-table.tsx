@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,24 +17,58 @@ import {
   BedIcon,
   BathIcon,
   Maximize2Icon,
+  CheckSquareIcon,
+  DownloadIcon,
+  ShieldCheck,
+  Clock,
+  AlertTriangle,
 } from "lucide-react";
+import { evaluateListingFreshness } from "@/lib/freshness";
 import type { Property } from "@/types";
 
 interface PropertyTableProps {
   properties: Property[];
   onDeleteProperty: (id: string) => Promise<void>;
+  onBulkUpdate?: (ids: string[], updates: Partial<Property>) => Promise<void>;
+  onBulkDelete?: (ids: string[]) => Promise<void>;
+  onExportProperties?: (items: Property[], format: "json" | "csv") => void;
   isLoading?: boolean;
+  localOnlyIds?: Set<string>;
 }
 
 export function PropertyTable({
   properties,
   onDeleteProperty,
+  onBulkUpdate,
+  onBulkDelete,
+  onExportProperties,
   isLoading = false,
+  localOnlyIds,
 }: PropertyTableProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [purposeFilter, setPurposeFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isBulkBusy, setIsBulkBusy] = useState(false);
+  const [referenceNowMs, setReferenceNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.resolve().then(() => {
+      if (mounted) setReferenceNowMs(Date.now());
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const staleCount =
+    referenceNowMs === null
+      ? 0
+      : properties.filter(
+          (p) => evaluateListingFreshness(p, referenceNowMs).isStale
+        ).length;
 
   const filteredProperties = properties.filter((p) => {
     const matchesSearch =
@@ -43,15 +77,97 @@ export function PropertyTable({
 
     const matchesPurpose =
       purposeFilter === "all" || p.purpose === purposeFilter;
+    const isStale =
+      referenceNowMs !== null &&
+      evaluateListingFreshness(p, referenceNowMs).isStale;
     const matchesType =
       typeFilter === "all"
         ? true
         : typeFilter === "featured"
           ? Boolean(p.featured)
-          : p.type === typeFilter;
+          : typeFilter === "verified"
+            ? Boolean(p.verified)
+            : typeFilter === "stale"
+              ? isStale
+              : p.type === typeFilter;
 
     return matchesSearch && matchesPurpose && matchesType;
   });
+
+  const visibleSelectedIds = filteredProperties
+    .filter((p) => selectedIds.has(p.id))
+    .map((p) => p.id);
+  const allFilteredSelected =
+    filteredProperties.length > 0 &&
+    visibleSelectedIds.length === filteredProperties.length;
+
+  const toggleSelection = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const toggleSelectAllFiltered = () => {
+    if (allFilteredSelected) {
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        filteredProperties.forEach((p) => next.delete(p.id));
+        return next;
+      });
+      return;
+    }
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      filteredProperties.forEach((p) => next.add(p.id));
+      return next;
+    });
+  };
+
+  const selectedProperties = properties.filter((p) => selectedIds.has(p.id));
+
+  const runBulkUpdate = async (updates: Partial<Property>) => {
+    if (!onBulkUpdate || selectedProperties.length === 0) return;
+    setIsBulkBusy(true);
+    try {
+      await onBulkUpdate(
+        selectedProperties.map((p) => p.id),
+        updates
+      );
+    } finally {
+      setIsBulkBusy(false);
+    }
+  };
+
+  const runBulkDelete = () => {
+    if (!onBulkDelete || selectedProperties.length === 0) return;
+    const idsToDelete = selectedProperties.map((p) => p.id);
+    toast(`Delete ${idsToDelete.length} selected listings?`, {
+      description:
+        "This action permanently removes the selected properties from inventory.",
+      action: {
+        label: "Delete All",
+        onClick: async () => {
+          setIsBulkBusy(true);
+          try {
+            await onBulkDelete(idsToDelete);
+            setSelectedIds(new Set());
+          } finally {
+            setIsBulkBusy(false);
+          }
+        },
+      },
+      cancel: {
+        label: "Cancel",
+        onClick: () => {},
+      },
+    });
+  };
 
   const handleDelete = (id: string, title: string) => {
     toast(`Delete "${title}"?`, {
@@ -82,27 +198,27 @@ export function PropertyTable({
       {/* Filters and Search Bar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
-          <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+          <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by title, address, or location..."
-            className="border-neutral-200 bg-neutral-50 pl-9 text-xs text-neutral-900 placeholder:text-neutral-400 focus-visible:border-amber-500/80 sm:text-sm dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:border-amber-400/80"
+            className="pl-9 text-xs sm:text-sm"
           />
         </div>
 
         <div className="flex max-w-full flex-wrap items-center gap-2 overflow-x-auto pb-1">
           {/* Purpose Filter Pills */}
-          <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-950">
+          <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
             {["all", "buy", "rent"].map((purpose) => (
               <button
                 type="button"
                 key={purpose}
                 onClick={() => setPurposeFilter(purpose)}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3 ${
+                className={`cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3 ${
                   purposeFilter === purpose
-                    ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-neutral-100"
-                    : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                    ? "border border-border bg-card text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {purpose === "all"
@@ -114,59 +230,234 @@ export function PropertyTable({
             ))}
           </div>
 
-          {/* Type Filter */}
-          <div className="inline-flex rounded-lg border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-950">
-            {["all", "featured", "estate", "villa", "penthouse"].map((t) => (
+          {/* Type & Status Filter */}
+          <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
+            {["all", "featured", "verified", "stale", "estate", "villa"].map((t) => (
               <button
                 type="button"
                 key={t}
                 onClick={() => setTypeFilter(t)}
-                className={`cursor-pointer rounded-md px-2 py-1 text-xs font-medium capitalize transition-colors sm:px-2.5 ${
+                className={`cursor-pointer rounded-[3px] px-2 py-1 text-xs font-medium capitalize transition-colors sm:px-2.5 ${
                   typeFilter === t
-                    ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-neutral-100"
-                    : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                    ? "border border-border bg-card text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {t === "all" ? "All Types" : t}
+                {t === "all"
+                  ? "All Types"
+                  : t === "stale"
+                    ? `Stale (${staleCount})`
+                    : t}
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Properties List / Grid */}
+      {/* Stale Listing Freshness Review Callout */}
+      {staleCount > 0 && typeFilter !== "stale" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-accent/35 bg-card px-4 py-2.5 text-xs text-foreground">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="size-4 shrink-0 text-accent" />
+            <span>
+              <strong>{staleCount}</strong> listing{staleCount === 1 ? " has" : "s have"} not been refreshed in 45+ days and should be reviewed.
+            </span>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setTypeFilter("stale")}
+            className="h-7 cursor-pointer px-2.5 text-[11px]"
+          >
+            Review Stale Listings
+          </Button>
+        </div>
+      )}
+
+      {/* Reveal Bulk Actions Only When Rows Are Selected */}
+      {(onBulkUpdate || onBulkDelete || onExportProperties) &&
+        selectedProperties.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-accent/40 bg-card px-3.5 py-2.5">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
+              <input
+                type="checkbox"
+                checked={allFilteredSelected}
+                onChange={toggleSelectAllFiltered}
+                className="size-4 accent-accent"
+              />
+              <CheckSquareIcon className="size-3.5 text-accent" />
+              <span>{selectedProperties.length} selected</span>
+            </label>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {onBulkUpdate && (
+                <>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ featured: true })}
+                    className="h-7 cursor-pointer px-2.5 text-[11px]"
+                  >
+                    Mark Featured
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ featured: false })}
+                    className="h-7 cursor-pointer px-2.5 text-[11px]"
+                  >
+                    Unfeature
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ purpose: "buy" })}
+                    className="h-7 cursor-pointer px-2.5 text-[11px]"
+                  >
+                    Set For Sale
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ purpose: "rent" })}
+                    className="h-7 cursor-pointer px-2.5 text-[11px]"
+                  >
+                    Set For Lease
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ verified: true })}
+                    className="h-7 cursor-pointer gap-1 px-2.5 text-[11px]"
+                  >
+                    <ShieldCheck className="size-3 text-success" /> Verify
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() => runBulkUpdate({ verified: false })}
+                    className="h-7 cursor-pointer px-2.5 text-[11px]"
+                  >
+                    Unverify
+                  </Button>
+                </>
+              )}
+
+              {onExportProperties && (
+                <>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() =>
+                      onExportProperties(selectedProperties, "csv")
+                    }
+                    className="h-7 cursor-pointer gap-1 px-2.5 text-[11px]"
+                  >
+                    <DownloadIcon className="size-3" /> CSV
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isBulkBusy}
+                    onClick={() =>
+                      onExportProperties(selectedProperties, "json")
+                    }
+                    className="h-7 cursor-pointer gap-1 px-2.5 text-[11px]"
+                  >
+                    <DownloadIcon className="size-3" /> JSON
+                  </Button>
+                </>
+              )}
+
+              {onBulkDelete && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="destructive"
+                  disabled={isBulkBusy}
+                  onClick={runBulkDelete}
+                  className="h-7 cursor-pointer gap-1 px-2.5 text-[11px]"
+                >
+                  <Trash2Icon className="size-3" /> Delete (
+                  {selectedProperties.length})
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
+      {/* Properties List */}
       {isLoading ? (
-        <div className="py-16 text-center text-sm text-neutral-500">
+        <div className="py-16 text-center text-sm text-muted-foreground">
           Loading properties from database...
         </div>
       ) : filteredProperties.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 p-8 py-16 text-center dark:border-neutral-800 dark:bg-neutral-950/40">
-          <p className="text-sm font-medium text-neutral-800 dark:text-neutral-300">
+        <div className="rounded-[2px] border border-dashed border-border bg-card p-8 py-16 text-center">
+          <p className="text-sm font-medium text-foreground">
             No properties matched your criteria.
           </p>
-          <p className="mt-1 text-xs text-neutral-500">
+          <p className="mt-1 text-xs text-muted-foreground">
             Try modifying search terms or add a new property listing.
           </p>
           <Link
             href="/admin/properties/new"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "mt-4 gap-1.5 border-neutral-200 text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-200"
+              "mt-4 gap-1.5"
             )}
           >
             <PlusIcon className="mr-1 size-4" /> Add Property
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/40 dark:divide-neutral-800/80 dark:border-neutral-800/80 dark:bg-neutral-950/50">
+        <div className="divide-y divide-border overflow-hidden rounded-[2px] border border-border bg-card">
+          {(onBulkUpdate || onBulkDelete || onExportProperties) && (
+            <div className="flex items-center justify-between bg-secondary/40 px-4 py-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+              <label className="flex cursor-pointer items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={allFilteredSelected}
+                  onChange={toggleSelectAllFiltered}
+                  className="size-4 accent-accent"
+                />
+                <span>Estate Listing ({filteredProperties.length})</span>
+              </label>
+              <span className="hidden sm:inline">Price &amp; Actions</span>
+            </div>
+          )}
           {filteredProperties.map((property) => (
             <div
               key={property.id}
-              className="flex flex-col gap-3 p-3.5 transition-colors hover:bg-neutral-100/60 sm:flex-row sm:items-center sm:justify-between sm:p-4 dark:hover:bg-neutral-900/40"
+              className="flex flex-col gap-3 p-3.5 transition-colors hover:bg-secondary/35 sm:flex-row sm:items-center sm:justify-between sm:p-4"
             >
-              {/* Left: Thumbnail & Details */}
+              {/* Left: Checkbox, Thumbnail & Details */}
               <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 sm:size-20 dark:border-neutral-800 dark:bg-neutral-900">
+                {(onBulkUpdate || onBulkDelete || onExportProperties) && (
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.has(property.id)}
+                    onChange={() => toggleSelection(property.id)}
+                    aria-label={`Select ${property.title}`}
+                    className="mt-1 size-4 shrink-0 cursor-pointer accent-accent sm:mt-0"
+                  />
+                )}
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary sm:size-20">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={
@@ -180,7 +471,7 @@ export function PropertyTable({
                   />
                   {Array.isArray(property.images) &&
                     property.images.length > 1 && (
-                      <span className="absolute right-1 bottom-1 rounded bg-black/80 px-1 py-0.5 text-[9px] font-semibold text-neutral-200 backdrop-blur-xs">
+                      <span className="absolute right-1 bottom-1 rounded-[2px] bg-image-overlay/85 px-1 py-0.5 text-[9px] font-semibold text-image-overlay-foreground">
                         +{property.images.length}
                       </span>
                     )}
@@ -188,62 +479,92 @@ export function PropertyTable({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <h4 className="line-clamp-1 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                    <h4 className="line-clamp-1 text-sm font-semibold text-foreground">
                       {property.title}
                     </h4>
                     <div className="flex flex-wrap items-center gap-1">
                       <Badge
                         variant="secondary"
-                        className="bg-neutral-200 px-1.5 py-0 text-[9px] font-semibold tracking-wider text-neutral-700 uppercase sm:text-[10px] dark:bg-neutral-800 dark:text-neutral-300"
+                        className="px-1.5 py-0 text-[10px] font-medium tracking-wider uppercase"
                       >
                         {property.type}
                       </Badge>
                       <Badge
                         variant="outline"
-                        className={`px-1.5 py-0 text-[9px] font-semibold tracking-wider uppercase sm:text-[10px] ${
-                          property.purpose === "buy"
-                            ? "border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                            : "border-sky-500/30 text-sky-600 dark:text-sky-400"
-                        }`}
+                        className="border-border px-1.5 py-0 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
                       >
                         {property.purpose === "buy" ? "For Sale" : "For Lease"}
                       </Badge>
                       {property.featured && (
                         <Badge
-                          variant="secondary"
-                          className="inline-flex items-center gap-1 border-amber-500/30 bg-amber-500/15 px-1.5 py-0 text-[9px] font-semibold text-amber-700 sm:text-[10px] dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-300"
+                          variant="outline"
+                          className="inline-flex items-center gap-1 border-accent/40 bg-accent/10 px-1.5 py-0 text-[10px] font-medium text-accent"
                         >
-                          <SparklesIcon className="size-2.5 text-amber-500 dark:text-amber-400" /> Featured
+                          <SparklesIcon className="size-2.5" /> Featured
                         </Badge>
                       )}
                       {property.isLuxury && (
                         <Badge
-                          variant="secondary"
-                          className="hidden items-center gap-1 border-amber-500/20 bg-amber-500/10 px-1.5 py-0 text-[9px] text-amber-700 sm:inline-flex sm:text-[10px] dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300"
+                          variant="outline"
+                          className="hidden items-center gap-1 border-border px-1.5 py-0 text-[10px] text-muted-foreground sm:inline-flex"
                         >
-                          <SparklesIcon className="size-2.5" /> Luxury
+                          Signature
+                        </Badge>
+                      )}
+                      {property.verified && (
+                        <Badge
+                          variant="outline"
+                          className="inline-flex items-center gap-1 border-success/40 bg-success/10 px-1.5 py-0 text-[10px] font-medium text-success"
+                        >
+                          <ShieldCheck className="size-2.5" /> Verified
+                        </Badge>
+                      )}
+                      {referenceNowMs !== null && (() => {
+                        const fresh = evaluateListingFreshness(
+                          property,
+                          referenceNowMs
+                        );
+                        return (
+                          <Badge
+                            variant="outline"
+                            className={`inline-flex items-center gap-1 px-1.5 py-0 text-[10px] font-medium ${
+                              fresh.isStale
+                                ? "border-accent/50 bg-accent/10 font-semibold text-accent"
+                                : "border-border text-muted-foreground"
+                            }`}
+                          >
+                            <Clock className="size-2.5" /> {fresh.badgeLabel}
+                          </Badge>
+                        );
+                      })()}
+                      {localOnlyIds?.has(property.id) && (
+                        <Badge
+                          variant="outline"
+                          className="border-destructive/40 bg-destructive/10 px-1.5 py-0 text-[10px] font-semibold text-destructive"
+                        >
+                          Local Only (Unsynced)
                         </Badge>
                       )}
                     </div>
                   </div>
 
-                  <p className="mt-0.5 truncate text-xs text-neutral-600 dark:text-neutral-400">
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {property.location}
                   </p>
 
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-neutral-500 sm:gap-3 dark:text-neutral-300">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground sm:gap-3">
                     <span className="flex items-center gap-1">
-                      <BedIcon className="size-3 text-amber-500 dark:text-amber-300" />{" "}
+                      <BedIcon className="size-3" />{" "}
                       {property.bedrooms} Beds
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <BathIcon className="size-3 text-amber-500 dark:text-amber-300" />{" "}
+                      <BathIcon className="size-3" />{" "}
                       {property.bathrooms} Baths
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Maximize2Icon className="size-3 text-amber-500 dark:text-amber-300" />{" "}
+                      <Maximize2Icon className="size-3" />{" "}
                       {property.size}
                     </span>
                   </div>
@@ -251,13 +572,13 @@ export function PropertyTable({
               </div>
 
               {/* Right: Price & Actions */}
-              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-neutral-200/80 pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0 dark:border-neutral-800/60">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0">
                 <div className="text-left sm:text-right">
-                  <div className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                  <div className="text-sm font-semibold text-foreground tabular-nums">
                     {property.formattedPrice ||
                       `$${property.price?.toLocaleString()}`}
                   </div>
-                  <span className="font-mono text-xs text-neutral-500 uppercase dark:text-neutral-400">
+                  <span className="font-mono text-[11px] text-muted-foreground uppercase">
                     ID: {property.id}
                   </span>
                 </div>
@@ -265,8 +586,8 @@ export function PropertyTable({
                 <div className="flex items-center gap-1 sm:gap-1.5">
                   <Link
                     href={`/admin/properties/${property.id}/edit`}
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:size-8 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
-                    title="Edit Property (Full Page)"
+                    className="inline-flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
+                    title="Edit Property"
                     aria-label="Edit Property"
                   >
                     <PencilIcon className="size-4 sm:size-3.5" />
@@ -277,7 +598,7 @@ export function PropertyTable({
                     variant="ghost"
                     onClick={() => handleDelete(property.id, property.title)}
                     disabled={deletingId === property.id}
-                    className="size-9 rounded-lg border border-transparent text-rose-500 transition-colors hover:bg-rose-500/10 hover:text-rose-600 sm:size-8 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                    className="size-9 rounded-[4px] text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:size-8"
                     title="Delete Property"
                     aria-label="Delete Property"
                   >
@@ -287,7 +608,7 @@ export function PropertyTable({
                   <Link
                     href={`/properties/${property.id}`}
                     target="_blank"
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-100 hover:text-neutral-900 sm:size-8 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+                    className="inline-flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
                     title="View Public Listing"
                     aria-label="View Public Listing"
                   >

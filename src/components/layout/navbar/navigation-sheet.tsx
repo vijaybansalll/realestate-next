@@ -12,7 +12,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/layout/logo";
-import { ThemeToggle } from "@/components/theme";
 import { NAV_ITEMS } from "@/data";
 import type { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
@@ -47,10 +46,10 @@ export function NavigationSheet({
             variant="secondary"
             aria-label="Open menu"
             className={cn(
-              "rounded-full transition-colors",
+              "rounded-[4px] border transition-colors",
               isScrolled
-                ? "border-neutral-200 bg-white/80 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-100 dark:hover:bg-neutral-800"
-                : "border-white/20 bg-black/40 text-white backdrop-blur-md hover:bg-black/60"
+                ? "border-border bg-card text-foreground hover:bg-secondary"
+                : "border-image-overlay-foreground/25 bg-image-overlay/65 text-image-overlay-foreground backdrop-blur-md hover:bg-image-overlay/85"
             )}
           />
         }
@@ -60,18 +59,17 @@ export function NavigationSheet({
 
       <SheetContent
         side="right"
-        className="flex h-full w-[85%] max-w-xs flex-col justify-between overflow-y-auto border-l border-neutral-200 bg-white/98 px-5 py-6 text-neutral-900 backdrop-blur-2xl dark:border-neutral-800 dark:bg-neutral-950/98 dark:text-neutral-100"
+        className="flex h-full w-[85%] max-w-xs flex-col justify-between overflow-y-auto border-l border-border bg-popover px-5 py-6 text-popover-foreground"
       >
         <div>
-          <div className="flex items-center justify-between border-b border-neutral-200/80 pr-8 pb-5 dark:border-neutral-800/80">
+          <div className="flex items-center justify-between border-b border-border pr-8 pb-5">
             <Link href="/" onClick={() => setOpen(false)}>
-              <Logo className="h-8 w-auto text-neutral-900 dark:text-neutral-100" />
+              <Logo className="h-8 w-auto text-foreground" />
             </Link>
-            <ThemeToggle size="icon-sm" />
           </div>
 
           <nav
-            className="mt-6 flex flex-col gap-1.5"
+            className="mt-6 flex flex-col gap-1"
             aria-label="Mobile Navigation"
           >
             {displayItems.map((item) => (
@@ -79,20 +77,36 @@ export function NavigationSheet({
                 key={item.title}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+                className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 <span>{item.title}</span>
-                <ArrowUpRight className="size-4 text-neutral-400 dark:text-neutral-500" />
+                <ArrowUpRight className="size-4 text-muted-foreground" />
               </Link>
             ))}
+            <Link
+              href="/saved"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <span>Saved Properties</span>
+              <ArrowUpRight className="size-4 text-muted-foreground" />
+            </Link>
+            <Link
+              href="/compare"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <span>Compare Estates</span>
+              <ArrowUpRight className="size-4 text-muted-foreground" />
+            </Link>
           </nav>
         </div>
 
-        <div className="border-t border-neutral-200/80 pt-6 dark:border-neutral-800/80">
+        <div className="border-t border-border pt-6">
           <Button
             variant="primary"
             size="lg"
-            className="w-full rounded-full"
+            className="w-full"
             render={<Link href="/#contact" onClick={() => setOpen(false)} />}
           >
             <span>Get in touch</span>

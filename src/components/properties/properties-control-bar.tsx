@@ -1,6 +1,13 @@
 "use client";
 
-import { Search, X, ArrowUpDown, RotateCcw, MapPin } from "lucide-react";
+import type { RefObject } from "react";
+import {
+  Search,
+  X,
+  ArrowUpDown,
+  MapPin,
+  LayoutGrid,
+} from "lucide-react";
 import type { PropertyFilters } from "@/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +19,7 @@ import {
 } from "@/components/motion/select";
 import { PropertyFiltersSheet } from "./property-filters-sheet";
 import { SORT_OPTIONS } from "./constants";
+import { cn } from "@/lib/utils";
 
 export interface PropertiesControlBarProps {
   filters: PropertyFilters;
@@ -26,6 +34,9 @@ export interface PropertiesControlBarProps {
   activeChipsCount: number;
   filterSheetOpen: boolean;
   onFilterSheetOpenChange: (open: boolean) => void;
+  viewMode: "list" | "map";
+  onViewModeChange: (mode: "list" | "map") => void;
+  searchInputRef?: RefObject<HTMLInputElement | null>;
 }
 
 export function PropertiesControlBar({
@@ -38,28 +49,31 @@ export function PropertiesControlBar({
   activeChipsCount,
   filterSheetOpen,
   onFilterSheetOpenChange,
+  viewMode,
+  onViewModeChange,
+  searchInputRef,
 }: PropertiesControlBarProps) {
   return (
-    <div className="relative z-30 mb-6 flex flex-col gap-4 rounded-2xl border border-neutral-200/80 bg-white/80 p-4 shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800/80 dark:bg-neutral-900/40">
-      {/* Left: Quick Search & Filter Trigger */}
-      <div className="flex flex-1 flex-wrap items-center gap-3">
-        {/* Quick Search Input */}
-        <div className="relative max-w-sm min-w-[200px] flex-1">
-          <Search className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+    <div className="mb-10 space-y-3 border-y border-border bg-background/95 py-4 backdrop-blur-md md:sticky md:top-20 md:z-30">
+      {/* Primary Row: Search + One Filter Button */}
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
+            ref={searchInputRef}
             type="text"
             value={filters.search}
             onChange={(e) => onFilterChange("search", e.target.value)}
-            placeholder="Quick search estates, cities..."
-            className="w-full rounded-xl border border-neutral-200 bg-white py-2 pr-8 pl-8 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500/80 focus:outline-none dark:border-neutral-800 dark:bg-neutral-900/90 dark:text-neutral-200 dark:placeholder:text-neutral-500 dark:focus:border-amber-400/80"
+            placeholder="Search residences, neighborhoods, or cities..."
+            className="min-h-11 w-full rounded-[4px] border border-border bg-card py-2.5 pr-9 pl-10 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none sm:text-sm"
           />
           {filters.search && (
             <Button
               type="button"
-              variant="secondary"
+              variant="ghost"
               size="icon-xs"
               onClick={() => onFilterChange("search", "")}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2"
               aria-label="Clear search"
             >
               <X className="size-3.5" />
@@ -67,7 +81,6 @@ export function PropertiesControlBar({
           )}
         </div>
 
-        {/* Filter Drawer Sheet */}
         <PropertyFiltersSheet
           filters={filters}
           onFilterChange={onFilterChange}
@@ -78,74 +91,85 @@ export function PropertiesControlBar({
           open={filterSheetOpen}
           onOpenChange={onFilterSheetOpenChange}
         />
-
-        {/* Jump to Interactive Map Section */}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            const el = document.getElementById("properties-map");
-            el?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-          className="cursor-pointer gap-1.5 rounded-xl border-amber-500/30 bg-amber-500/10 text-xs font-medium text-amber-700 hover:bg-amber-500/20 dark:border-amber-400/30 dark:text-amber-300"
-        >
-          <MapPin className="size-3.5" />
-          <span>Explore Map</span>
-        </Button>
-
-        {/* Active Chip Count Reset */}
-        {activeChipsCount > 0 && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={onReset}
-            className="gap-1.5"
-          >
-            <RotateCcw className="size-3" />
-            <span>Reset ({activeChipsCount})</span>
-          </Button>
-        )}
       </div>
 
-      {/* Right: Results Count & Sort Dropdown */}
-      <div className="flex items-center justify-between gap-4 border-t border-neutral-200/60 pt-3 sm:border-0 sm:pt-0 dark:border-neutral-800/60">
-        <span className="text-xs font-medium text-neutral-600 dark:text-neutral-400">
-          Showing{" "}
-          <span className="font-semibold text-neutral-900 dark:text-neutral-200">
-            {filteredCount}
-          </span>{" "}
-          of {totalCount}
-        </span>
-
-        {/* Sort Select */}
-        <div className="flex items-center gap-2">
-          <label
-            htmlFor="sort-properties"
-            className="hidden items-center gap-1 text-xs text-neutral-600 dark:text-neutral-400 md:inline-flex"
-          >
-            <ArrowUpDown className="size-3 text-neutral-400 dark:text-neutral-500" />
-            Sort:
-          </label>
-          <div className="relative z-40 w-44">
-            <Select
-              value={filters.sortBy}
-              onValueChange={(val) =>
-                onFilterChange("sortBy", val as PropertyFilters["sortBy"])
-              }
+      {/* Secondary Quiet Control Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <span>
+            <strong className="font-medium text-foreground">
+              {filteredCount}
+            </strong>{" "}
+            of {totalCount} residences
+          </span>
+          {activeChipsCount > 0 && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="cursor-pointer font-medium text-accent hover:underline"
             >
-              <SelectTrigger className="rounded-xl border-neutral-200 bg-white py-1.5 text-xs text-neutral-900 hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900/90 dark:text-neutral-200 dark:hover:border-neutral-700">
-                <SelectValue placeholder="Featured First" />
-              </SelectTrigger>
-              <SelectContent className="z-50 rounded-xl border-neutral-200 bg-white text-xs text-neutral-900 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:shadow-2xl">
-                {SORT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              Clear filters ({activeChipsCount})
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div
+            role="group"
+            aria-label="Catalog view mode"
+            className="inline-flex rounded-[4px] border border-border bg-secondary/40 p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => onViewModeChange("list")}
+              aria-pressed={viewMode === "list"}
+              className={cn(
+                "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                viewMode === "list"
+                  ? "bg-card text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <LayoutGrid className="size-3.5" />
+              List
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange("map")}
+              aria-pressed={viewMode === "map"}
+              className={cn(
+                "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                viewMode === "map"
+                  ? "bg-card text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <MapPin className="size-3.5" />
+              Map
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <ArrowUpDown className="hidden size-3.5 text-muted-foreground sm:block" />
+            <div className="relative z-40 w-40">
+              <Select
+                value={filters.sortBy}
+                onValueChange={(val) =>
+                  onFilterChange("sortBy", val as PropertyFilters["sortBy"])
+                }
+              >
+                <SelectTrigger className="min-h-9 rounded-[4px] border-border bg-card py-1.5 text-xs text-foreground">
+                  <SelectValue placeholder="Featured First" />
+                </SelectTrigger>
+                <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground">
+                  {SORT_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </div>
       </div>

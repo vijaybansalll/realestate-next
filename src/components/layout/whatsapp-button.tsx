@@ -10,7 +10,7 @@ interface WhatsAppButtonProps {
 
 export function WhatsAppButton({
   phoneNumber = "18005550199",
-  message = "Hello Villa Lumina, I would like to inquire about your properties.",
+  message = "Hello CN Estates, I would like to inquire about your properties.",
   className,
 }: WhatsAppButtonProps) {
   const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
@@ -21,7 +21,7 @@ export function WhatsAppButton({
     <aside
       aria-label="Contact Concierge via WhatsApp"
       className={cn(
-        "fixed right-6 bottom-6 z-40 flex items-center gap-3",
+        "fixed right-4 bottom-20 z-40 flex items-center gap-3 md:right-6 md:bottom-6",
         className
       )}
     >
@@ -30,7 +30,7 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="group relative flex items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white transition-all duration-300 hover:scale-110 hover:bg-[#20ba59]"
+        className="group relative flex items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#20ba59] active:scale-95"
       >
         <svg
           viewBox="0 0 24 24"
@@ -42,7 +42,7 @@ export function WhatsAppButton({
         </svg>
 
         {/* Tooltip on hover */}
-        <span className="pointer-events-none absolute right-full mr-3 hidden rounded-xl border border-neutral-200/80 bg-white/95 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-neutral-800 shadow-lg backdrop-blur-md transition-all duration-200 group-hover:block dark:border-neutral-800 dark:bg-neutral-900/95 dark:text-neutral-200">
+        <span className="pointer-events-none absolute right-full mr-3 hidden rounded-[4px] border border-border bg-popover px-3 py-1.5 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-lg transition-all duration-200 group-hover:block">
           Chat with Concierge
         </span>
       </a>

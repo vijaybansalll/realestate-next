@@ -37,9 +37,9 @@ export interface AccordionGalleryProps {
 export function AccordionGallery({
   items = PORTFOLIO_GALLERY_ITEMS,
   defaultIndex = 0,
-  accentColor = "#f5f5f5",
-  overlayColor = "#0a0a0a",
-  textColor = "#f5f5f5",
+  accentColor = "#8A704B",
+  overlayColor = "#FBFAF7",
+  textColor = "#242321",
   height = 460,
   gap = 10,
   radius = 16,
@@ -137,7 +137,6 @@ export function AccordionGallery({
               x: vertical ? 0 : isActive ? 0 : shift,
               y: vertical ? (isActive ? 0 : shift * 0.4) : 0,
               "--ag-gray": gray,
-              "--ag-dim": isActive ? 0 : 0.35,
               duration: dur,
               ease,
             },
@@ -398,7 +397,6 @@ export function AccordionGallery({
                   className="object-cover"
                 />
               </span>
-              <span className="ag-panel__overlay" aria-hidden="true" />
             </span>
             {showLabels && (
               <span className="ag-panel__label" aria-hidden="true">

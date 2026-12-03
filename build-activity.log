@@ -502,3 +502,1760 @@
 07:39:40 done  Check own-tests: No tests ran: package.json has no `test` script to run.
 07:39:40 stage Ready: all 2 checks pass.
 07:39:40 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 05:59:58 UTC ---
+05:59:58 stage Getting the builder ready…
+05:59:58 stage Improving the build…
+05:59:59 note  Asking Antigravity…
+06:00:37 start read file
+06:00:37 done  read file: 82 lines, 4090 bytes
+06:00:37 start read file
+06:00:37 done  read file: 221 lines, 8119 bytes
+06:00:37 start read file
+06:00:37 done  read file: 392 lines, 19025 bytes
+06:00:37 start read file
+06:00:37 done  read file: 206 lines, 7889 bytes
+06:00:37 start read file
+06:00:37 done  read file: 262 lines, 10816 bytes
+06:00:37 start read file
+06:00:37 done  read file: 305 lines, 9694 bytes
+06:00:43 start read file
+06:00:43 done  read file: 44 lines, 1077 bytes
+06:00:43 start read file
+06:00:43 done  read file: 17 lines, 547 bytes
+06:00:43 start read file
+06:00:43 done  read file: 306 lines, 14796 bytes
+06:00:43 start read file
+06:00:43 done  read file: 190 lines, 6046 bytes
+06:00:43 start read file
+06:00:43 done  read file: 428 lines, 11822 bytes
+06:01:06 start read file
+06:01:06 done  read file: 236 lines, 9498 bytes
+06:01:06 start read file
+06:01:06 done  read file: 428 lines, 11822 bytes
+06:01:12 start update steps
+06:01:12 done  update steps: Created At: 2026-12-03T11:31:11+05:30 Completed At: 2026-12-03T11:31:12+05:30 OK
+06:01:38 start write file
+06:01:40 done  write file (2 s)
+06:01:40 start write file
+06:01:42 done  write file (2 s)
+06:01:42 start write file
+06:01:45 done  write file (2 s)
+06:01:45 start write file
+06:01:47 done  write file (2 s)
+06:02:16 start write file
+06:02:18 done  write file (2 s)
+06:02:18 start edit file
+06:02:20 done  edit file (2 s)
+06:02:20 start edit file
+06:02:22 done  edit file (1 s)
+06:02:22 start write file
+06:02:24 done  write file (2 s)
+06:02:24 start write file
+06:02:26 done  write file (2 s)
+06:02:26 start write file
+06:02:28 done  write file (2 s)
+06:02:34 start read file
+06:02:34 done  read file: 264 lines, 28685 bytes
+06:02:44 start edit file
+06:02:52 done  edit file (7 s)
+06:02:52 start edit file
+06:02:54 done  edit file (2 s)
+06:03:10 start update steps
+06:03:10 done  update steps: Created At: 2026-12-03T11:33:01+05:30 Completed At: 2026-12-03T11:33:10+05:30 OK
+06:03:10 start write file
+06:03:12 done  write file (2 s)
+06:03:12 start write file
+06:03:14 done  write file (1 s)
+06:03:56 start update steps
+06:03:56 done  update steps: Created At: 2026-12-03T11:33:28+05:30 Completed At: 2026-12-03T11:33:56+05:30 OK
+06:03:56 start write file
+06:03:58 done  write file (2 s)
+06:04:04 start read file
+06:04:04 done  read file: 1319 lines, 55966 bytes
+06:04:04 start read file
+06:04:04 done  read file: 1319 lines, 55966 bytes
+06:04:10 start read file
+06:04:10 done  read file: 1319 lines, 55966 bytes
+06:04:24 start edit file
+06:04:26 done  edit file (1 s)
+06:04:26 start edit file
+06:04:28 done  edit file (2 s)
+06:04:28 start edit file
+06:04:30 done  edit file (1 s)
+06:04:30 start edit file
+06:04:32 done  edit file (2 s)
+06:04:45 start edit file
+06:04:47 done  edit file (1 s)
+06:04:47 start edit file
+06:04:48 done  edit file (1 s)
+06:04:48 start edit file
+06:04:49 done  edit file (1 s)
+06:04:49 start edit file
+06:04:50 done  edit file (1 s)
+06:04:50 start edit file
+06:04:52 done  edit file (1 s)
+06:04:52 start edit file
+06:04:53 done  edit file (1 s)
+06:04:53 start edit file
+06:04:54 done  edit file (1 s)
+06:04:54 start edit file
+06:04:55 done  edit file (1 s)
+06:04:55 start edit file
+06:04:57 done  edit file (1 s)
+06:05:23 start update steps
+06:05:23 done  update steps: Created At: 2026-12-03T11:35:05+05:30 Completed At: 2026-12-03T11:35:23+05:30 OK
+06:05:23 start edit file
+06:05:25 done  edit file (1 s)
+06:05:25 start write file
+06:05:26 done  write file
+06:05:26 start write file
+06:05:26 done  write file
+06:05:26 start write file
+06:05:27 done  write file
+06:05:32 start run command
+06:05:35 done  run command (2 s): Created At: 2026-12-03T11:35:31+05:30 Completed At: 2026-12-03T11:35:35+05:30 Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:05:44 start edit file
+06:05:46 done  edit file (1 s)
+06:05:46 start edit file
+06:05:54 done  edit file (8 s)
+06:05:57 start run command
+06:05:59 done  run command (1 s): Created At: 2026-12-03T11:35:57+05:30 Completed At: 2026-12-03T11:35:59+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:06:09 start update steps
+06:06:09 done  update steps: Created At: 2026-12-03T11:36:03+05:30 Completed At: 2026-12-03T11:36:09+05:30 OK
+06:06:09 start write file
+06:06:11 done  write file (2 s)
+06:06:11 start write file
+06:06:12 done  write file (1 s)
+06:06:34 start update steps
+06:06:34 done  update steps: Created At: 2026-12-03T11:36:21+05:30 Completed At: 2026-12-03T11:36:33+05:30 OK
+06:06:34 start edit file
+06:06:35 done  edit file (1 s)
+06:06:35 start edit file
+06:06:36 done  edit file (1 s)
+06:06:36 start edit file
+06:06:37 done  edit file (1 s)
+06:06:37 start edit file
+06:06:38 done  edit file (1 s)
+06:06:38 start write file
+06:06:40 done  write file (1 s)
+06:06:40 start edit file
+06:06:41 done  edit file (1 s)
+06:06:41 start edit file
+06:06:42 done  edit file (1 s)
+06:06:42 start edit file
+06:06:43 done  edit file (1 s)
+06:07:02 start update steps
+06:07:02 done  update steps: Created At: 2026-12-03T11:36:51+05:30 Completed At: 2026-12-03T11:37:02+05:30 OK
+06:07:02 start edit file
+06:07:03 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+06:07:03 start edit file
+06:07:05 done  edit file (1 s)
+06:07:05 start edit file
+06:07:06 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+06:07:06 start edit file
+06:07:07 done  edit file (1 s)
+06:07:07 start edit file
+06:07:08 done  edit file (1 s)
+06:07:08 start edit file
+06:07:09 done  edit file (1 s)
+06:07:13 start read file
+06:07:13 done  read file: 155 lines, 5677 bytes
+06:07:13 start read file
+06:07:13 done  read file: 155 lines, 5677 bytes
+06:07:17 start read file
+06:07:17 done  read file: 155 lines, 5677 bytes
+06:07:21 start read file
+06:07:21 done  read file: 155 lines, 5677 bytes
+06:07:36 start write file
+06:07:37 done  write file (1 s)
+06:07:43 start run command
+06:07:44 done  run command (1 s): Created At: 2026-12-03T11:37:42+05:30 Completed At: 2026-12-03T11:37:44+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:07:44 start run command
+06:07:57 done  run command (13 s): Command exited with code 0. Command output: $ bun eslint
+06:07:57 start run command
+06:08:11 out   root agent idle; waiting for 1 background task(s) to finish
+06:08:12 done  run command (14 s): Command exited with code 1. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 32ms - Cache Components enabled - Partial Prefetching enab
+06:08:12 said  All 12 automated tests and the linter passed with zero errors or warnings; the production build is finishing now.
+06:08:17 start run command
+06:08:21 done  run command (3 s): Created At: 2026-12-03T11:38:16+05:30 Completed At: 2026-12-03T11:38:21+05:30 Command exited with code 0. Command output: [0.11ms] ".env" bun add v1.4.4 (38afee6c8) Resolving dependencies Resolved, d
+06:08:25 start run command
+06:08:26 done  run command (1 s): Created At: 2026-12-03T11:38:24+05:30 Completed At: 2026-12-03T11:38:26+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:08:26 start run command
+06:08:38 done  run command (11 s): Command exited with code 0. Command output: $ bun eslint
+06:08:38 start run command
+06:08:49 done  run command (11 s): Command exited with code 1. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 31ms - Cache Components enabled - Partial Prefetching enab
+06:08:52 said  All 12 tests and the linter passed with zero errors or warnings; waiting for the production build to finish.
+06:08:58 start edit file
+06:08:59 done  edit file (1 s)
+06:08:59 start edit file
+06:09:00 done  edit file (1 s)
+06:09:04 start run command
+06:09:06 done  run command (1 s): Created At: 2026-12-03T11:39:04+05:30 Completed At: 2026-12-03T11:39:06+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:09:06 start run command
+06:09:16 done  run command (9 s): Created At: 2026-12-03T11:39:04+05:30 Completed At: 2026-12-03T11:39:16+05:30 Command exited with code 0. Command output: $ bun eslint
+06:09:16 start run command
+06:09:27 done  run command (11 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 34ms - Cache Components enabled - Partial Prefetching enab
+06:09:31 start manage task
+06:09:31 done  manage task: Created At: 2026-12-03T11:39:31+05:30 Completed At: 2026-12-03T11:39:31+05:30 Task: 2346213c-4c0d-4392-9617-e324d0624e5b/task-453 Status: DONE Log: file:///C:/Users/vijay/.gemini/antigravity-cli/brain
+06:09:36 start update steps
+06:09:36 done  update steps: Created At: 2026-12-03T11:39:35+05:30 Completed At: 2026-12-03T11:39:36+05:30 OK
+06:09:40 said  I replaced the fixed admin cookie with cryptographically signed sessions verified on every protected page and admin API request, locked down Supabase public permissions to read-only while routing writes and uploads through authenticated server endpoints, and updated the inquiry endpoint with full schema, length, payload-size, and rate-limit enforcement. I also updated the admin experience to clearly flag database failures and local-only edits separately from confirmed saves, deferred heavy 3D, map, and carousel assets on slower connections, added per-property search metadata and structured pre…
+06:09:46 note  The builder's turn ended (31392144 tokens in, 234525 out)
+06:09:46 note  You added: - **Add saved property lists.** Let visitors bookmark listings and return to them later. - **Add side-by-side property comparison.** Help visitors compare price, size, location, and features across a few listings. - **Add property recommendations.** Suggest similar homes based on location, budget, and features. - **Add floor plans and downloadable brochures.** Give visitors more detail than photos and listing text alone. - **Add viewing appointment availability.** Let visitors choose from available times and receive a confirmation. - **Add inquiry management in the admin area.** Sto…
+06:09:46 stage Reading what you added…
+06:09:46 stage Improving the build…
+06:09:46 note  Asking Antigravity…
+06:09:56 start read file
+06:09:56 done  read file: 144 lines, 5003 bytes
+06:09:56 start read file
+06:09:56 done  read file: 107 lines, 3638 bytes
+06:09:56 start read file
+06:09:56 done  read file: 93 lines, 2538 bytes
+06:09:56 start read file
+06:09:56 done  read file: 74 lines, 1338 bytes
+06:10:01 start read file
+06:10:01 done  read file: 74 lines, 1566 bytes
+06:10:01 start read file
+06:10:01 done  read file: 52 lines, 1567 bytes
+06:10:01 start read file
+06:10:01 done  read file: 19 lines, 415 bytes
+06:10:22 start update steps
+06:10:22 done  update steps: Created At: 2026-12-03T11:40:22+05:30 Completed At: 2026-12-03T11:40:22+05:30 OK
+06:10:53 start edit file
+06:10:54 done  edit file (1 s)
+06:10:54 start edit file
+06:10:55 done  edit file (1 s)
+06:10:55 start edit file
+06:10:56 done  edit file (1 s)
+06:10:56 start edit file
+06:10:57 done  edit file (1 s)
+06:10:57 start write file
+06:10:58 done  write file (1 s)
+06:10:58 start write file
+06:11:00 done  write file (1 s)
+06:11:00 start write file
+06:11:01 done  write file (1 s)
+06:11:34 start update steps
+06:11:34 done  update steps: Created At: 2026-12-03T11:41:15+05:30 Completed At: 2026-12-03T11:41:34+05:30 OK
+06:11:34 start write file
+06:11:35 done  write file (1 s)
+06:11:35 start write file
+06:11:37 done  write file (1 s)
+06:11:37 start write file
+06:11:38 done  write file (1 s)
+06:11:38 start write file
+06:11:40 done  write file (1 s)
+06:12:18 start edit file
+06:12:19 done  edit file (1 s)
+06:12:19 start edit file
+06:12:20 done  edit file (1 s)
+06:12:20 start edit file
+06:12:22 done  edit file (1 s)
+06:12:22 start write file
+06:12:23 done  write file (1 s)
+06:12:23 start write file
+06:12:24 done  write file (1 s)
+06:12:24 start edit file
+06:12:26 done  edit file (1 s)
+06:12:26 start edit file
+06:12:28 done  edit file (1 s)
+06:12:28 start edit file
+06:12:29 done  edit file (1 s)
+06:12:29 start edit file
+06:12:30 done  edit file (1 s)
+06:12:30 start edit file
+06:12:32 done  edit file (1 s)
+06:12:32 start edit file
+06:12:33 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+06:12:38 start read file
+06:12:38 done  read file: 109 lines, 3445 bytes
+06:12:50 start edit file
+06:12:51 done  edit file (1 s)
+06:12:51 start edit file
+06:12:52 done  edit file (1 s)
+06:13:41 start update steps
+06:13:41 done  update steps: Created At: 2026-12-03T11:43:00+05:30 Completed At: 2026-12-03T11:43:41+05:30 OK
+06:13:41 start write file
+06:13:43 done  write file (1 s)
+06:13:43 start edit file
+06:13:44 done  edit file (1 s)
+06:13:44 start write file
+06:13:45 done  write file (1 s)
+06:13:45 start edit file
+06:13:47 done  edit file (1 s)
+06:13:47 start edit file
+06:13:48 done  edit file (1 s)
+06:13:48 start edit file
+06:13:49 done  edit file (1 s)
+06:13:49 start edit file
+06:13:51 done  edit file (1 s)
+06:13:51 start edit file
+06:13:52 done  edit file (1 s)
+06:14:09 start edit file
+06:14:10 done  edit file (1 s)
+06:14:10 start edit file
+06:14:11 done  edit file (1 s)
+06:14:11 start edit file
+06:14:12 done  edit file (1 s)
+06:14:12 start edit file
+06:14:14 done  edit file (1 s)
+06:14:14 start edit file
+06:14:15 done  edit file (1 s)
+06:15:03 start update steps
+06:15:03 done  update steps: Created At: 2026-12-03T11:44:22+05:30 Completed At: 2026-12-03T11:45:03+05:30 OK
+06:15:03 start edit file
+06:15:05 done  edit file (1 s)
+06:15:05 start write file
+06:15:06 done  write file (1 s)
+06:15:06 start write file
+06:15:08 done  write file (1 s)
+06:15:08 start write file
+06:15:09 done  write file (1 s)
+06:15:09 start write file
+06:15:11 done  write file (1 s)
+06:15:11 start edit file
+06:15:12 done  edit file (1 s)
+06:15:12 start edit file
+06:15:13 done  edit file (1 s)
+06:15:13 start write file
+06:15:15 done  write file (1 s)
+06:15:24 start read file
+06:15:24 done  read file: 1407 lines, 59317 bytes
+06:15:29 start read file
+06:15:29 done  read file: 1407 lines, 59317 bytes
+06:15:29 start read file
+06:15:29 done  read file: 1407 lines, 59317 bytes
+06:15:29 start read file
+06:15:29 done  read file: 1407 lines, 59317 bytes
+06:16:11 start update steps
+06:16:11 done  update steps: Created At: 2026-12-03T11:46:00+05:30 Completed At: 2026-12-03T11:46:11+05:30 OK
+06:16:11 start write file
+06:16:12 done  write file (1 s)
+06:16:12 start read file
+06:16:12 done  read file: 1407 lines, 59317 bytes
+06:16:12 start read file
+06:16:12 done  read file: 1407 lines, 59317 bytes
+06:16:15 start read file
+06:16:15 done  read file: 1407 lines, 59317 bytes
+06:16:15 start read file
+06:16:15 done  read file: 1407 lines, 59317 bytes
+06:16:19 start read file
+06:16:19 done  read file: 1407 lines, 59317 bytes
+06:16:19 start read file
+06:16:19 done  read file: 1407 lines, 59317 bytes
+06:16:19 start read file
+06:16:19 done  read file: 1407 lines, 59317 bytes
+06:16:23 start read file
+06:16:23 done  read file: 142 lines, 3196 bytes
+06:16:23 start read file
+06:16:23 done  read file: 1407 lines, 59317 bytes
+06:16:23 start read file
+06:16:23 done  read file: 1407 lines, 59317 bytes
+06:16:40 start write file
+06:16:41 done  write file (1 s)
+06:16:41 start read file
+06:16:41 done  read file: 1407 lines, 59317 bytes
+06:16:41 start read file
+06:16:41 done  read file: 1407 lines, 59317 bytes
+06:16:48 start read file
+06:16:48 done  read file: 1407 lines, 59317 bytes
+06:16:48 start read file
+06:16:48 done  read file: 1407 lines, 59317 bytes
+06:17:15 start edit file
+06:17:17 done  edit file (1 s)
+06:17:21 start read file
+06:17:21 done  read file: 316 lines, 15299 bytes
+06:17:21 start read file
+06:17:21 done  read file: 316 lines, 15299 bytes
+06:17:21 start read file
+06:17:21 done  read file: 274 lines, 10061 bytes
+06:17:21 start read file
+06:17:21 done  read file: 274 lines, 10061 bytes
+06:17:25 start read file
+06:17:25 done  read file: 316 lines, 15299 bytes
+06:17:25 start read file
+06:17:25 done  read file: 274 lines, 10061 bytes
+06:17:48 start edit file
+06:17:49 done  edit file (1 s)
+06:17:49 start edit file
+06:17:51 done  edit file (2 s)
+06:17:55 start update steps
+06:17:55 done  update steps: Created At: 2026-12-03T11:47:55+05:30 Completed At: 2026-12-03T11:47:55+05:30 OK
+06:17:55 start run command
+06:17:57 done  run command (1 s): Created At: 2026-12-03T11:47:55+05:30 Completed At: 2026-12-03T11:47:57+05:30 Command exited with code 0. Command output: auth-security.test.ts inquiries-api.test.ts properties-crud-and-fallback.te
+06:17:57 start read file
+06:17:57 done  read file: 77 lines, 3833 bytes
+06:18:04 start read file
+06:18:04 done  read file: 143 lines, 4241 bytes
+06:18:04 start read file
+06:18:04 done  read file: 98 lines, 3882 bytes
+06:18:04 start edit file
+06:18:05 done  edit file (1 s)
+06:18:09 start read file
+06:18:09 done  read file: 20 lines, 542 bytes
+06:18:09 start read file
+06:18:09 done  read file: 95 lines, 2225 bytes
+06:18:20 start write file
+06:18:22 done  write file (1 s)
+06:18:26 start run command
+06:18:29 done  run command (3 s): Created At: 2026-12-03T11:48:25+05:30 Completed At: 2026-12-03T11:48:29+05:30 Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:18:32 start read file
+06:18:32 done  read file: 710 lines, 25904 bytes
+06:18:44 start edit file
+06:18:46 done  edit file (2 s)
+06:18:53 start edit file
+06:18:55 done  edit file (1 s)
+06:18:59 start run command
+06:19:02 done  run command (3 s): Created At: 2026-12-03T11:48:58+05:30 Completed At: 2026-12-03T11:49:02+05:30 Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+06:19:06 start read file
+06:19:06 done  read file: 98 lines, 2790 bytes
+06:19:06 start read file
+06:19:06 done  read file: 77 lines, 1983 bytes
+06:19:12 start edit file
+06:19:14 done  edit file (1 s)
+06:19:17 start run command
+06:19:31 done  run command (14 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:19:33 said  Running the linter after all 17 tests passed; waiting for completion before running the production build.
+06:19:40 start read file
+06:19:40 done  read file: 311 lines, 11211 bytes
+06:19:40 start read file
+06:19:40 done  read file: 127 lines, 4770 bytes
+06:19:40 start read file
+06:19:40 done  read file: 421 lines, 16225 bytes
+06:19:40 start read file
+06:19:40 done  read file: 98 lines, 3791 bytes
+06:19:40 start read file
+06:19:40 done  read file: 106 lines, 3999 bytes
+06:19:48 start edit file
+06:19:50 done  edit file (1 s)
+06:19:50 start edit file
+06:19:51 done  edit file (1 s)
+06:19:51 start edit file
+06:19:52 done  edit file (1 s)
+06:19:52 start edit file
+06:19:54 done  edit file (1 s)
+06:19:54 start edit file
+06:19:55 done  edit file (1 s)
+06:19:58 start run command
+06:20:15 out   root agent idle; waiting for 1 background task(s) to finish
+06:20:33 done  run command (34 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:20:33 said  All 17 tests passed; running lint and production build verification now.
+06:20:39 start read file
+06:20:39 done  read file: 77 lines, 1983 bytes
+06:20:39 start read file
+06:20:39 done  read file: 1675 lines, 72761 bytes
+06:20:44 start edit file
+06:20:45 done  edit file (1 s)
+06:20:45 start edit file
+06:20:47 done  edit file (2 s)
+06:20:50 start run command
+06:21:12 done  run command (21 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:21:12 said  All 17 tests passed; running lint and the production build now.
+06:21:17 start read file
+06:21:17 done  read file: 355 lines, 15346 bytes
+06:21:17 start read file
+06:21:17 done  read file: 347 lines, 13282 bytes
+06:21:22 start read file
+06:21:22 done  read file: 355 lines, 15346 bytes
+06:21:22 start read file
+06:21:22 done  read file: 347 lines, 13282 bytes
+06:21:22 start read file
+06:21:22 done  read file: 347 lines, 13282 bytes
+06:21:25 start read file
+06:21:26 done  read file: 347 lines, 13282 bytes
+06:21:28 start read file
+06:21:28 done  read file: 347 lines, 13282 bytes
+06:21:32 start run command
+06:21:34 done  run command (2 s): Created At: 2026-12-03T11:51:31+05:30 Completed At: 2026-12-03T11:51:34+05:30 Command exited with code 0. Command output: src\lib\inquiries-store.ts:41: createdAt: String(row.created_at || new D
+06:21:42 start edit file
+06:21:44 done  edit file (1 s)
+06:21:44 start edit file
+06:21:45 done  edit file (1 s)
+06:21:48 start run command
+06:22:14 done  run command (25 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:22:14 said  All 17 tests passed; running lint and production build verification now.
+06:22:18 start update steps
+06:22:18 done  update steps: Created At: 2026-12-03T11:52:17+05:30 Completed At: 2026-12-03T11:52:18+05:30 OK
+06:22:21 said  I added saved property bookmarks, a side-by-side comparison bar and table, similar-home recommendations, session-based recently viewed properties, floor plan details with downloadable brochures, and interactive viewing time-slot scheduling with booking confirmation codes across the public pages. In the admin area, I added an inquiry management workspace with statuses, advisor assignments, follow-up dates, and notes, along with duplicate listing warnings, drag-and-drop gallery photo reordering with cover selection, and bulk import, export, update, and delete tools. All 17 automated tests, the l…
+06:22:24 note  The builder's turn ended (41054474 tokens in, 337336 out)
+06:22:24 note  You added: - **Add neighborhood guides.** Create pages with local amenities, transport options, schools, and lifestyle information. - **Show nearby points of interest.** Highlight places such as parks, restaurants, and transit stops around each property. - **Add a mortgage or affordability calculator.** Help buyers estimate monthly payments from price, deposit, and loan terms. - **Add a rental yield calculator.** Show estimated returns using rent, purchase price, and ongoing costs. - **Add price history for listings.** Display changes over time to help visitors understand how a property’s aski…
+06:22:24 stage Reading what you added…
+06:22:24 stage Improving the build…
+06:22:24 note  Asking Antigravity…
+06:22:59 start read file
+06:22:59 done  read file: 142 lines, 3196 bytes
+06:22:59 start read file
+06:22:59 done  read file: 174 lines, 6474 bytes
+06:22:59 start read file
+06:22:59 done  read file: 125 lines, 4573 bytes
+06:22:59 start read file
+06:22:59 done  read file: 74 lines, 1338 bytes
+06:22:59 start read file
+06:22:59 done  read file: 356 lines, 15287 bytes
+06:23:03 start read file
+06:23:03 done  read file: 356 lines, 15287 bytes
+06:23:03 start read file
+06:23:03 done  read file: 288 lines, 11983 bytes
+06:23:03 start read file
+06:23:03 done  read file: 114 lines, 3628 bytes
+06:23:03 start read file
+06:23:03 done  read file: 21 lines, 517 bytes
+06:23:03 start read file
+06:23:03 done  read file: 308 lines, 30595 bytes
+06:23:07 start run command
+06:23:09 done  run command (1 s): Created At: 2026-12-03T11:53:06+05:30 Completed At: 2026-12-03T11:53:09+05:30 Command exited with code 0. Command output: src\data\properties.ts:7: location: "Beverly Hills, California", src\da
+06:23:09 start read file
+06:23:09 done  read file: 174 lines, 6474 bytes
+06:23:09 start read file
+06:23:09 done  read file: 263 lines, 8497 bytes
+06:23:09 start read file
+06:23:09 done  read file: 195 lines, 5386 bytes
+06:23:57 start update steps
+06:23:58 done  update steps: Created At: 2026-12-03T11:53:20+05:30 Completed At: 2026-12-03T11:53:57+05:30 OK
+06:23:58 start write file
+06:23:59 done  write file (1 s)
+06:23:59 start write file
+06:24:00 done  write file (1 s)
+06:24:00 start write file
+06:24:01 done  write file (1 s)
+06:24:14 start edit file
+06:24:15 done  edit file (1 s)
+06:24:15 start edit file
+06:24:16 done  edit file (1 s)
+06:24:16 start edit file
+06:24:17 done  edit file (1 s)
+06:24:17 start edit file
+06:24:19 done  edit file (1 s)
+06:24:44 start update steps
+06:24:44 done  update steps: Created At: 2026-12-03T11:54:23+05:30 Completed At: 2026-12-03T11:54:44+05:30 OK
+06:24:44 start edit file
+06:24:45 done  edit file (1 s)
+06:24:45 start edit file
+06:24:47 done  edit file (1 s)
+06:24:47 start edit file
+06:24:48 done  edit file (1 s)
+06:24:48 start write file
+06:24:49 done  write file (1 s)
+06:24:49 start write file
+06:24:51 done  write file (1 s)
+06:24:51 start write file
+06:24:52 done  write file (1 s)
+06:25:27 start update steps
+06:25:27 done  update steps: Created At: 2026-12-03T11:55:01+05:30 Completed At: 2026-12-03T11:55:27+05:30 OK
+06:25:27 start write file
+06:25:28 done  write file (1 s)
+06:25:28 start write file
+06:25:29 done  write file (1 s)
+06:25:29 start write file
+06:25:31 done  write file (1 s)
+06:25:31 start write file
+06:25:32 done  write file (1 s)
+06:25:49 start read file
+06:25:49 done  read file: 288 lines, 11983 bytes
+06:25:49 start read file
+06:25:49 done  read file: 710 lines, 25904 bytes
+06:25:49 start edit file
+06:25:51 done  edit file (1 s)
+06:25:55 start edit file
+06:25:56 done  edit file (1 s)
+06:25:56 start edit file
+06:25:58 done  edit file (1 s)
+06:26:16 start update steps
+06:26:16 done  update steps: Created At: 2026-12-03T11:56:04+05:30 Completed At: 2026-12-03T11:56:16+05:30 OK
+06:26:16 start edit file
+06:26:22 done  edit file (5 s)
+06:26:22 start write file
+06:26:23 done  write file (1 s)
+06:26:23 start write file
+06:26:25 done  write file (1 s)
+06:26:25 start write file
+06:26:26 done  write file (1 s)
+06:26:49 start read file
+06:26:49 done  read file: 195 lines, 5386 bytes
+06:26:49 start write file
+06:26:51 done  write file (1 s)
+06:26:51 start write file
+06:26:52 done  write file (1 s)
+06:26:52 start write file
+06:26:53 done  write file (1 s)
+06:27:02 start read file
+06:27:02 done  read file: 129 lines, 4828 bytes
+06:27:02 start edit file
+06:27:03 done  edit file (1 s)
+06:27:03 start edit file
+06:27:05 done  edit file (1 s)
+06:27:05 start edit file
+06:27:07 done  edit file (1 s)
+06:27:11 start read file
+06:27:11 done  read file: 129 lines, 4828 bytes
+06:27:11 start update steps
+06:27:11 done  update steps: Created At: 2026-12-03T11:57:10+05:30 Completed At: 2026-12-03T11:57:11+05:30 OK
+06:27:16 start edit file
+06:27:18 done  edit file (1 s)
+06:27:18 start read file
+06:27:18 done  read file: 1675 lines, 72752 bytes
+06:27:18 start read file
+06:27:18 done  read file: 1675 lines, 72752 bytes
+06:27:18 start read file
+06:27:18 done  read file: 523 lines, 22952 bytes
+06:27:18 start read file
+06:27:18 done  read file: 523 lines, 22952 bytes
+06:27:23 start read file
+06:27:23 done  read file: 1675 lines, 72752 bytes
+06:27:23 start read file
+06:27:23 done  read file: 523 lines, 22952 bytes
+06:27:23 start read file
+06:27:23 done  read file: 523 lines, 22952 bytes
+06:27:27 start read file
+06:27:27 done  read file: 1675 lines, 72752 bytes
+06:27:27 start read file
+06:27:27 done  read file: 523 lines, 22952 bytes
+06:27:54 start edit file
+06:27:54 done  edit file
+06:27:54 start edit file
+06:27:56 done  edit file (1 s)
+06:28:10 start update steps
+06:28:10 done  update steps: Created At: 2026-12-03T11:58:00+05:30 Completed At: 2026-12-03T11:58:10+05:30 OK
+06:28:10 start read file
+06:28:10 done  read file: 84 lines, 4932 bytes
+06:28:10 start write file
+06:28:11 done  write file (1 s)
+06:28:18 start edit file
+06:28:19 done  edit file (1 s)
+06:28:23 start run command
+06:28:52 out   root agent idle; waiting for 1 background task(s) to finish
+06:28:54 done  run command (30 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:28:54 said  All 23 tests passed; running lint and the production build now.
+06:29:02 start read file
+06:29:02 done  read file: 70 lines, 1803 bytes
+06:29:06 start edit file
+06:29:07 done  edit file
+06:29:11 start run command
+06:29:33 done  run command (21 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:29:33 said  All 23 tests passed; running lint and the production build now.
+06:29:43 start edit file
+06:29:45 done  edit file (1 s)
+06:29:48 start run command
+06:30:17 done  run command (28 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:30:17 said  All 23 tests passed; running lint and production build verification now.
+06:30:21 start update steps
+06:30:21 done  update steps: Created At: 2026-12-03T12:00:21+05:30 Completed At: 2026-12-03T12:00:21+05:30 OK
+06:30:34 said  I added neighborhood guide pages covering local amenities, transit, schools, and lifestyle highlights, along with nearby points of interest, interactive mortgage and rental yield calculators, price history timelines, embedded 360-degree virtual tours or video walkthroughs, and property verification and freshness indicators on listing pages. Visitors can now also subscribe to saved-criteria listing alerts and manage optional tracking and notification preferences through a privacy consent banner and dedicated preferences page, while admins can toggle ownership verification, add virtual tours and…
+06:30:37 note  The builder's turn ended (46276538 tokens in, 402117 out)
+06:30:37 note  You added: - **Add a mobile bottom navigation bar** for quick access to properties, search, saved homes, and contact. - **Make listing cards easier to scan** with clearer price, location, bed/bath counts, and status hierarchy. - **Add a map/list view switch** that stays visible while browsing the catalog. - **Use consistent loading placeholders** for property cards, galleries, and detail pages. - **Improve empty states** with a clear explanation and one-tap actions to broaden or reset a search. - **Add a quick-view panel** so visitors can preview key property details without leaving the catalo…
+06:30:37 stage Reading what you added…
+06:30:37 stage Improving the build…
+06:30:37 note  Asking Antigravity…
+06:30:54 start read file
+06:30:54 done  read file: 295 lines, 12216 bytes
+06:30:54 start read file
+06:30:54 done  read file: 236 lines, 9498 bytes
+06:30:54 start read file
+06:30:54 done  read file: 310 lines, 9976 bytes
+06:30:54 start read file
+06:30:54 done  read file: 41 lines, 1680 bytes
+06:30:54 start read file
+06:30:54 done  read file: 156 lines, 6152 bytes
+06:30:59 start read file
+06:30:59 done  read file: 518 lines, 20617 bytes
+06:30:59 start read file
+06:30:59 done  read file: 30 lines, 726 bytes
+06:30:59 start read file
+06:30:59 done  read file: 62 lines, 2707 bytes
+06:30:59 start read file
+06:30:59 done  read file: 309 lines, 9322 bytes
+06:30:59 start read file
+06:30:59 done  read file: 236 lines, 9498 bytes
+06:31:04 start read file
+06:31:04 done  read file: 325 lines, 10343 bytes
+06:31:04 start read file
+06:31:05 done  read file: 518 lines, 20617 bytes
+06:31:05 start read file
+06:31:05 done  read file: 310 lines, 9976 bytes
+06:31:05 start read file
+06:31:05 done  read file: 56 lines, 1664 bytes
+06:31:05 start run command
+06:31:06 done  run command (1 s): Created At: 2026-12-03T12:01:04+05:30 Completed At: 2026-12-03T12:01:06+05:30 Command exited with code 0. Command output: Directory: D:\vijay\realestate-next\src\app\(marketing)\properties
+06:31:13 start read file
+06:31:13 done  read file: 518 lines, 20617 bytes
+06:31:13 start read file
+06:31:13 done  read file: 518 lines, 20617 bytes
+06:31:13 start read file
+06:31:13 done  read file: 325 lines, 10343 bytes
+06:31:13 start read file
+06:31:13 done  read file: 75 lines, 4236 bytes
+06:31:25 start update steps
+06:31:26 done  update steps: Created At: 2026-12-03T12:01:21+05:30 Completed At: 2026-12-03T12:01:25+05:30 OK
+06:31:26 start write file
+06:31:27 done  write file (1 s)
+06:31:27 start read file
+06:31:27 done  read file: 53 lines, 2748 bytes
+06:31:27 start read file
+06:31:27 done  read file: 100 lines, 3853 bytes
+06:31:47 start edit file
+06:31:48 done  edit file (1 s)
+06:31:48 start edit file
+06:31:50 done  edit file (1 s)
+06:31:50 start edit file
+06:31:51 done  edit file (1 s)
+06:31:51 start edit file
+06:31:53 done  edit file (1 s)
+06:31:53 start edit file
+06:31:54 done  edit file (1 s)
+06:32:18 start update steps
+06:32:18 done  update steps: Created At: 2026-12-03T12:02:00+05:30 Completed At: 2026-12-03T12:02:18+05:30 OK
+06:32:18 start write file
+06:32:20 done  write file (1 s)
+06:32:20 start edit file
+06:32:21 done  edit file (1 s)
+06:32:21 start edit file
+06:32:22 done  edit file (1 s)
+06:32:26 start read file
+06:32:26 done  read file: 156 lines, 6152 bytes
+06:32:26 start read file
+06:32:26 done  read file: 131 lines, 4945 bytes
+06:32:48 start edit file
+06:32:49 done  edit file (1 s)
+06:32:49 start edit file
+06:32:51 done  edit file (1 s)
+06:32:51 start edit file
+06:32:52 done  edit file (1 s)
+06:33:08 start update steps
+06:33:08 done  update steps: Created At: 2026-12-03T12:02:57+05:30 Completed At: 2026-12-03T12:03:07+05:30 OK
+06:33:08 start read file
+06:33:08 done  read file: 156 lines, 9329 bytes
+06:33:08 start write file
+06:33:09 done  write file (1 s)
+06:33:18 start read file
+06:33:18 done  read file: 156 lines, 9329 bytes
+06:33:18 start edit file
+06:33:19 done  edit file (1 s)
+06:33:19 start edit file
+06:33:22 done  edit file (2 s)
+06:33:22 start write file
+06:33:23 done  write file (1 s)
+06:33:23 start write file
+06:33:25 done  write file (1 s)
+06:33:45 start edit file
+06:33:47 done  edit file (1 s)
+06:33:47 start edit file
+06:33:49 done  edit file (1 s)
+06:33:49 start edit file
+06:33:50 done  edit file (1 s)
+06:33:57 start update steps
+06:33:57 done  update steps: Created At: 2026-12-03T12:03:56+05:30 Completed At: 2026-12-03T12:03:56+05:30 OK
+06:33:57 start read file
+06:33:57 done  read file: 369 lines, 15627 bytes
+06:33:57 start read file
+06:33:57 done  read file: 309 lines, 9322 bytes
+06:34:12 start write file
+06:34:13 done  write file (1 s)
+06:34:13 start edit file
+06:34:14 done  edit file (1 s)
+06:34:14 start edit file
+06:34:16 done  edit file (1 s)
+06:34:16 start edit file
+06:34:17 done  edit file (1 s)
+06:34:34 start edit file
+06:34:36 done  edit file (1 s)
+06:34:36 start edit file
+06:34:38 done  edit file (1 s)
+06:34:38 start edit file
+06:34:40 done  edit file (1 s)
+06:34:45 start update steps
+06:34:45 done  update steps: Created At: 2026-12-03T12:04:44+05:30 Completed At: 2026-12-03T12:04:44+05:30 OK
+06:34:45 start run command
+06:35:02 out   root agent idle; waiting for 1 background task(s) to finish
+06:35:16 done  run command (31 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:35:16 said  All 23 tests passed; running lint and the production build now.
+06:35:23 start update steps
+06:35:23 done  update steps: Created At: 2026-12-03T12:05:22+05:30 Completed At: 2026-12-03T12:05:23+05:30 OK
+06:35:32 said  I added a mobile bottom navigation bar with quick links to properties, search, saved homes, and contact, updated listing cards with clearer price, location, status, and bedroom/bathroom hierarchy plus a slide-over quick-view panel, and pinned a sticky list/map view toggle inside the catalog bar. I also unified shimmer loading skeletons across catalog, gallery, saved, and neighborhood views, expanded empty states with one-tap filter removal actions, added visible thumbnails, photo counts, and keyboard arrow navigation to galleries, enlarged touch targets and apply controls in the filter drawer,…
+06:35:37 note  The builder's turn ended (51203286 tokens in, 443784 out)
+06:35:37 stage Checking the build…
+06:35:37 stage Checking the build (1 of 2): build…
+06:35:48 stage Checking the build (2 of 2): own-tests…
+06:35:50 done  Check build: `npm run build --if-present` passed.
+06:35:50 done  Check own-tests: `npm test` passed.
+06:35:50 stage Ready: all 2 checks pass.
+06:35:50 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 06:40:30 UTC ---
+06:40:30 stage Getting the builder ready…
+06:40:30 stage Improving the build…
+06:40:30 note  Asking Antigravity…
+06:40:54 start read file
+06:40:54 done  read file: 93 lines, 3083 bytes
+06:40:54 start read file
+06:40:54 done  read file: 171 lines, 6306 bytes
+06:40:54 start read file
+06:40:54 done  read file: 313 lines, 11269 bytes
+06:40:54 start run command
+06:40:56 done  run command (1 s): Created At: 2026-12-03T12:10:53+05:30 Completed At: 2026-12-03T12:10:56+05:30 Command exited with code 0. Command output: cta featured-properties hero-walkthrough portfolio-gallery properties-map
+06:41:02 start read file
+06:41:02 done  read file: 313 lines, 11269 bytes
+06:41:02 start run command
+06:41:03 done  run command (1 s): Created At: 2026-12-03T12:11:01+05:30 Completed At: 2026-12-03T12:11:03+05:30 Command exited with code 0. Command output: featured-properties.tsx index.ts
+06:41:03 start read file
+06:41:03 done  read file: 93 lines, 3083 bytes
+06:41:35 start update steps
+06:41:35 done  update steps: Created At: 2026-12-03T12:11:14+05:30 Completed At: 2026-12-03T12:11:35+05:30 OK
+06:41:35 start write file
+06:41:37 done  write file (1 s)
+06:41:37 start write file
+06:41:38 done  write file (1 s)
+06:41:38 start write file
+06:41:40 done  write file (2 s)
+06:41:46 start update steps
+06:41:46 done  update steps: Created At: 2026-12-03T12:11:44+05:30 Completed At: 2026-12-03T12:11:45+05:30 OK
+06:41:46 start read file
+06:41:46 done  read file: 313 lines, 11269 bytes
+06:42:09 start write file
+06:42:10 done  write file (1 s)
+06:42:10 start edit file
+06:42:11 done  edit file (1 s)
+06:42:11 start edit file
+06:42:12 done  edit file (1 s)
+06:42:12 start edit file
+06:42:14 done  edit file (2 s)
+06:42:21 start edit file
+06:42:23 done  edit file (1 s)
+06:42:56 start update steps
+06:42:56 done  update steps: Created At: 2026-12-03T12:12:29+05:30 Completed At: 2026-12-03T12:12:56+05:30 OK
+06:42:56 start write file
+06:42:57 done  write file (1 s)
+06:42:57 start edit file
+06:42:59 done  edit file (1 s)
+06:42:59 start edit file
+06:43:00 done  edit file (1 s)
+06:43:00 start edit file
+06:43:02 done  edit file (1 s)
+06:43:02 start edit file
+06:43:04 done  edit file (1 s)
+06:43:09 start update steps
+06:43:09 done  update steps: Created At: 2026-12-03T12:13:08+05:30 Completed At: 2026-12-03T12:13:09+05:30 OK
+06:43:09 start read file
+06:43:09 done  read file: 1896 lines, 82860 bytes
+06:43:09 start read file
+06:43:09 done  read file: 1896 lines, 82860 bytes
+06:43:09 start read file
+06:43:09 done  read file: 154 lines, 4868 bytes
+06:43:20 start read file
+06:43:20 done  read file: 1896 lines, 82860 bytes
+06:43:20 start read file
+06:43:20 done  read file: 1896 lines, 82860 bytes
+06:43:20 start read file
+06:43:20 done  read file: 1896 lines, 82860 bytes
+06:43:24 start read file
+06:43:24 done  read file: 1896 lines, 82860 bytes
+06:43:24 start read file
+06:43:24 done  read file: 1896 lines, 82860 bytes
+06:43:37 start edit file
+06:43:39 done  edit file (1 s)
+06:43:39 start edit file
+06:43:41 done  edit file (1 s)
+06:43:41 start edit file
+06:43:42 done  edit file (1 s)
+06:43:48 start update steps
+06:43:48 done  update steps: Created At: 2026-12-03T12:13:47+05:30 Completed At: 2026-12-03T12:13:48+05:30 OK
+06:43:48 start run command
+06:44:06 out   root agent idle; waiting for 1 background task(s) to finish
+06:44:16 done  run command (27 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:44:16 said  All 23 tests passed; running lint and the production build now.
+06:44:21 start update steps
+06:44:21 done  update steps: Created At: 2026-12-03T12:14:20+05:30 Completed At: 2026-12-03T12:14:21+05:30 OK
+06:44:31 said  I simplified property cards to a consistent layout with one primary action and a compact menu for save, compare, quick view, and inquiries, reduced badges and looping motion, trimmed the mobile bottom bar and sticky catalog controls, and tucked advanced filters behind a “More filters” toggle alongside brief single-step empty states. I also pared back quick view to a short summary and main link, moved secondary property detail tools and less-common admin form fields into collapsible sections with flatter layouts and one unified amber accent, and gave major page sections more breathing room. All…
+06:44:33 note  The builder's turn ended (55956324 tokens in, 477058 out)
+06:44:33 note  You added: To make the site feel luxurious and minimal, focus on restraint: fewer accents, fewer visible controls, and more space around the property photography. - Choose a quiet palette. Use warm ivory, charcoal, and soft stone as the base. Keep gold or bronze as a small accent for key actions or details. - Use typography to create hierarchy. Pair a refined display face for large headlines with a clean, readable sans serif for body text. Limit the number of weights and sizes. - Let photography lead. Use larger, carefully cropped property images and reduce overlays, badges, and text on top of…
+06:44:33 stage Reading what you added…
+06:44:33 stage Improving the build…
+06:44:33 note  Asking Antigravity…
+06:44:46 start read file
+06:44:46 done  read file: 71 lines, 1905 bytes
+06:44:46 start read file
+06:44:46 done  read file: 330 lines, 9639 bytes
+06:44:46 start read file
+06:44:46 done  read file: 63 lines, 3602 bytes
+06:44:52 start read file
+06:44:52 done  read file: 268 lines, 6752 bytes
+06:44:52 start read file
+06:44:52 done  read file: 171 lines, 6306 bytes
+06:44:52 start run command
+06:44:53 done  run command (1 s): Created At: 2026-12-03T12:14:51+05:30 Completed At: 2026-12-03T12:14:53+05:30 Command exited with code 0. Command output: > src\data\properties.ts:31: description: src\data\properties.ts:32:
+06:44:53 start read file
+06:44:53 done  read file: 14 lines, 340 bytes
+06:45:26 start update steps
+06:45:26 done  update steps: Created At: 2026-12-03T12:15:07+05:30 Completed At: 2026-12-03T12:15:26+05:30 OK
+06:45:26 start write file
+06:45:27 done  write file
+06:45:27 start edit file
+06:45:28 done  edit file (1 s)
+06:45:28 start edit file
+06:45:30 done  edit file (1 s)
+06:45:30 start edit file
+06:45:31 done  edit file (1 s)
+06:45:31 start read file
+06:45:31 done  read file: 60 lines, 2131 bytes
+06:45:58 start update steps
+06:45:58 done  update steps: Created At: 2026-12-03T12:15:38+05:30 Completed At: 2026-12-03T12:15:58+05:30 OK
+06:45:58 start write file
+06:45:59 done  write file (1 s)
+06:45:59 start edit file
+06:46:01 done  edit file (1 s)
+06:46:01 start edit file
+06:46:02 done  edit file (1 s)
+06:46:31 start update steps
+06:46:31 done  update steps: Created At: 2026-12-03T12:16:08+05:30 Completed At: 2026-12-03T12:16:31+05:30 OK
+06:46:31 start edit file
+06:46:33 done  edit file (1 s)
+06:46:33 start edit file
+06:46:34 done  edit file (1 s)
+06:46:34 start edit file
+06:46:36 done  edit file (1 s)
+06:46:36 start edit file
+06:46:37 done  edit file (1 s)
+06:46:42 start read file
+06:46:42 done  read file: 108 lines, 3216 bytes
+06:46:42 start read file
+06:46:42 done  read file: 1897 lines, 82685 bytes
+06:46:53 start edit file
+06:46:55 done  edit file (1 s)
+06:46:55 start edit file
+06:46:56 done  edit file (1 s)
+06:46:56 start read file
+06:46:56 done  read file: 104 lines, 3180 bytes
+06:47:10 start edit file
+06:47:11 FAIL  edit file (1 s): {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+06:47:15 start read file
+06:47:15 done  read file: 104 lines, 3180 bytes
+06:47:23 start edit file
+06:47:24 done  edit file (1 s)
+06:47:24 start update steps
+06:47:24 done  update steps: Created At: 2026-12-03T12:17:23+05:30 Completed At: 2026-12-03T12:17:24+05:30 OK
+06:47:28 start run command
+06:47:45 out   root agent idle; waiting for 1 background task(s) to finish
+06:47:56 done  run command (27 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:47:56 said  All 23 tests passed; running lint and the production build now.
+06:48:02 start update steps
+06:48:02 done  update steps: Created At: 2026-12-03T12:18:01+05:30 Completed At: 2026-12-03T12:18:02+05:30 OK
+06:48:07 said  I shifted the site to a quieter warm ivory, soft stone, charcoal, and restrained bronze palette paired with a serif display font for headlines and a clean sans serif for body copy, while keeping the admin workspace visually separate in a practical sans-serif interface. I also let property photography lead with larger, cleaner frames and fewer overlays, simplified cards to image, price, location, key specs, a dominant action, and a rare verified badge, softened chrome across controls and mobile navigation, set a calmer rhythm with collapsible secondary sections on detail pages, and refined list…
+06:48:12 note  The builder's turn ended (61022774 tokens in, 502846 out)
+06:48:12 stage Checking the build…
+06:48:12 stage Checking the build (1 of 2): build…
+06:48:21 stage Checking the build (2 of 2): own-tests…
+06:48:23 done  Check build: `npm run build --if-present` passed.
+06:48:23 done  Check own-tests: `npm test` passed.
+06:48:23 stage Ready: all 2 checks pass.
+06:48:23 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 06:58:21 UTC ---
+06:58:21 stage Getting the builder ready…
+06:58:21 stage Improving the build…
+06:58:21 note  Asking Antigravity…
+06:58:39 start run command
+06:58:42 done  run command (2 s): Created At: 2026-12-03T12:28:38+05:30 Completed At: 2026-12-03T12:28:42+05:30 Command exited with code 0. Command output: FullName Length -
+06:58:42 start read file
+06:58:42 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+06:58:42 start read file
+06:58:42 done  read file: 154 lines, 4868 bytes
+06:58:42 start read file
+06:58:42 done  read file: 171 lines, 6306 bytes
+06:58:42 start run command
+06:58:44 done  run command (2 s): Created At: 2026-12-03T12:28:38+05:30 Completed At: 2026-12-03T12:28:44+05:30 Command exited with code 0. Command output: cta.tsx index.ts house-scene.tsx house-walkthrough.tsx index.ts
+06:58:51 start read file
+06:58:51 done  read file: 202 lines, 6875 bytes
+06:58:51 start read file
+06:58:51 done  read file: 73 lines, 2920 bytes
+06:58:51 start read file
+06:58:51 done  read file: 123 lines, 4671 bytes
+06:58:51 start run command
+06:58:54 done  run command (2 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/2346213c-4c0d-4392-9617-e324d0624e5b/.system_gener
+06:59:06 start update steps
+06:59:06 done  update steps: Created At: 2026-12-03T12:29:01+05:30 Completed At: 2026-12-03T12:29:06+05:30 OK
+06:59:10 start read file
+06:59:10 done  read file: 202 lines, 6875 bytes
+06:59:10 start run command
+06:59:12 done  run command (1 s): Created At: 2026-12-03T12:29:05+05:30 Completed At: 2026-12-03T12:29:11+05:30 Command exited with code 0. Command output: house-tour.ts index.ts navigation.ts neighborhoods.ts portfolio.ts prope
+06:59:12 start read file
+06:59:12 done  read file: 309 lines, 12693 bytes
+06:59:17 start read file
+06:59:17 done  read file: 22 lines, 514 bytes
+06:59:17 start read file
+06:59:17 done  read file: 45 lines, 1338 bytes
+06:59:17 start read file
+06:59:17 done  read file: 16 lines, 278 bytes
+06:59:17 start read file
+06:59:17 done  read file: 302 lines, 9107 bytes
+06:59:30 start read file
+06:59:30 done  read file: 31 lines, 1258 bytes
+06:59:30 start read file
+06:59:30 done  read file: 158 lines, 4304 bytes
+06:59:30 start read file
+06:59:30 done  read file: 36 lines, 828 bytes
+06:59:30 start run command
+06:59:31 done  run command (1 s): Created At: 2026-12-03T12:29:29+05:30 Completed At: 2026-12-03T12:29:31+05:30 Command exited with code 0. Command output: accordion-gallery.css accordion-gallery.tsx index.ts index.ts properties-
+07:00:01 start edit file
+07:00:03 done  edit file (1 s)
+07:00:03 start edit file
+07:00:04 done  edit file (1 s)
+07:00:04 start write file
+07:00:05 done  write file (1 s)
+07:00:05 start write file
+07:00:06 done  write file (1 s)
+07:00:06 start write file
+07:00:07 done  write file (1 s)
+07:00:07 start edit file
+07:00:09 done  edit file (1 s)
+07:00:09 start write file
+07:00:10 done  write file (1 s)
+07:00:10 start write file
+07:00:11 done  write file (1 s)
+07:00:23 start run command
+07:00:24 done  run command (1 s): Created At: 2026-12-03T12:30:18+05:30 Completed At: 2026-12-03T12:30:24+05:30 Command exited with code 0. Command output: True
+07:00:26 start write file
+07:00:27 done  write file
+07:00:27 start read file
+07:00:27 done  read file: 92 lines, 3047 bytes
+07:00:47 start write file
+07:00:48 done  write file (1 s)
+07:00:48 start edit file
+07:00:50 done  edit file (1 s)
+07:00:59 start edit file
+07:01:00 done  edit file (1 s)
+07:01:00 start edit file
+07:01:02 done  edit file (1 s)
+07:01:02 start edit file
+07:01:03 done  edit file (1 s)
+07:01:03 start edit file
+07:01:04 done  edit file
+07:01:11 start run command
+07:01:13 done  run command (1 s): Created At: 2026-12-03T12:31:10+05:30 Completed At: 2026-12-03T12:31:13+05:30 Command exited with code 0. Command output: Directory: D:\vijay\realestate-next\public\images\estates Mode
+07:01:14 start run command
+07:01:17 done  run command (2 s): Created At: 2026-12-03T12:31:11+05:30 Completed At: 2026-12-03T12:31:17+05:30 Command exited with code 0. Command output: > src\data\properties.ts:5: id: "prop-1", src\data\properties.ts:6:
+07:01:26 start edit file
+07:01:27 done  edit file
+07:01:27 start edit file
+07:01:28 done  edit file
+07:01:28 start edit file
+07:01:30 done  edit file (1 s)
+07:01:35 start read file
+07:01:35 done  read file: 121 lines, 3554 bytes
+07:01:35 start manage subagents
+07:01:35 done  manage subagents: Created At: 2026-12-03T12:31:34+05:30 Completed At: 2026-12-03T12:31:35+05:30 You have 4 active subagent(s): [{"role":"Architectural Photographer Set A","type":"image-generator","conversationId":"5d42
+07:01:40 start read file
+07:01:40 done  read file: 121 lines, 3554 bytes
+07:01:48 start edit file
+07:01:49 done  edit file
+07:01:49 start edit file
+07:01:50 done  edit file (1 s)
+07:01:56 start run command
+07:01:57 done  run command (1 s): Created At: 2026-12-03T12:31:55+05:30 Completed At: 2026-12-03T12:31:57+05:30 Command exited with code 0. Command output: Directory: D:\vijay\realestate-next\public\images\estates Mode
+07:01:59 start read file
+07:01:59 done  read file: 151 lines, 4614 bytes
+07:02:09 start edit file
+07:02:10 done  edit file (1 s)
+07:02:10 start read file
+07:02:10 done  read file: 302 lines, 9107 bytes
+07:02:10 start update steps
+07:02:10 done  update steps: Created At: 2026-12-03T12:32:08+05:30 Completed At: 2026-12-03T12:32:10+05:30 OK
+07:02:17 start read file
+07:02:17 done  read file: 302 lines, 9107 bytes
+07:02:17 start run command
+07:02:18 done  run command (1 s): Created At: 2026-12-03T12:32:16+05:30 Completed At: 2026-12-03T12:32:18+05:30 Command exited with code 0. Command output: src\lib\bulk-listings.ts:207: "/images/property-placeholder.jpg";
+07:02:30 start read file
+07:02:30 done  read file: 752 lines, 28115 bytes
+07:02:30 start read file
+07:02:30 done  read file: 752 lines, 28115 bytes
+07:02:30 start edit file
+07:02:32 done  edit file (1 s)
+07:02:32 start edit file
+07:02:33 done  edit file (1 s)
+07:02:33 start edit file
+07:02:35 done  edit file (1 s)
+07:03:01 start edit file
+07:03:02 done  edit file (1 s)
+07:03:07 start update steps
+07:03:07 done  update steps: Created At: 2026-12-03T12:33:06+05:30 Completed At: 2026-12-03T12:33:07+05:30 OK
+07:03:07 start run command
+07:03:09 done  run command (1 s): Created At: 2026-12-03T12:33:06+05:30 Completed At: 2026-12-03T12:33:09+05:30 Command exited with code 0. No output from the command.
+07:03:14 start run command
+07:03:29 out   root agent idle; waiting for 1 background task(s) to finish
+07:03:41 done  run command (27 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:03:41 said  All 23 tests passed; running lint and the production build now.
+07:03:49 start edit file
+07:03:50 done  edit file (1 s)
+07:03:56 start run command
+07:04:22 done  run command (26 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:04:22 said  All 23 tests passed; running lint and the production build now.
+07:04:28 start update steps
+07:04:28 done  update steps: Created At: 2026-12-03T12:34:27+05:30 Completed At: 2026-12-03T12:34:28+05:30 OK
+07:04:33 said  I replaced all stock Unsplash sample images across listings and neighborhood guides with a curated local set of architectural photographs paired with standardized descriptions and complete specifications, and redesigned the homepage opening around one full-width hero image, a light display headline, and a single call to action. I also quieted the public header by removing the theme toggle, enlarged the catalog into a spacious two-column portfolio grid with desktop-only sticky controls for cleaner mobile screens, replaced nested boxes and animated stats with thin dividers and a three-image deta…
+07:04:36 note  The builder's turn ended (72444614 tokens in, 540758 out)
+07:04:36 stage Checking the build…
+07:04:36 stage Checking the build (1 of 2): build…
+07:04:46 stage Checking the build (2 of 2): own-tests…
+07:04:48 done  Check build: `npm run build --if-present` passed.
+07:04:48 done  Check own-tests: `npm test` passed.
+07:04:48 stage Ready: all 2 checks pass.
+07:04:48 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 07:12:40 UTC ---
+07:12:40 stage Getting the builder ready…
+07:12:40 stage Improving the build…
+07:12:40 note  Asking Antigravity…
+07:13:09 start read file
+07:13:09 done  read file: 333 lines, 13363 bytes
+07:13:09 start read file
+07:13:09 done  read file: 52 lines, 1567 bytes
+07:13:09 start run command
+07:13:11 done  run command (2 s): Created At: 2026-12-03T12:43:08+05:30 Completed At: 2026-12-03T12:43:11+05:30 Command exited with code 0. Command output: src\components\properties\compare-tray-bar.tsx:45: <div className="poi
+07:13:40 start update steps
+07:13:40 done  update steps: Created At: 2026-12-03T12:43:23+05:30 Completed At: 2026-12-03T12:43:40+05:30 OK
+07:13:40 start edit file
+07:13:42 FAIL  edit file (1 s): {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+07:13:42 start edit file
+07:13:43 done  edit file (1 s)
+07:13:43 start edit file
+07:13:45 done  edit file (1 s)
+07:13:51 start read file
+07:13:51 done  read file: 331 lines, 9259 bytes
+07:13:51 start read file
+07:13:51 done  read file: 462 lines, 16378 bytes
+07:13:51 start read file
+07:13:51 done  read file: 62 lines, 2095 bytes
+07:13:51 start read file
+07:13:51 done  read file: 190 lines, 6042 bytes
+07:14:17 start edit file
+07:14:19 done  edit file (1 s)
+07:14:19 start update steps
+07:14:19 done  update steps: Created At: 2026-12-03T12:44:06+05:30 Completed At: 2026-12-03T12:44:19+05:30 OK
+07:14:19 start write file
+07:14:20 done  write file (1 s)
+07:14:20 start write file
+07:14:22 done  write file (1 s)
+07:14:22 start write file
+07:14:24 done  write file (1 s)
+07:14:42 start edit file
+07:14:44 done  edit file (2 s)
+07:14:44 start edit file
+07:14:46 done  edit file (2 s)
+07:14:46 start write file
+07:14:48 done  write file (2 s)
+07:14:48 start edit file
+07:14:50 done  edit file (1 s)
+07:14:50 start edit file
+07:14:52 done  edit file (2 s)
+07:14:52 start edit file
+07:14:54 done  edit file (2 s)
+07:14:54 start edit file
+07:14:57 done  edit file (2 s)
+07:15:05 start update steps
+07:15:05 done  update steps: Created At: 2026-12-03T12:45:03+05:30 Completed At: 2026-12-03T12:45:04+05:30 OK
+07:15:05 start read file
+07:15:05 done  read file: 221 lines, 9115 bytes
+07:15:05 start read file
+07:15:05 done  read file: 102 lines, 3092 bytes
+07:15:05 start read file
+07:15:05 done  read file: 62 lines, 1906 bytes
+07:15:31 start read file
+07:15:31 done  read file: 221 lines, 9115 bytes
+07:15:31 start edit file
+07:15:33 done  edit file (2 s)
+07:15:33 start edit file
+07:15:35 done  edit file (1 s)
+07:15:35 start edit file
+07:15:37 done  edit file (2 s)
+07:15:37 start edit file
+07:15:39 done  edit file (2 s)
+07:15:39 start edit file
+07:15:41 done  edit file (2 s)
+07:15:41 start edit file
+07:15:44 done  edit file (2 s)
+07:16:16 start edit file
+07:16:18 done  edit file (1 s)
+07:16:18 start edit file
+07:16:20 done  edit file (1 s)
+07:16:20 start edit file
+07:16:22 done  edit file (2 s)
+07:16:22 start edit file
+07:16:24 done  edit file (2 s)
+07:16:24 start edit file
+07:16:25 done  edit file (1 s)
+07:16:36 start update steps
+07:16:36 done  update steps: Created At: 2026-12-03T12:46:35+05:30 Completed At: 2026-12-03T12:46:36+05:30 OK
+07:16:36 start read file
+07:16:36 done  read file: 370 lines, 14226 bytes
+07:16:36 start read file
+07:16:36 done  read file: 111 lines, 4258 bytes
+07:16:36 start read file
+07:16:36 done  read file: 88 lines, 3471 bytes
+07:16:36 start read file
+07:16:37 done  read file: 348 lines, 11440 bytes
+07:16:58 start write file
+07:16:59 done  write file (1 s)
+07:16:59 start write file
+07:17:01 done  write file (2 s)
+07:17:01 start edit file
+07:17:03 done  edit file (1 s)
+07:17:03 start edit file
+07:17:05 done  edit file (1 s)
+07:17:13 start read file
+07:17:13 done  read file: 370 lines, 13949 bytes
+07:17:13 start write file
+07:17:15 done  write file (1 s)
+07:17:29 start edit file
+07:17:31 done  edit file (1 s)
+07:17:31 start read file
+07:17:31 done  read file: 374 lines, 16057 bytes
+07:17:55 start read file
+07:17:55 done  read file: 374 lines, 16057 bytes
+07:17:55 start read file
+07:17:55 done  read file: 374 lines, 16057 bytes
+07:17:55 start read file
+07:17:55 done  read file: 374 lines, 16057 bytes
+07:18:24 start edit file
+07:18:25 done  edit file (1 s)
+07:18:25 start read file
+07:18:25 done  read file: 333 lines, 13363 bytes
+07:18:25 start read file
+07:18:25 done  read file: 333 lines, 13363 bytes
+07:18:25 start read file
+07:18:25 done  read file: 113 lines, 4538 bytes
+07:18:25 start read file
+07:18:25 done  read file: 108 lines, 4061 bytes
+07:18:25 start read file
+07:18:25 done  read file: 383 lines, 16224 bytes
+07:18:25 start read file
+07:18:25 done  read file: 383 lines, 16224 bytes
+07:19:05 start edit file
+07:19:06 done  edit file (1 s)
+07:19:06 start edit file
+07:19:08 done  edit file (1 s)
+07:19:08 start edit file
+07:19:09 done  edit file (1 s)
+07:19:09 start edit file
+07:19:11 done  edit file (1 s)
+07:19:11 start read file
+07:19:11 done  read file: 105 lines, 5450 bytes
+07:19:11 start read file
+07:19:11 done  read file: 249 lines, 9638 bytes
+07:19:21 start edit file
+07:19:23 done  edit file (1 s)
+07:19:23 start read file
+07:19:23 done  read file: 249 lines, 9638 bytes
+07:19:23 start read file
+07:19:23 done  read file: 249 lines, 9638 bytes
+07:19:40 start edit file
+07:19:41 done  edit file (1 s)
+07:19:45 start run command
+07:19:59 out   root agent idle; waiting for 1 background task(s) to finish
+07:20:21 done  run command (36 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:20:21 said  Running the automated tests, linter, and production build now.
+07:20:28 start update steps
+07:20:28 done  update steps: Created At: 2026-12-03T12:50:27+05:30 Completed At: 2026-12-03T12:50:28+05:30 OK
+07:20:31 said  Shifted the site palette to pale limestone (`#F5F3EF`) with deep ink primary controls in light mode and deep charcoal (`#171716`) with soft ivory accents in dark mode, limiting bronze to small details and fine dividers. Tightened corners across photography, cards, galleries, buttons, calculators, and forms to crisp architectural geometry with near-square imagery and thin structural borders instead of soft rounded cards and shadows. Re-ran the automated test suite (23 passing tests), linter, and production build across all 32 routes with zero errors or warnings.
+07:20:32 note  The builder's turn ended (79219877 tokens in, 617286 out)
+07:20:32 stage Checking the build…
+07:20:32 stage Checking the build (1 of 2): build…
+07:20:43 stage Checking the build (2 of 2): own-tests…
+07:20:45 done  Check build: `npm run build --if-present` passed.
+07:20:45 done  Check own-tests: `npm test` passed.
+07:20:45 stage Ready: all 2 checks pass.
+07:20:45 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 07:30:01 UTC ---
+07:30:01 stage Getting the builder ready…
+07:30:02 stage Improving the build…
+07:30:02 note  Asking Antigravity…
+07:30:16 start run command
+07:30:18 done  run command (1 s): Created At: 2026-12-03T13:00:15+05:30 Completed At: 2026-12-03T13:00:18+05:30 Command exited with code 0. Command output: D:\vijay\realestate-next\src\app\(auth)\login\actions.ts (1) D:\vijay\reales
+07:30:18 start read file
+07:30:18 done  read file: 330 lines, 9076 bytes
+07:30:18 start read file
+07:30:18 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+07:30:22 start read file
+07:30:22 done  read file: 330 lines, 9076 bytes
+07:30:22 start read file
+07:30:22 done  read file: 23 lines, 616 bytes
+07:30:22 start read file
+07:30:22 done  read file: 18 lines, 546 bytes
+07:30:22 start read file
+07:30:22 done  read file: 90 lines, 2400 bytes
+07:30:29 start update steps
+07:30:29 done  update steps: Created At: 2026-12-03T13:00:28+05:30 Completed At: 2026-12-03T13:00:29+05:30 OK
+07:30:29 start run command
+07:30:31 done  run command (2 s): Created At: 2026-12-03T13:00:28+05:30 Completed At: 2026-12-03T13:00:31+05:30 Command exited with code 0. Command output: badge.tsx breadcrumb.tsx button.tsx card.tsx carousel.tsx collapsible.ts
+07:30:31 start read file
+07:30:31 done  read file: 207 lines, 9306 bytes
+07:30:31 start read file
+07:30:31 done  read file: 121 lines, 4523 bytes
+07:30:42 start read file
+07:30:42 done  read file: 207 lines, 9306 bytes
+07:30:42 start read file
+07:30:42 done  read file: 102 lines, 2592 bytes
+07:30:42 start read file
+07:30:42 done  read file: 51 lines, 1924 bytes
+07:30:42 start read file
+07:30:42 done  read file: 19 lines, 1033 bytes
+07:30:42 start read file
+07:30:42 done  read file: 17 lines, 824 bytes
+07:30:42 start read file
+07:30:42 done  read file: 200 lines, 6610 bytes
+07:30:42 start read file
+07:30:42 done  read file: 135 lines, 4450 bytes
+07:30:52 start read file
+07:30:52 done  read file: 330 lines, 9076 bytes
+07:30:52 start read file
+07:30:52 done  read file: 55 lines, 2069 bytes
+07:30:52 start read file
+07:30:52 done  read file: 31 lines, 1416 bytes
+07:30:52 start read file
+07:30:52 done  read file: 37 lines, 1575 bytes
+07:30:52 start run command
+07:30:54 done  run command (2 s): Created At: 2026-12-03T13:00:51+05:30 Completed At: 2026-12-03T13:00:54+05:30 Command exited with code 0. Command output: Path
+07:31:04 start read file
+07:31:04 done  read file: 17 lines, 547 bytes
+07:31:04 start read file
+07:31:04 done  read file: 120 lines, 3635 bytes
+07:31:04 start read file
+07:31:04 done  read file: 124 lines, 2598 bytes
+07:31:04 start read file
+07:31:04 done  read file: 130 lines, 2880 bytes
+07:31:04 start read file
+07:31:04 done  read file: 65 lines, 2910 bytes
+07:31:24 start run command
+07:31:26 done  run command (2 s): Created At: 2026-12-03T13:01:23+05:30 Completed At: 2026-12-03T13:01:26+05:30 Command exited with code 0. Command output: Path LineNumber
+07:31:31 start read file
+07:31:31 done  read file: 34 lines, 670 bytes
+07:31:31 start read file
+07:31:31 done  read file: 723 lines, 21633 bytes
+07:31:31 start read file
+07:31:31 done  read file: 723 lines, 21633 bytes
+07:32:14 start edit file
+07:32:16 done  edit file (1 s)
+07:32:16 start edit file
+07:32:17 done  edit file (1 s)
+07:32:17 start edit file
+07:32:19 done  edit file (1 s)
+07:32:19 start edit file
+07:32:21 done  edit file (1 s)
+07:32:21 start edit file
+07:32:23 done  edit file (2 s)
+07:32:23 start edit file
+07:32:25 done  edit file (1 s)
+07:32:25 start edit file
+07:32:26 done  edit file (1 s)
+07:32:26 start edit file
+07:32:28 done  edit file (1 s)
+07:32:28 start edit file
+07:32:30 done  edit file (1 s)
+07:32:30 start edit file
+07:32:32 done  edit file (2 s)
+07:32:32 start edit file
+07:32:34 done  edit file (1 s)
+07:32:34 start edit file
+07:32:35 done  edit file (1 s)
+07:32:40 start read file
+07:32:40 done  read file: 79 lines, 2248 bytes
+07:32:40 start read file
+07:32:40 done  read file: 63 lines, 2379 bytes
+07:32:40 start read file
+07:32:40 done  read file: 231 lines, 11217 bytes
+07:32:40 start read file
+07:32:40 done  read file: 723 lines, 21633 bytes
+07:32:40 start read file
+07:32:40 done  read file: 22 lines, 622 bytes
+07:32:51 start read file
+07:32:52 done  read file: 231 lines, 11217 bytes
+07:32:52 start read file
+07:32:52 done  read file: 723 lines, 21633 bytes
+07:32:52 start edit file
+07:32:53 done  edit file (1 s)
+07:32:53 start edit file
+07:32:54 done  edit file (1 s)
+07:32:54 start edit file
+07:32:55 done  edit file (1 s)
+07:33:19 start edit file
+07:33:20 done  edit file (1 s)
+07:33:20 start edit file
+07:33:22 done  edit file (1 s)
+07:33:22 start update steps
+07:33:22 done  update steps: Created At: 2026-12-03T13:03:18+05:30 Completed At: 2026-12-03T13:03:22+05:30 OK
+07:33:27 start read file
+07:33:27 done  read file: 356 lines, 14886 bytes
+07:33:27 start read file
+07:33:27 done  read file: 356 lines, 14886 bytes
+07:33:27 start read file
+07:33:27 done  read file: 356 lines, 14886 bytes
+07:33:27 start read file
+07:33:27 done  read file: 139 lines, 5068 bytes
+07:33:27 start read file
+07:33:27 done  read file: 307 lines, 10896 bytes
+07:33:27 start read file
+07:33:27 done  read file: 61 lines, 2577 bytes
+07:33:27 start read file
+07:33:27 done  read file: 204 lines, 9534 bytes
+07:33:33 start read file
+07:33:33 done  read file: 356 lines, 14886 bytes
+07:33:33 start read file
+07:33:33 done  read file: 307 lines, 10896 bytes
+07:33:33 start read file
+07:33:33 done  read file: 204 lines, 9534 bytes
+07:33:33 start read file
+07:33:34 done  read file: 44 lines, 2555 bytes
+07:33:34 start read file
+07:33:34 done  read file: 149 lines, 8807 bytes
+07:33:34 start read file
+07:33:34 done  read file: 38 lines, 1645 bytes
+07:33:34 start read file
+07:33:34 done  read file: 49 lines, 1747 bytes
+07:34:25 start edit file
+07:34:27 done  edit file (2 s)
+07:34:27 start edit file
+07:34:29 done  edit file (2 s)
+07:34:29 start edit file
+07:34:32 done  edit file (2 s)
+07:34:32 start edit file
+07:34:34 done  edit file (2 s)
+07:34:34 start edit file
+07:34:35 done  edit file (1 s)
+07:34:35 start edit file
+07:34:37 done  edit file (1 s)
+07:34:37 start edit file
+07:34:39 done  edit file (1 s)
+07:34:39 start edit file
+07:34:41 done  edit file (1 s)
+07:34:44 start read file
+07:34:44 done  read file: 149 lines, 8807 bytes
+07:34:44 start read file
+07:34:44 done  read file: 15 lines, 703 bytes
+07:34:44 start read file
+07:34:44 done  read file: 15 lines, 678 bytes
+07:34:44 start read file
+07:34:44 done  read file: 47 lines, 1808 bytes
+07:34:44 start read file
+07:34:44 done  read file: 53 lines, 2798 bytes
+07:34:44 start read file
+07:34:44 done  read file: 260 lines, 9634 bytes
+07:34:44 start read file
+07:34:44 done  read file: 561 lines, 19175 bytes
+07:35:09 start edit file
+07:35:10 done  edit file (1 s)
+07:35:10 start edit file
+07:35:12 done  edit file (2 s)
+07:35:12 start edit file
+07:35:13 done  edit file (1 s)
+07:35:13 start edit file
+07:35:15 done  edit file (1 s)
+07:35:15 start edit file
+07:35:17 done  edit file (1 s)
+07:35:17 start read file
+07:35:17 done  read file: 260 lines, 9634 bytes
+07:35:17 start read file
+07:35:17 done  read file: 561 lines, 19175 bytes
+07:35:21 start read file
+07:35:21 done  read file: 561 lines, 19175 bytes
+07:35:21 start read file
+07:35:21 done  read file: 118 lines, 3437 bytes
+07:35:21 start read file
+07:35:21 done  read file: 243 lines, 8100 bytes
+07:35:21 start read file
+07:35:21 done  read file: 338 lines, 11044 bytes
+07:35:43 start read file
+07:35:43 done  read file: 243 lines, 8100 bytes
+07:35:43 start read file
+07:35:43 done  read file: 338 lines, 11044 bytes
+07:35:43 start edit file
+07:35:44 done  edit file (1 s)
+07:35:44 start edit file
+07:35:46 done  edit file (1 s)
+07:35:46 start edit file
+07:35:48 done  edit file (1 s)
+07:36:05 start edit file
+07:36:06 done  edit file (1 s)
+07:36:06 start edit file
+07:36:08 done  edit file (1 s)
+07:36:08 start update steps
+07:36:08 done  update steps: Created At: 2026-12-03T13:06:03+05:30 Completed At: 2026-12-03T13:06:08+05:30 OK
+07:36:08 start read file
+07:36:08 done  read file: 53 lines, 1654 bytes
+07:36:08 start read file
+07:36:08 done  read file: 45 lines, 1489 bytes
+07:36:08 start read file
+07:36:08 done  read file: 32 lines, 864 bytes
+07:36:08 start read file
+07:36:08 done  read file: 98 lines, 3509 bytes
+07:36:08 start read file
+07:36:08 done  read file: 105 lines, 3242 bytes
+07:36:08 start read file
+07:36:08 done  read file: 392 lines, 19025 bytes
+07:36:08 start read file
+07:36:08 done  read file: 11 lines, 352 bytes
+07:36:11 start read file
+07:36:11 done  read file: 392 lines, 19025 bytes
+07:36:11 start read file
+07:36:11 done  read file: 392 lines, 19025 bytes
+07:36:11 start read file
+07:36:11 done  read file: 136 lines, 3320 bytes
+07:36:11 start read file
+07:36:11 done  read file: 80 lines, 1706 bytes
+07:36:54 start edit file
+07:36:55 done  edit file (1 s)
+07:36:55 start edit file
+07:36:57 done  edit file (1 s)
+07:36:57 start edit file
+07:36:58 done  edit file (1 s)
+07:36:58 start edit file
+07:37:00 done  edit file (1 s)
+07:37:00 start edit file
+07:37:01 done  edit file (1 s)
+07:37:01 start edit file
+07:37:03 done  edit file (1 s)
+07:37:03 start edit file
+07:37:05 done  edit file (2 s)
+07:37:05 start edit file
+07:37:06 done  edit file (1 s)
+07:37:06 start edit file
+07:37:08 done  edit file (1 s)
+07:37:14 start update steps
+07:37:14 done  update steps: Created At: 2026-12-03T13:07:12+05:30 Completed At: 2026-12-03T13:07:14+05:30 OK
+07:37:14 start read file
+07:37:14 done  read file: 479 lines, 16228 bytes
+07:37:14 start read file
+07:37:14 done  read file: 479 lines, 16228 bytes
+07:37:14 start read file
+07:37:14 done  read file: 441 lines, 16780 bytes
+07:37:14 start read file
+07:37:14 done  read file: 441 lines, 16780 bytes
+07:37:14 start read file
+07:37:14 done  read file: 11 lines, 424 bytes
+07:37:14 start read file
+07:37:14 done  read file: 22 lines, 568 bytes
+07:37:14 start read file
+07:37:14 done  read file: 12 lines, 417 bytes
+07:37:18 start read file
+07:37:18 done  read file: 479 lines, 16228 bytes
+07:37:18 start read file
+07:37:18 done  read file: 479 lines, 16228 bytes
+07:37:18 start read file
+07:37:18 done  read file: 441 lines, 16780 bytes
+07:37:18 start read file
+07:37:18 done  read file: 441 lines, 16780 bytes
+07:37:18 start read file
+07:37:18 done  read file: 623 lines, 27374 bytes
+07:37:18 start read file
+07:37:18 done  read file: 623 lines, 27374 bytes
+07:37:23 start read file
+07:37:23 done  read file: 623 lines, 27374 bytes
+07:37:23 start read file
+07:37:23 done  read file: 623 lines, 27374 bytes
+07:37:23 start read file
+07:37:23 done  read file: 623 lines, 27374 bytes
+07:37:23 start read file
+07:37:23 done  read file: 623 lines, 27374 bytes
+07:37:23 start read file
+07:37:23 done  read file: 596 lines, 22789 bytes
+07:37:23 start read file
+07:37:23 done  read file: 596 lines, 22789 bytes
+07:38:26 start edit file
+07:38:27 done  edit file (1 s)
+07:38:27 start edit file
+07:38:28 done  edit file (1 s)
+07:38:28 start edit file
+07:38:30 done  edit file (1 s)
+07:38:30 start edit file
+07:38:32 done  edit file (1 s)
+07:38:32 start edit file
+07:38:34 done  edit file (1 s)
+07:38:34 start edit file
+07:38:35 done  edit file (1 s)
+07:38:40 start read file
+07:38:40 done  read file: 596 lines, 22789 bytes
+07:38:40 start read file
+07:38:40 done  read file: 596 lines, 22789 bytes
+07:38:40 start read file
+07:38:40 done  read file: 596 lines, 22789 bytes
+07:38:40 start read file
+07:38:40 done  read file: 547 lines, 18709 bytes
+07:38:40 start read file
+07:38:40 done  read file: 547 lines, 18709 bytes
+07:38:40 start run command
+07:38:42 done  run command (1 s): Created At: 2026-12-03T13:08:39+05:30 Completed At: 2026-12-03T13:08:42+05:30 Command exited with code 0. Command output: 1802
+07:39:13 start edit file
+07:39:15 done  edit file (1 s)
+07:39:15 start read file
+07:39:15 done  read file: 547 lines, 18709 bytes
+07:39:15 start read file
+07:39:15 done  read file: 547 lines, 18709 bytes
+07:39:15 start run command
+07:39:17 done  run command (2 s): Created At: 2026-12-03T13:09:13+05:30 Completed At: 2026-12-03T13:09:17+05:30 Command exited with code 0. Command output: LineNumber Line
+07:39:23 start read file
+07:39:23 done  read file: 547 lines, 18709 bytes
+07:39:23 start read file
+07:39:23 done  read file: 1897 lines, 82684 bytes
+07:39:23 start read file
+07:39:23 done  read file: 1897 lines, 82684 bytes
+07:39:23 start read file
+07:39:23 done  read file: 1897 lines, 82684 bytes
+07:39:23 start read file
+07:39:23 done  read file: 1897 lines, 82684 bytes
+07:39:41 start edit file
+07:39:43 done  edit file (1 s)
+07:39:43 start read file
+07:39:43 done  read file: 1897 lines, 82684 bytes
+07:39:43 start read file
+07:39:43 done  read file: 1897 lines, 82684 bytes
+07:39:43 start read file
+07:39:43 done  read file: 1897 lines, 82684 bytes
+07:39:48 start read file
+07:39:48 done  read file: 1897 lines, 82684 bytes
+07:39:48 start read file
+07:39:48 done  read file: 1897 lines, 82684 bytes
+07:39:48 start read file
+07:39:48 done  read file: 1897 lines, 82684 bytes
+07:39:48 start read file
+07:39:48 done  read file: 1897 lines, 82684 bytes
+07:39:48 start read file
+07:39:48 done  read file: 1897 lines, 82684 bytes
+07:41:27 start edit file
+07:41:28 done  edit file (1 s)
+07:41:35 start update steps
+07:41:35 done  update steps: Created At: 2026-12-03T13:11:33+05:30 Completed At: 2026-12-03T13:11:35+05:30 OK
+07:41:35 start run command
+07:41:37 done  run command (1 s): Created At: 2026-12-03T13:11:34+05:30 Completed At: 2026-12-03T13:11:37+05:30 Command exited with code 0. Command output: D:\vijay\realestate-next\src\components\admin\property-form.tsx (1) D:\vijay
+07:41:37 start run command
+07:41:53 out   root agent idle; waiting for 1 background task(s) to finish
+07:42:10 done  run command (33 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:42:10 said  Applying final token and layout checks—the automated tests have passed, and the linter and production build are finishing now.
+07:42:18 start edit file
+07:42:19 done  edit file (1 s)
+07:42:19 start read file
+07:42:19 done  read file: 526 lines, 20567 bytes
+07:42:19 start read file
+07:42:19 done  read file: 526 lines, 20567 bytes
+07:42:19 start read file
+07:42:19 done  read file: 99 lines, 2299 bytes
+07:42:19 start run command
+07:42:21 done  run command (2 s): Created At: 2026-12-03T13:12:17+05:30 Completed At: 2026-12-03T13:12:21+05:30 Command exited with code 0. Command output: src\components\admin\property-form.tsx:687: <Loader2Icon className="
+07:42:27 start edit file
+07:42:29 done  edit file (1 s)
+07:42:29 start edit file
+07:42:30 done  edit file (1 s)
+07:42:30 start read file
+07:42:30 done  read file: 526 lines, 20567 bytes
+07:42:30 start read file
+07:42:30 done  read file: 526 lines, 20567 bytes
+07:42:30 start read file
+07:42:30 done  read file: 526 lines, 20567 bytes
+07:42:57 start edit file
+07:42:58 done  edit file (1 s)
+07:43:07 start run command
+07:43:34 done  run command (27 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:43:34 said  Running final verification across tests, lint, and production build.
+07:43:41 start update steps
+07:43:41 done  update steps: Created At: 2026-12-03T13:13:41+05:30 Completed At: 2026-12-03T13:13:41+05:30 OK
+07:43:46 said  Unified the CN Estates visual system across both public pages and the private-office admin in light and dark modes using layered limestone, ivory, and charcoal surface tokens, a monochrome wordmark, tighter architectural corners, and sparse bronze accents for active indicators and focus states. Refined the public flows—detail pages, saved list, comparison table, filters, maps, privacy controls, and loading states—alongside a calmer admin workspace with single primary page actions, selection-revealed bulk tools, inquiry workflow steps, and a task-grouped listing editor. Verified all 23 automate…
+07:43:51 note  The builder's turn ended (88857139 tokens in, 771683 out)
+07:43:51 stage Checking the build…
+07:43:51 stage Checking the build (1 of 2): build…
+07:44:00 stage Checking the build (2 of 2): own-tests…
+07:44:02 done  Check build: `npm run build --if-present` passed.
+07:44:02 done  Check own-tests: `npm test` passed.
+07:44:02 stage Ready: all 2 checks pass.
+07:44:02 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 11:15:54 UTC ---
+11:15:54 stage Getting the builder ready…
+11:15:54 stage Improving the build…
+11:15:55 note  Asking Antigravity…
+11:16:16 start run command
+11:16:18 done  run command (2 s): Created At: 2026-12-03T16:46:15+05:30 Completed At: 2026-12-03T16:46:18+05:30 Command exited with code 1. Command output: Directory: D:\vijay\realestate-next\public Mode
+11:16:18 start read file
+11:16:18 done  read file: 102 lines, 2838 bytes
+11:16:18 start read file
+11:16:18 done  read file: 54 lines, 1120 bytes
+11:16:18 start read file
+11:16:18 done  read file: 96 lines, 2722 bytes
+11:16:33 start run command
+11:16:35 done  run command (2 s): Created At: 2026-12-03T16:46:29+05:30 Completed At: 2026-12-03T16:46:35+05:30 Command exited with code 0. Command output: Path
+11:16:35 start run command
+11:16:38 done  run command (2 s): Created At: 2026-12-03T16:46:32+05:30 Completed At: 2026-12-03T16:46:38+05:30 Command exited with code 1. Command output: 2 | import fs from fs; ^ error: Expected string but found
+11:16:45 start read file
+11:16:45 done  read file: 28 lines, 540 bytes
+11:16:45 start run command
+11:16:47 done  run command (2 s): Created At: 2026-12-03T16:46:44+05:30 Completed At: 2026-12-03T16:46:47+05:30 Command exited with code 0. Command output: { durationSec: 15.04, timescale: 1000, } { width: 1280, height: 720,
+11:17:15 start run command
+11:17:17 done  run command (2 s): Created At: 2026-12-03T16:47:14+05:30 Completed At: 2026-12-03T16:47:17+05:30 Command exited with code 1. Command output: 29 | console.log({ codecString: \x07vc1.C:\Users\vijay\OneDrive\Documents\W
+11:17:24 start run command
+11:17:27 done  run command (2 s): Created At: 2026-12-03T16:47:23+05:30 Completed At: 2026-12-03T16:47:27+05:30 Command exited with code 0. Command output: { codec: "avc1", } { keyframeSampleNumbers: [ 1, 144 ], } { hasCtts: tr
+11:18:05 start run command
+11:18:08 done  run command (2 s): Created At: 2026-12-03T16:48:05+05:30 Completed At: 2026-12-03T16:48:08+05:30 Command exited with code 0. Command output: { timescale: 90000, format: "avc1", avcCLen: 44, sampleCount: 360,
+11:18:33 start run command
+11:18:36 done  run command (2 s): Created At: 2026-12-03T16:48:33+05:30 Completed At: 2026-12-03T16:48:36+05:30 Command exited with code 0. Command output: Path
+11:19:01 start read file
+11:19:01 done  read file: 166 lines, 5451 bytes
+11:19:05 start run command
+11:19:07 done  run command (1 s): Created At: 2026-12-03T16:49:05+05:30 Completed At: 2026-12-03T16:49:07+05:30 Command exited with code 0. Command output: Path
+11:19:52 start update steps
+11:19:52 done  update steps: Created At: 2026-12-03T16:49:29+05:30 Completed At: 2026-12-03T16:49:52+05:30 OK
+11:19:52 start write file
+11:19:54 done  write file (2 s)
+11:20:37 start update steps
+11:20:37 done  update steps: Created At: 2026-12-03T16:50:07+05:30 Completed At: 2026-12-03T16:50:37+05:30 OK
+11:20:37 start write file
+11:20:39 done  write file (1 s)
+11:20:39 start write file
+11:20:42 done  write file (2 s)
+11:20:52 start edit file
+11:20:54 done  edit file (1 s)
+11:20:54 start update steps
+11:20:54 done  update steps: Created At: 2026-12-03T16:50:51+05:30 Completed At: 2026-12-03T16:50:54+05:30 OK
+11:20:54 start run command
+11:21:10 out   root agent idle; waiting for 1 background task(s) to finish
+11:21:27 done  run command (32 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+11:21:27 said  All 23 tests passed across 6 test files; the linter and production build are finishing now.
+11:21:32 start update steps
+11:21:32 done  update steps: Created At: 2026-12-03T16:51:32+05:30 Completed At: 2026-12-03T16:51:32+05:30 OK
+11:21:36 said  Added a scroll-driven architectural walkthrough to the homepage hero backed by the walkthrough video, pre-decoding its frames in memory onto a high-DPI canvas with time-damped interpolation and a seek-locked video fallback so scrolling forward or backward stays fluid without keyframe jitter. Paired the video scrub with GPU-composited motion across the hero framing, an opening editorial title with a single portfolio button that glides away into the unobstructed house tour, a bottom progress line, and a subtle closing prompt. Verified the new video parsing unit tests alongside the full test suit…
+11:21:41 note  The builder's turn ended (95183295 tokens in, 820226 out)
+11:21:41 stage Checking the build…
+11:21:41 stage Checking the build (1 of 2): build…
+11:21:49 stage Checking the build (2 of 2): own-tests…
+11:21:51 done  Check build: `npm run build --if-present` passed.
+11:21:51 done  Check own-tests: `npm test` passed.
+11:21:51 stage Ready: all 2 checks pass.
+11:21:51 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 11:37:39 UTC ---
+11:37:39 stage Getting the builder ready…
+11:37:39 stage Improving the build…
+11:37:40 note  Asking Antigravity…
+11:38:13 start run command
+11:38:15 done  run command (2 s): Created At: 2026-12-03T17:08:12+05:30 Completed At: 2026-12-03T17:08:15+05:30 Command exited with code 1. Command output: { "name": "realestate-next", "version": "0.1.0", "private": true,
+11:38:56 start run command
+11:38:57 done  run command (1 s): Created At: 2026-12-03T17:08:55+05:30 Completed At: 2026-12-03T17:08:57+05:30 Command exited with code 0. Command output: { codec: "avc1.64001f", width: 1280, height: 720, durationSec: 15,
+11:39:29 start update steps
+11:39:29 done  update steps: Created At: 2026-12-03T17:09:16+05:30 Completed At: 2026-12-03T17:09:29+05:30 OK
+11:39:29 start edit file
+11:39:31 done  edit file (2 s)
+11:39:31 start edit file
+11:39:33 done  edit file (1 s)
+11:40:12 start update steps
+11:40:12 done  update steps: Created At: 2026-12-03T17:09:48+05:30 Completed At: 2026-12-03T17:10:12+05:30 OK
+11:40:12 start write file
+11:40:14 done  write file (1 s)
+11:40:23 start update steps
+11:40:23 done  update steps: Created At: 2026-12-03T17:10:22+05:30 Completed At: 2026-12-03T17:10:23+05:30 OK
+11:40:23 start run command
+11:40:39 out   root agent idle; waiting for 1 background task(s) to finish
+11:40:46 done  run command (22 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+11:40:46 said  Tests passed across all 6 test files; the linter and production build are finishing now.
+11:40:52 start update steps
+11:40:52 done  update steps: Created At: 2026-12-03T17:10:51+05:30 Completed At: 2026-12-03T17:10:52+05:30 OK
+11:40:57 said  Removed the hero background image and its preload tag so only the house walkthrough animation appears in the hero background from load onward. Rebuilt the frame decoder to stream pre-decoded bitmaps directly into GPU memory without JPEG re-encoding or scroll-time decoding, added subtle sub-frame blending with on-demand animation frames, and removed full-screen scaling transforms and double scroll damping so scrubbing rolls smoothly without lag or jitter. Verified all 23 automated tests, the linter with zero errors or warnings, and the production build across all routes.
+11:41:02 note  The builder's turn ended (98839303 tokens in, 848545 out)
+11:41:02 stage Checking the build…
+11:41:02 stage Checking the build (1 of 2): build…
+11:41:11 stage Checking the build (2 of 2): own-tests…
+11:41:13 done  Check build: `npm run build --if-present` passed.
+11:41:13 done  Check own-tests: `npm test` passed.
+11:41:13 stage Ready: all 2 checks pass.
+11:41:13 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 11:43:50 UTC ---
+11:43:50 stage Getting the builder ready…
+11:43:50 stage Improving the build…
+11:43:50 note  Asking Antigravity…

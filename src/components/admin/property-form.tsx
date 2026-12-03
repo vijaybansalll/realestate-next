@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -48,6 +48,9 @@ import {
   Wine,
   ShieldCheck,
   MapPin,
+  ChevronLeft,
+  ChevronRight,
+  GripVertical,
 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import {
@@ -55,8 +58,10 @@ import {
   updateProperty,
   uploadPropertyImagesToSupabase,
   fetchPropertyById,
+  fetchProperties,
   testSupabaseConnection,
 } from "@/lib/supabase";
+import { findPotentialDuplicates } from "@/lib/duplicates";
 import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
 import {
   DEFAULT_MAP_CENTER,
@@ -135,7 +140,7 @@ const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   isLuxury: true,
   featured: false,
   description:
-    "An extraordinary luxury residence combining state-of-the-art architectural design, panoramic views, bespoke finishes, and expansive entertaining terraces.",
+    "Four-bedroom residence with natural limestone flooring, timber-lined living galleries, western garden orientation, and a covered terrace beside the pool.",
   features: [
     "Infinity Pool",
     "Panoramic Horizons",
@@ -170,6 +175,19 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingProperty, setIsLoadingProperty] = useState(mode === "edit");
   const [dragActive, setDragActive] = useState(false);
+  const [draggedImageIndex, setDraggedImageIndex] = useState<number | null>(
+    null
+  );
+  const [existingProperties, setExistingProperties] = useState<Property[]>([]);
+  const [newPoiName, setNewPoiName] = useState("");
+  const [newPoiCategory, setNewPoiCategory] = useState<
+    "Parks" | "Dining" | "Transit" | "Schools" | "Shopping" | "Healthcare"
+  >("Parks");
+  const [newPoiDistance, setNewPoiDistance] = useState("");
+  const [saveErrorBanner, setSaveErrorBanner] = useState<{
+    reason: string;
+    message: string;
+  } | null>(null);
   const [dbStatus, setDbStatus] = useState<{
     isConnected: boolean;
     tableExists: boolean;
@@ -178,16 +196,24 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
     error?: string;
   } | null>(null);
 
-  // Check Supabase connection & schema status on mount
+  // Check Supabase connection & schema status + load existing catalog for duplicate checks
   useEffect(() => {
     let isMounted = true;
     testSupabaseConnection().then((status) => {
       if (isMounted) setDbStatus(status);
     });
+    fetchProperties().then((res) => {
+      if (isMounted) setExistingProperties(res.data);
+    });
     return () => {
       isMounted = false;
     };
   }, []);
+
+  const duplicateMatches = useMemo(
+    () => findPotentialDuplicates(formData, existingProperties, propertyId),
+    [formData, existingProperties, propertyId]
+  );
 
   // Load existing property when in edit mode
   useEffect(() => {
@@ -316,6 +342,14 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
       const fileArray = Array.from(files);
       const res = await uploadPropertyImagesToSupabase(fileArray);
 
+      if (res.failureReason === "unauthorized") {
+        toast.error("Session Expired", {
+          description: res.error || "Please sign in again to upload images.",
+        });
+        router.push("/login");
+        return;
+      }
+
       setFormData((prev) => {
         const currentImages = prev.images || [];
         const updatedImages = [...currentImages, ...res.urls];
@@ -326,13 +360,16 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         };
       });
 
-      if (res.error) {
-        toast.info("Images Loaded Locally", {
-          description: `Supabase storage notice: ${res.error}`,
+      if (!res.isLiveSupabase) {
+        toast.warning("Images Loaded Locally Only", {
+          description:
+            res.error ||
+            "Images are stored in browser preview only and not uploaded to Supabase Storage.",
+          duration: 6000,
         });
       } else {
-        toast.success("Images Uploaded", {
-          description: `Successfully uploaded ${res.urls.length} image${res.urls.length > 1 ? "s" : ""} to storage.`,
+        toast.success("Images Uploaded to Storage", {
+          description: `Uploaded ${res.urls.length} image${res.urls.length > 1 ? "s" : ""} to Supabase Storage.`,
         });
       }
     } finally {
@@ -412,6 +449,29 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
     });
   };
 
+  // Reorder gallery images by drag-and-drop or arrow controls (slot 0 = cover photo)
+  const handleMoveImage = (fromIndex: number, toIndex: number) => {
+    if (fromIndex === toIndex) return;
+    setFormData((prev) => {
+      const current = [...(prev.images || [])];
+      if (
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= current.length ||
+        toIndex >= current.length
+      ) {
+        return prev;
+      }
+      const [moved] = current.splice(fromIndex, 1);
+      current.splice(toIndex, 0, moved);
+      return {
+        ...prev,
+        images: current,
+        image: current[0] || "",
+      };
+    });
+  };
+
   // Submit handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -463,20 +523,32 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             location: formData.location || "",
           });
 
+      const numericPrice = Number(formData.price);
+      const formattedPriceStr = `$${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
+
       const payload: Partial<Property> = {
         ...formData,
         latitude: resolvedCoords.lat,
         longitude: resolvedCoords.lng,
         featured: Boolean(formData.featured),
         isLuxury: Boolean(formData.isLuxury),
+        verified: Boolean(formData.verified),
+        verifiedNote: formData.verifiedNote?.trim() || undefined,
+        nearbyPointsOfInterest:
+          formData.nearbyPointsOfInterest &&
+          formData.nearbyPointsOfInterest.length > 0
+            ? formData.nearbyPointsOfInterest
+            : undefined,
         specs: specsData,
         image: coverImage,
         images:
           currentImages.length > 0
             ? currentImages
             : [coverImage].filter(Boolean),
-        formattedPrice: `$${Number(formData.price).toLocaleString()}`,
+        formattedPrice: formattedPriceStr,
       };
+
+      setSaveErrorBanner(null);
 
       let saveRes;
       if (mode === "edit" && propertyId) {
@@ -485,19 +557,49 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         saveRes = await createProperty(payload as Omit<Property, "id">);
       }
 
-      if (saveRes && !saveRes.isLiveSupabase) {
-        toast.warning("Saved Locally Only", {
-          description: `Notice: ${saveRes.error || "Supabase table missing"}. Run 'supabase/schema.sql' in Supabase to sync live.`,
-          duration: 6000,
+      if (saveRes.failureReason === "unauthorized") {
+        toast.error("Admin Session Expired", {
+          description:
+            saveRes.error || "Please sign in again to save changes.",
         });
-      } else {
-        toast.success(
-          mode === "edit" ? "Property Updated" : "Property Published",
-          {
-            description: `"${payload.title}" is now active in the portfolio.`,
-          }
-        );
+        router.push("/login");
+        return;
       }
+
+      if (!saveRes.isLiveSupabase) {
+        if (saveRes.failureReason === "unconfigured") {
+          toast.warning("Saved in Local Preview Only", {
+            description:
+              "Supabase is not configured. This listing is stored in browser cache only.",
+            duration: 6000,
+          });
+          router.refresh();
+          router.push("/admin/properties");
+          return;
+        }
+
+        const errorMsg =
+          saveRes.error ||
+          "Could not confirm save with the Supabase database.";
+        setSaveErrorBanner({
+          reason: saveRes.failureReason || "database_error",
+          message: errorMsg,
+        });
+        toast.error("Database Save Failed — Cached Locally Only", {
+          description: errorMsg,
+          duration: 8000,
+        });
+        return;
+      }
+
+      toast.success(
+        mode === "edit"
+          ? "Property Saved to Database"
+          : "Property Published to Database",
+        {
+          description: `"${payload.title}" was confirmed and saved in Supabase.`,
+        }
+      );
 
       router.refresh();
       router.push("/admin/properties");
@@ -521,7 +623,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   if (isLoadingProperty) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-center text-sm text-neutral-400">
-        <Loader2Icon className="size-6 animate-spin text-amber-400" />
+        <Loader2Icon className="size-6 animate-spin text-accent" />
         <span>Loading property details...</span>
       </div>
     );
@@ -530,34 +632,33 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-8 pb-16">
       {/* Top Action Header Bar */}
-      <div className="flex flex-col gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800">
+      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Link
             href="/admin/properties"
-            className="mb-2 inline-flex items-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+            className="mb-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeftIcon className="size-3.5" />
             Back to Properties Directory
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="flex items-center gap-2 text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl dark:text-neutral-100">
-              <BuildingIcon className="size-5 shrink-0 text-amber-500 sm:size-6 dark:text-amber-400" />
+            <h1 className="flex items-center gap-2 font-sans text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <BuildingIcon className="size-5 shrink-0 text-accent sm:size-6" />
               <span className="line-clamp-1">
                 {mode === "edit"
                   ? `Edit Listing: ${formData.title || "Estate"}`
-                  : "Add New Property Listing"}
+                  : "Add New Estate Listing"}
               </span>
             </h1>
             <Badge
               variant="outline"
-              className="border-amber-500/30 text-[10px] text-amber-700 sm:text-xs dark:border-amber-400/30 dark:text-amber-300"
+              className="border-border text-[10px] text-muted-foreground sm:text-xs"
             >
               {mode === "edit" ? "Edit Mode" : "New Listing"}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
-            Fill in architectural specifications, upload multiple photos, and
-            publish to catalog.
+          <p className="mt-1 text-xs text-muted-foreground">
+            Set core details, pricing, location pin, and gallery media.
           </p>
         </div>
 
@@ -566,7 +667,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             href="/admin/properties"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "h-9 justify-center border-neutral-200 bg-white text-xs text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:text-white"
+              "h-9 justify-center text-xs"
             )}
           >
             Cancel
@@ -574,8 +675,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
           <Button
             type="submit"
+            variant="primary"
             disabled={isSubmitting || isUploading}
-            className="h-9 cursor-pointer justify-center gap-1.5 bg-amber-500 text-xs font-semibold text-neutral-950 transition-colors hover:bg-amber-400 dark:bg-amber-400 dark:hover:bg-amber-300"
+            className="h-9 cursor-pointer justify-center gap-1.5 text-xs font-semibold"
           >
             {isSubmitting ? (
               <>
@@ -591,54 +693,91 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         </div>
       </div>
 
-      {/* Supabase Connection / Table Missing Warning Banner */}
-      {dbStatus && (dbStatus.isPermissionDenied || !dbStatus.tableExists) && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-amber-800 backdrop-blur-md dark:text-amber-200">
+      {/* Database Save Failure Alert Banner */}
+      {saveErrorBanner && (
+        <div
+          role="alert"
+          className="rounded-[2px] border border-destructive/50 bg-destructive/10 p-4 text-foreground"
+        >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-500 dark:text-amber-400" />
-            <div className="flex-1 space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-300">
-                  {dbStatus.isPermissionDenied
-                    ? "Supabase Permission Denied: Table 'properties' is present, but missing role permissions"
-                    : "Supabase Table Missing: Property will not be saved in Supabase"}
+            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
+            <div className="flex-1 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-destructive">
+                  Database Save Failed — Local Browser Cache Only
                 </h3>
                 <Badge
                   variant="outline"
-                  className="border-amber-500/40 text-[10px] text-amber-700 dark:border-amber-400/40 dark:text-amber-300"
+                  className="border-destructive/40 text-[10px] text-destructive"
+                >
+                  Not Saved to Supabase
+                </Badge>
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Your changes were kept in this browser&apos;s local preview cache so
+                you do not lose your work, but Supabase did not confirm the
+                save:{" "}
+                <strong className="font-medium text-foreground">
+                  {saveErrorBanner.message}
+                </strong>
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                <Link
+                  href="/admin/properties"
+                  className="font-semibold text-destructive underline underline-offset-4 hover:text-foreground"
+                >
+                  View Directory (Marked Local Only)
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Supabase Connection / Table Missing Warning Banner */}
+      {dbStatus && (dbStatus.isPermissionDenied || !dbStatus.tableExists) && (
+        <div className="rounded-[2px] border border-accent/40 bg-card p-4 text-foreground">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
+            <div className="flex-1 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-foreground">
+                  {dbStatus.isPermissionDenied
+                    ? "Supabase Permission Denied: Table 'properties' is missing role permissions"
+                    : "Supabase Table Missing: Property will be saved locally only"}
+                </h3>
+                <Badge
+                  variant="outline"
+                  className="border-accent/40 text-[10px] text-accent"
                 >
                   Local Store Only
                 </Badge>
               </div>
-              <p className="text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {dbStatus.isPermissionDenied ? (
                   <>
                     The{" "}
-                    <code className="rounded bg-neutral-200/80 px-1.5 py-0.5 font-mono text-amber-800 dark:bg-neutral-900/80 dark:text-amber-300">
+                    <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                       public.properties
                     </code>{" "}
                     table exists, but Postgres denied access to the API key role
                     (
-                    <code className="font-mono text-neutral-600 dark:text-neutral-400">
+                    <code className="font-mono text-foreground">
                       anon
                     </code>
-                    , error code 42501). Table privileges (
-                    <code className="font-mono text-amber-800 dark:text-amber-300">
-                      GRANT ALL
-                    </code>
-                    ) and RLS policy must be granted in SQL Editor.
+                    , error code 42501). Table privileges and RLS policy must be granted in SQL Editor.
                   </>
                 ) : (
                   <>
                     The database table{" "}
-                    <code className="rounded bg-neutral-200/80 px-1.5 py-0.5 font-mono text-amber-800 dark:bg-neutral-900/80 dark:text-amber-300">
+                    <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                       public.properties
                     </code>{" "}
                     does not exist yet in your Supabase project
                     {supabaseProjectRef ? (
                       <>
                         {" "}(
-                        <code className="font-mono text-neutral-600 dark:text-neutral-400">
+                        <code className="font-mono text-foreground">
                           {supabaseProjectRef}
                         </code>
                         )
@@ -657,16 +796,14 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-amber-600 underline underline-offset-4 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
+                  className="inline-flex items-center gap-1 font-medium text-accent underline underline-offset-4 hover:text-foreground"
                 >
                   Open Supabase SQL Editor <ExternalLink className="size-3" />
                 </a>
-                <span className="text-neutral-400 dark:text-neutral-600">
-                  •
-                </span>
-                <span className="text-neutral-600 dark:text-neutral-400">
+                <span className="text-border">•</span>
+                <span className="text-muted-foreground">
                   Run{" "}
-                  <strong className="text-neutral-800 dark:text-neutral-200">
+                  <strong className="text-foreground">
                     supabase/schema.sql
                   </strong>{" "}
                   to grant permissions and enable live Supabase CRUD.
@@ -677,26 +814,211 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         </div>
       )}
 
+      {/* Potential Duplicate Listing Warning */}
+      {duplicateMatches.length > 0 && (
+        <div
+          role="status"
+          className="rounded-[2px] border border-accent/50 bg-card p-4 text-foreground"
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
+            <div className="flex-1 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-foreground">
+                  Potential Duplicate Listing Detected ({duplicateMatches.length})
+                </h3>
+                <Badge
+                  variant="outline"
+                  className="border-accent/40 text-[10px] text-accent"
+                >
+                  Review Before Publishing
+                </Badge>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                This draft shares a similar title, address/location, map pin, or image with an existing listing:
+              </p>
+              <ul className="space-y-1.5 text-xs">
+                {duplicateMatches.slice(0, 3).map((match) => (
+                  <li
+                    key={match.property.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-border bg-secondary/40 px-3 py-2"
+                  >
+                    <div>
+                      <span className="font-semibold text-foreground">
+                        {match.property.title}
+                      </span>{" "}
+                      <span className="text-muted-foreground">
+                        ({match.property.location})
+                      </span>
+                      <span className="ml-2 text-accent">
+                        — {match.reasons.join(", ")}
+                      </span>
+                    </div>
+                    <Link
+                      href={`/admin/properties/${match.property.id}/edit`}
+                      className="font-medium text-accent underline underline-offset-2 hover:text-foreground"
+                    >
+                      Inspect listing
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* LEFT TWO COLUMNS: Main Details & Specs */}
+        {/* LEFT TWO COLUMNS: Essentials, Media & Location */}
         <div className="space-y-6 lg:col-span-2">
-          {/* SECTION 1: MULTI-IMAGE GALLERY UPLOADER */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
+          {/* SECTION 1: ESSENTIALS, PRICE & OVERVIEW */}
+          <Card className="border-border bg-card shadow-none">
+            <CardHeader className="border-b border-border pb-3">
+              <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
+                <BuildingIcon className="size-4 text-accent" />
+                Essentials &amp; Pricing
+              </CardTitle>
+              <CardDescription className="text-xs text-muted-foreground">
+                Property name, address, category, asking price, and overview.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+              {/* Title */}
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label className="text-xs font-medium text-foreground">
+                  Property Title *
+                </Label>
+                <Input
+                  value={formData.title || ""}
+                  onChange={(e) => handleChange("title", e.target.value)}
+                  placeholder="e.g. Modern Cascading Villa on Whistler Ridge"
+                  required
+                />
+              </div>
+
+              {/* Location */}
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label className="text-xs font-medium text-foreground">
+                  Location Address / City *
+                </Label>
+                <Input
+                  value={formData.location || ""}
+                  onChange={(e) => handleChange("location", e.target.value)}
+                  placeholder="e.g. Beverly Hills, California"
+                  required
+                />
+              </div>
+
+              {/* Purpose */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Listing Purpose
+                </Label>
+                <Select
+                  value={formData.purpose || "buy"}
+                  onValueChange={(val) =>
+                    handleChange("purpose", val as PropertyPurpose)
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select purpose" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="buy">For Sale (Acquisition)</SelectItem>
+                    <SelectItem value="rent">For Lease (Rental)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Architecture Type */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Property Architecture
+                </Label>
+                <Select
+                  value={formData.type || "estate"}
+                  onValueChange={(val) =>
+                    handleChange("type", val as PropertyType)
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="estate">Estate</SelectItem>
+                    <SelectItem value="villa">Villa</SelectItem>
+                    <SelectItem value="penthouse">Penthouse</SelectItem>
+                    <SelectItem value="townhouse">Townhouse</SelectItem>
+                    <SelectItem value="apartment">Apartment</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Price */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Price ($ USD) *
+                </Label>
+                <Input
+                  type="number"
+                  value={formData.price || 0}
+                  onChange={(e) => {
+                    const num = Number(e.target.value);
+                    handleChange("price", num);
+                    handleChange("formattedPrice", `$${num.toLocaleString()}`);
+                  }}
+                  className="font-mono font-semibold"
+                  required
+                />
+              </div>
+
+              {/* Formatted Price */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Display Formatted Price
+                </Label>
+                <Input
+                  value={formData.formattedPrice || ""}
+                  onChange={(e) =>
+                    handleChange("formattedPrice", e.target.value)
+                  }
+                  placeholder="e.g. $14,500,000"
+                />
+              </div>
+
+              {/* Description */}
+              <div className="space-y-1.5 sm:col-span-2">
+                <Label className="text-xs font-medium text-foreground">
+                  Detailed Residence Overview
+                </Label>
+                <textarea
+                  value={formData.description || ""}
+                  onChange={(e) => handleChange("description", e.target.value)}
+                  rows={4}
+                  placeholder="Describe architectural materials, daylight orientation, landscape setting, and sightlines..."
+                  className="w-full rounded-[4px] border border-input bg-card p-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 focus-visible:outline-none"
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* SECTION 2: MEDIA GALLERY & COVER SELECTION */}
+          <Card className="border-border bg-card shadow-none">
+            <CardHeader className="border-b border-border pb-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                    <ImageIcon className="size-4 text-amber-500 dark:text-amber-400" />
-                    Property Media Gallery & Cover Photo
+                  <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
+                    <ImageIcon className="size-4 text-accent" />
+                    Photography &amp; Cover Selection
                   </CardTitle>
-                  <CardDescription className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
-                    Upload multiple high-resolution photos. The primary cover
-                    photo will be featured across the website.
+                  <CardDescription className="mt-0.5 text-xs text-muted-foreground">
+                    Upload curated architectural photos. Drag or reorder thumbnails; the first frame is the public cover image.
                   </CardDescription>
                 </div>
                 <Badge
                   variant="outline"
-                  className="self-start border-neutral-300 text-xs text-neutral-700 sm:self-auto dark:border-neutral-700 dark:text-neutral-300"
+                  className="self-start border-border text-xs text-muted-foreground sm:self-auto"
                 >
                   {currentImages.length}{" "}
                   {currentImages.length === 1 ? "Image" : "Images"}
@@ -712,10 +1034,10 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-5 text-center transition-all sm:p-8 ${
+                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-[2px] border-2 border-dashed p-5 text-center transition-all sm:p-8 ${
                   dragActive
-                    ? "border-amber-500 bg-amber-500/10 dark:border-amber-400 dark:bg-amber-400/10"
-                    : "border-neutral-200 bg-neutral-50/70 hover:border-neutral-300 hover:bg-neutral-100/50 dark:border-neutral-800 dark:bg-neutral-950/70 dark:hover:border-neutral-700 dark:hover:bg-neutral-950"
+                    ? "border-accent bg-accent/10"
+                    : "border-border bg-secondary/40 hover:border-foreground/30 hover:bg-secondary/70"
                 }`}
               >
                 <input
@@ -728,28 +1050,27 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 />
 
                 {isUploading ? (
-                  <div className="flex flex-col items-center gap-2 py-3 text-amber-400">
+                  <div className="flex flex-col items-center gap-2 py-3 text-accent">
                     <Loader2Icon className="size-8 animate-spin" />
                     <p className="text-xs font-medium">
-                      Uploading images to Supabase storage bucket...
+                      Uploading images to storage...
                     </p>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-2">
-                    <div className="rounded-full border border-neutral-200 bg-neutral-100 p-3 text-neutral-700 sm:p-3.5 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-                      <UploadCloudIcon className="size-6 text-amber-500 sm:size-7 dark:text-amber-400" />
+                    <div className="rounded-full border border-border bg-card p-3 text-foreground sm:p-3.5">
+                      <UploadCloudIcon className="size-6 text-accent sm:size-7" />
                     </div>
                     <div>
-                      <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-200">
+                      <span className="text-sm font-semibold text-foreground">
                         Click to browse photos
                       </span>{" "}
-                      <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                      <span className="text-sm text-muted-foreground">
                         or drop here
                       </span>
                     </div>
-                    <p className="max-w-sm text-xs text-neutral-500">
-                      Supports JPG, PNG, WEBP. Uploads directly to Supabase
-                      Storage.
+                    <p className="max-w-sm text-xs text-muted-foreground">
+                      Supports high-resolution JPG, PNG, WEBP images.
                     </p>
                   </div>
                 )}
@@ -766,250 +1087,173 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       handleAddUrl();
                     }
                   }}
-                  placeholder="Or paste an image URL (e.g. https://images.unsplash.com/...)"
-                  className="h-9 border-neutral-200 bg-white text-xs text-neutral-900 placeholder:text-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+                  placeholder="Or paste an image URL (e.g. /images/estates/canyon-ridge-estate.jpg)"
+                  className="h-9 text-xs"
                 />
                 <Button
                   type="button"
                   onClick={handleAddUrl}
                   size="sm"
                   variant="outline"
-                  className="h-9 shrink-0 cursor-pointer justify-center border-neutral-200 text-xs text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                  className="h-9 shrink-0 cursor-pointer justify-center text-xs"
                 >
                   <PlusIcon className="mr-1 size-3.5" /> Add URL
                 </Button>
               </div>
 
-              {/* Thumbnails Gallery Grid */}
+              {/* Thumbnails Gallery Grid (Drag to reorder; first image = cover) */}
               {currentImages.length > 0 ? (
-                <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-                  {currentImages.map((imgUrl, index) => {
-                    const isCover = index === 0 || imgUrl === formData.image;
-                    return (
-                      <div
-                        key={`${imgUrl}-${index}`}
-                        className={`group relative aspect-[4/3] overflow-hidden rounded-xl border bg-neutral-100 transition-all dark:bg-neutral-950 ${
-                          isCover
-                            ? "border-amber-500 ring-2 ring-amber-500/30 dark:border-amber-400 dark:ring-amber-400/30"
-                            : "border-neutral-200 hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700"
-                        }`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={imgUrl}
-                          alt={`Property preview ${index + 1}`}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
+                <div className="space-y-2 pt-2">
+                  <p className="text-[11px] text-muted-foreground">
+                    Drag photos to rearrange gallery order or use arrows. First image sets the public cover.
+                  </p>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {currentImages.map((imgUrl, index) => {
+                      const isCover = index === 0 || imgUrl === formData.image;
+                      const isDragging = draggedImageIndex === index;
+                      return (
+                        <div
+                          key={`${imgUrl}-${index}`}
+                          draggable
+                          onDragStart={(e) => {
+                            setDraggedImageIndex(index);
+                            e.dataTransfer.effectAllowed = "move";
+                            e.dataTransfer.setData("text/plain", String(index));
+                          }}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = "move";
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const sourceIdx =
+                              draggedImageIndex ??
+                              Number(e.dataTransfer.getData("text/plain"));
+                            if (Number.isInteger(sourceIdx)) {
+                              handleMoveImage(sourceIdx, index);
+                            }
+                            setDraggedImageIndex(null);
+                          }}
+                          onDragEnd={() => setDraggedImageIndex(null)}
+                          className={`group relative aspect-[4/3] cursor-grab overflow-hidden rounded-[2px] border bg-secondary transition-all active:cursor-grabbing ${
+                            isDragging
+                              ? "scale-[0.98] opacity-60 ring-2 ring-accent"
+                              : isCover
+                                ? "border-accent ring-1 ring-accent"
+                                : "border-border hover:border-foreground/40"
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={imgUrl}
+                            alt={`Property preview ${index + 1}`}
+                            className="h-full w-full object-cover"
+                          />
 
-                        {/* Cover Badge */}
-                        {isCover && (
-                          <div className="absolute top-2 left-2 z-10">
-                            <Badge className="flex items-center gap-1 bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-neutral-950 shadow-lg dark:bg-amber-400">
-                              <StarIcon className="size-3 fill-current" /> Cover
-                              Photo
-                            </Badge>
+                          {/* Cover Badge or Order Tag */}
+                          <div className="absolute top-2 left-2 z-10 flex items-center gap-1">
+                            {isCover ? (
+                              <Badge className="flex items-center gap-1 bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+                                <StarIcon className="size-3 fill-current text-accent" /> Cover
+                              </Badge>
+                            ) : (
+                              <Badge className="flex items-center gap-0.5 bg-image-overlay/80 px-1.5 py-0.5 text-[10px] font-medium text-image-overlay-foreground">
+                                <GripVertical className="size-3" />#{index + 1}
+                              </Badge>
+                            )}
                           </div>
-                        )}
 
-                        {/* Action Overlay: visible on mobile, hover on desktop */}
-                        <div className="absolute inset-0 z-10 flex flex-col justify-between bg-gradient-to-t from-black/85 via-black/20 to-black/50 p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                          <div className="flex justify-end">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleRemoveImage(index);
-                              }}
-                              className="flex size-7 cursor-pointer items-center justify-center rounded-full bg-rose-500 text-white shadow-md transition-colors hover:bg-rose-600 sm:size-6"
-                              title="Delete photo"
-                              aria-label="Delete photo"
-                            >
-                              <XIcon className="size-3.5" />
-                            </button>
+                          {/* Action Overlay: visible on mobile, hover on desktop */}
+                          <div className="absolute inset-0 z-10 flex flex-col justify-between bg-gradient-to-t from-image-overlay/90 via-image-overlay/25 to-image-overlay/45 p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                            <div className="flex items-center justify-between gap-1">
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  disabled={index === 0}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleMoveImage(index, index - 1);
+                                  }}
+                                  className="flex size-6 cursor-pointer items-center justify-center rounded-[4px] bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
+                                  title="Move left"
+                                  aria-label="Move photo left"
+                                >
+                                  <ChevronLeft className="size-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={index === currentImages.length - 1}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleMoveImage(index, index + 1);
+                                  }}
+                                  className="flex size-6 cursor-pointer items-center justify-center rounded-[4px] bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
+                                  title="Move right"
+                                  aria-label="Move photo right"
+                                >
+                                  <ChevronRight className="size-3.5" />
+                                </button>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleRemoveImage(index);
+                                }}
+                                className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-destructive text-destructive-foreground transition-opacity hover:opacity-90 sm:size-6"
+                                title="Delete photo"
+                                aria-label="Delete photo"
+                              >
+                                <XIcon className="size-3.5" />
+                              </button>
+                            </div>
+
+                            {!isCover && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSetCover(index);
+                                }}
+                                className="w-full cursor-pointer rounded-[4px] bg-image-overlay/90 py-1 text-center text-[10px] font-semibold text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay sm:text-[11px]"
+                              >
+                                Set as Cover
+                              </button>
+                            )}
                           </div>
-
-                          {!isCover && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSetCover(index);
-                              }}
-                              className="w-full cursor-pointer rounded-md bg-neutral-900/90 py-1 text-center text-[10px] font-semibold text-neutral-200 shadow-md transition-colors hover:bg-amber-400 hover:text-neutral-950 sm:text-[11px]"
-                            >
-                              Set as Cover
-                            </button>
-                          )}
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 p-5 text-center dark:border-neutral-800 dark:bg-neutral-950/40">
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    No images uploaded yet. Browse files above or paste an image
-                    URL.
+                <div className="rounded-[2px] border border-dashed border-border bg-secondary/40 p-5 text-center">
+                  <p className="text-xs text-muted-foreground">
+                    No images uploaded yet. Browse files above or paste an image URL.
                   </p>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* SECTION 2: BASIC PROPERTY INFORMATION */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                <BuildingIcon className="size-4 text-amber-500 dark:text-amber-400" />
-                Primary Estate Details
-              </CardTitle>
-              <CardDescription className="text-xs text-neutral-500 dark:text-neutral-400">
-                Core identity, location, architecture category, and listing
-                purpose.
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
-              {/* Title */}
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Property Title *
-                </Label>
-                <Input
-                  value={formData.title || ""}
-                  onChange={(e) => handleChange("title", e.target.value)}
-                  placeholder="e.g. Modern Cascading Villa on Whistler Ridge"
-                  className="border-neutral-200 bg-white text-neutral-900 focus-visible:border-amber-500/80 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus-visible:border-amber-400/80"
-                  required
-                />
-              </div>
-
-              {/* Location */}
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Location Address / City *
-                </Label>
-                <Input
-                  value={formData.location || ""}
-                  onChange={(e) => handleChange("location", e.target.value)}
-                  placeholder="e.g. Beverly Hills, California"
-                  className="border-neutral-200 bg-white text-neutral-900 focus-visible:border-amber-500/80 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus-visible:border-amber-400/80"
-                  required
-                />
-              </div>
-
-              {/* Purpose */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Listing Purpose
-                </Label>
-                <Select
-                  value={formData.purpose || "buy"}
-                  onValueChange={(val) =>
-                    handleChange("purpose", val as PropertyPurpose)
-                  }
-                >
-                  <SelectTrigger className="w-full border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100">
-                    <SelectValue placeholder="Select purpose" />
-                  </SelectTrigger>
-                  <SelectContent className="border-neutral-200 bg-white text-neutral-900 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
-                    <SelectItem value="buy">For Sale (Acquisition)</SelectItem>
-                    <SelectItem value="rent">For Lease (Rental)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Architecture Type */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Property Architecture
-                </Label>
-                <Select
-                  value={formData.type || "estate"}
-                  onValueChange={(val) =>
-                    handleChange("type", val as PropertyType)
-                  }
-                >
-                  <SelectTrigger className="w-full border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100">
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent className="border-neutral-200 bg-white text-neutral-900 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100">
-                    <SelectItem value="estate">Estate</SelectItem>
-                    <SelectItem value="villa">Villa</SelectItem>
-                    <SelectItem value="penthouse">Penthouse</SelectItem>
-                    <SelectItem value="townhouse">Townhouse</SelectItem>
-                    <SelectItem value="apartment">Apartment</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Price */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Price ($ USD) *
-                </Label>
-                <Input
-                  type="number"
-                  value={formData.price || 0}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("price", num);
-                    handleChange("formattedPrice", `$${num.toLocaleString()}`);
-                  }}
-                  className="border-neutral-200 bg-white font-mono font-semibold text-emerald-600 text-neutral-900 focus-visible:border-amber-500/80 dark:border-neutral-800 dark:bg-neutral-950 dark:text-emerald-400 dark:text-neutral-100 dark:focus-visible:border-amber-400/80"
-                  required
-                />
-              </div>
-
-              {/* Formatted Price */}
-              <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Display Formatted Price
-                </Label>
-                <Input
-                  value={formData.formattedPrice || ""}
-                  onChange={(e) =>
-                    handleChange("formattedPrice", e.target.value)
-                  }
-                  placeholder="e.g. $14,500,000"
-                  className="border-neutral-200 bg-white text-neutral-900 focus-visible:border-amber-500/80 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:focus-visible:border-amber-400/80"
-                />
-              </div>
-
-              {/* Description */}
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  Detailed Residence Overview
-                </Label>
-                <textarea
-                  value={formData.description || ""}
-                  onChange={(e) => handleChange("description", e.target.value)}
-                  rows={4}
-                  placeholder="Provide a comprehensive narrative describing the property, materials, views, and lifestyle amenities..."
-                  className="w-full rounded-md border border-neutral-200 bg-white p-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:border-amber-500/80 focus-visible:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:border-amber-400/80"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* SECTION 2B: INTERACTIVE MAP PIN-POINT PICKER */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
+          {/* SECTION 3: INTERACTIVE MAP PIN-POINT PICKER */}
+          <Card className="border-border bg-card shadow-none">
+            <CardHeader className="border-b border-border pb-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                    <MapPin className="size-4 text-amber-500 dark:text-amber-400" />
-                    Precise Map Pin-Point Location
+                  <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
+                    <MapPin className="size-4 text-accent" />
+                    Precise Map Coordinates
                   </CardTitle>
-                  <CardDescription className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
-                    Search an area, click on the map, or drag the marker to
-                    pinpoint the exact property coordinates shown to buyers.
+                  <CardDescription className="mt-0.5 text-xs text-muted-foreground">
+                    Search an area or drag the marker to set coordinates shown on public detail pages.
                   </CardDescription>
                 </div>
                 {hasValidCoordinates(formData.latitude, formData.longitude) && (
                   <Badge
                     variant="outline"
-                    className="self-start border-amber-500/30 font-mono text-[11px] text-amber-700 sm:self-auto dark:border-amber-400/30 dark:text-amber-300"
+                    className="self-start border-border font-mono text-[11px] text-muted-foreground sm:self-auto"
                   >
                     {formatCoordinates(
                       Number(formData.latitude),
@@ -1039,23 +1283,25 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             </CardContent>
           </Card>
 
-          {/* SECTION 3: ARCHITECTURAL DIMENSIONS & SPECS */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                <LayersIcon className="size-4 text-amber-500 dark:text-amber-400" />
-                Dimensions & Specifications
-              </CardTitle>
-              <CardDescription className="text-xs text-neutral-500 dark:text-neutral-400">
-                Bedrooms, baths, garage bays, and interior/lot areas shown in
-                the specification grid.
-              </CardDescription>
-            </CardHeader>
+          {/* COLLAPSIBLE SECTION: ARCHITECTURAL DIMENSIONS & SPECS */}
+          <details
+            open={mode === "edit"}
+            className="group rounded-[2px] border border-border bg-card"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+              <span className="flex items-center gap-2">
+                <LayersIcon className="size-4 text-accent" />
+                Dimensions &amp; Specifications
+              </span>
+              <span className="text-xs font-normal text-muted-foreground">
+                Click to expand/collapse
+              </span>
+            </summary>
 
-            <CardContent className="grid grid-cols-2 gap-4 pt-4 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 border-t border-border p-6 sm:grid-cols-4">
               <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Bed className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Bed className="size-4 text-muted-foreground" />
                   <span>Bedrooms</span>
                 </Label>
                 <Input
@@ -1068,13 +1314,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     handleChange("bhk", num);
                     handleSpecChange("bedrooms", num);
                   }}
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Bath className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Bath className="size-4 text-muted-foreground" />
                   <span>Bathrooms</span>
                 </Label>
                 <Input
@@ -1086,13 +1331,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     handleChange("bathrooms", num);
                     handleSpecChange("bathrooms", num);
                   }}
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Car className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Car className="size-4 text-muted-foreground" />
                   <span>Garage Bays</span>
                 </Label>
                 <Input
@@ -1104,13 +1348,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     handleChange("garage", num);
                     handleSpecChange("garage", num);
                   }}
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Sofa className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Sofa className="size-4 text-muted-foreground" />
                   <span>Living Rooms</span>
                 </Label>
                 <Input
@@ -1120,13 +1363,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   onChange={(e) =>
                     handleSpecChange("livingRooms", Number(e.target.value))
                   }
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="col-span-2 space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Maximize2 className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Maximize2 className="size-4 text-muted-foreground" />
                   <span>Interior Home Area (m²)</span>
                 </Label>
                 <Input
@@ -1142,13 +1384,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     );
                     handleSpecChange("homeAreaSqM", num);
                   }}
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="col-span-2 space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
-                  <Layers className="size-4 text-amber-500" />
+                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Layers className="size-4 text-muted-foreground" />
                   <span>Land Parcel Area (m²)</span>
                 </Label>
                 <Input
@@ -1160,44 +1401,156 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     handleChange("landAreaSqM", num);
                     handleSpecChange("landAreaSqM", num);
                   }}
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-4">
-                <Label className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                <Label className="text-xs font-medium text-foreground">
                   Size Summary Label
                 </Label>
                 <Input
                   value={formData.size || ""}
                   onChange={(e) => handleChange("size", e.target.value)}
                   placeholder="e.g. 650 m² (7,000 sq ft)"
-                  className="border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
                 />
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </details>
+
+          {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
+          <details className="group rounded-[2px] border border-border bg-card">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+              <span>Nearby Highlights</span>
+              <span className="text-xs font-normal text-muted-foreground">
+                Optional details
+              </span>
+            </summary>
+            <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3">
+              <div className="space-y-2 sm:col-span-3">
+                <Label className="text-xs font-medium text-foreground">
+                  Custom Nearby Points of Interest (Optional)
+                </Label>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
+                  <Input
+                    value={newPoiName}
+                    onChange={(e) => setNewPoiName(e.target.value)}
+                    placeholder="e.g. Rodeo Drive Corridor"
+                    className="text-xs sm:col-span-2"
+                  />
+                  <Select
+                    value={newPoiCategory}
+                    onValueChange={(val) =>
+                      setNewPoiCategory(
+                        val as
+                          | "Parks"
+                          | "Dining"
+                          | "Transit"
+                          | "Schools"
+                          | "Shopping"
+                          | "Healthcare"
+                      )
+                    }
+                  >
+                    <SelectTrigger className="text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Parks">Parks</SelectItem>
+                      <SelectItem value="Dining">Dining</SelectItem>
+                      <SelectItem value="Transit">Transit</SelectItem>
+                      <SelectItem value="Schools">Schools</SelectItem>
+                      <SelectItem value="Shopping">Shopping</SelectItem>
+                      <SelectItem value="Healthcare">Healthcare</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <div className="flex gap-1.5">
+                    <Input
+                      value={newPoiDistance}
+                      onChange={(e) => setNewPoiDistance(e.target.value)}
+                      placeholder="1.2 km"
+                      className="text-xs"
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        if (!newPoiName.trim() || !newPoiDistance.trim()) return;
+                        setFormData((prev) => ({
+                          ...prev,
+                          nearbyPointsOfInterest: [
+                            ...(prev.nearbyPointsOfInterest || []),
+                            {
+                              name: newPoiName.trim(),
+                              category: newPoiCategory,
+                              distance: newPoiDistance.trim(),
+                            },
+                          ],
+                        }));
+                        setNewPoiName("");
+                        setNewPoiDistance("");
+                      }}
+                      className="shrink-0 cursor-pointer text-xs"
+                    >
+                      Add
+                    </Button>
+                  </div>
+                </div>
+                {formData.nearbyPointsOfInterest &&
+                  formData.nearbyPointsOfInterest.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {formData.nearbyPointsOfInterest.map((poi, idx) => (
+                        <Badge
+                          key={`${poi.name}-${idx}`}
+                          variant="secondary"
+                          className="gap-1.5 py-1 text-[11px]"
+                        >
+                          <span>
+                            {poi.category}: {poi.name} ({poi.distance})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                nearbyPointsOfInterest: (
+                                  prev.nearbyPointsOfInterest || []
+                                ).filter((_, i) => i !== idx),
+                              }))
+                            }
+                            aria-label={`Remove ${poi.name}`}
+                            className="cursor-pointer text-destructive"
+                          >
+                            <XIcon className="size-3" />
+                          </button>
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+              </div>
+            </div>
+          </details>
         </div>
 
-        {/* RIGHT COLUMN: Settings, Features & Amenities */}
+        {/* RIGHT COLUMN: Visibility, Verification & Amenities */}
         <div className="space-y-6">
-          {/* SECTION 4: VISIBILITY & BADGES */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                <SparklesIcon className="size-4 text-amber-500 dark:text-amber-400" />
-                Showcase & Tiers
+          {/* VISIBILITY & BADGES */}
+          <Card className="border-border bg-card shadow-none">
+            <CardHeader className="border-b border-border pb-3">
+              <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
+                <SparklesIcon className="size-4 text-accent" />
+                Showcase &amp; Verification
               </CardTitle>
             </CardHeader>
 
-            <CardContent className="gap-0 divide-y divide-solid divide-neutral-200 dark:divide-neutral-700">
+            <CardContent className="gap-0 divide-y divide-border">
               <div className="flex items-center justify-between py-4">
                 <div>
-                  <p className="text-sm font-medium text-neutral-900 dark:text-neutral-200">
-                    Luxury Designation
+                  <p className="text-sm font-medium text-foreground">
+                    Signature Tier
                   </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Applies the Luxury badge across property listings.
+                  <p className="text-xs text-muted-foreground">
+                    Marks this estate as part of the signature portfolio.
                   </p>
                 </div>
 
@@ -1211,12 +1564,11 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
               <div className="flex items-center justify-between py-4">
                 <div>
-                  <p className="text-sm font-medium text-neutral-900 dark:text-neutral-200">
+                  <p className="text-sm font-medium text-foreground">
                     Featured Showcase
                   </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    Features this estate in the homepage Featured Residences
-                    carousel.
+                  <p className="text-xs text-muted-foreground">
+                    Includes this estate in the homepage featured showcase.
                   </p>
                 </div>
                 <Switch
@@ -1226,23 +1578,51 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   }
                 />
               </div>
+
+              <div className="space-y-3 py-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-foreground">
+                      Ownership &amp; Detail Verification
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Confirms title deed, survey, and listing specifics have been reviewed.
+                    </p>
+                  </div>
+                  <Switch
+                    checked={Boolean(formData.verified)}
+                    onCheckedChange={(checked) =>
+                      handleChange("verified", checked)
+                    }
+                  />
+                </div>
+                {formData.verified && (
+                  <Input
+                    value={formData.verifiedNote || ""}
+                    onChange={(e) =>
+                      handleChange("verifiedNote", e.target.value)
+                    }
+                    placeholder="Verification label (e.g. Deed & Survey Verified)"
+                    className="text-xs"
+                  />
+                )}
+              </div>
             </CardContent>
           </Card>
 
-          {/* SECTION 6: PROPERTY SPECIFICATIONS & AMENITIES */}
-          <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-xl">
-            <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/80">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
-                <SparklesIcon className="size-4 text-amber-500 dark:text-amber-400" />
-                Property Specifications & Amenities
-              </CardTitle>
-              <CardDescription className="text-xs text-neutral-500 dark:text-neutral-400">
-                Toggle and customize the 6 signature luxury amenity values
-                displayed in the public grid.
-              </CardDescription>
-            </CardHeader>
+          {/* COLLAPSIBLE AMENITIES CHECKLIST */}
+          <details className="group rounded-[2px] border border-border bg-card">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+              <span className="flex items-center gap-2">
+                <SparklesIcon className="size-4 text-accent" />
+                Amenities Checklist
+              </span>
+              <span className="text-xs font-normal text-muted-foreground">
+                6 toggles
+              </span>
+            </summary>
 
-            <CardContent className="gap-0 divide-y divide-solid divide-neutral-200 dark:divide-neutral-700">
+            <div className="divide-y divide-border border-t border-border px-6">
               {AMENITY_CONFIGS.map((item) => {
                 const Icon = item.icon;
                 const rawVal = formData.specs?.[item.key];
@@ -1262,12 +1642,12 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     className="flex items-center justify-between py-4"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="text-amber-500 dark:text-amber-400">
-                        <Icon className="size-5" />
+                      <div className="text-accent">
+                        <Icon className="size-4" />
                       </div>
                       <Label
                         htmlFor={`amenity-${item.key}`}
-                        className="cursor-pointer text-sm font-medium text-neutral-900 dark:text-neutral-200"
+                        className="cursor-pointer text-sm font-medium text-foreground"
                       >
                         {item.label}
                       </Label>
@@ -1283,18 +1663,18 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   </div>
                 );
               })}
-            </CardContent>
-          </Card>
+            </div>
+          </details>
         </div>
       </div>
 
       {/* Bottom Action Footer */}
-      <div className="flex flex-col-reverse gap-3 border-t border-neutral-200 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800">
+      <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/admin/properties"
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
-            "h-10 w-full justify-center border-neutral-200 bg-white text-xs text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 sm:h-9 sm:w-auto dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:text-white"
+            "h-10 w-full justify-center text-xs sm:h-9 sm:w-auto"
           )}
         >
           ← Cancel and Return
@@ -1302,8 +1682,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
         <Button
           type="submit"
+          variant="primary"
           disabled={isSubmitting || isUploading}
-          className="h-10 w-full cursor-pointer justify-center bg-amber-500 px-6 text-xs font-semibold text-neutral-950 transition-colors hover:bg-amber-400 sm:h-9 sm:w-auto dark:bg-amber-400 dark:hover:bg-amber-300"
+          className="h-10 w-full cursor-pointer justify-center px-6 text-xs font-semibold sm:h-9 sm:w-auto"
         >
           {isSubmitting
             ? "Saving to Supabase..."

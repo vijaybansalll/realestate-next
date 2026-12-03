@@ -17,17 +17,17 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-neutral-50 px-4 py-24 text-center text-neutral-900 transition-colors duration-200 dark:bg-neutral-950 dark:text-neutral-100">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-24 text-center text-foreground transition-colors duration-200">
       <div className="mx-auto max-w-md space-y-5">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400">
-          <AlertTriangle className="size-7" />
+        <div className="mx-auto flex size-14 items-center justify-center rounded-[4px] border border-destructive/30 bg-destructive/10 text-destructive">
+          <AlertTriangle className="size-6" />
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h1 className="text-2xl font-normal tracking-tight sm:text-3xl">
             Something Went Wrong
           </h1>
-          <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             An unexpected error interrupted this page. You can retry loading or
             return to the home portfolio.
           </p>

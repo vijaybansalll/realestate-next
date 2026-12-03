@@ -4,11 +4,14 @@ export interface ContactEmailPayload {
   phone?: string;
   message?: string;
   subject?: string;
+  propertyId?: string;
   propertyTitle?: string;
   propertyLocation?: string;
   propertyPrice?: string;
   propertyImage?: string;
   preferredDate?: string;
+  preferredTimeSlot?: string;
+  viewingMode?: "in-person" | "virtual";
   source?: "contact-page" | "property-inquiry-modal" | "property-detail-page";
 }
 

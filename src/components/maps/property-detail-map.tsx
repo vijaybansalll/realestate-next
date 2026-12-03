@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Compass, ExternalLink, MapPin } from "lucide-react";
-import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -10,15 +9,15 @@ import {
   formatCoordinates,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
+import {
+  GOOGLE_PIN_SVG_DATA_URL,
+  buildGoogleMapsEmbedUrl,
+  isGoogleMapsConfigured,
+} from "@/lib/google-maps";
 import { fetchPropertyById, subscribeToProperties } from "@/lib/supabase";
 import type { Property } from "@/types";
-import {
-  createPinMarkerIcon,
-  escapeHtml,
-  LeafletMap,
-  type LeafletMapInstance,
-  type LeafletModule,
-} from "./leaflet-map";
+import { GoogleMap } from "./google-map";
+import { escapeHtml } from "./leaflet-map";
 
 export interface PropertyDetailMapProps {
   property: Property;
@@ -26,14 +25,41 @@ export interface PropertyDetailMapProps {
 
 export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
   const [syncedProperty, setSyncedProperty] = useState<Property | null>(null);
+  const [googleFailed, setGoogleFailed] = useState(false);
+  const [shouldMountMap, setShouldMountMap] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const liveProperty =
     syncedProperty && syncedProperty.id === property.id
       ? syncedProperty
       : property;
   const coords = resolvePropertyCoordinates(liveProperty);
-  const mapRef = useRef<LeafletMapInstance | null>(null);
-  const markerRef = useRef<LeafletNamespace.Marker | null>(null);
+  const useGoogleJs = isGoogleMapsConfigured() && !googleFailed;
+
+  const gMapRef = useRef<google.maps.Map | null>(null);
+  const gMarkerRef = useRef<google.maps.Marker | null>(null);
+  const gInfoWindowRef = useRef<google.maps.InfoWindow | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const t = setTimeout(() => setShouldMountMap(true), 0);
+      return () => clearTimeout(t);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldMountMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -56,98 +82,177 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
     };
   }, [property.id]);
 
-  // Keep the map marker in sync if live property coordinates update
+  // Keep Google Map marker in sync if live property coordinates update
   useEffect(() => {
-    if (markerRef.current && mapRef.current) {
-      markerRef.current.setLatLng([coords.lat, coords.lng]);
-      mapRef.current.setView([coords.lat, coords.lng]);
+    if (gMarkerRef.current && gMapRef.current) {
+      gMarkerRef.current.setPosition({ lat: coords.lat, lng: coords.lng });
+      gMapRef.current.setCenter({ lat: coords.lat, lng: coords.lng });
     }
   }, [coords.lat, coords.lng]);
 
-  const handleMapReady = useCallback(({ L, map }: { L: LeafletModule; map: LeafletMapInstance }) => {
-    mapRef.current = map;
-    const marker = L.marker([coords.lat, coords.lng], {
-      icon: createPinMarkerIcon(L),
-      title: liveProperty.title,
-    }).addTo(map);
-    marker.bindPopup(
-      `<strong>${escapeHtml(liveProperty.title)}</strong><br />${escapeHtml(liveProperty.location)}<br />${formatCoordinates(coords.lat, coords.lng)}`
-    );
-    markerRef.current = marker;
-    return () => {
-      marker.remove();
-      markerRef.current = null;
-      mapRef.current = null;
-    };
-  }, [coords.lat, coords.lng, liveProperty.location, liveProperty.title]);
+  const buildPopupHtml = useCallback((prop: Property, lat: number, lng: number) => {
+    const safeTitle = escapeHtml(prop.title);
+    const safeLocation = escapeHtml(prop.location);
+    const safePrice = escapeHtml(prop.formattedPrice);
+    const safeImg = escapeHtml(prop.image || "");
+
+    return `
+      <div style="width:240px;overflow:hidden;color:#171717;">
+        ${
+          safeImg
+            ? `<div style="position:relative;height:110px;width:100%;overflow:hidden;border-radius:8px 8px 0 0;">
+                <img src="${safeImg}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                <span style="position:absolute;bottom:8px;left:8px;padding:2px 8px;border-radius:9999px;background:rgba(10,10,10,0.85);color:#fbbf24;font-size:11px;font-weight:700;">
+                  ${safePrice}
+                </span>
+              </div>`
+            : ""
+        }
+        <div style="padding:10px 8px 4px;">
+          <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3;">${safeTitle}</p>
+          <p style="margin:4px 0 0;font-size:11px;color:#525252;">${safeLocation}</p>
+          <p style="margin:6px 0 0;font-family:monospace;font-size:10px;color:#737373;">${formatCoordinates(lat, lng)}</p>
+        </div>
+      </div>
+    `;
+  }, []);
+
+  const handleGoogleMapReady = useCallback(
+    ({ maps, map }: { maps: typeof google.maps; map: google.maps.Map }) => {
+      gMapRef.current = map;
+
+      const marker = new maps.Marker({
+        position: { lat: coords.lat, lng: coords.lng },
+        map,
+        icon: {
+          url: GOOGLE_PIN_SVG_DATA_URL,
+          scaledSize: new maps.Size(34, 42),
+          anchor: new maps.Point(17, 40),
+        },
+        title: liveProperty.title,
+      });
+
+      const infoWindow = new maps.InfoWindow({
+        content: buildPopupHtml(liveProperty, coords.lat, coords.lng),
+      });
+
+      const clickListener = marker.addListener("click", () => {
+        infoWindow.open({ anchor: marker, map });
+      });
+
+      gMarkerRef.current = marker;
+      gInfoWindowRef.current = infoWindow;
+
+      return () => {
+        clickListener.remove();
+        infoWindow.close();
+        marker.setMap(null);
+        gMarkerRef.current = null;
+        gInfoWindowRef.current = null;
+        gMapRef.current = null;
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   const handleRecenter = () => {
-    if (mapRef.current && markerRef.current) {
-      mapRef.current.setView([coords.lat, coords.lng], 15);
-      markerRef.current.openPopup();
+    if (gMapRef.current && gMarkerRef.current) {
+      gMapRef.current.panTo({ lat: coords.lat, lng: coords.lng });
+      gMapRef.current.setZoom(15);
+      gInfoWindowRef.current?.open({
+        anchor: gMarkerRef.current,
+        map: gMapRef.current,
+      });
     }
   };
 
   return (
-    <div className="space-y-5">
+    <div ref={containerRef} className="space-y-5">
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-neutral-200/80 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800/80">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl dark:text-neutral-100">
-              <MapPin className="size-5 text-amber-500 dark:text-amber-400" />
+            <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <MapPin className="size-4 text-accent" />
               Exact Property Location
             </h2>
             <Badge
               variant="outline"
-              className="border-amber-500/30 font-mono text-[11px] text-amber-700 dark:border-amber-400/30 dark:text-amber-300"
+              className="border-border font-mono text-[11px] text-muted-foreground"
             >
               {formatCoordinates(coords.lat, coords.lng)}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-neutral-600 sm:text-sm dark:text-neutral-400">
+          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
             {liveProperty.location}
             {coords.isApproximate
               ? " • Regional center estimate"
-              : " • Pin-pointed OpenStreetMap coordinates"}
+              : " • Pin-pointed Google Maps coordinates"}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleRecenter}
-            className="h-8 cursor-pointer border-neutral-200 text-xs dark:border-neutral-800"
-          >
-            <Compass className="mr-1.5 size-3.5 text-amber-500" />
-            Recenter Pin
-          </Button>
+          {useGoogleJs && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleRecenter}
+              className="h-8 cursor-pointer text-xs"
+            >
+              <Compass className="mr-1.5 size-3.5 text-muted-foreground" />
+              Recenter Pin
+            </Button>
+          )}
           <a
             href={buildGoogleMapsUrl(coords.lat, coords.lng)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/20 dark:border-amber-400/30 dark:text-amber-300"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
           >
             <span>Open in Google Maps</span>
-            <ExternalLink className="size-3" />
+            <ExternalLink className="size-3 text-muted-foreground" />
           </a>
         </div>
       </div>
 
-      <LeafletMap
-        center={{ lat: coords.lat, lng: coords.lng }}
-        zoom={15}
-        scrollWheelZoom={false}
-        onMapReady={handleMapReady}
-        className="h-[340px] sm:h-[400px]"
-      >
-        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-neutral-800 shadow-md backdrop-blur-md dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:text-neutral-100">
-          <span className="size-2 rounded-full bg-amber-500" />
-          <span className="max-w-[240px] truncate">{liveProperty.title}</span>
+      {/* Deferred Google Maps JS API (when API key is set) or keyless Google Maps Embed */}
+      {!shouldMountMap ? (
+        <div className="flex h-[340px] w-full animate-pulse items-center justify-center rounded-[2px] border border-border bg-secondary sm:h-[400px]">
+          <span className="text-xs text-muted-foreground">
+            Loading property map...
+          </span>
         </div>
-      </LeafletMap>
+      ) : useGoogleJs ? (
+        <GoogleMap
+          center={{ lat: coords.lat, lng: coords.lng }}
+          zoom={15}
+          scrollWheelZoom={false}
+          onMapReady={handleGoogleMapReady}
+          onLoadError={() => setGoogleFailed(true)}
+          className="h-[340px] sm:h-[400px]"
+        >
+          <div className="pointer-events-none absolute top-3 left-3 z-[400] flex items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md">
+            <span className="size-2 rounded-full bg-accent" />
+            <span className="max-w-[240px] truncate">{liveProperty.title}</span>
+          </div>
+        </GoogleMap>
+      ) : (
+        <div
+          data-lenis-prevent
+          className="relative h-[340px] w-full overflow-hidden rounded-[2px] border border-border bg-secondary sm:h-[400px]"
+        >
+          <iframe
+            title={`${liveProperty.title} Google Map Location`}
+            src={buildGoogleMapsEmbedUrl(coords.lat, coords.lng, 15)}
+            className="h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -328,8 +328,8 @@ export function PropertyLocationPicker({
   const mapOverlays = (
     <>
       {/* Top-left Instruction Pill */}
-      <div className="pointer-events-none absolute top-3 left-3 z-[400] flex max-w-[calc(100%-6.5rem)] items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-neutral-700 shadow-md backdrop-blur-md dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:text-neutral-200">
-        <Crosshair className="size-3.5 shrink-0 text-amber-500" />
+      <div className="pointer-events-none absolute top-3 left-3 z-[400] flex max-w-[calc(100%-6.5rem)] items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
+        <Crosshair className="size-3.5 shrink-0 text-accent" />
         <span className="truncate">
           Click anywhere or drag pin to pinpoint exact location
         </span>
@@ -337,11 +337,11 @@ export function PropertyLocationPicker({
 
       {/* Bottom-left Live Coordinate Badge */}
       <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-1.5">
-        <Badge className="border border-amber-500/40 bg-neutral-950/85 px-2.5 py-1 font-mono text-[11px] font-medium text-amber-300 shadow-md backdrop-blur-md">
+        <Badge className="border border-border bg-popover/95 px-2.5 py-1 font-mono text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
           {formatCoordinates(initialLat, initialLng)}
         </Badge>
         {!useGoogle && (
-          <Badge className="border border-neutral-700/80 bg-neutral-950/80 px-2 py-1 text-[10px] font-normal text-neutral-300 backdrop-blur-md">
+          <Badge className="border border-border bg-popover/95 px-2 py-1 text-[10px] font-normal text-muted-foreground backdrop-blur-md">
             OpenStreetMap
           </Badge>
         )}
@@ -355,7 +355,7 @@ export function PropertyLocationPicker({
       <div className="space-y-2">
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-neutral-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
               value={searchQuery}
@@ -367,7 +367,7 @@ export function PropertyLocationPicker({
                 }
               }}
               placeholder="Search address, street, or city to move pin..."
-              className="h-9 border-neutral-200 bg-white pl-8 text-xs text-neutral-900 placeholder:text-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+              className="h-9 pl-8 text-xs"
             />
           </div>
 
@@ -378,7 +378,7 @@ export function PropertyLocationPicker({
               variant="outline"
               disabled={isSearching}
               onClick={() => runAddressSearch(searchQuery)}
-              className="h-9 cursor-pointer border-neutral-200 text-xs dark:border-neutral-800"
+              className="h-9 cursor-pointer text-xs"
             >
               {isSearching ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -398,7 +398,7 @@ export function PropertyLocationPicker({
                   setSearchQuery(locationText.trim());
                   runAddressSearch(locationText.trim());
                 }}
-                className="h-9 cursor-pointer border-amber-500/30 bg-amber-500/10 text-xs text-amber-700 hover:bg-amber-500/20 dark:border-amber-400/30 dark:text-amber-300"
+                className="h-9 cursor-pointer border-accent/40 text-xs text-accent hover:bg-accent/10"
               >
                 <MapPin className="mr-1.5 size-3.5" />
                 Locate Entered City
@@ -412,7 +412,7 @@ export function PropertyLocationPicker({
               disabled={isLocatingUser}
               onClick={handleUseCurrentLocation}
               title="Use my current location"
-              className="h-9 cursor-pointer border-neutral-200 text-xs dark:border-neutral-800"
+              className="h-9 cursor-pointer text-xs"
             >
               {isLocatingUser ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -426,19 +426,19 @@ export function PropertyLocationPicker({
 
         {/* Geocode Dropdown Results */}
         {searchResults.length > 0 && (
-          <div className="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
+          <div className="divide-y divide-border overflow-hidden rounded-[4px] border border-border bg-popover shadow-lg">
             {searchResults.map((res, idx) => (
               <button
                 key={`${res.lat}-${res.lng}-${idx}`}
                 type="button"
                 onClick={() => handleSelectResult(res)}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-900"
+                className="flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors hover:bg-secondary"
               >
-                <span className="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-                  <MapPin className="size-3.5 shrink-0 text-amber-500" />
+                <span className="flex items-center gap-2 text-popover-foreground">
+                  <MapPin className="size-3.5 shrink-0 text-accent" />
                   <span className="line-clamp-1">{res.displayName}</span>
                 </span>
-                <span className="shrink-0 font-mono text-[10px] text-neutral-500">
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
                   {res.lat.toFixed(4)}, {res.lng.toFixed(4)}
                 </span>
               </button>
@@ -471,11 +471,11 @@ export function PropertyLocationPicker({
       )}
 
       {/* Manual Coordinate Fields + Reverse Geocode Helper */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-neutral-200/80 bg-neutral-50/70 p-3.5 sm:grid-cols-3 sm:items-end dark:border-neutral-800/80 dark:bg-neutral-950/50">
+      <div className="grid grid-cols-1 gap-3 rounded-[2px] border border-border bg-secondary/40 p-3.5 sm:grid-cols-3 sm:items-end">
         <div className="space-y-1">
           <Label
             htmlFor="property-latitude"
-            className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400"
+            className="text-[11px] font-medium text-muted-foreground"
           >
             Latitude
           </Label>
@@ -493,14 +493,14 @@ export function PropertyLocationPicker({
                 moveMarkerAndView(val, initialLng);
               }
             }}
-            className="h-8 border-neutral-200 bg-white font-mono text-xs text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+            className="h-8 font-mono text-xs"
           />
         </div>
 
         <div className="space-y-1">
           <Label
             htmlFor="property-longitude"
-            className="text-[11px] font-medium text-neutral-600 dark:text-neutral-400"
+            className="text-[11px] font-medium text-muted-foreground"
           >
             Longitude
           </Label>
@@ -518,7 +518,7 @@ export function PropertyLocationPicker({
                 moveMarkerAndView(initialLat, val);
               }
             }}
-            className="h-8 border-neutral-200 bg-white font-mono text-xs text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+            className="h-8 font-mono text-xs"
           />
         </div>
 
@@ -529,12 +529,12 @@ export function PropertyLocationPicker({
             variant="outline"
             disabled={isReverseGeocoding}
             onClick={handleReverseGeocode}
-            className="h-8 cursor-pointer border-neutral-200 bg-white text-xs text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+            className="h-8 cursor-pointer text-xs"
           >
             {isReverseGeocoding ? (
               <Loader2 className="mr-1.5 size-3.5 animate-spin" />
             ) : (
-              <Sparkles className="mr-1.5 size-3.5 text-amber-500" />
+              <Sparkles className="mr-1.5 size-3.5 text-accent" />
             )}
             Fill Address from Pin
           </Button>

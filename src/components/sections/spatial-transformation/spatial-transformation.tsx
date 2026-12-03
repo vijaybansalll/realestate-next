@@ -8,10 +8,10 @@ export function SpatialTransformation() {
   return (
     <section
       id="transformation"
-      className="grid grid-cols-1 items-center gap-8"
+      className="w-full scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
     >
-      <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-12">
-        <div className="w-full lg:w-1/2">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="w-full max-w-xl">
           <SectionHeader
             badge="Transformation"
             title="Restoration & Spatial Architecture"
@@ -21,7 +21,7 @@ export function SpatialTransformation() {
           />
         </div>
 
-        <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl lg:w-1/2">
+        <div className="aspect-[4/3] w-full overflow-hidden border border-border/70">
           <BeforeAfterSlider
             showLabels
             labels={{

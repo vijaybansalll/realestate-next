@@ -331,7 +331,7 @@ export function BeforeAfterSlider({
   };
 
   const chip =
-    "pointer-events-none absolute top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium text-neutral-100 backdrop-blur-sm";
+    "pointer-events-none absolute top-3 rounded-[4px] bg-image-overlay/75 px-2.5 py-1 text-xs font-medium text-image-overlay-foreground backdrop-blur-sm";
 
   return (
     <div
@@ -345,7 +345,7 @@ export function BeforeAfterSlider({
       }}
       onDragStart={(event) => event.preventDefault()}
       className={cn(
-        "relative isolate aspect-[3/2] w-full touch-pan-y overflow-hidden rounded-2xl bg-muted",
+        "relative isolate aspect-[3/2] w-full touch-pan-y overflow-hidden rounded-[2px] bg-muted",
         TOUCH_GESTURE_CLASS,
         disabled
           ? "opacity-60"

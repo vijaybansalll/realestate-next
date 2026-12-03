@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: "Villa Lumina",
-  title: "Villa Lumina | Luxury Real Estate Experience",
+  name: "CN Estates",
+  title: "CN Estates | Architectural Residences & Private Advisory",
   description:
-    "Explore Villa Lumina with an interactive 60FPS scroll-driven architectural walkthrough.",
-  url: "https://villalumina.com",
+    "An editorial collection of private estates, architectural residences, and discreet buyer representation.",
+  url: "https://cnestates.com",
   contact: {
     address: "81 Rivington Street, London EC2A 3AY",
-    email: "concierge@villalumina.com",
+    email: "concierge@cnestates.com",
     phone: "+1 (800) 555-0199",
   },
   social: {

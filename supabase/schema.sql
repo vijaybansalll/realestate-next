@@ -37,25 +37,35 @@ CREATE TABLE IF NOT EXISTS public.properties (
 ALTER TABLE public.properties ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION;
 ALTER TABLE public.properties ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION;
 
--- 2. Grant Table & Schema Privileges to anon and authenticated roles
+-- 2. Grant Least-Privilege Table & Schema Privileges
+-- Public/anon clients can read listings; mutations go through server-side service_role routes.
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
-GRANT ALL ON TABLE public.properties TO anon, authenticated, service_role;
-GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
+REVOKE ALL ON TABLE public.properties FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON TABLE public.properties TO anon, authenticated;
+GRANT ALL ON TABLE public.properties TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
 
--- 3. Enable Row Level Security (RLS) & Policies
+-- 3. Enable Row Level Security (RLS) & Least-Privilege Policies
 ALTER TABLE public.properties ENABLE ROW LEVEL SECURITY;
 
 -- Drop existing policies if any to allow safe re-runs
 DROP POLICY IF EXISTS "Allow public read access to properties" ON public.properties;
 DROP POLICY IF EXISTS "Allow admin full access to properties" ON public.properties;
 DROP POLICY IF EXISTS "Allow all for anon and authenticated" ON public.properties;
+DROP POLICY IF EXISTS "Public read access to properties" ON public.properties;
+DROP POLICY IF EXISTS "Service role full access to properties" ON public.properties;
 
--- Allow full access (SELECT, INSERT, UPDATE, DELETE) for anon and authenticated
-CREATE POLICY "Allow all for anon and authenticated" 
-ON public.properties FOR ALL 
-TO anon, authenticated 
-USING (true) 
+-- Public & authenticated clients may only read property listings
+CREATE POLICY "Public read access to properties"
+ON public.properties FOR SELECT
+TO anon, authenticated
+USING (true);
+
+-- Server-side admin operations use service_role
+CREATE POLICY "Service role full access to properties"
+ON public.properties FOR ALL
+TO service_role
+USING (true)
 WITH CHECK (true);
 
 -- 4. Create updated_at trigger
@@ -78,31 +88,90 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('realestate-bucket', 'realestate-bucket', true)
 ON CONFLICT (id) DO UPDATE SET public = true;
 
--- Storage Policies for realestate-bucket
+-- Storage Policies for realestate-bucket (read-only for public; writes restricted to service_role)
 DROP POLICY IF EXISTS "Allow public to view realestate-bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Allow admin to upload realestate-bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Allow admin to update realestate-bucket" ON storage.objects;
 DROP POLICY IF EXISTS "Allow admin to delete realestate-bucket" ON storage.objects;
+DROP POLICY IF EXISTS "Public read realestate-bucket" ON storage.objects;
+DROP POLICY IF EXISTS "Service role manage realestate-bucket" ON storage.objects;
 
-CREATE POLICY "Allow public to view realestate-bucket" 
-ON storage.objects FOR SELECT 
-TO public 
+CREATE POLICY "Public read realestate-bucket"
+ON storage.objects FOR SELECT
+TO public
 USING (bucket_id = 'realestate-bucket');
 
-CREATE POLICY "Allow admin to upload realestate-bucket" 
-ON storage.objects FOR INSERT 
-TO public 
+CREATE POLICY "Service role manage realestate-bucket"
+ON storage.objects FOR ALL
+TO service_role
+USING (bucket_id = 'realestate-bucket')
 WITH CHECK (bucket_id = 'realestate-bucket');
 
-CREATE POLICY "Allow admin to update realestate-bucket" 
-ON storage.objects FOR UPDATE 
-TO public 
-USING (bucket_id = 'realestate-bucket');
+-- 5B. Inquiries & Viewing Appointments Table (Private to service_role)
+CREATE TABLE IF NOT EXISTS public.inquiries (
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT DEFAULT '',
+    message TEXT DEFAULT '',
+    property_id TEXT,
+    property_title TEXT,
+    property_location TEXT,
+    property_price TEXT,
+    preferred_date TEXT DEFAULT '',
+    preferred_time_slot TEXT DEFAULT '',
+    viewing_mode TEXT DEFAULT 'in-person',
+    source TEXT DEFAULT 'contact-page',
+    status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'scheduled', 'closed')),
+    assigned_to TEXT NOT NULL DEFAULT 'Unassigned',
+    notes TEXT NOT NULL DEFAULT '',
+    follow_up_date TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
 
-CREATE POLICY "Allow admin to delete realestate-bucket" 
-ON storage.objects FOR DELETE 
-TO public 
-USING (bucket_id = 'realestate-bucket');
+REVOKE ALL ON TABLE public.inquiries FROM PUBLIC, anon, authenticated;
+GRANT ALL ON TABLE public.inquiries TO service_role;
+
+ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Service role full access to inquiries" ON public.inquiries;
+CREATE POLICY "Service role full access to inquiries"
+ON public.inquiries FOR ALL
+TO service_role
+USING (true)
+WITH CHECK (true);
+
+DROP TRIGGER IF EXISTS on_inquiries_updated ON public.inquiries;
+CREATE TRIGGER on_inquiries_updated
+    BEFORE UPDATE ON public.inquiries
+    FOR EACH ROW
+    EXECUTE FUNCTION public.handle_updated_at();
+
+-- 5C. Listing Alert Subscriptions Table (Private to service_role)
+CREATE TABLE IF NOT EXISTS public.listing_alerts (
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    email TEXT NOT NULL,
+    purpose TEXT NOT NULL DEFAULT 'all' CHECK (purpose IN ('all', 'buy', 'rent')),
+    property_type TEXT NOT NULL DEFAULT 'all' CHECK (property_type IN ('all', 'estate', 'villa', 'penthouse', 'townhouse', 'apartment')),
+    location TEXT NOT NULL DEFAULT '',
+    max_price NUMERIC,
+    min_bedrooms INTEGER,
+    frequency TEXT NOT NULL DEFAULT 'instant' CHECK (frequency IN ('instant', 'weekly')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+REVOKE ALL ON TABLE public.listing_alerts FROM PUBLIC, anon, authenticated;
+GRANT ALL ON TABLE public.listing_alerts TO service_role;
+
+ALTER TABLE public.listing_alerts ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Service role full access to listing_alerts" ON public.listing_alerts;
+CREATE POLICY "Service role full access to listing_alerts"
+ON public.listing_alerts FOR ALL
+TO service_role
+USING (true)
+WITH CHECK (true);
 
 -- 6. Seed Initial Luxury Properties (14 estates)
 INSERT INTO public.properties (

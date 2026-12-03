@@ -1,24 +1,50 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ALL_PROPERTIES } from "@/data/properties";
-import { hasValidCoordinates, resolvePropertyCoordinates } from "@/lib/geo";
+import {
+  isMissingCoordinateColumnError,
+  mapPropertyToRow,
+  mapRowToProperty,
+} from "@/lib/supabase-mapper";
 import type { Property } from "@/types";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+export { mapPropertyToRow, mapRowToProperty };
+
+export type PersistenceFailureReason =
+  | "unconfigured"
+  | "database_error"
+  | "network_error"
+  | "unauthorized";
+
+export interface MutationResult<T> {
+  data: T;
+  isLiveSupabase: boolean;
+  savedLocallyOnly: boolean;
+  failureReason?: PersistenceFailureReason;
+  error?: string;
+}
+
 export const SUPABASE_STORAGE_BUCKET =
   process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || "realestate-bucket";
 
+function getSupabaseEnv() {
+  return {
+    url: (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim(),
+    anonKey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim(),
+  };
+}
+
 export const isSupabaseConfigured = (): boolean => {
+  const { url, anonKey } = getSupabaseEnv();
   return (
-    Boolean(supabaseUrl) &&
-    Boolean(supabaseAnonKey) &&
-    !supabaseUrl.includes("your-project-id") &&
-    !supabaseUrl.includes("your-project.supabase.co") &&
-    supabaseUrl.startsWith("https://")
+    Boolean(url) &&
+    Boolean(anonKey) &&
+    !url.includes("your-project-id") &&
+    !url.includes("your-project.supabase.co") &&
+    url.startsWith("https://")
   );
 };
 
-// Singleton Supabase Client
+// Singleton Supabase Client (public read-only anon client)
 let cachedClient: SupabaseClient | null = null;
 
 export const getSupabaseClient = (): SupabaseClient | null => {
@@ -26,14 +52,17 @@ export const getSupabaseClient = (): SupabaseClient | null => {
     return null;
   }
   if (!cachedClient) {
-    cachedClient = createClient(supabaseUrl, supabaseAnonKey, {
+    const { url, anonKey } = getSupabaseEnv();
+    cachedClient = createClient(url, anonKey, {
       global: {
-        fetch: (url, options = {}) => {
-          return fetch(url, {
-            ...options,
-            cache: "no-store",
-          });
-        },
+        fetch: Object.assign(
+          (input: RequestInfo | URL, options: RequestInit = {}) =>
+            fetch(input, {
+              ...options,
+              cache: "no-store",
+            }),
+          { preconnect: fetch.preconnect }
+        ),
       },
     });
 
@@ -44,7 +73,7 @@ export const getSupabaseClient = (): SupabaseClient | null => {
   return cachedClient;
 };
 
-// Helper: read File as base64 data URL
+// Helper: read File as base64 data URL for local preview fallback
 export function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -54,191 +83,142 @@ export function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-// Upload multiple property images to Supabase Storage (with data-url fallback)
-export async function uploadPropertyImagesToSupabase(
-  files: File[]
-): Promise<{ urls: string[]; isLiveSupabase: boolean; error?: string }> {
-  const supabase = getSupabaseClient();
-  const uploadedUrls: string[] = [];
-  let uploadError: string | undefined;
+// Track IDs that have local-only unsynced modifications
+const CACHE_KEY = "realestate_properties_cache";
+const LOCAL_ONLY_IDS_KEY = "realestate_local_only_ids";
+let inMemoryProperties: Property[] = [...ALL_PROPERTIES];
+let inMemoryLocalOnlyIds = new Set<string>();
 
-  if (supabase) {
+export function getLocalOnlyPropertyIds(): Set<string> {
+  if (typeof window !== "undefined") {
     try {
-      for (const file of files) {
-        const fileExt = file.name.split(".").pop() || "jpg";
-        const cleanName = file.name.replace(/[^a-zA-Z0-9]/g, "_");
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}_${cleanName}.${fileExt}`;
-        const filePath = `properties/${fileName}`;
-
-        const { error } = await supabase.storage
-          .from(SUPABASE_STORAGE_BUCKET)
-          .upload(filePath, file, {
-            cacheControl: "3600",
-            upsert: false,
-          });
-
-        if (error) {
-          console.warn("Supabase storage upload failed, using data URL fallback:", error.message);
-          uploadError = error.message;
-          const dataUrl = await readFileAsDataUrl(file);
-          uploadedUrls.push(dataUrl);
-        } else {
-          const { data: publicUrlData } = supabase.storage
-            .from(SUPABASE_STORAGE_BUCKET)
-            .getPublicUrl(filePath);
-
-          uploadedUrls.push(publicUrlData.publicUrl);
+      const raw = localStorage.getItem(LOCAL_ONLY_IDS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          inMemoryLocalOnlyIds = new Set(parsed.map(String));
         }
       }
+    } catch {
+      // Ignore storage parse errors
+    }
+  }
+  return new Set(inMemoryLocalOnlyIds);
+}
 
-      return { urls: uploadedUrls, isLiveSupabase: !uploadError, error: uploadError };
+function saveLocalOnlyIds(ids: Set<string>) {
+  inMemoryLocalOnlyIds = new Set(ids);
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem(
+        LOCAL_ONLY_IDS_KEY,
+        JSON.stringify(Array.from(inMemoryLocalOnlyIds))
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+}
+
+export function markPropertyLocalOnly(id: string, isLocalOnly: boolean) {
+  const next = getLocalOnlyPropertyIds();
+  if (isLocalOnly) {
+    next.add(id);
+  } else {
+    next.delete(id);
+  }
+  saveLocalOnlyIds(next);
+}
+
+export function clearAllLocalOnlyMarkers() {
+  saveLocalOnlyIds(new Set());
+}
+
+export function resetSupabaseCacheForTests() {
+  inMemoryProperties = [...ALL_PROPERTIES];
+  inMemoryLocalOnlyIds = new Set();
+  cachedClient = null;
+  inFlightFetchProperties = null;
+}
+
+// Upload multiple property images via authenticated admin upload endpoint (with local data-url preview fallback)
+export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
+  urls: string[];
+  isLiveSupabase: boolean;
+  savedLocallyOnly: boolean;
+  failureReason?: PersistenceFailureReason;
+  error?: string;
+}> {
+  if (typeof window !== "undefined") {
+    try {
+      const formData = new FormData();
+      for (const file of files) {
+        formData.append("files", file);
+      }
+
+      const response = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const payload = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        urls?: string[];
+        isLiveSupabase?: boolean;
+        failureReason?: PersistenceFailureReason;
+        error?: string;
+      } | null;
+
+      if (response.status === 401) {
+        return {
+          urls: [],
+          isLiveSupabase: false,
+          savedLocallyOnly: false,
+          failureReason: "unauthorized",
+          error: "Your admin session expired. Please sign in again.",
+        };
+      }
+
+      if (response.ok && payload?.success && Array.isArray(payload.urls)) {
+        return {
+          urls: payload.urls,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
+      }
+
+      const fallbackUrls = await Promise.all(files.map(readFileAsDataUrl));
+      return {
+        urls: fallbackUrls,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: payload?.failureReason || "database_error",
+        error:
+          payload?.error ||
+          `Storage upload failed (HTTP ${response.status}). Using local preview only.`,
+      };
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn("Exception during Supabase storage upload:", message);
-      uploadError = message;
+      const fallbackUrls = await Promise.all(files.map(readFileAsDataUrl));
+      return {
+        urls: fallbackUrls,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: "network_error",
+        error: message,
+      };
     }
   }
 
-  // Fallback: convert files to local data URLs for immediate use
-  for (const file of files) {
-    const dataUrl = await readFileAsDataUrl(file);
-    uploadedUrls.push(dataUrl);
-  }
-
-  return { urls: uploadedUrls, isLiveSupabase: false, error: uploadError };
-}
-
-// Map DB row (snake_case) to Property type (camelCase)
-export function mapRowToProperty(row: Record<string, unknown>): Property {
-  const rawSpecs =
-    row.specs && typeof row.specs === "object"
-      ? ({ ...(row.specs as Record<string, unknown>) } as Record<string, unknown>)
-      : undefined;
-
-  const rawLat =
-    row.latitude !== undefined && row.latitude !== null
-      ? Number(row.latitude)
-      : rawSpecs?.__latitude !== undefined
-        ? Number(rawSpecs.__latitude)
-        : undefined;
-  const rawLng =
-    row.longitude !== undefined && row.longitude !== null
-      ? Number(row.longitude)
-      : rawSpecs?.__longitude !== undefined
-        ? Number(rawSpecs.__longitude)
-        : undefined;
-
-  if (rawSpecs) {
-    delete rawSpecs.__latitude;
-    delete rawSpecs.__longitude;
-  }
-
-  const id = String(row.id);
-  const location = (row.location as string) || "Unknown Location";
-  const resolved = hasValidCoordinates(rawLat, rawLng)
-    ? { lat: rawLat!, lng: rawLng! }
-    : resolvePropertyCoordinates({ id, location });
-
+  const uploadedUrls = await Promise.all(files.map(readFileAsDataUrl));
   return {
-    id,
-    title: (row.title as string) || "Untitled Property",
-    location,
-    latitude: resolved.lat,
-    longitude: resolved.lng,
-    purpose: row.purpose === "rent" ? "rent" : "buy",
-    type: (row.type as Property["type"]) || "estate",
-    bhk: Number(row.bhk) || 3,
-    bedrooms: Number(row.bedrooms) || 3,
-    bathrooms: Number(row.bathrooms) || 2,
-    garage: Number(row.garage) || 1,
-    price: Number(row.price) || 0,
-    formattedPrice: (row.formatted_price as string) || `$${Number(row.price || 0).toLocaleString()}`,
-    isLuxury: Boolean(row.is_luxury),
-    homeAreaSqM: Number(row.home_area_sqm) || 200,
-    landAreaSqM: Number(row.land_area_sqm) || 300,
-    size: (row.size as string) || `${row.home_area_sqm || 200} m²`,
-    image: (row.image as string) || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-    images: Array.isArray(row.images) && row.images.length > 0 ? (row.images as string[]) : [row.image as string].filter(Boolean),
-    description: (row.description as string) || "",
-    features: Array.isArray(row.features) ? (row.features as string[]) : [],
-    featured: Boolean(row.featured),
-    specs: (rawSpecs as unknown as Property["specs"]) || undefined,
+    urls: uploadedUrls,
+    isLiveSupabase: false,
+    savedLocallyOnly: true,
+    failureReason: "unconfigured",
+    error: "Server upload API is only called from browser sessions.",
   };
 }
-
-// Map Property (camelCase) to DB row (snake_case)
-export function mapPropertyToRow(
-  property: Partial<Property>,
-  options: { embedCoordsInSpecs?: boolean } = {}
-) {
-  const imagesList = property.images && property.images.length > 0 
-    ? property.images 
-    : (property.image ? [property.image] : []);
-  const coverImage = property.image || (imagesList[0] || "");
-  const homeArea = property.homeAreaSqM !== undefined ? Number(property.homeAreaSqM) : undefined;
-  const landArea = property.landAreaSqM !== undefined ? Number(property.landAreaSqM) : undefined;
-  const numPrice = property.price !== undefined ? Number(property.price) : undefined;
-
-  const row: Record<string, unknown> = {};
-
-  if (property.title !== undefined) row.title = property.title;
-  if (property.location !== undefined) row.location = property.location;
-  if (!options.embedCoordsInSpecs) {
-    if (hasValidCoordinates(property.latitude, property.longitude)) {
-      row.latitude = Number(property.latitude);
-      row.longitude = Number(property.longitude);
-    }
-  }
-  if (property.purpose !== undefined) row.purpose = property.purpose;
-  if (property.type !== undefined) row.type = property.type;
-  if (property.bhk !== undefined) row.bhk = Number(property.bhk);
-  if (property.bedrooms !== undefined) row.bedrooms = Number(property.bedrooms);
-  if (property.bathrooms !== undefined) row.bathrooms = Number(property.bathrooms);
-  if (property.garage !== undefined) row.garage = Number(property.garage);
-  if (numPrice !== undefined) row.price = numPrice;
-  if (property.formattedPrice !== undefined) {
-    row.formatted_price = property.formattedPrice;
-  } else if (numPrice !== undefined) {
-    row.formatted_price = `$${numPrice.toLocaleString()}`;
-  }
-  if (property.isLuxury !== undefined) row.is_luxury = Boolean(property.isLuxury);
-  if (homeArea !== undefined) row.home_area_sqm = homeArea;
-  if (landArea !== undefined) row.land_area_sqm = landArea;
-  if (property.size !== undefined) {
-    row.size = property.size;
-  } else if (homeArea !== undefined) {
-    row.size = `${homeArea} m²`;
-  }
-  if (property.image !== undefined || property.images !== undefined) {
-    row.image = coverImage;
-    row.images = imagesList.length > 0 ? imagesList : [coverImage].filter(Boolean);
-  }
-  if (property.description !== undefined) row.description = property.description;
-  if (property.features !== undefined) row.features = property.features;
-  if (property.featured !== undefined) row.featured = Boolean(property.featured);
-  if (property.specs !== undefined || (options.embedCoordsInSpecs && hasValidCoordinates(property.latitude, property.longitude))) {
-    const specsPayload: Record<string, unknown> = {
-      ...((property.specs as unknown as Record<string, unknown>) || {}),
-    };
-    if (options.embedCoordsInSpecs && hasValidCoordinates(property.latitude, property.longitude)) {
-      specsPayload.__latitude = Number(property.latitude);
-      specsPayload.__longitude = Number(property.longitude);
-    }
-    row.specs = specsPayload;
-  }
-
-  return row;
-}
-
-function isMissingCoordinateColumnError(message?: string): boolean {
-  if (!message) return false;
-  const lower = message.toLowerCase();
-  return lower.includes("latitude") || lower.includes("longitude");
-}
-
-// In-Memory & Local Storage Cache with Reactive Event Bus
-const CACHE_KEY = "realestate_properties_cache";
-let inMemoryProperties: Property[] = [...ALL_PROPERTIES];
 
 export function getInitialProperties(): Property[] {
   if (typeof window !== "undefined") {
@@ -302,7 +282,6 @@ if (typeof window !== "undefined") {
       };
     }
 
-    // Cross-tab fallback via storage event
     window.addEventListener("storage", (e) => {
       if (e.key === "realestate_properties_last_updated") {
         const updated = getInitialProperties();
@@ -333,7 +312,6 @@ export function notifyPropertiesChanged(updatedProperties?: Property[]) {
   const props = updatedProperties || inMemoryProperties;
   savePropertiesToCache(props);
 
-  // 1. Notify all in-app subscriber components immediately
   listeners.forEach((fn) => {
     try {
       fn(props);
@@ -342,13 +320,11 @@ export function notifyPropertiesChanged(updatedProperties?: Property[]) {
     }
   });
 
-  // 2. Dispatch DOM custom event for standard listeners
   if (typeof window !== "undefined") {
     window.dispatchEvent(
       new CustomEvent("properties-updated", { detail: props })
     );
 
-    // 3. Broadcast across tabs
     if (broadcastChannel) {
       try {
         broadcastChannel.postMessage({
@@ -383,26 +359,27 @@ export function initSupabaseRealtime() {
 
             if (!error && data) {
               const mapped = data.map(mapRowToProperty);
+              clearAllLocalOnlyMarkers();
               notifyPropertiesChanged(mapped);
             }
           } catch (err) {
-            console.warn("Failed to refetch properties after realtime event:", err);
+            console.warn(
+              "Failed to refetch properties after realtime event:",
+              err
+            );
           }
         }
       )
-      .subscribe((status) => {
-        if (status === "SUBSCRIBED") {
-          console.log("Subscribed to Supabase Realtime changes for properties table.");
-        }
-      });
+      .subscribe();
   } catch (err) {
     console.warn("Could not setup Supabase realtime subscription:", err);
   }
 }
 
-type FetchPropertiesResult = {
+export type FetchPropertiesResult = {
   data: Property[];
   isLiveSupabase: boolean;
+  isUsingFallback: boolean;
   error?: string;
 };
 
@@ -419,28 +396,44 @@ async function fetchPropertiesInternal(): Promise<FetchPropertiesResult> {
         .order("created_at", { ascending: false });
 
       if (error) {
-        console.warn("Supabase query failed, falling back to local dataset:", error.message);
+        console.warn(
+          "Supabase query failed, falling back to local dataset:",
+          error.message
+        );
         return {
           data: getInitialProperties(),
           isLiveSupabase: false,
+          isUsingFallback: true,
           error: error.message,
         };
       }
 
       if (data) {
         const mapped = data.map(mapRowToProperty);
+        clearAllLocalOnlyMarkers();
         savePropertiesToCache(mapped);
-        return { data: mapped, isLiveSupabase: true };
+        return {
+          data: mapped,
+          isLiveSupabase: true,
+          isUsingFallback: false,
+        };
       }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       console.warn("Supabase fetch exception, using fallback:", message);
+      return {
+        data: getInitialProperties(),
+        isLiveSupabase: false,
+        isUsingFallback: true,
+        error: message,
+      };
     }
   }
 
   return {
     data: getInitialProperties(),
     isLiveSupabase: false,
+    isUsingFallback: true,
   };
 }
 
@@ -487,14 +480,14 @@ export async function fetchPropertyById(
 
 export async function createProperty(
   propertyData: Omit<Property, "id">
-): Promise<{ data: Property; isLiveSupabase: boolean; error?: string }> {
-  const supabase = getSupabaseClient();
+): Promise<MutationResult<Property>> {
   const newId = `prop-${Date.now()}`;
-  
-  const coverImage = propertyData.image || (propertyData.images && propertyData.images[0]) || "";
-  const allImages = propertyData.images && propertyData.images.length > 0 
-    ? propertyData.images 
-    : [coverImage].filter(Boolean);
+  const coverImage =
+    propertyData.image || (propertyData.images && propertyData.images[0]) || "";
+  const allImages =
+    propertyData.images && propertyData.images.length > 0
+      ? propertyData.images
+      : [coverImage].filter(Boolean);
 
   const newProperty: Property = {
     ...propertyData,
@@ -502,16 +495,96 @@ export async function createProperty(
     image: coverImage,
     images: allImages,
     formattedPrice:
-      propertyData.formattedPrice || `$${Number(propertyData.price || 0).toLocaleString()}`,
+      propertyData.formattedPrice ||
+      `$${Number(propertyData.price || 0).toLocaleString()}`,
   };
 
+  const saveLocally = (
+    reason: PersistenceFailureReason,
+    error?: string
+  ): MutationResult<Property> => {
+    const currentList = getInitialProperties();
+    const updated = [
+      newProperty,
+      ...currentList.filter((p) => p.id !== newProperty.id),
+    ];
+    markPropertyLocalOnly(newProperty.id, true);
+    notifyPropertiesChanged(updated);
+    return {
+      data: newProperty,
+      isLiveSupabase: false,
+      savedLocallyOnly: true,
+      failureReason: reason,
+      error,
+    };
+  };
+
+  if (typeof window !== "undefined") {
+    try {
+      const response = await fetch("/api/admin/properties", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newProperty),
+      });
+
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        data?: Property;
+        isLiveSupabase?: boolean;
+        failureReason?: PersistenceFailureReason;
+        error?: string;
+      } | null;
+
+      if (response.status === 401) {
+        return {
+          data: newProperty,
+          isLiveSupabase: false,
+          savedLocallyOnly: false,
+          failureReason: "unauthorized",
+          error:
+            result?.error || "Your admin session expired. Please sign in again.",
+        };
+      }
+
+      if (response.ok && result?.success && result.data) {
+        const saved = result.data;
+        const currentList = getInitialProperties();
+        const updated = [
+          saved,
+          ...currentList.filter((p) => p.id !== saved.id),
+        ];
+        markPropertyLocalOnly(saved.id, false);
+        notifyPropertiesChanged(updated);
+        return {
+          data: saved,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
+      }
+
+      const reason =
+        result?.failureReason ||
+        (response.status === 503 ? "unconfigured" : "database_error");
+      return saveLocally(
+        reason,
+        result?.error || `Database save failed (HTTP ${response.status}).`
+      );
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      return saveLocally("network_error", message);
+    }
+  }
+
+  // Direct server/test fallback when invoked outside browser
+  const supabase = getSupabaseClient();
   if (supabase) {
     try {
-      const row = {
-        id: newId,
-        ...mapPropertyToRow(newProperty),
-      };
-      let { data, error } = await supabase.from("properties").insert([row]).select().single();
+      const row = { id: newId, ...mapPropertyToRow(newProperty) };
+      let { data, error } = await supabase
+        .from("properties")
+        .insert([row])
+        .select()
+        .single();
 
       if (error && isMissingCoordinateColumnError(error.message)) {
         const fallbackRow = {
@@ -527,50 +600,148 @@ export async function createProperty(
         error = retryRes.error;
       }
 
-      if (error) {
-        console.warn("Supabase create failed, saving to local state:", error.message);
-        const currentList = getInitialProperties();
-        const updated = [newProperty, ...currentList.filter((p) => p.id !== newProperty.id)];
-        notifyPropertiesChanged(updated);
-        return { data: newProperty, isLiveSupabase: false, error: error.message };
-      } else if (data) {
+      if (!error && data) {
         const saved = mapRowToProperty(data);
         const currentList = getInitialProperties();
-        const updated = [saved, ...currentList.filter((p) => p.id !== saved.id)];
+        const updated = [
+          saved,
+          ...currentList.filter((p) => p.id !== saved.id),
+        ];
+        markPropertyLocalOnly(saved.id, false);
         notifyPropertiesChanged(updated);
-        return { data: saved, isLiveSupabase: true };
+        return {
+          data: saved,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
       }
+
+      return saveLocally("database_error", error?.message || "Insert failed.");
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn("Supabase insert exception:", message);
-      const currentList = getInitialProperties();
-      const updated = [newProperty, ...currentList.filter((p) => p.id !== newProperty.id)];
-      notifyPropertiesChanged(updated);
-      return { data: newProperty, isLiveSupabase: false, error: message };
+      return saveLocally("database_error", message);
     }
   }
 
-  const currentList = getInitialProperties();
-  const updated = [newProperty, ...currentList.filter((p) => p.id !== newProperty.id)];
-  notifyPropertiesChanged(updated);
-  return { data: newProperty, isLiveSupabase: false, error: "Supabase client not configured" };
+  return saveLocally("unconfigured", "Supabase client not configured");
 }
 
 export async function updateProperty(
   id: string,
   updates: Partial<Property>
-): Promise<{ data: Property; isLiveSupabase: boolean; error?: string }> {
-  const supabase = getSupabaseClient();
-
-  // Ensure cover image and images array sync
+): Promise<MutationResult<Property>> {
   if (updates.images && updates.images.length > 0 && !updates.image) {
     updates.image = updates.images[0];
-  } else if (updates.image && (!updates.images || updates.images.length === 0)) {
+  } else if (
+    updates.image &&
+    (!updates.images || updates.images.length === 0)
+  ) {
     updates.images = [updates.image];
   }
 
-  let dbError: string | undefined;
+  const saveLocally = (
+    reason: PersistenceFailureReason,
+    error?: string
+  ): MutationResult<Property> => {
+    const currentList = getInitialProperties();
+    const updatedList = currentList.map((p) => {
+      if (p.id === id) {
+        return {
+          ...p,
+          ...updates,
+          featured:
+            updates.featured !== undefined
+              ? Boolean(updates.featured)
+              : p.featured,
+          isLuxury:
+            updates.isLuxury !== undefined
+              ? Boolean(updates.isLuxury)
+              : p.isLuxury,
+          image: updates.image || p.image,
+          images: updates.images || p.images || [updates.image || p.image],
+          formattedPrice:
+            updates.price !== undefined
+              ? `$${Number(updates.price).toLocaleString()}`
+              : updates.formattedPrice || p.formattedPrice,
+        };
+      }
+      return p;
+    });
+    markPropertyLocalOnly(id, true);
+    notifyPropertiesChanged(updatedList);
+    const updatedProperty =
+      updatedList.find((p) => p.id === id) ||
+      ({ id, ...updates } as Property);
 
+    return {
+      data: updatedProperty,
+      isLiveSupabase: false,
+      savedLocallyOnly: true,
+      failureReason: reason,
+      error,
+    };
+  };
+
+  if (typeof window !== "undefined") {
+    try {
+      const response = await fetch(
+        `/api/admin/properties/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updates),
+        }
+      );
+
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        data?: Property;
+        isLiveSupabase?: boolean;
+        failureReason?: PersistenceFailureReason;
+        error?: string;
+      } | null;
+
+      if (response.status === 401) {
+        const current = getInitialProperties().find((p) => p.id === id);
+        return {
+          data: current || ({ id, ...updates } as Property),
+          isLiveSupabase: false,
+          savedLocallyOnly: false,
+          failureReason: "unauthorized",
+          error:
+            result?.error || "Your admin session expired. Please sign in again.",
+        };
+      }
+
+      if (response.ok && result?.success && result.data) {
+        const updated = result.data;
+        const currentList = getInitialProperties();
+        const updatedList = currentList.map((p) =>
+          p.id === id ? updated : p
+        );
+        markPropertyLocalOnly(id, false);
+        notifyPropertiesChanged(updatedList);
+        return {
+          data: updated,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
+      }
+
+      const reason =
+        result?.failureReason ||
+        (response.status === 503 ? "unconfigured" : "database_error");
+      return saveLocally(
+        reason,
+        result?.error || `Database update failed (HTTP ${response.status}).`
+      );
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      return saveLocally("network_error", message);
+    }
+  }
+
+  const supabase = getSupabaseClient();
   if (supabase) {
     try {
       const rowUpdates = mapPropertyToRow(updates);
@@ -595,77 +766,146 @@ export async function updateProperty(
         error = retryRes.error;
       }
 
-      if (error) {
-        console.warn("Supabase update failed:", error.message);
-        dbError = error.message;
-      } else if (data) {
+      if (!error && data) {
         const updated = mapRowToProperty(data);
         const currentList = getInitialProperties();
-        const updatedList = currentList.map((p) => (p.id === id ? updated : p));
+        const updatedList = currentList.map((p) =>
+          p.id === id ? updated : p
+        );
+        markPropertyLocalOnly(id, false);
         notifyPropertiesChanged(updatedList);
-        return { data: updated, isLiveSupabase: true };
+        return {
+          data: updated,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
       }
+
+      return saveLocally("database_error", error?.message || "Update failed.");
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn("Supabase update exception:", message);
-      dbError = message;
+      return saveLocally("database_error", message);
     }
   }
 
-  // Fallback to local state update
-  const currentList = getInitialProperties();
-  const updatedList = currentList.map((p) => {
-    if (p.id === id) {
-      return {
-        ...p,
-        ...updates,
-        featured: updates.featured !== undefined ? Boolean(updates.featured) : p.featured,
-        isLuxury: updates.isLuxury !== undefined ? Boolean(updates.isLuxury) : p.isLuxury,
-        image: updates.image || p.image,
-        images: updates.images || p.images || [updates.image || p.image],
-        formattedPrice:
-          updates.price !== undefined
-            ? `$${Number(updates.price).toLocaleString()}`
-            : updates.formattedPrice || p.formattedPrice,
-      };
-    }
-    return p;
-  });
-  notifyPropertiesChanged(updatedList);
-
-  const updatedProperty = updatedList.find((p) => p.id === id)!;
-  return { data: updatedProperty, isLiveSupabase: false, error: dbError };
+  return saveLocally("unconfigured", "Supabase client not configured");
 }
 
-export async function deleteProperty(
-  id: string
-): Promise<{ success: boolean; isLiveSupabase: boolean; error?: string }> {
-  const supabase = getSupabaseClient();
-  const currentList = getInitialProperties();
+export async function deleteProperty(id: string): Promise<{
+  success: boolean;
+  isLiveSupabase: boolean;
+  savedLocallyOnly: boolean;
+  failureReason?: PersistenceFailureReason;
+  error?: string;
+}> {
   const removeFromLocal = () => {
+    const currentList = getInitialProperties();
     const updatedList = currentList.filter((p) => p.id !== id);
+    markPropertyLocalOnly(id, false);
     notifyPropertiesChanged(updatedList);
   };
 
+  if (typeof window !== "undefined") {
+    try {
+      const response = await fetch(
+        `/api/admin/properties/${encodeURIComponent(id)}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        isLiveSupabase?: boolean;
+        failureReason?: PersistenceFailureReason;
+        error?: string;
+      } | null;
+
+      if (response.status === 401) {
+        return {
+          success: false,
+          isLiveSupabase: false,
+          savedLocallyOnly: false,
+          failureReason: "unauthorized",
+          error:
+            result?.error || "Your admin session expired. Please sign in again.",
+        };
+      }
+
+      if (response.ok && result?.success) {
+        removeFromLocal();
+        return {
+          success: true,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
+      }
+
+      const reason =
+        result?.failureReason ||
+        (response.status === 503 ? "unconfigured" : "database_error");
+      removeFromLocal();
+      return {
+        success: false,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: reason,
+        error:
+          result?.error || `Database delete failed (HTTP ${response.status}).`,
+      };
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      removeFromLocal();
+      return {
+        success: false,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: "network_error",
+        error: message,
+      };
+    }
+  }
+
+  const supabase = getSupabaseClient();
   if (supabase) {
     try {
       const { error } = await supabase.from("properties").delete().eq("id", id);
       removeFromLocal();
       if (!error) {
-        return { success: true, isLiveSupabase: true };
+        return {
+          success: true,
+          isLiveSupabase: true,
+          savedLocallyOnly: false,
+        };
       }
-      console.warn("Supabase delete failed:", error.message);
-      return { success: true, isLiveSupabase: false, error: error.message };
+      return {
+        success: false,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: "database_error",
+        error: error.message,
+      };
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn("Supabase delete exception:", message);
       removeFromLocal();
-      return { success: true, isLiveSupabase: false, error: message };
+      return {
+        success: false,
+        isLiveSupabase: false,
+        savedLocallyOnly: true,
+        failureReason: "database_error",
+        error: message,
+      };
     }
   }
 
   removeFromLocal();
-  return { success: true, isLiveSupabase: false, error: "Supabase client not configured" };
+  return {
+    success: false,
+    isLiveSupabase: false,
+    savedLocallyOnly: true,
+    failureReason: "unconfigured",
+    error: "Supabase client not configured",
+  };
 }
 
 export async function testSupabaseConnection(): Promise<{
@@ -687,7 +927,10 @@ export async function testSupabaseConnection(): Promise<{
   }
 
   try {
-    const { error: tableError } = await supabase.from("properties").select("id").limit(1);
+    const { error: tableError } = await supabase
+      .from("properties")
+      .select("id")
+      .limit(1);
     const isPermissionDenied =
       tableError?.code === "42501" ||
       tableError?.message?.toLowerCase().includes("permission denied");
@@ -709,7 +952,7 @@ export async function testSupabaseConnection(): Promise<{
         tableExists: true,
         isPermissionDenied: true,
         bucketExists,
-        message: `Table "public.properties" is present in Supabase, but permission is denied for the anon API role (code 42501). Run the GRANT permissions snippet in Supabase SQL Editor.`,
+        message: `Table "public.properties" is present in Supabase, but permission is denied for the anon API role (code 42501). Run the schema.sql script in Supabase SQL Editor.`,
         error: tableError?.message,
       };
     }
@@ -728,7 +971,8 @@ export async function testSupabaseConnection(): Promise<{
       isConnected: true,
       tableExists: true,
       bucketExists,
-      message: "Connected to Supabase! Table 'properties' is live and ready for CRUD operations.",
+      message:
+        "Connected to Supabase! Table 'properties' is live and ready for CRUD operations.",
     };
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);

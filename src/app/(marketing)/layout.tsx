@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import { Navbar, Footer, WhatsAppButton } from "@/components/layout";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { CompareTrayBar } from "@/components/properties/compare-tray-bar";
+import { ConsentBanner } from "@/components/privacy/consent-banner";
 
 export default function MarketingLayout({
   children,
@@ -7,13 +10,18 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
+    <div className="pb-16 md:pb-0">
       <Suspense fallback={<div className="h-16 sm:h-20" />}>
         <Navbar />
       </Suspense>
       {children}
+      <CompareTrayBar />
+      <ConsentBanner />
       <Footer />
       <WhatsAppButton />
-    </>
+      <Suspense fallback={null}>
+        <MobileBottomNav />
+      </Suspense>
+    </div>
   );
 }

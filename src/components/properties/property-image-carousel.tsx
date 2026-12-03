@@ -62,9 +62,13 @@ export function PropertyImageCarousel({
   );
   const hasMultiple = validImages.length > 1;
 
-  // Initialize Autoplay plugin
+  // Initialize Autoplay plugin (respects reduced motion)
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const plugins = useMemo(() => {
-    if (!autoPlay || !hasMultiple) return [];
+    if (!autoPlay || !hasMultiple || prefersReducedMotion) return [];
     return [
       Autoplay({
         delay: autoPlayInterval,
@@ -73,7 +77,13 @@ export function PropertyImageCarousel({
         playOnInit: true,
       }),
     ];
-  }, [autoPlay, autoPlayInterval, pauseOnHover, hasMultiple]);
+  }, [
+    autoPlay,
+    autoPlayInterval,
+    pauseOnHover,
+    hasMultiple,
+    prefersReducedMotion,
+  ]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -93,7 +103,7 @@ export function PropertyImageCarousel({
 
   useEffect(() => {
     if (!emblaApi) return;
-    
+
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
 
@@ -193,14 +203,24 @@ export function PropertyImageCarousel({
 
   return (
     <div
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          scrollPrev();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          scrollNext();
+        }
+      }}
       className={cn(
-        "group/carousel relative w-full overflow-hidden bg-neutral-950 select-none",
+        "group/carousel relative w-full overflow-hidden bg-muted select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
         aspectRatio,
         className
       )}
       role="region"
       aria-roledescription="carousel"
-      aria-label={`${alt} photo gallery`}
+      aria-label={`${alt} photo gallery. Use left and right arrow keys to navigate slides.`}
     >
       {/* Embla Track Viewport */}
       <div ref={emblaRef} className="h-full w-full overflow-hidden">
@@ -219,6 +239,7 @@ export function PropertyImageCarousel({
                 fill
                 sizes={sizes}
                 priority={priority && index === 0}
+                loading={priority && index === 0 ? "eager" : "lazy"}
                 unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
                 className={cn(
                   "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
@@ -231,16 +252,13 @@ export function PropertyImageCarousel({
         </div>
       </div>
 
-      {/* Vignette Overlay */}
-      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-neutral-950/40" />
-
       {/* Counter Badge */}
       {showCounter && (
         <div
           className={cn("pointer-events-none absolute z-20", counterClassName)}
         >
-          <span className="flex items-center gap-1 rounded-full border border-neutral-700/60 bg-neutral-950/75 px-2 py-0.5 text-[11px] font-medium text-neutral-200 shadow-sm backdrop-blur-md">
-            <Camera className="size-3 text-amber-400" />
+          <span className="flex items-center gap-1 rounded-full border border-image-overlay-foreground/20 bg-image-overlay/80 px-2 py-0.5 text-[11px] font-medium text-image-overlay-foreground shadow-sm backdrop-blur-md">
+            <Camera className="size-3 text-accent" />
             <span>
               {selectedIndex + 1}/{validImages.length}
             </span>
@@ -255,7 +273,7 @@ export function PropertyImageCarousel({
             type="button"
             onClick={scrollPrev}
             aria-label="Previous photo"
-            className="absolute top-1/2 left-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-700/60 bg-neutral-950/75 text-neutral-200 opacity-0 shadow-md backdrop-blur-md transition-all duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:scale-105 hover:border-amber-400/60 hover:bg-neutral-900 hover:text-white focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none max-sm:opacity-75 sm:size-8"
+            className="absolute top-1/2 left-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-[4px] bg-image-overlay/75 text-image-overlay-foreground opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay/95 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-80 sm:size-8"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -264,7 +282,7 @@ export function PropertyImageCarousel({
             type="button"
             onClick={scrollNext}
             aria-label="Next photo"
-            className="absolute top-1/2 right-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-700/60 bg-neutral-950/75 text-neutral-200 opacity-0 shadow-md backdrop-blur-md transition-all duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:scale-105 hover:border-amber-400/60 hover:bg-neutral-900 hover:text-white focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none max-sm:opacity-75 sm:size-8"
+            className="absolute top-1/2 right-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-[4px] bg-image-overlay/75 text-image-overlay-foreground opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay/95 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-80 sm:size-8"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -275,7 +293,7 @@ export function PropertyImageCarousel({
       {showDots && (
         <div
           className={cn(
-            "pointer-events-none absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-neutral-800/60 bg-neutral-950/60 px-2 py-1 shadow-sm backdrop-blur-md",
+            "pointer-events-none absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-image-overlay-foreground/20 bg-image-overlay/65 px-2 py-1 shadow-sm backdrop-blur-md",
             dotsClassName
           )}
         >
@@ -288,8 +306,8 @@ export function PropertyImageCarousel({
               className={cn(
                 "pointer-events-auto h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none",
                 selectedIndex === idx
-                  ? "w-4 bg-amber-400 shadow-xs shadow-amber-400/50"
-                  : "w-1.5 bg-neutral-400/50 hover:bg-neutral-200"
+                  ? "w-4 bg-accent"
+                  : "w-1.5 bg-image-overlay-foreground/45 hover:bg-image-overlay-foreground/80"
               )}
             />
           ))}

@@ -22,6 +22,66 @@ export interface PropertySpecs {
   smartHome?: boolean | string;
 }
 
+export type NearbyPoiCategory =
+  | "Transit"
+  | "Dining"
+  | "Parks"
+  | "Schools"
+  | "Shopping"
+  | "Healthcare";
+
+export interface NearbyPoi {
+  name: string;
+  category: NearbyPoiCategory;
+  distance: string;
+  travelTime?: string;
+}
+
+export interface ListingAlertSubscription {
+  id: string;
+  email: string;
+  purpose: "all" | PropertyPurpose;
+  propertyType: "all" | PropertyType;
+  location: string;
+  maxPrice?: number;
+  minBedrooms?: number;
+  frequency: "instant" | "weekly";
+  createdAt: string;
+}
+
+export interface ConsentPreferences {
+  essential: true;
+  personalization: boolean;
+  analytics: boolean;
+  marketingAlerts: boolean;
+  updatedAt: string;
+}
+
+export type InquiryStatus = "new" | "contacted" | "scheduled" | "closed";
+export type ViewingMode = "in-person" | "virtual";
+
+export interface InquiryRecord {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  message?: string;
+  propertyId?: string;
+  propertyTitle?: string;
+  propertyLocation?: string;
+  propertyPrice?: string;
+  preferredDate?: string;
+  preferredTimeSlot?: string;
+  viewingMode?: ViewingMode;
+  source?: "contact-page" | "property-inquiry-modal" | "property-detail-page";
+  status: InquiryStatus;
+  assignedTo: string;
+  notes: string;
+  followUpDate: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Property {
   id: string;
   title: string;
@@ -46,6 +106,11 @@ export interface Property {
   features?: string[];
   featured?: boolean;
   specs?: PropertySpecs;
+  nearbyPointsOfInterest?: NearbyPoi[];
+  verified?: boolean;
+  verifiedNote?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface PropertyFilters {

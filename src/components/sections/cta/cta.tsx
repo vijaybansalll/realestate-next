@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   SectionBadge,
   SectionHeading,
@@ -10,59 +9,48 @@ import {
 
 export function CTA() {
   return (
-    <section id="contact" className="px-4 py-12 sm:px-6 sm:py-20">
-      <div className="group relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-neutral-200/80 shadow-2xl dark:border-neutral-800/80">
-        {/* Background Image: Canadian Wooden House */}
-        <Image
-          src="/images/canadian-wooden-house.jpg"
-          alt="Canadian architectural timber residence"
-          fill
-          priority={false}
-          className="object-cover object-right transition-transform duration-1000 ease-out group-hover:scale-105 md:object-center"
-          sizes="(max-width: 1280px) 100vw, 1280px"
-        />
+    <section id="contact" className="w-full py-16 sm:py-24">
+      <div className="grid w-full overflow-hidden bg-card md:grid-cols-[0.95fr_1.05fr]">
+        <div className="relative order-1 min-h-[260px] md:order-2 md:min-h-[460px]">
+          <Image
+            src="/images/canadian-wooden-house.jpg"
+            alt="Timber-framed residence set in pine grounds"
+            fill
+            priority={false}
+            className="object-cover object-right md:object-center"
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 55vw, 700px"
+          />
+        </div>
 
-        {/* Black Gradient Overlay: Deep black on left, fading out to transparent on right */}
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-neutral-950/40 md:bg-gradient-to-r md:from-neutral-950 md:via-neutral-950/90 md:via-55% md:to-transparent" />
+        <div className="order-2 flex flex-col items-start justify-center bg-card px-6 py-10 text-left sm:px-10 sm:py-14 md:order-1 lg:px-16 lg:py-20">
+          <SectionBadge variant="glow">Private Advisory</SectionBadge>
 
-        {/* Left-Aligned Content Container */}
-        <div className="relative z-10 max-w-2xl px-6 py-8 text-left sm:px-12 lg:px-16 lg:py-16">
-          {/* Eyebrow */}
-          <SectionBadge variant="glow">
-            Private Architectural Advisory
-          </SectionBadge>
-
-          {/* Heading */}
-          <SectionHeading size="lg" className="mt-4 text-white">
-            Turn your architectural vision into reality
+          <SectionHeading
+            size="lg"
+            className="mt-4 font-normal text-foreground"
+          >
+            Discuss a residence or private site commission
           </SectionHeading>
 
-          {/* Subtitle */}
-          <SectionDescription className="mt-4 max-w-lg text-neutral-300">
-            Connect with our private client concierge to coordinate an exclusive
-            showing or commission a bespoke timber retreat tailored to your
-            lifestyle.
+          <SectionDescription className="mt-4 max-w-md text-muted-foreground">
+            Arrange a private viewing or speak directly with a principal advisor
+            regarding off-market homes and architectural feasibility.
           </SectionDescription>
 
-          {/* Action Buttons */}
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full rounded-full px-7 sm:w-auto"
-              render={<Link href="/contact-us" />}
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <Link
+              href="/contact-us"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-primary px-6 py-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              <span>Schedule Private Tour</span>
-              <ArrowUpRight className="ml-1.5 size-4" />
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              className="w-full rounded-full border border-white/20 bg-white/10 text-white shadow-xs backdrop-blur-md hover:bg-white/20 hover:text-white sm:w-auto"
-              render={<Link href="/properties" />}
+              <span>Schedule a Viewing</span>
+              <ArrowUpRight className="size-4" />
+            </Link>
+            <Link
+              href="/properties"
+              className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent"
             >
-              <span>Explore Portfolio</span>
-            </Button>
+              View Portfolio
+            </Link>
           </div>
         </div>
       </div>

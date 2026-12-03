@@ -2,7 +2,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const headingVariants = cva("font-medium tracking-tight text-neutral-900 transition-colors dark:text-neutral-100", {
+const headingVariants = cva("font-medium tracking-tight text-foreground transition-colors", {
   variants: {
     size: {
       xs: "text-base sm:text-lg",
@@ -54,12 +54,12 @@ export function Heading({
 const textVariants = cva("transition-colors leading-relaxed", {
   variants: {
     variant: {
-      default: "text-neutral-800 dark:text-neutral-200",
-      muted: "text-neutral-600 dark:text-neutral-400",
-      subtle: "text-neutral-500 dark:text-neutral-500",
-      lead: "text-lg md:text-xl text-neutral-700 dark:text-neutral-300",
-      caption: "text-xs text-neutral-500 dark:text-neutral-400",
-      accent: "text-amber-600 dark:text-amber-400 font-medium",
+      default: "text-foreground",
+      muted: "text-muted-foreground",
+      subtle: "text-muted-foreground/80",
+      lead: "text-lg md:text-xl text-foreground/85",
+      caption: "text-xs text-muted-foreground",
+      accent: "text-accent font-medium",
     },
     size: {
       xs: "text-xs",

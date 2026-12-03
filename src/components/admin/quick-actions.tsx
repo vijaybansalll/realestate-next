@@ -29,43 +29,43 @@ const actions = [
     title: "Add New Listing",
     description: "Upload photos & create property listing.",
     href: "/admin/properties/new",
-    icon: <PlusCircleIcon aria-hidden="true" className="text-amber-400" />,
+    icon: <PlusCircleIcon aria-hidden="true" className="text-accent" />,
   },
   {
     title: "Properties Directory",
-    description: "Full CRUD operations and inventory.",
+    description: "Manage listings, pricing, and bulk updates.",
     href: "/admin/properties",
-    icon: <BuildingIcon aria-hidden="true" className="text-blue-400" />,
+    icon: <BuildingIcon aria-hidden="true" className="text-muted-foreground" />,
   },
   {
     title: "Email Templates & Communications",
-    description: "Preview & test minimal branded concierge emails.",
+    description: "Preview and configure concierge emails.",
     href: "/admin/emails",
-    icon: <MailIcon aria-hidden="true" className="text-amber-500" />,
+    icon: <MailIcon aria-hidden="true" className="text-muted-foreground" />,
   },
   {
     title: "Public Properties Catalog",
-    description: "Browse the consumer luxury properties page.",
+    description: "Browse the live CN Estates listing catalog.",
     href: "/properties",
-    icon: <CompassIcon aria-hidden="true" className="text-emerald-400" />,
+    icon: <CompassIcon aria-hidden="true" className="text-muted-foreground" />,
   },
   {
-    title: "Villa Lumina Website",
-    description: "View the public homepage and hero experience.",
+    title: "CN Estates Website",
+    description: "View the public homepage experience.",
     href: "/",
-    icon: <HomeIcon aria-hidden="true" className="text-purple-400" />,
+    icon: <HomeIcon aria-hidden="true" className="text-muted-foreground" />,
   },
 ] as const;
 
 export function QuickActions() {
   return (
-    <Card className="border-neutral-200 bg-white shadow-md dark:border-neutral-800/80 dark:bg-neutral-900/50 dark:shadow-xl">
-      <CardHeader className="border-b border-neutral-200 pb-3 dark:border-neutral-800/60">
-        <CardTitle className="text-sm font-semibold text-neutral-900 dark:text-neutral-200">
-          Admin Quick Actions
+    <Card className="border-border bg-card shadow-none">
+      <CardHeader className="border-b border-border pb-3">
+        <CardTitle className="font-sans text-sm font-semibold text-foreground">
+          Private Office Shortcuts
         </CardTitle>
-        <CardDescription className="text-xs text-neutral-500 dark:text-neutral-400">
-          Direct navigation across available modules.
+        <CardDescription className="text-xs text-muted-foreground">
+          Direct navigation across office tools.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -77,23 +77,23 @@ export function QuickActions() {
               render={
                 <Link
                   href={a.href}
-                  className="rounded-lg transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800/40"
+                  className="rounded-[4px] transition-colors hover:bg-secondary/70"
                 />
               }
             >
               <ItemMedia variant="icon">{a.icon}</ItemMedia>
               <ItemContent>
-                <ItemTitle className="text-xs font-semibold text-neutral-900 dark:text-neutral-200">
+                <ItemTitle className="text-xs font-semibold text-foreground">
                   {a.title}
                 </ItemTitle>
-                <ItemDescription className="line-clamp-1 text-xs text-neutral-500 dark:text-neutral-400">
+                <ItemDescription className="line-clamp-1 text-xs text-muted-foreground">
                   {a.description}
                 </ItemDescription>
               </ItemContent>
               <ItemActions>
                 <ChevronRightIcon
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-neutral-400 dark:text-neutral-500"
+                  className="size-4 shrink-0 text-muted-foreground"
                 />
               </ItemActions>
             </Item>

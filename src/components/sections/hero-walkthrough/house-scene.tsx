@@ -13,16 +13,10 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { TOUR_STOPS, type Point } from "@/data/house-tour";
-import { useTheme } from "next-themes";
 
 const MODEL_HD = "/models/alder-house-hd.glb";
 const MODEL_SD = "/models/alder-house.glb";
 const DRACO = "/draco/";
-
-// Prime the GLTF cache early in client runtime
-if (typeof window !== "undefined") {
-  useGLTF.preload(MODEL_SD, DRACO);
-}
 
 interface HouseSceneProps {
   progressRef?: React.RefObject<number>;
@@ -105,11 +99,8 @@ export function HouseScene({
     return isLargeScreen ? MODEL_HD : MODEL_SD;
   }, [isClient]);
 
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
-
-  const skyColor = isDark ? "#09090b" : "#dfe6e4";
-  const lawnColor = isDark ? "#172319" : "#8aa36a";
+  const skyColor = "#dfe6e4";
+  const lawnColor = "#8aa36a";
 
   if (!model) {
     return null;
@@ -140,7 +131,6 @@ export function HouseScene({
             progress={progress}
             onRoomClick={onRoomClick}
             lawnColor={lawnColor}
-            isDark={isDark}
             onLoaded={onLoaded}
             onFirstFrame={onFirstFrame}
             isVisible={isVisible}
@@ -157,7 +147,6 @@ interface HouseModelProps {
   progress?: number;
   onRoomClick?: (slug: string) => void;
   lawnColor: string;
-  isDark: boolean;
   onLoaded?: () => void;
   onFirstFrame?: () => void;
   isVisible: boolean;
@@ -169,7 +158,6 @@ function HouseModel({
   progress = 0,
   onRoomClick,
   lawnColor,
-  isDark,
   onLoaded,
   onFirstFrame,
   isVisible,
@@ -215,9 +203,9 @@ function HouseModel({
 
       if (kind === "glass") {
         material = new THREE.MeshBasicMaterial({
-          color: isDark ? "#8cb4c4" : "#dfeaec",
+          color: "#dfeaec",
           transparent: true,
-          opacity: isDark ? 0.28 : 0.2,
+          opacity: 0.2,
           depthWrite: false,
         });
       } else if (kind === "tree" || kind === "plant") {
@@ -225,7 +213,7 @@ function HouseModel({
           map,
           alphaTest: 0.5,
           side: THREE.DoubleSide,
-          color: kind === "plant" ? (isDark ? "#a2aba0" : "#b9b4a8") : "#ffffff",
+          color: kind === "plant" ? "#b9b4a8" : "#ffffff",
         });
       } else {
         material = new THREE.MeshBasicMaterial({ map });
@@ -249,7 +237,7 @@ function HouseModel({
     });
 
     onLoaded?.();
-  }, [scene, gl, isDark, onLoaded]);
+  }, [scene, gl, onLoaded]);
 
   useFrame((state, delta) => {
     // If hero walkthrough is completely off-screen, skip render work to save GPU & CPU

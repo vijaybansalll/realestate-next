@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme";
 import { checkAuthStatus } from "@/app/(auth)/login/actions";
+import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavMenu } from "./nav-menu";
 import { NavigationSheet } from "./navigation-sheet";
 import { cn } from "@/lib/utils";
@@ -20,6 +19,7 @@ interface NavbarProps {
 function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { savedIds } = useVisitorPreferences();
   const pathname = usePathname();
 
   // Hook into Lenis for real-time 60fps scroll position detection
@@ -57,13 +57,13 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-in-out",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
         isTransparent
-          ? "h-16 border-b border-transparent bg-transparent shadow-none sm:h-20"
-          : "h-16 border-b border-neutral-200/80 bg-white/85 shadow-sm backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-950/90 dark:shadow-black/25"
+          ? "h-16 border-b border-image-overlay-foreground/10 bg-image-overlay/65 backdrop-blur-md sm:h-20"
+          : "h-16 border-b border-border bg-background/95 backdrop-blur-md sm:h-20"
       )}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-14">
         {/* Brand / Logo */}
         <div className="flex items-center gap-8">
           <Link
@@ -73,10 +73,10 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           >
             <Logo
               className={cn(
-                "h-8 sm:h-9 w-auto transition-colors",
+                "h-8 w-auto transition-colors sm:h-9",
                 isTransparent
-                  ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
-                  : "text-neutral-900 dark:text-neutral-100"
+                  ? "text-image-overlay-foreground"
+                  : "text-foreground"
               )}
             />
           </Link>
@@ -87,19 +87,44 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavMenu isScrolled={!isTransparent} isLoggedIn={isLoggedIn} />
         </div>
 
-        {/* Right CTA / Mobile Trigger */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
-
-          {/* CTA Button */}
-          <Button
-            variant="primary"
-            className="hidden rounded-full px-5 sm:inline-flex"
-            render={<Link href="/contact-us" />}
+        {/* Right Quiet Actions / Mobile Trigger (no theme toggle clutter) */}
+        <div className="flex items-center gap-4">
+          <Link
+            href="/saved"
+            aria-label={`Saved properties (${savedIds.length})`}
+            title="Saved Residences"
+            className={cn(
+              "inline-flex items-center gap-1.5 text-xs font-medium transition-colors",
+              isTransparent
+                ? "text-image-overlay-foreground/90 hover:text-image-overlay-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            )}
           >
-            <span>Get in touch</span>
-            <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Button>
+            <Bookmark
+              className={cn(
+                "size-3.5",
+                savedIds.length > 0 && "fill-accent text-accent"
+              )}
+            />
+            <span className="hidden sm:inline">Saved</span>
+            {savedIds.length > 0 && (
+              <span className="text-[11px] font-medium text-accent">
+                ({savedIds.length})
+              </span>
+            )}
+          </Link>
+
+          <Link
+            href="/contact-us"
+            className={cn(
+              "hidden rounded-[4px] px-4 py-2 text-xs font-medium transition-opacity hover:opacity-90 sm:inline-flex",
+              isTransparent
+                ? "bg-image-overlay-foreground text-image-overlay"
+                : "bg-primary text-primary-foreground"
+            )}
+          >
+            Private Inquiry
+          </Link>
 
           {/* Mobile Navigation Sheet */}
           <div className="md:hidden">
@@ -118,19 +143,16 @@ export function Navbar({ initialAuthenticated = false }: NavbarProps) {
   return (
     <Suspense
       fallback={
-        <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-neutral-200/80 bg-white/85 shadow-sm backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-950/90 dark:shadow-black/25 sm:h-20">
-          <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border/70 bg-background/95 backdrop-blur-md sm:h-20">
+          <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-14">
             <div className="flex items-center gap-8">
               <Link
                 href="/"
                 className="group flex items-center gap-2"
                 aria-label="Home"
               >
-                <Logo className="h-8 sm:h-9 w-auto text-neutral-900 dark:text-neutral-100" />
+                <Logo className="h-8 w-auto text-foreground sm:h-9" />
               </Link>
-            </div>
-            <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
             </div>
           </div>
         </header>

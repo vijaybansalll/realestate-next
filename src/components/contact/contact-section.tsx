@@ -23,6 +23,7 @@ import {
   SectionHeading,
   SectionDescription,
 } from "@/components/common";
+import { FormProgressSteps } from "@/components/common/form-progress-steps";
 
 export interface ContactInfoItem {
   icon: React.ReactNode;
@@ -33,19 +34,19 @@ export interface ContactInfoItem {
 
 const defaultContactInfo: ContactInfoItem[] = [
   {
-    icon: <MailIcon className="size-4.5 text-amber-500 dark:text-amber-400" />,
+    icon: <MailIcon className="size-4 text-muted-foreground" />,
     label: "Email",
     value: siteConfig.contact.email,
     href: `mailto:${siteConfig.contact.email}`,
   },
   {
-    icon: <PhoneIcon className="size-4.5 text-amber-500 dark:text-amber-400" />,
+    icon: <PhoneIcon className="size-4 text-muted-foreground" />,
     label: "Phone",
     value: siteConfig.contact.phone,
     href: `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`,
   },
   {
-    icon: <MapPinIcon className="size-4.5 text-amber-500 dark:text-amber-400" />,
+    icon: <MapPinIcon className="size-4 text-muted-foreground" />,
     label: "Office",
     value: siteConfig.contact.address,
   },
@@ -69,18 +70,14 @@ export function ContactSection({
   return (
     <div
       className={cn(
-        "relative mx-auto grid w-full max-w-4xl rounded-2xl border border-neutral-200/90 bg-white/95 shadow-xl md:grid-cols-[1fr_0.75fr] dark:border-neutral-800/90 dark:bg-neutral-900/90 dark:shadow-2xl dark:shadow-black/40 backdrop-blur-sm transition-all duration-200",
+        "relative mx-auto grid w-full border-y border-border/70 bg-background md:grid-cols-[1fr_1fr]",
         className
       )}
     >
-      <div className="col-span-1 flex flex-col justify-between space-y-6 p-8 lg:p-10">
+      <div className="col-span-1 flex flex-col justify-between space-y-6 py-8 md:pr-10 lg:py-12 lg:pr-16">
         <div className="space-y-4">
-          <SectionBadge variant="pill" pulse>
-            Direct Concierge
-          </SectionBadge>
-          <SectionHeading size="default">
-            {title}
-          </SectionHeading>
+          <SectionBadge variant="pill">Direct Concierge</SectionBadge>
+          <SectionHeading size="default">{title}</SectionHeading>
           <SectionDescription size="default" className="max-w-md">
             {description}
           </SectionDescription>
@@ -96,7 +93,7 @@ export function ContactSection({
         </div>
       </div>
 
-      <div className="col-span-1 flex items-center border-t border-neutral-200/80 p-8 sm:p-10 md:border-t-0 md:border-l dark:border-neutral-800/80">
+      <div className="col-span-1 flex items-center border-t border-border/70 py-8 md:border-t-0 md:border-l md:pl-10 lg:py-12 lg:pl-16">
         <ContactForm />
       </div>
     </div>
@@ -112,6 +109,7 @@ function ContactForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [confirmationRef, setConfirmationRef] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -144,6 +142,7 @@ function ContactForm() {
       const res = await response.json();
 
       if (response.ok && res.success) {
+        setConfirmationRef(res.confirmationCode || "VL-RECEIVED");
         setIsSubmitted(true);
         toast.success("Inquiry Submitted Successfully!", {
           description:
@@ -169,34 +168,58 @@ function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <div className="flex w-full flex-col items-center justify-center py-6 text-center">
-        <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-amber-500/10 text-amber-500 dark:bg-amber-400/10 dark:text-amber-400">
-          <CheckCircle2 className="size-7" />
+      <div className="w-full space-y-4 py-4">
+        <FormProgressSteps
+          steps={["Your Details", "Your Message", "Confirmed"]}
+          currentStep={3}
+          isCompleted={true}
+        />
+        <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6 text-center">
+          <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="size-7" />
+          </div>
+          <h3 className="font-heading text-xl font-medium text-neutral-900 dark:text-neutral-100">
+            Thank You, {formData.fullName.split(" ")[0]}
+          </h3>
+          {confirmationRef && (
+            <span className="mt-1.5 rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-0.5 font-mono text-xs font-semibold text-amber-700 dark:text-amber-300">
+              Ref: {confirmationRef}
+            </span>
+          )}
+          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+            Your inquiry has been routed to our concierge team. We will be in
+            touch shortly at{" "}
+            <span className="font-medium text-neutral-900 dark:text-neutral-200">
+              {formData.email}
+            </span>
+            .
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            className="mt-6 cursor-pointer rounded-full text-xs"
+            onClick={() => {
+              setIsSubmitted(false);
+              setConfirmationRef(null);
+              setFormData({ fullName: "", email: "", phone: "", message: "" });
+            }}
+          >
+            Send Another Message
+          </Button>
         </div>
-        <h3 className="font-heading text-xl font-medium text-neutral-900 dark:text-neutral-100">
-          Thank You, {formData.fullName.split(" ")[0]}
-        </h3>
-        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-          Your inquiry has been routed to our concierge team. We will be in touch shortly at{" "}
-          <span className="font-medium text-neutral-900 dark:text-neutral-200">{formData.email}</span>.
-        </p>
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-6 rounded-full text-xs"
-          onClick={() => {
-            setIsSubmitted(false);
-            setFormData({ fullName: "", email: "", phone: "", message: "" });
-          }}
-        >
-          Send Another Message
-        </Button>
       </div>
     );
   }
 
+  const contactStep =
+    formData.fullName.trim() && formData.email.includes("@") ? 2 : 1;
+
   return (
     <form className="w-full space-y-4" onSubmit={handleSubmit}>
+      <FormProgressSteps
+        steps={["Your Details", "Your Message", "Confirmed"]}
+        currentStep={contactStep}
+      />
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="full-name">Full name</FieldLabel>
@@ -253,19 +276,20 @@ function ContactForm() {
         </Field>
       </FieldGroup>
       <Button
-        className="mt-6 w-full cursor-pointer rounded-xl font-medium"
+        className="mt-6 min-h-11 w-full cursor-pointer rounded-[4px] font-medium"
+        variant="primary"
         type="submit"
         disabled={isSubmitting}
       >
         {isSubmitting ? (
           <>
-            <Loader2 className="size-4 animate-spin mr-2" />
+            <Loader2 className="mr-2 size-4 animate-spin" />
             <span>Sending...</span>
           </>
         ) : (
           <>
             <span>Submit Inquiry</span>
-            <Send className="size-4 ml-1.5" />
+            <Send className="ml-1.5 size-4" />
           </>
         )}
       </Button>
@@ -286,24 +310,22 @@ function ContactInfo({
   const content = (
     <div
       className={cn(
-        "group flex items-center gap-3.5 rounded-xl border border-neutral-200/70 bg-neutral-50/70 p-3 transition-all duration-200 hover:border-amber-500/30 hover:bg-neutral-100/80 dark:border-neutral-800/70 dark:bg-neutral-800/40 dark:hover:border-amber-500/30 dark:hover:bg-neutral-800/80",
+        "group flex items-center gap-3.5 border-b border-border/70 py-3 transition-colors last:border-b-0",
         className
       )}
       {...props}
     >
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200/80 bg-white shadow-xs group-hover:scale-105 transition-transform dark:border-neutral-700/80 dark:bg-neutral-800">
+      <div className="flex size-8 shrink-0 items-center justify-center">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-          {label}
-        </p>
-        <p className="text-sm font-semibold text-neutral-900 group-hover:text-amber-600 transition-colors truncate dark:text-neutral-100 dark:group-hover:text-amber-400">
+        <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+        <p className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-accent">
           {value}
         </p>
       </div>
       {href && (
-        <ArrowRight className="size-4 text-neutral-400 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all opacity-0 group-hover:opacity-100 mr-1" />
+        <ArrowRight className="mr-1 size-4 text-neutral-400 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-amber-500 group-hover:opacity-100" />
       )}
     </div>
   );
@@ -312,7 +334,7 @@ function ContactInfo({
     return (
       <a
         href={href}
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl"
+        className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
       >
         {content}
       </a>

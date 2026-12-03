@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Inter } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Sans, Inter } from "next/font/google";
 import { SmoothScroll } from "@/components/layout";
-import { ThemeProvider } from "@/components/theme";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -15,7 +14,15 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
   icons: {
@@ -47,23 +54,17 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         instrumentSans.variable,
+        cormorant.variable,
         "font-sans",
         inter.variable
       )}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen overflow-x-clip bg-neutral-50 text-neutral-900 transition-colors duration-200 dark:bg-neutral-950 dark:text-neutral-100 font-sans"
+        className="min-h-screen overflow-x-clip bg-background font-sans text-foreground transition-colors duration-200"
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
-          <SmoothScroll>{children}</SmoothScroll>
-          <Toaster />
-        </ThemeProvider>
+        <SmoothScroll>{children}</SmoothScroll>
+        <Toaster />
       </body>
     </html>
   );

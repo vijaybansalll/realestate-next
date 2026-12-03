@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { Compass, Globe, MapPin, Search, X } from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -106,9 +105,6 @@ export function PropertiesExplorerMap({
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
-
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
 
   // Google Maps refs
   const gMapRef = useRef<google.maps.Map | null>(null);
@@ -287,7 +283,6 @@ export function PropertiesExplorerMap({
           priceLabel: formatShortPrice(prop.price, prop.purpose),
           tooltip: `${prop.title} • ${prop.location}`,
           active: isHighlighted,
-          isDark,
           onHoverChange: (hovered) => {
             setHoveredId(hovered ? prop.id : null);
           },
@@ -317,7 +312,6 @@ export function PropertiesExplorerMap({
         icon: createPricePillMarkerIcon(L, {
           priceLabel: formatShortPrice(prop.price, prop.purpose),
           active: isHighlighted,
-          isDark,
         }),
         zIndexOffset: isHighlighted ? 500 : 0,
       }).addTo(layer);
@@ -352,7 +346,7 @@ export function PropertiesExplorerMap({
       for (const prop of visibleProperties) {
         const overlay = gOverlaysRef.current.get(prop.id);
         if (!overlay) continue;
-        overlay.setActive(prop.id === hoveredId, isDark);
+        overlay.setActive(prop.id === hoveredId);
       }
       return;
     }
@@ -368,12 +362,11 @@ export function PropertiesExplorerMap({
         createPricePillMarkerIcon(L, {
           priceLabel: formatShortPrice(prop.price, prop.purpose),
           active: isHighlighted,
-          isDark,
         })
       );
       marker.setZIndexOffset(isHighlighted ? 500 : 0);
     }
-  }, [mapReady, visibleProperties, hoveredId, isDark, useGoogle]);
+  }, [mapReady, visibleProperties, hoveredId, useGoogle]);
 
   const handleResetLocal = () => {
     setSelectedRegion("all");
@@ -385,12 +378,12 @@ export function PropertiesExplorerMap({
   };
 
   const emptyOverlay = visibleProperties.length === 0 && (
-    <div className="absolute inset-0 z-[450] flex flex-col items-center justify-center bg-neutral-950/60 p-6 text-center backdrop-blur-xs">
-      <MapPin className="mb-2 size-7 text-amber-400" />
-      <p className="text-sm font-semibold text-white">
+    <div className="absolute inset-0 z-[450] flex flex-col items-center justify-center bg-background/85 p-6 text-center text-foreground backdrop-blur-xs">
+      <MapPin className="mb-2 size-6 text-accent" />
+      <p className="text-sm font-semibold text-foreground">
         No estates match this location filter
       </p>
-      <p className="mt-1 max-w-xs text-xs text-neutral-300">
+      <p className="mt-1 max-w-xs text-xs text-muted-foreground">
         Reset the region or search criteria to display all pinned properties on
         the map.
       </p>
@@ -398,7 +391,7 @@ export function PropertiesExplorerMap({
         type="button"
         size="sm"
         onClick={handleResetLocal}
-        className="mt-4 cursor-pointer bg-amber-500 text-xs font-semibold text-neutral-950 hover:bg-amber-400"
+        className="mt-4 cursor-pointer bg-primary text-xs font-semibold text-primary-foreground hover:opacity-90"
       >
         Show All Locations
       </Button>
@@ -408,48 +401,48 @@ export function PropertiesExplorerMap({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden border-y border-neutral-200/90 bg-white/85 shadow-lg backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/60 dark:shadow-2xl",
+        "w-full overflow-hidden border-y border-border bg-card",
         className
       )}
     >
       {/* Top Location Explorer Toolbar (aligned with site container) */}
-      <div className="border-b border-neutral-200/80 dark:border-neutral-800/80">
+      <div className="border-b border-border">
         <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {showSearchAndPurpose ? (
               <div className="flex flex-1 flex-wrap items-center gap-2.5">
                 <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-neutral-400" />
+                  <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Jump to city, state, or estate..."
-                    className="h-9 w-full rounded-xl border border-neutral-200 bg-white pr-8 pl-8 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-amber-500/80 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+                    className="h-9 w-full rounded-[4px] border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
                       aria-label="Clear location search"
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
                     >
                       <X className="size-3.5" />
                     </button>
                   )}
                 </div>
 
-                <div className="inline-flex rounded-xl border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-950">
+                <div className="inline-flex rounded-[4px] border border-border bg-background p-1">
                   {(["all", "buy", "rent"] as const).map((purpose) => (
                     <button
                       key={purpose}
                       type="button"
                       onClick={() => setPurposeFilter(purpose)}
                       className={cn(
-                        "cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors",
+                        "cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
                         purposeFilter === purpose
-                          ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-amber-300"
-                          : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
                       )}
                     >
                       {purpose === "all"
@@ -462,8 +455,8 @@ export function PropertiesExplorerMap({
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-                <Compass className="size-4 text-amber-500" />
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Compass className="size-4 text-accent" />
                 <span>
                   Select a location filter or click any pinned property to view
                   its details
@@ -474,7 +467,7 @@ export function PropertiesExplorerMap({
             <div className="flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
               <Badge
                 variant="outline"
-                className="border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700 dark:border-amber-400/30 dark:text-amber-300"
+                className="border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-foreground"
               >
                 {visibleProperties.length}{" "}
                 {visibleProperties.length === 1 ? "Property" : "Properties"}{" "}
@@ -486,9 +479,9 @@ export function PropertiesExplorerMap({
                 size="sm"
                 variant="outline"
                 onClick={() => fitAllProperties(visibleProperties)}
-                className="h-8 cursor-pointer border-neutral-200 text-xs dark:border-neutral-800"
+                className="h-8 cursor-pointer text-xs"
               >
-                <Globe className="mr-1.5 size-3.5 text-amber-500" />
+                <Globe className="mr-1.5 size-3.5 text-muted-foreground" />
                 Fit All Pins
               </Button>
             </div>
@@ -502,8 +495,8 @@ export function PropertiesExplorerMap({
                 className={cn(
                   "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                   activeRegion === "all"
-                    ? "border-amber-500 bg-amber-500 text-neutral-950 shadow-sm dark:border-amber-400 dark:bg-amber-400"
-                    : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-700"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
                 )}
               >
                 All Locations ({sourceProperties.length})
@@ -517,8 +510,8 @@ export function PropertiesExplorerMap({
                   className={cn(
                     "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                     activeRegion === region
-                      ? "border-amber-500 bg-amber-500 text-neutral-950 shadow-sm dark:border-amber-400 dark:bg-amber-400"
-                      : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-700"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
                   )}
                 >
                   {region} ({count})
@@ -538,7 +531,7 @@ export function PropertiesExplorerMap({
             scrollWheelZoom={false}
             onMapReady={handleGoogleMapReady}
             onLoadError={() => setGoogleFailed(true)}
-            className="h-[460px] w-full rounded-none border-0 sm:h-[540px] lg:h-[600px]"
+            className="h-[clamp(25rem,55vh,36rem)] w-full rounded-none border-0"
           >
             {emptyOverlay}
           </GoogleMap>
@@ -548,7 +541,7 @@ export function PropertiesExplorerMap({
             zoom={4}
             scrollWheelZoom={false}
             onMapReady={handleLeafletMapReady}
-            className="h-[460px] w-full rounded-none border-0 sm:h-[540px] lg:h-[600px]"
+            className="h-[clamp(25rem,55vh,36rem)] w-full rounded-none border-0"
           >
             {emptyOverlay}
           </LeafletMap>

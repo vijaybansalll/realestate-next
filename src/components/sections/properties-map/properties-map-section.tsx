@@ -1,12 +1,38 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/common";
-import { PropertiesExplorerMap } from "@/components/maps";
 import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
+
+const LazyPropertiesExplorerMap = dynamic(
+  () =>
+    import("@/components/maps/properties-explorer-map").then(
+      (mod) => mod.PropertiesExplorerMap
+    ),
+  {
+    ssr: false,
+    loading: () => <MapSectionSkeleton />,
+  }
+);
+
+function MapSectionSkeleton() {
+  return (
+    <div className="w-full overflow-hidden border-y border-border bg-card">
+      <div className="w-full px-5 py-5 sm:px-8 lg:px-14">
+        <div className="h-9 w-64 animate-pulse rounded-[4px] bg-secondary" />
+      </div>
+      <div className="flex h-[clamp(25rem,55vh,36rem)] w-full animate-pulse items-center justify-center bg-secondary">
+        <span className="text-xs text-muted-foreground">
+          Loading interactive map...
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export interface PropertiesMapSectionProps {
   id?: string;
@@ -25,39 +51,66 @@ export function PropertiesMapSection({
   showViewAllButton = true,
   className,
 }: PropertiesMapSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [shouldMountMap, setShouldMountMap] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const idTimer = setTimeout(() => setShouldMountMap(true), 0);
+      return () => clearTimeout(idTimer);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldMountMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id={id}
-      className={cn("w-full scroll-mt-24 py-12 sm:py-20", className)}
+      ref={sectionRef}
+      className={cn("w-full scroll-mt-24 py-20 sm:py-28", className)}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-14">
         <SectionHeader
           align="between"
-          badge="Interactive Location Map"
+          badge="Locations"
           badgeIcon={<MapPin className="size-3.5" />}
-          title="Explore Estates by Location"
-          description="Browse every listed property on the full-width map. Filter by region and click any pinned property to open its details page."
+          title="Explore by Setting &amp; Site"
+          description="Select a pinned site on the map to open the residence dossier."
           action={
             showViewAllButton ? (
-              <Button
-                className="max-sm:hidden"
-                size="sm"
-                variant="secondary"
-                render={<Link href="/properties" />}
+              <Link
+                href="/properties"
+                className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
               >
-                Browse Full Catalog
-              </Button>
+                View Full Catalog
+              </Link>
             ) : undefined
           }
-          className="mb-8"
+          className="mb-10"
         />
       </div>
 
-      <PropertiesExplorerMap
-        properties={properties}
-        onResetFilters={onResetFilters}
-        showSearchAndPurpose={showSearchAndPurpose}
-      />
+      {shouldMountMap ? (
+        <LazyPropertiesExplorerMap
+          properties={properties}
+          onResetFilters={onResetFilters}
+          showSearchAndPurpose={showSearchAndPurpose}
+        />
+      ) : (
+        <MapSectionSkeleton />
+      )}
     </section>
   );
 }

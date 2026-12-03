@@ -34,10 +34,10 @@ export function NavMenu({
             <Link
               href={item.href}
               className={cn(
-                "inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 select-none",
+                "inline-flex items-center justify-center rounded-[4px] px-3.5 py-1.5 text-sm font-medium tracking-wide transition-colors duration-200 select-none",
                 isScrolled
-                  ? "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 active:bg-neutral-200/80 dark:text-neutral-300 dark:hover:bg-neutral-800/80 dark:hover:text-neutral-100 dark:active:bg-neutral-800"
-                  : "text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] hover:bg-white/15 hover:text-white active:bg-white/20"
+                  ? "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
+                  : "text-image-overlay-foreground/90 hover:bg-image-overlay-foreground/10 hover:text-image-overlay-foreground"
               )}
             >
               <span>{item.title}</span>

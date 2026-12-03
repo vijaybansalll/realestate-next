@@ -9,7 +9,6 @@ export const NAV_ITEMS: NavItem[] = [
     title: "All Properties",
     href: "/properties",
   },
-
   {
     title: "Portfolio",
     href: "/#properties",
@@ -68,6 +67,14 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       {
         title: "Request a Viewing",
         href: "/#contact",
+      },
+      {
+        title: "Listing Alerts",
+        href: "/saved#alerts",
+      },
+      {
+        title: "Privacy & Preferences",
+        href: "/privacy",
       },
     ],
   },

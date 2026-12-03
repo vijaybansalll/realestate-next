@@ -129,7 +129,7 @@ export function renderViewingRequestEmail(
             <tr>
               <td style="padding-bottom: 6px; vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">&bull;</td>
               <td style="padding-bottom: 6px; padding-left: 8px;">
-                <strong>Architectural Briefing:</strong> A tailored dossier containing floorplans, engineering specs, and deed particulars.
+                <strong>Architectural Briefing:</strong> A tailored dossier containing site context, architectural details, and deed particulars.
               </td>
             </tr>
             <tr>

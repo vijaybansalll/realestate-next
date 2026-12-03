@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Property } from "@/types";
 import { PropertiesPagination } from "./properties-pagination";
 import { usePropertyFilters } from "./use-property-filters";
@@ -10,6 +10,9 @@ import { PropertiesActiveChips } from "./properties-active-chips";
 import { PropertiesGrid } from "./properties-grid";
 import { PropertiesEmptyState } from "./properties-empty-state";
 import { PropertyInquiryModal } from "./property-inquiry-modal";
+import { PropertyQuickViewSheet } from "./property-quick-view-sheet";
+import { RecentlyViewedSection } from "./recently-viewed-section";
+import { ListingAlertsWidget } from "./listing-alerts-widget";
 import { PropertiesMapSection } from "@/components/sections/properties-map";
 
 export function PropertiesCatalog() {
@@ -34,14 +37,26 @@ export function PropertiesCatalog() {
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
     null
   );
+  const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(
+    null
+  );
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("focus") === "search") {
+      searchInputRef.current?.focus();
+    }
+  }, []);
 
   return (
     <>
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header with Breadcrumb & Walkthrough link */}
-        <PropertiesHeader totalCount={totalCount} />
+      <PropertiesHeader totalCount={totalCount} />
 
-        {/* Control Bar: Search + Filter Sheet Trigger + Sort */}
+      <div className="w-full px-5 pt-12 sm:px-8 sm:pt-16 lg:px-14">
+        {/* Sticky Control Bar: Search + Filter Sheet + List/Map Switch + Sort */}
         <PropertiesControlBar
           filters={filters}
           onFilterChange={handleFilterChange}
@@ -52,6 +67,9 @@ export function PropertiesCatalog() {
           activeChipsCount={activeChips.length}
           filterSheetOpen={filterSheetOpen}
           onFilterSheetOpenChange={setFilterSheetOpen}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          searchInputRef={searchInputRef}
         />
 
         {/* Active Filter Chips */}
@@ -60,30 +78,34 @@ export function PropertiesCatalog() {
           onOpenSheet={() => setFilterSheetOpen(true)}
         />
 
-        {/* Estates Grid with Pagination or Empty State */}
-        {filteredProperties.length > 0 ? (
-          <div className="space-y-8">
-            <PropertiesGrid
-              properties={paginatedProperties}
-              onInquire={(prop) => setSelectedProperty(prop)}
-            />
+        {/* List View or Primary Empty State */}
+        {viewMode === "list" ? (
+          filteredProperties.length > 0 ? (
+            <div className="space-y-8">
+              <PropertiesGrid
+                properties={paginatedProperties}
+                onInquire={(prop) => setSelectedProperty(prop)}
+                onQuickView={(prop) => setQuickViewProperty(prop)}
+              />
 
-            <PropertiesPagination
-              currentPage={page}
-              pageSize={pageSize}
-              totalItems={filteredProperties.length}
-              onPageChange={setPage}
-              onPageSizeChange={setPageSize}
-              pageSizeOptions={[6, 9, 12, 18]}
-              label="Estates per page:"
+              <PropertiesPagination
+                currentPage={page}
+                pageSize={pageSize}
+                totalItems={filteredProperties.length}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+                pageSizeOptions={[6, 9, 12, 18]}
+                label="Estates per page:"
+              />
+            </div>
+          ) : (
+            <PropertiesEmptyState
+              onReset={handleReset}
+              onOpenSheet={() => setFilterSheetOpen(true)}
+              activeChips={activeChips}
             />
-          </div>
-        ) : (
-          <PropertiesEmptyState
-            onReset={handleReset}
-            onOpenSheet={() => setFilterSheetOpen(true)}
-          />
-        )}
+          )
+        ) : null}
       </div>
 
       {/* Full-Width Interactive Portfolio Location Map Section */}
@@ -93,7 +115,28 @@ export function PropertiesCatalog() {
         onResetFilters={handleReset}
         showSearchAndPurpose={false}
         showViewAllButton={false}
-        className="mt-14 border-t border-neutral-200/80 pt-12 pb-4 sm:py-12 dark:border-neutral-800/80"
+        className={
+          viewMode === "map"
+            ? "pt-2 pb-6"
+            : "mt-14 border-t border-neutral-200/80 pt-12 pb-4 sm:py-12 dark:border-neutral-800/80"
+        }
+      />
+
+      {/* Recently Viewed Properties & Portfolio Alerts */}
+      <div className="w-full px-5 sm:px-8 lg:px-14">
+        <RecentlyViewedSection />
+        <ListingAlertsWidget
+          defaultPurpose={filters.purpose}
+          defaultPropertyType={filters.propertyType}
+          defaultLocation={filters.location}
+        />
+      </div>
+
+      {/* Quick View Panel */}
+      <PropertyQuickViewSheet
+        property={quickViewProperty}
+        onClose={() => setQuickViewProperty(null)}
+        onInquire={(prop) => setSelectedProperty(prop)}
       />
 
       {/* Inquiry Sheet Modal */}

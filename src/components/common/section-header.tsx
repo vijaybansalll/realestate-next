@@ -12,11 +12,10 @@ const sectionBadgeVariants = cva(
     variants: {
       variant: {
         default:
-          "text-xs font-semibold tracking-[0.25em] text-amber-500 uppercase dark:text-amber-400",
-        pill: "rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-600 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-400",
-        outline:
-          "rounded-full border border-neutral-200/80 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:border-neutral-800/80 dark:text-neutral-400",
-        glow: "text-sm font-semibold text-amber-400",
+          "text-[11px] font-medium tracking-[0.22em] text-muted-foreground uppercase",
+        pill: "border-b border-accent/60 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-foreground uppercase",
+        outline: "text-xs font-medium text-muted-foreground",
+        glow: "border-b border-accent/70 pb-0.5 text-[11px] font-medium tracking-[0.2em] text-foreground uppercase",
       },
     },
     defaultVariants: {
@@ -26,7 +25,8 @@ const sectionBadgeVariants = cva(
 );
 
 export interface SectionBadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
+  extends
+    React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof sectionBadgeVariants> {
   icon?: React.ReactNode;
   pulse?: boolean;
@@ -46,7 +46,7 @@ export function SectionBadge({
       {...props}
     >
       {pulse && (
-        <span className="size-1.5 rounded-full bg-amber-500 animate-pulse dark:bg-amber-400" />
+        <span className="size-1.5 animate-pulse rounded-full bg-amber-500 dark:bg-amber-400" />
       )}
       {icon}
       {children}
@@ -59,14 +59,14 @@ export function SectionBadge({
 // ---------------------------------------------------------------------------
 
 const sectionHeadingVariants = cva(
-  "font-medium tracking-tight text-neutral-900 transition-colors text-pretty dark:text-neutral-100",
+  "font-heading font-normal tracking-tight text-foreground transition-colors text-pretty",
   {
     variants: {
       size: {
-        sm: "text-lg sm:text-xl md:text-2xl",
-        default: "text-2xl sm:text-3xl",
-        lg: "text-2xl sm:text-4xl md:text-5xl",
-        xl: "text-3xl sm:text-5xl lg:text-6xl",
+        sm: "text-xl sm:text-2xl",
+        default: "text-2xl sm:text-4xl",
+        lg: "text-3xl sm:text-5xl",
+        xl: "text-4xl sm:text-5xl lg:text-6xl",
       },
     },
     defaultVariants: {
@@ -78,7 +78,8 @@ const sectionHeadingVariants = cva(
 export type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export interface SectionHeadingProps
-  extends React.HTMLAttributes<HTMLHeadingElement>,
+  extends
+    React.HTMLAttributes<HTMLHeadingElement>,
     VariantProps<typeof sectionHeadingVariants> {
   as?: HeadingLevel;
 }
@@ -121,7 +122,8 @@ const sectionDescriptionVariants = cva(
 );
 
 export interface SectionDescriptionProps
-  extends React.HTMLAttributes<HTMLParagraphElement>,
+  extends
+    React.HTMLAttributes<HTMLParagraphElement>,
     VariantProps<typeof sectionDescriptionVariants> {
   as?: "p" | "div";
 }
@@ -147,8 +149,10 @@ export function SectionDescription({
 // SectionHeader Container
 // ---------------------------------------------------------------------------
 
-export interface SectionHeaderProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+export interface SectionHeaderProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "title"
+> {
   align?: "left" | "center" | "between";
   badge?: React.ReactNode;
   badgeIcon?: React.ReactNode;

@@ -261,31 +261,31 @@ export function PropertySpecsGrid({
             >
               {/* Header: Icon + Title */}
               <div className="flex items-center gap-3">
-                <div className="flex shrink-0 items-center justify-center text-amber-600 dark:text-amber-400">
-                  <Icon className="size-5" />
+                <div className="flex shrink-0 items-center justify-center text-muted-foreground">
+                  <Icon className="size-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="block text-sm text-neutral-900 dark:text-neutral-100">
+                  <span className="block text-sm text-foreground">
                     {item.title}
                   </span>
                 </div>
                 {item.isBoolean ? (
                   <div className="flex items-center gap-2">
                     {item.booleanValue ? (
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                        <Check className="size-4 stroke-[2.5]" />
+                      <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground">
+                        <Check className="size-3.5 text-accent" />
                         <span>Yes</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-sm font-medium text-red-400 dark:text-red-500">
-                        <X className="size-4" />
+                      <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+                        <X className="size-3.5" />
                         <span>No</span>
                       </span>
                     )}
                   </div>
                 ) : (
                   <div>
-                    <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                    <span className="text-sm font-medium text-foreground">
                       {item.countValue}
                     </span>
                   </div>

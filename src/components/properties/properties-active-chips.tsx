@@ -24,30 +24,30 @@ export function PropertiesActiveChips({
       {chips.map((chip) => (
         <span
           key={chip.id}
-          className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs text-neutral-800 shadow-xs dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card py-1 pr-1.5 pl-3 text-xs font-medium text-foreground"
         >
           <span>{chip.label}</span>
           <Button
             type="button"
-            variant="secondary"
+            variant="ghost"
             size="icon-xs"
             onClick={chip.onRemove}
-            className="size-4 rounded-full border-0 bg-transparent p-0 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            className="size-6 cursor-pointer rounded-[3px] p-0 hover:bg-secondary"
             aria-label={`Remove filter ${chip.label}`}
           >
-            <X className="size-3" />
+            <X className="size-3.5" />
           </Button>
         </span>
       ))}
       <Button
         type="button"
         variant="secondary"
-        size="xs"
+        size="sm"
         onClick={onOpenSheet}
-        className="ml-1 gap-1 rounded-full"
+        className="ml-1 min-h-8 cursor-pointer gap-1.5 rounded-[4px] px-3 text-xs"
       >
-        <SlidersHorizontal className="size-3" />
-        <span>Modify in Sheet</span>
+        <SlidersHorizontal className="size-3.5" />
+        <span>Adjust Filters</span>
       </Button>
     </div>
   );

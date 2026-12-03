@@ -1,8 +1,8 @@
 import { AppShell } from "@/components/admin";
 
 export const metadata = {
-  title: "Admin Command Center | Villa Lumina Real Estate",
-  description: "Manage real estate properties and estate listings.",
+  title: "Private Office | CN Estates",
+  description: "Manage CN Estates listings, inquiries, and private office operations.",
 };
 
 export default function AdminLayout({
@@ -10,5 +10,9 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AppShell>{children}</AppShell>;
+  return (
+    <div className="bg-background font-sans text-foreground [&_h1]:font-sans [&_h1]:tracking-tight [&_h2]:font-sans [&_h2]:tracking-tight">
+      <AppShell>{children}</AppShell>
+    </div>
+  );
 }

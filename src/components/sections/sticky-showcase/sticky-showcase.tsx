@@ -137,7 +137,7 @@ export function StickyShowcase({
       >
         <div
           className={cn(
-            "relative h-[80vh] max-h-[560px] w-full max-w-[92vw] overflow-hidden rounded-2xl sm:h-[70vh] sm:max-h-[640px] sm:rounded-3xl md:h-[75vh]",
+            "relative h-[80vh] max-h-[560px] w-full overflow-hidden sm:h-[70vh] sm:max-h-[640px] md:h-[75vh]",
             containerClassName
           )}
         >
@@ -149,7 +149,7 @@ export function StickyShowcase({
                 transform: i === 0 ? "none" : "translate3d(0, 100%, 0)",
               }}
               className={cn(
-                "sticky-card-item absolute inset-0 h-full w-full overflow-hidden rounded-2xl bg-neutral-900 will-change-transform sm:rounded-3xl",
+                "sticky-card-item absolute inset-0 h-full w-full overflow-hidden rounded-[2px] bg-background will-change-transform",
                 imageClassName
               )}
             >
@@ -158,21 +158,21 @@ export function StickyShowcase({
                 alt={card.alt || card.title || `Property card ${i + 1}`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                priority={i === 0}
+                loading="lazy"
                 onLoad={() => ScrollTrigger.refresh()}
                 className="pointer-events-none object-cover select-none"
                 draggable={false}
               />
               {(card.title || card.subtitle) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-neutral-950/30 p-6 text-center select-none sm:p-10">
-                  <div className="mx-auto max-w-2xl px-4">
+                <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-foreground/70 via-foreground/10 to-transparent p-6 text-left select-none sm:p-10">
+                  <div className="max-w-2xl">
                     {card.title && (
-                      <h4 className="text-2xl font-medium tracking-tight text-neutral-100 drop-shadow-[0_8px_24px_rgba(0,0,0,0.95)] sm:text-4xl md:text-5xl">
+                      <h4 className="font-heading text-2xl font-normal tracking-tight text-background drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl md:text-5xl">
                         {card.title}
                       </h4>
                     )}
                     {card.subtitle && (
-                      <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed font-normal text-neutral-200/90 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] sm:mt-4 sm:text-base md:text-lg">
+                      <p className="mt-3 max-w-xl text-sm leading-relaxed font-normal text-background/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.3)] sm:mt-4 sm:text-base md:text-lg">
                         {card.subtitle}
                       </p>
                     )}

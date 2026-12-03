@@ -1,7 +1,7 @@
 .accordion-gallery {
-  --ag-accent: #f5f5f5;
-  --ag-overlay: #0a0a0a;
-  --ag-text: #f5f5f5;
+  --ag-accent: #8a704b;
+  --ag-overlay: #fbfaf7;
+  --ag-text: #242321;
   --ag-gap: 10px;
   --ag-radius: 16px;
   --ag-media-size: 320px;
@@ -38,8 +38,8 @@
   outline: none;
   transform-style: preserve-3d;
   transform-origin: center center;
-  background: #0a0a0a;
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  background: #fbfaf7;
+  box-shadow: 0 14px 34px -24px rgba(36, 35, 33, 0.2);
   will-change: flex-grow, transform;
   -webkit-tap-highlight-color: transparent;
   touch-action: pan-y;
@@ -48,7 +48,7 @@
 .ag-panel:focus-visible {
   box-shadow:
     0 0 0 2px var(--ag-accent),
-    0 10px 30px -18px rgba(0, 0, 0, 0.8);
+    0 14px 34px -24px rgba(36, 35, 33, 0.2);
 }
 
 .ag-panel__frame {
@@ -60,7 +60,6 @@
 
 .ag-panel__media {
   --ag-gray: 1;
-  --ag-dim: 0.35;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -85,23 +84,6 @@
   display: block;
   user-select: none;
   -webkit-user-drag: none;
-}
-
-.ag-panel__overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      transparent 45%,
-      color-mix(in srgb, var(--ag-overlay) 78%, transparent) 100%
-    ),
-    color-mix(
-      in srgb,
-      var(--ag-overlay) calc(var(--ag-dim, 0.35) * 100%),
-      transparent
-    );
 }
 
 .ag-panel__label {
@@ -136,7 +118,56 @@
   overflow: hidden;
   text-overflow: ellipsis;
   opacity: 0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  text-shadow: none;
+  border: 1px solid rgba(36, 35, 33, 0.12);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ag-overlay) 96%, transparent);
+  padding: 8px 12px;
+  backdrop-filter: blur(8px);
+}
+
+.residential-categories-gallery .ag-panel::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  content: "";
+  background: linear-gradient(
+    to top,
+    rgba(18, 18, 17, 0.68),
+    rgba(18, 18, 17, 0.2) 52%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.residential-categories-gallery .ag-panel__label {
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  justify-content: flex-end;
+  gap: 0;
+  text-align: right;
+}
+
+.residential-categories-gallery .ag-panel__bar {
+  display: none;
+}
+
+.residential-categories-gallery .ag-panel__text {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 1.7vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
 }
 
 @media (max-width: 640px) {
@@ -169,6 +200,12 @@
   }
   .ag-panel__text {
     font-size: 1.05rem;
+  }
+
+  .residential-categories-gallery .ag-panel__label {
+    right: 18px;
+    bottom: 16px;
+    left: 18px;
   }
 }
 
