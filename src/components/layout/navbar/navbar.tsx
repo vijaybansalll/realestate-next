@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useCallback, useEffect, useRef, useState, Suspense } from "react";
 import { Bookmark } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,26 +17,46 @@ interface NavbarProps {
 }
 
 function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
+  const headerRef = useRef<HTMLElement>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const { savedIds } = useVisitorPreferences();
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
-  // Hook into Lenis for real-time 60fps scroll position detection
-  useLenis((lenis) => {
-    setIsScrolled(lenis.scroll > 20);
-  });
+  const updateScrollState = useCallback(() => {
+    if (!isHome) {
+      setHasScrolledPastHero(false);
+      return;
+    }
 
-  // Native scroll listener fallback and initial state check on mount
+    const hero = document.getElementById("walkthrough");
+    if (!hero) {
+      setHasScrolledPastHero(window.scrollY > 20);
+      return;
+    }
+
+    const headerHeight = headerRef.current?.offsetHeight ?? 80;
+    setHasScrolledPastHero(
+      hero.getBoundingClientRect().bottom <= headerHeight
+    );
+  }, [isHome]);
+
+  // Hook into Lenis for real-time 60fps scroll detection
+  useLenis(updateScrollState);
+
+  // Native scroll / resize fallback and initial state sync on route changes
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const sync = () => updateScrollState();
+    const rafId = window.requestAnimationFrame(sync);
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
     };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [updateScrollState]);
 
   // Re-verify authentication status on mount and when pathname changes
   useEffect(() => {
@@ -51,16 +71,16 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     };
   }, [pathname]);
 
-  const isHome = pathname === "/";
-  const isTransparent = isHome && !isScrolled;
+  const isTransparent = isHome && !hasScrolledPastHero;
 
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
+        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color] duration-300 sm:h-20",
         isTransparent
-          ? "h-16 border-b border-image-overlay-foreground/10 bg-image-overlay/65 backdrop-blur-md sm:h-20"
-          : "h-16 border-b border-border bg-background/95 backdrop-blur-md sm:h-20"
+          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_8px_rgb(0_0_0_/_0.3)]"
+          : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
       <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-14">
@@ -74,9 +94,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             <Logo
               className={cn(
                 "h-8 w-auto transition-colors sm:h-9",
-                isTransparent
-                  ? "text-image-overlay-foreground"
-                  : "text-foreground"
+                isTransparent ? "text-white" : "text-foreground"
               )}
             />
           </Link>
@@ -87,7 +105,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavMenu isScrolled={!isTransparent} isLoggedIn={isLoggedIn} />
         </div>
 
-        {/* Right Quiet Actions / Mobile Trigger (no theme toggle clutter) */}
+        {/* Right Quiet Actions / Mobile Trigger */}
         <div className="flex items-center gap-4">
           <Link
             href="/saved"
@@ -96,19 +114,27 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "inline-flex items-center gap-1.5 text-xs font-medium transition-colors",
               isTransparent
-                ? "text-image-overlay-foreground/90 hover:text-image-overlay-foreground"
+                ? "text-white/90 hover:text-white"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
             <Bookmark
               className={cn(
                 "size-3.5",
-                savedIds.length > 0 && "fill-accent text-accent"
+                savedIds.length > 0 &&
+                  (isTransparent
+                    ? "fill-white text-white"
+                    : "fill-accent text-accent")
               )}
             />
             <span className="hidden sm:inline">Saved</span>
             {savedIds.length > 0 && (
-              <span className="text-[11px] font-medium text-accent">
+              <span
+                className={cn(
+                  "text-[11px] font-medium",
+                  isTransparent ? "text-white" : "text-accent"
+                )}
+              >
                 ({savedIds.length})
               </span>
             )}
@@ -117,10 +143,10 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <Link
             href="/contact-us"
             className={cn(
-              "hidden rounded-[4px] px-4 py-2 text-xs font-medium transition-opacity hover:opacity-90 sm:inline-flex",
+              "hidden rounded-[4px] px-4 py-2 text-xs font-medium transition-colors sm:inline-flex",
               isTransparent
-                ? "bg-image-overlay-foreground text-image-overlay"
-                : "bg-primary text-primary-foreground"
+                ? "border border-white/75 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
+                : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >
             Private Inquiry

@@ -17,12 +17,7 @@ function drawBitmapCover(
   targetW: number,
   targetH: number
 ) {
-  if (
-    targetW <= 0 ||
-    targetH <= 0 ||
-    bitmap.width <= 0 ||
-    bitmap.height <= 0
-  ) {
+  if (targetW <= 0 || targetH <= 0 || bitmap.width <= 0 || bitmap.height <= 0) {
     return;
   }
   const scale = Math.max(targetW / bitmap.width, targetH / bitmap.height);
@@ -359,7 +354,8 @@ export function HouseWalkthrough() {
 
               if (!hasFirstCanvasFrame && (slot === activeSlot || slot === 0)) {
                 void ensureFrameDecoded(slot).then(() => {
-                  if (abortController.signal.aborted || hasFirstCanvasFrame) return;
+                  if (abortController.signal.aborted || hasFirstCanvasFrame)
+                    return;
                   hasFirstCanvasFrame = true;
                   canvas.style.opacity = "1";
                   video.style.opacity = "0";
@@ -443,7 +439,7 @@ export function HouseWalkthrough() {
 
         {/* Title Only at Bottom Left */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-6 pb-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
-          <h1 className="font-heading text-5xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-7xl lg:text-8xl">
+          <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-6xl">
             Custom Home Builders
           </h1>
         </div>

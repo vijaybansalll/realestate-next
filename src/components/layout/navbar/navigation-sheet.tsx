@@ -49,7 +49,7 @@ export function NavigationSheet({
               "rounded-[4px] border transition-colors",
               isScrolled
                 ? "border-border bg-card text-foreground hover:bg-secondary"
-                : "border-image-overlay-foreground/25 bg-image-overlay/65 text-image-overlay-foreground backdrop-blur-md hover:bg-image-overlay/85"
+                : "border-white/35 bg-transparent text-white hover:bg-white/15"
             )}
           />
         }

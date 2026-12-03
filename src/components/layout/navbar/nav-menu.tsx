@@ -37,7 +37,7 @@ export function NavMenu({
                 "inline-flex items-center justify-center rounded-[4px] px-3.5 py-1.5 text-sm font-medium tracking-wide transition-colors duration-200 select-none",
                 isScrolled
                   ? "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
-                  : "text-image-overlay-foreground/90 hover:bg-image-overlay-foreground/10 hover:text-image-overlay-foreground"
+                  : "text-white/90 hover:bg-white/10 hover:text-white"
               )}
             >
               <span>{item.title}</span>
