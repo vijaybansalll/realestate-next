@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796303250103,
+  "updated_ms": 1796303481677,
   "checks": [
     {
       "round": 1,
@@ -298,6 +298,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796303250087
+    },
+    {
+      "round": 17,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796303479778
+    },
+    {
+      "round": 17,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796303481663
     }
   ],
   "agent_session": "2346213c-4c0d-4392-9617-e324d0624e5b",
@@ -305,7 +323,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "Updated the mobile bottom menu so it starts hidden while the hero section is visible, then shows and hides based on scroll direction below the hero; running tests, lint, and production build now.\nUpdated the mobile bottom menu so it starts hidden on the homepage while the hero section is in view, keeping the walkthrough and hero title completely clear. Once scrolled past the hero section, the bottom bar slides down to hide on downward scroll and slides up into view on upward scroll, while staying available by default on inner pages. Rebuilt and verified the app, with all 23 tests, ESLint, and the production build passing without errors.",
+  "last_reply": "Updated the WhatsApp floating button to stay hidden while viewing the homepage hero section and appear only after scrolling past it; running tests, lint, and production build now.\nUpdated the floating WhatsApp button so it remains hidden on the homepage while the hero walkthrough section is in view, and smoothly appears once you scroll past the hero (and on inner pages). Wrapped it cleanly for Next.js streaming compatibility alongside the mobile navigation. Rebuilt and verified the app, with all 23 tests, ESLint, and the production build passing without errors.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

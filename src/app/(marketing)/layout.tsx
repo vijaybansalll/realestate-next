@@ -19,7 +19,9 @@ export default function MarketingLayout({
         <CompareTrayBar />
         <ConsentBanner />
         <Footer />
-        <WhatsAppButton />
+        <Suspense fallback={null}>
+          <WhatsAppButton />
+        </Suspense>
         <Suspense fallback={null}>
           <MobileBottomNav />
         </Suspense>

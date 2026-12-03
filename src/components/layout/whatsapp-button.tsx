@@ -1,5 +1,6 @@
 "use client";
 
+import { usePastHero } from "@/hooks";
 import { cn } from "@/lib/utils";
 
 interface WhatsAppButtonProps {
@@ -13,6 +14,7 @@ export function WhatsAppButton({
   message = "Hello CN Estates, I would like to inquire about your properties.",
   className,
 }: WhatsAppButtonProps) {
+  const isVisible = usePastHero();
   const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
     message
   )}`;
@@ -20,8 +22,12 @@ export function WhatsAppButton({
   return (
     <aside
       aria-label="Contact Concierge via WhatsApp"
+      aria-hidden={!isVisible}
       className={cn(
-        "fixed right-4 bottom-20 z-40 flex items-center gap-3 md:right-6 md:bottom-6",
+        "fixed right-4 bottom-20 z-40 flex items-center gap-3 transition-[opacity,translate,scale] duration-300 ease-out motion-reduce:transition-none md:right-6 md:bottom-6",
+        isVisible
+          ? "translate-y-0 scale-100 opacity-100"
+          : "pointer-events-none translate-y-3 scale-95 opacity-0",
         className
       )}
     >

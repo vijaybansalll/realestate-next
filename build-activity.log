@@ -2639,3 +2639,32 @@
 13:07:30 done  Check own-tests: `npm test` passed.
 13:07:30 stage Ready: all 2 checks pass.
 13:07:30 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-03 13:09:59 UTC ---
+13:09:59 stage Getting the builder ready…
+13:09:59 stage Improving the build…
+13:09:59 note  Asking Antigravity…
+13:10:09 start read file
+13:10:09 done  read file: 53 lines, 2709 bytes
+13:10:21 start write file
+13:10:23 done  write file (1 s)
+13:10:23 start edit file
+13:10:24 done  edit file (1 s)
+13:10:24 start edit file
+13:10:26 done  edit file (2 s)
+13:10:26 start edit file
+13:10:28 done  edit file (1 s)
+13:10:32 start edit file
+13:10:34 done  edit file (1 s)
+13:10:34 start run command
+13:10:51 out   root agent idle; waiting for 1 background task(s) to finish
+13:11:04 done  run command (30 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+13:11:04 said  Updated the WhatsApp floating button to stay hidden while viewing the homepage hero section and appear only after scrolling past it; running tests, lint, and production build now.
+13:11:08 said  Updated the floating WhatsApp button so it remains hidden on the homepage while the hero walkthrough section is in view, and smoothly appears once you scroll past the hero (and on inner pages). Wrapped it cleanly for Next.js streaming compatibility alongside the mobile navigation. Rebuilt and verified the app, with all 23 tests, ESLint, and the production build passing without errors.
+13:11:10 note  The builder's turn ended (115745996 tokens in, 980738 out)
+13:11:10 stage Checking the build…
+13:11:10 stage Checking the build (1 of 2): build…
+13:11:19 stage Checking the build (2 of 2): own-tests…
+13:11:21 done  Check build: `npm run build --if-present` passed.
+13:11:21 done  Check own-tests: `npm test` passed.
+13:11:21 stage Ready: all 2 checks pass.
+13:11:21 stage Ready: all 2 checks pass.
