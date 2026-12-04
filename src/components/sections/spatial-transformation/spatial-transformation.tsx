@@ -21,9 +21,10 @@ export function SpatialTransformation() {
           />
         </div>
 
-        <div className="aspect-[4/3] w-full overflow-hidden border border-border/70">
+        <div className="w-full overflow-hidden rounded-[2px] border border-border/70 bg-card shadow-[0_14px_36px_-22px_rgba(36,35,33,0.22)]">
           <BeforeAfterSlider
             showLabels
+            className="aspect-[4/3] h-full w-full rounded-none"
             labels={{
               before: "Architectural Blueprint",
               after: "Property Built",
@@ -35,8 +36,8 @@ export function SpatialTransformation() {
                   alt="Architectural property map blueprint"
                   fill
                   draggable={false}
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
                 />
               </div>
             }
@@ -47,8 +48,8 @@ export function SpatialTransformation() {
                   alt="Completed architectural property built"
                   fill
                   draggable={false}
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
                 />
               </div>
             }

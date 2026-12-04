@@ -247,7 +247,7 @@ export function GoogleMap({
     <div
       data-lenis-prevent={scrollWheelZoom ? "" : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
+        "relative isolate z-0 w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
         className
       )}
     >

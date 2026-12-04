@@ -118,7 +118,7 @@ export function PropertiesCatalog() {
         className={
           viewMode === "map"
             ? "pt-2 pb-6"
-            : "mt-14 border-t border-neutral-200/80 pt-12 pb-4 sm:py-12 dark:border-neutral-800/80"
+            : "mt-14 border-t border-border/70 pt-12 pb-4 sm:py-12"
         }
       />
 

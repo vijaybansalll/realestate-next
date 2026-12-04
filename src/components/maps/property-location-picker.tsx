@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Compass,
   Crosshair,
   Loader2,
   MapPin,
@@ -23,7 +24,10 @@ import {
   searchAddressNominatim,
   type GeocodeResult,
 } from "@/lib/geo";
-import { GOOGLE_PIN_SVG_DATA_URL } from "@/lib/google-maps";
+import {
+  GOOGLE_PIN_SVG_DATA_URL,
+  isGoogleMapsConfigured,
+} from "@/lib/google-maps";
 import { GoogleMap } from "./google-map";
 import {
   LeafletMap,
@@ -54,13 +58,17 @@ export function PropertyLocationPicker({
     ? Number(longitude)
     : DEFAULT_MAP_CENTER.lng;
 
-  const useGoogle = false;
+  const [googleFailed, setGoogleFailed] = useState(false);
+  const useGoogle = isGoogleMapsConfigured() && !googleFailed;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<GeocodeResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [isReverseGeocoding, setIsReverseGeocoding] = useState(false);
   const [isLocatingUser, setIsLocatingUser] = useState(false);
+  const [suggestedAddress, setSuggestedAddress] = useState<string | null>(null);
+  const [latEditingDraft, setLatEditingDraft] = useState<string | null>(null);
+  const [lngEditingDraft, setLngEditingDraft] = useState<string | null>(null);
 
   // Google Maps refs
   const gMapRef = useRef<google.maps.Map | null>(null);
@@ -72,6 +80,7 @@ export function PropertyLocationPicker({
 
   const onChangeRef = useRef(onChange);
   const onLocationTextSuggestRef = useRef(onLocationTextSuggest);
+  const locationTextRef = useRef(locationText);
   const reverseGeocodeRequestRef = useRef(0);
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -79,20 +88,26 @@ export function PropertyLocationPicker({
   useEffect(() => {
     onLocationTextSuggestRef.current = onLocationTextSuggest;
   }, [onLocationTextSuggest]);
+  useEffect(() => {
+    locationTextRef.current = locationText;
+  }, [locationText]);
 
   const commitCoords = useCallback((lat: number, lng: number) => {
     const roundedLat = Number(lat.toFixed(6));
     const roundedLng = Number(lng.toFixed(6));
+    setLatEditingDraft(null);
+    setLngEditingDraft(null);
     onChangeRef.current({ latitude: roundedLat, longitude: roundedLng });
 
     const requestId = ++reverseGeocodeRequestRef.current;
     if (onLocationTextSuggestRef.current) {
       void reverseGeocodeNominatim(roundedLat, roundedLng)
         .then((suggested) => {
-          if (
-            suggested &&
-            requestId === reverseGeocodeRequestRef.current
-          ) {
+          if (!suggested || requestId !== reverseGeocodeRequestRef.current) {
+            return;
+          }
+          setSuggestedAddress(suggested);
+          if (!locationTextRef.current?.trim()) {
             onLocationTextSuggestRef.current?.(suggested);
           }
         })
@@ -350,7 +365,7 @@ export function PropertyLocationPicker({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="relative isolate z-0 space-y-4">
       {/* Search & Quick Tools */}
       <div className="space-y-2">
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -421,6 +436,18 @@ export function PropertyLocationPicker({
               )}
               My Location
             </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => moveMarkerAndView(initialLat, initialLng, 15)}
+              title="Center map on current pin"
+              className="h-9 cursor-pointer text-xs"
+            >
+              <Compass className="mr-1.5 size-3.5 text-accent" />
+              Focus Pin
+            </Button>
           </div>
         </div>
 
@@ -447,13 +474,14 @@ export function PropertyLocationPicker({
         )}
       </div>
 
-      {/* Interactive OpenStreetMap pin-point map */}
+      {/* Interactive pin-point map */}
       {useGoogle ? (
         <GoogleMap
           center={{ lat: initialLat, lng: initialLng }}
           zoom={14}
           scrollWheelZoom={true}
           onMapReady={handleGoogleMapReady}
+          onLoadError={() => setGoogleFailed(true)}
           className="h-[340px] sm:h-[380px]"
         >
           {mapOverlays}
@@ -481,16 +509,37 @@ export function PropertyLocationPicker({
           </Label>
           <Input
             id="property-latitude"
-            type="number"
-            step="any"
-            min={-90}
-            max={90}
-            value={initialLat}
+            type="text"
+            inputMode="decimal"
+            value={latEditingDraft ?? String(initialLat)}
             onChange={(e) => {
-              const val = Number(e.target.value);
+              const raw = e.target.value;
+              setLatEditingDraft(raw);
+              if (raw.trim() === "" || raw === "-" || raw.endsWith(".")) {
+                return;
+              }
+              const val = Number(raw);
               if (Number.isFinite(val) && val >= -90 && val <= 90) {
-                commitCoords(val, initialLng);
+                onChangeRef.current({
+                  latitude: Number(val.toFixed(6)),
+                  longitude: initialLng,
+                });
                 moveMarkerAndView(val, initialLng);
+              }
+            }}
+            onBlur={() => {
+              if (latEditingDraft !== null) {
+                const val = Number(latEditingDraft);
+                if (
+                  Number.isFinite(val) &&
+                  val >= -90 &&
+                  val <= 90 &&
+                  !(val === 0 && initialLng === 0)
+                ) {
+                  commitCoords(val, initialLng);
+                } else {
+                  setLatEditingDraft(null);
+                }
               }
             }}
             className="h-8 font-mono text-xs"
@@ -506,16 +555,37 @@ export function PropertyLocationPicker({
           </Label>
           <Input
             id="property-longitude"
-            type="number"
-            step="any"
-            min={-180}
-            max={180}
-            value={initialLng}
+            type="text"
+            inputMode="decimal"
+            value={lngEditingDraft ?? String(initialLng)}
             onChange={(e) => {
-              const val = Number(e.target.value);
+              const raw = e.target.value;
+              setLngEditingDraft(raw);
+              if (raw.trim() === "" || raw === "-" || raw.endsWith(".")) {
+                return;
+              }
+              const val = Number(raw);
               if (Number.isFinite(val) && val >= -180 && val <= 180) {
-                commitCoords(initialLat, val);
+                onChangeRef.current({
+                  latitude: initialLat,
+                  longitude: Number(val.toFixed(6)),
+                });
                 moveMarkerAndView(initialLat, val);
+              }
+            }}
+            onBlur={() => {
+              if (lngEditingDraft !== null) {
+                const val = Number(lngEditingDraft);
+                if (
+                  Number.isFinite(val) &&
+                  val >= -180 &&
+                  val <= 180 &&
+                  !(initialLat === 0 && val === 0)
+                ) {
+                  commitCoords(initialLat, val);
+                } else {
+                  setLngEditingDraft(null);
+                }
               }
             }}
             className="h-8 font-mono text-xs"
@@ -540,6 +610,31 @@ export function PropertyLocationPicker({
           </Button>
         )}
       </div>
+
+      {suggestedAddress &&
+        onLocationTextSuggest &&
+        locationText?.trim() &&
+        suggestedAddress.toLowerCase() !==
+          locationText.trim().toLowerCase() && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-border bg-card px-3 py-2 text-xs">
+            <span className="text-muted-foreground">
+              Pin area detected:{" "}
+              <strong className="font-medium text-foreground">
+                {suggestedAddress}
+              </strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onLocationTextSuggest(suggestedAddress);
+                setSuggestedAddress(null);
+              }}
+              className="cursor-pointer font-medium text-accent underline underline-offset-4 hover:text-foreground"
+            >
+              Use this location label
+            </button>
+          </div>
+        )}
     </div>
   );
 }

@@ -2668,3 +2668,344 @@
 13:11:21 done  Check own-tests: `npm test` passed.
 13:11:21 stage Ready: all 2 checks pass.
 13:11:21 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 07:30:36 UTC ---
+07:30:36 stage Getting the builder ready…
+07:30:36 stage Improving the build…
+07:30:37 note  Asking Antigravity…
+07:30:51 start read file
+07:30:51 done  read file: 66 lines, 1715 bytes
+07:30:51 start read file
+07:30:51 done  read file: 84 lines, 4995 bytes
+07:30:51 start run command
+07:30:53 done  run command (2 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/fe1f722a-ca7a-46d4-ad38-4c1452516c00/.system_gener
+07:30:53 start run command
+07:30:56 done  run command (2 s): Created At: 2026-12-04T13:00:50+05:30 Completed At: 2026-12-04T13:00:56+05:30 Command exited with code 0. Command output: Name ---- 01-app 02-pages 03-arch
+07:31:00 start read file
+07:31:00 done  read file: 195 lines, 12021 bytes
+07:31:00 start run command
+07:31:03 done  run command (2 s): Created At: 2026-12-04T13:01:00+05:30 Completed At: 2026-12-04T13:01:03+05:30 Command exited with code 0. Command output: On branch main Your branch is up to date with 'origin/main'. Changes not sta
+07:31:03 start read file
+07:31:03 done  read file: 70 lines, 1667 bytes
+07:31:03 start read file
+07:31:03 done  read file: 31 lines, 940 bytes
+07:31:09 start read file
+07:31:09 done  read file: 266 lines, 7234 bytes
+07:31:09 start read file
+07:31:09 done  read file: 90 lines, 2574 bytes
+07:31:09 start read file
+07:31:09 done  read file: 31 lines, 1045 bytes
+07:31:09 start read file
+07:31:09 done  read file: 333 lines, 12624 bytes
+07:31:09 start read file
+07:31:09 done  read file: 118 lines, 3314 bytes
+07:31:14 start read file
+07:31:14 done  read file: 151 lines, 4945 bytes
+07:31:14 start read file
+07:31:14 done  read file: 260 lines, 9290 bytes
+07:31:14 start read file
+07:31:14 done  read file: 547 lines, 17715 bytes
+07:31:14 start read file
+07:31:14 done  read file: 511 lines, 17146 bytes
+07:31:20 start read file
+07:31:20 done  read file: 1700 lines, 67788 bytes
+07:31:20 start read file
+07:31:20 done  read file: 1700 lines, 67788 bytes
+07:31:20 start read file
+07:31:20 done  read file: 239 lines, 7646 bytes
+07:31:20 start read file
+07:31:20 done  read file: 306 lines, 9683 bytes
+07:31:25 start read file
+07:31:25 done  read file: 44 lines, 2153 bytes
+07:31:25 start read file
+07:31:25 done  read file: 149 lines, 7440 bytes
+07:31:25 start read file
+07:31:25 done  read file: 15 lines, 578 bytes
+07:31:25 start read file
+07:31:25 done  read file: 25 lines, 659 bytes
+07:31:25 start read file
+07:31:25 done  read file: 1700 lines, 67788 bytes
+07:31:25 start read file
+07:31:25 done  read file: 263 lines, 8497 bytes
+07:31:30 start read file
+07:31:30 done  read file: 1700 lines, 67788 bytes
+07:31:30 start read file
+07:31:30 done  read file: 451 lines, 14265 bytes
+07:31:30 start read file
+07:31:30 done  read file: 128 lines, 3750 bytes
+07:31:30 start run command
+07:31:34 done  run command (4 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/fe1f722a-ca7a-46d4-ad38-4c1452516c00/.system_gener
+07:31:39 start run command
+07:31:41 done  run command (1 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/fe1f722a-ca7a-46d4-ad38-4c1452516c00/.system_gener
+07:31:41 start read file
+07:31:41 done  read file: 17 lines, 570 bytes
+07:31:41 start read file
+07:31:41 done  read file: 18 lines, 502 bytes
+07:31:41 start read file
+07:31:41 done  read file: 42 lines, 742 bytes
+07:31:47 start run command
+07:31:50 done  run command (2 s): Created At: 2026-12-04T13:01:46+05:30 Completed At: 2026-12-04T13:01:50+05:30 Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\next\dist\docs\01-app\02-guides\lazy-lo
+07:31:50 start read file
+07:31:50 done  read file: 590 lines, 31186 bytes
+07:31:50 start read file
+07:31:50 done  read file: 261 lines, 8769 bytes
+07:31:55 start read file
+07:31:55 done  read file: 200 lines, 10561 bytes
+07:31:55 start read file
+07:31:55 done  read file: 180 lines, 6215 bytes
+07:31:55 start read file
+07:31:55 done  read file: 102 lines, 3139 bytes
+07:31:55 start read file
+07:31:55 done  read file: 353 lines, 9453 bytes
+07:32:10 start run command
+07:32:14 done  run command (4 s): Created At: 2026-12-04T13:02:09+05:30 Completed At: 2026-12-04T13:02:14+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+07:32:14 start run command
+07:32:16 done  run command (2 s): Created At: 2026-12-04T13:02:09+05:30 Completed At: 2026-12-04T13:02:16+05:30 Command exited with code 1. Command output: rg : The term 'rg' is not recognized as the name of a cmdlet, function, scrip
+07:32:21 start run command
+07:32:24 done  run command (2 s): Created At: 2026-12-04T13:02:20+05:30 Completed At: 2026-12-04T13:02:24+05:30 Command exited with code 0. Command output: Path Li
+07:32:24 start read file
+07:32:24 done  read file: 28 lines, 540 bytes
+07:32:24 start read file
+07:32:24 done  read file: 192 lines, 6540 bytes
+07:32:24 start read file
+07:32:24 done  read file: 451 lines, 14265 bytes
+07:32:29 start run command
+07:32:40 done  run command (10 s): Created At: 2026-12-04T13:02:28+05:30 Completed At: 2026-12-04T13:02:40+05:30 Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running
+07:32:40 start run command
+07:32:54 done  run command (13 s): Command exited with code 0. Command output: $ bun eslint
+07:33:07 start run command
+07:33:10 done  run command (2 s): Created At: 2026-12-04T13:03:07+05:30 Completed At: 2026-12-04T13:03:10+05:30 Command exited with code 0. Command output: Path L
+07:33:27 start read file
+07:33:27 done  read file: 272 lines, 6611 bytes
+07:33:27 start read file
+07:33:27 done  read file: 41 lines, 1080 bytes
+07:33:27 start read file
+07:33:27 done  read file: 111 lines, 3423 bytes
+07:33:47 start read file
+07:33:47 done  read file: 108 lines, 2960 bytes
+07:33:47 start read file
+07:33:47 done  read file: 987 lines, 27491 bytes
+07:33:52 start read file
+07:33:52 done  read file: 987 lines, 27491 bytes
+07:33:58 start update steps
+07:33:58 done  update steps: Created At: 2026-12-04T13:03:57+05:30 Completed At: 2026-12-04T13:03:58+05:30 OK
+07:34:12 start edit file
+07:34:13 done  edit file (1 s)
+07:34:17 start read file
+07:34:17 done  read file: 19 lines, 353 bytes
+07:34:17 start read file
+07:34:17 done  read file: 5 lines, 201 bytes
+07:34:28 start write file
+07:34:29 done  write file (1 s)
+07:34:29 start edit file
+07:34:30 done  edit file (1 s)
+07:34:49 start write file
+07:34:50 done  write file (1 s)
+07:34:50 start edit file
+07:34:51 done  edit file (1 s)
+07:34:51 start edit file
+07:34:52 done  edit file (1 s)
+07:34:52 start edit file
+07:34:53 done  edit file (1 s)
+07:34:58 start write file
+07:34:59 done  write file
+07:34:59 start write file
+07:35:00 done  write file (1 s)
+07:35:00 start write file
+07:35:02 done  write file (1 s)
+07:35:02 start write file
+07:35:03 done  write file (1 s)
+07:35:03 start write file
+07:35:05 done  write file (2 s)
+07:35:11 start update steps
+07:35:11 done  update steps: Created At: 2026-12-04T13:05:11+05:30 Completed At: 2026-12-04T13:05:11+05:30 OK
+07:35:28 start edit file
+07:35:29 done  edit file (1 s)
+07:35:29 start edit file
+07:35:31 done  edit file (1 s)
+07:35:31 start edit file
+07:35:32 done  edit file (1 s)
+07:35:32 start edit file
+07:35:33 done  edit file (1 s)
+07:35:37 start read file
+07:35:37 done  read file: 1700 lines, 67788 bytes
+07:35:41 start edit file
+07:35:42 done  edit file (1 s)
+07:35:42 start edit file
+07:35:43 done  edit file (1 s)
+07:35:47 start update steps
+07:35:47 done  update steps: Created At: 2026-12-04T13:05:46+05:30 Completed At: 2026-12-04T13:05:47+05:30 OK
+07:36:06 start write file
+07:36:07 done  write file
+07:36:07 start edit file
+07:36:08 done  edit file
+07:36:12 start update steps
+07:36:12 done  update steps: Created At: 2026-12-04T13:06:12+05:30 Completed At: 2026-12-04T13:06:12+05:30 OK
+07:36:46 start edit file
+07:36:47 done  edit file (1 s)
+07:36:47 start edit file
+07:36:48 done  edit file
+07:36:48 start write file
+07:36:49 done  write file (1 s)
+07:36:54 start edit file
+07:36:55 done  edit file (1 s)
+07:36:59 start edit file
+07:37:00 done  edit file (1 s)
+07:37:03 start update steps
+07:37:03 done  update steps: Created At: 2026-12-04T13:07:03+05:30 Completed At: 2026-12-04T13:07:03+05:30 OK
+07:37:07 start run command
+07:37:10 done  run command (2 s): Created At: 2026-12-04T13:07:06+05:30 Completed At: 2026-12-04T13:07:10+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+07:37:10 start run command
+07:37:21 done  run command (10 s): Created At: 2026-12-04T13:07:06+05:30 Completed At: 2026-12-04T13:07:21+05:30 Command exited with code 1. Command output: $ bun eslint D:\vijay\realestate-next\src\components\maps\property-location-
+07:37:21 start run command
+07:37:34 done  run command (13 s): Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 30ms - Cache Components enabled - Partial Prefetching enab
+07:37:47 start edit file
+07:37:48 done  edit file
+07:37:48 start edit file
+07:37:50 done  edit file (1 s)
+07:37:54 start run command
+07:38:05 done  run command (10 s): Created At: 2026-12-04T13:07:53+05:30 Completed At: 2026-12-04T13:08:04+05:30 Command exited with code 0. Command output: $ bun eslint
+07:38:05 start run command
+07:38:07 done  run command (2 s): Created At: 2026-12-04T13:07:53+05:30 Completed At: 2026-12-04T13:08:07+05:30 Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin sessio
+07:38:07 start run command
+07:38:16 done  run command (9 s): Created At: 2026-12-04T13:07:53+05:30 Completed At: 2026-12-04T13:08:16+05:30 Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running
+07:38:16 start run command
+07:38:21 done  run command (4 s): Created At: 2026-12-04T13:07:53+05:30 Completed At: 2026-12-04T13:08:21+05:30 Command exited with code 1. Command output: $ bun prettier --check . Checking formatting... [warn] craft.json [warn] esli
+07:38:25 start run command
+07:38:28 done  run command (2 s): Created At: 2026-12-04T13:08:24+05:30 Completed At: 2026-12-04T13:08:28+05:30 Command exited with code 0. Command output: src/components/common/page-loader.tsx 160ms src/components/common/index.ts 4m
+07:38:32 start run command
+07:38:46 out   root agent idle; waiting for 1 background task(s) to finish
+07:38:52 done  run command (20 s): Command exited with code 0. Command output: $ bun eslint bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and re
+07:38:52 said  Running the final lint, automated test suite, and production build checks now; I will share the verified summary once they finish.
+07:38:57 start update steps
+07:38:57 done  update steps: Created At: 2026-12-04T13:08:57+05:30 Completed At: 2026-12-04T13:08:57+05:30 OK
+07:39:01 said  I built a theme-matched animated page loader across initial site entry, route transitions, and page loading states using the warm limestone, charcoal, and bronze architectural aesthetic. I refined the admin property location picker so admins can search addresses, drag or click the pin precisely, type coordinates smoothly, and avoid accidental address overwrites, while making the interactive exact-location map always visible on every property details page instead of tucked inside a collapsed section. On the home page and properties page, I upgraded the map explorer with a synchronized location …
+07:39:05 note  The builder's turn ended (6025209 tokens in, 63181 out)
+07:39:05 note  You added: fix the ui of Transformation section on the home page, the images are not spaning to the element's full side.
+07:39:05 stage Reading what you added…
+07:39:05 stage Improving the build…
+07:39:05 note  Asking Antigravity…
+07:39:16 start read file
+07:39:16 done  read file: 62 lines, 2075 bytes
+07:39:16 start read file
+07:39:16 done  read file: 462 lines, 16402 bytes
+07:39:21 start run command
+07:39:23 done  run command (1 s): Command exited with code 0. Command output: public/architect-blueprint-plan.png : 2048 x 1536 (ratio 1.3333) public/property-built-after.png : 2048 x 1536 (ratio 1.3333)
+07:39:28 start read file
+07:39:28 done  read file
+07:39:28 start read file
+07:39:29 done  read file
+07:39:39 start run command
+07:39:40 done  run command (1 s): Command exited with code 0. Command output: Path LineNumber Line ----
+07:39:52 start edit file
+07:39:53 done  edit file
+07:39:53 start edit file
+07:39:54 done  edit file (1 s)
+07:39:58 start run command
+07:40:12 out   root agent idle; waiting for 1 background task(s) to finish
+07:40:19 done  run command (21 s): Duration: 20s Command exited with code 0. Command output: src/components/sections/spatial-transformation/spatial-transformation.tsx 142ms (unchanged) src/components/sections/spatial-transformation/be
+07:40:19 said  Running lint, automated tests, and the production build now to verify the Transformation section fix.
+07:40:24 said  I fixed the aspect-ratio mismatch inside the home page Transformation comparison slider so both the blueprint and built-property images fill the full height and width of their frame edge to edge without any bottom gap. I also refined the corner label badges to match the warm card theme and ensured both image layers stretch cleanly across all four sides. Automated linting, all twenty-three tests, and the production build passed after the change.
+07:40:28 note  The builder's turn ended (7706977 tokens in, 70482 out)
+07:40:28 stage Checking the build…
+07:40:28 stage Checking the build (1 of 2): build…
+07:40:36 stage Checking the build (2 of 2): own-tests…
+07:40:38 done  Check build: `npm run build --if-present` passed.
+07:40:38 done  Check own-tests: `npm test` passed.
+07:40:38 stage Ready: all 2 checks pass.
+07:40:38 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 07:49:34 UTC ---
+07:49:34 stage Getting the builder ready…
+07:49:34 stage Improving the build…
+07:49:34 note  Asking Antigravity…
+07:49:49 start search web: "21st.dev" "ravikatiyar162" "loader-10" OR "loader 10"
+07:49:52 done  search web: "21st.dev" "ravikatiyar162" "loader-10" OR "loader 10" (2 s)
+07:49:52 start search web: ravikatiyar162 loader-10
+07:49:55 done  search web: ravikatiyar162 loader-10 (3 s)
+07:50:06 start search web: "GooeyLoader" "primaryColor" "secondaryColor" "borderColor"
+07:50:09 done  search web: "GooeyLoader" "primaryColor" "secondaryColor" "borderColor" (3 s)
+07:50:14 start search web: "GooeyLoader" "feGaussianBlur" OR "goo" OR "keyframes" "loader-10"
+07:50:17 done  search web: "GooeyLoader" "feGaussianBlur" OR "goo" OR "keyframes" "loader-10" (3 s)
+07:50:36 start edit file
+07:50:38 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+07:50:38 start write file
+07:50:40 done  write file (1 s)
+07:50:45 start read file
+07:50:45 done  read file: 343 lines, 8273 bytes
+07:50:55 start edit file
+07:50:56 done  edit file (1 s)
+07:50:56 start edit file
+07:50:58 done  edit file (1 s)
+07:51:06 start run command
+07:51:22 out   root agent idle; waiting for 1 background task(s) to finish
+07:51:32 done  run command (26 s): Duration: 24s Command exited with code 0. Command output: src/components/common/page-loader.tsx 174ms src/components/common/index.ts 4ms (unchanged) src/app/globals.css 80ms (unchanged) $ bun eslint
+07:51:32 said  Formatting and running the lint, automated test, and production build checks on the updated page loader now.
+07:51:39 said  I replaced the framed architectural loader with a minimal, luxurious liquid-morphing loader inspired by the referenced gooey loader design, pairing smoothly merging charcoal and warm bronze droplets inside a delicate circular ring with understated brand typography on a clean limestone backdrop. Automated linting, all twenty-three tests, and the production build passed after the final edit, while live browser rendering of the animation was not visually inspected in this environment.
+07:51:40 note  The builder's turn ended (9714654 tokens in, 78603 out)
+07:51:40 stage Checking the build…
+07:51:40 stage Checking the build (1 of 2): build…
+07:51:48 stage Checking the build (2 of 2): own-tests…
+07:51:50 done  Check build: `npm run build --if-present` passed.
+07:51:50 done  Check own-tests: `npm test` passed.
+07:51:50 stage Ready: all 2 checks pass.
+07:51:50 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 07:54:55 UTC ---
+07:54:55 stage Getting the builder ready…
+07:54:55 stage Improving the build…
+07:54:56 note  Asking Antigravity…
+07:55:11 start run command
+07:55:12 done  run command (1 s): Command exited with code 0. Command output: On branch main Your branch is up to date with 'origin/main'. Changes not staged for commit: (use "git add <file>..." to update what will be committed)
+07:55:19 start run command
+07:55:21 done  run command (1 s): Command exited with code 0. Command output: Path LineNumber Line ----
+07:55:29 start run command
+07:55:30 done  run command (1 s): Command exited with code 0. No output from the command.
+07:55:42 start edit file
+07:55:43 FAIL  edit file (1 s): {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+07:55:43 start edit file
+07:55:44 done  edit file (1 s)
+07:55:44 start edit file
+07:55:45 done  edit file (1 s)
+07:55:45 start edit file
+07:55:46 done  edit file (1 s)
+07:55:46 start edit file
+07:55:48 done  edit file (1 s)
+07:55:48 start edit file
+07:55:50 done  edit file (1 s)
+07:55:59 start read file
+07:55:59 done  read file: 263 lines, 6959 bytes
+07:55:59 start edit file
+07:56:00 done  edit file (1 s)
+07:56:00 start edit file
+07:56:02 done  edit file (1 s)
+07:56:02 start edit file
+07:56:04 done  edit file (1 s)
+07:56:04 start edit file
+07:56:05 done  edit file (1 s)
+07:56:05 start edit file
+07:56:06 done  edit file (1 s)
+07:56:06 start edit file
+07:56:08 done  edit file (1 s)
+07:56:18 start read file
+07:56:18 done  read file: 263 lines, 6959 bytes
+07:56:18 start edit file
+07:56:22 done  edit file (3 s)
+07:56:22 start edit file
+07:56:23 done  edit file (1 s)
+07:56:23 start read file
+07:56:23 done  read file: 40 lines, 1306 bytes
+07:56:28 start edit file
+07:56:29 done  edit file (1 s)
+07:56:29 start edit file
+07:56:30 done  edit file (1 s)
+07:56:35 start run command
+07:56:51 out   root agent idle; waiting for 1 background task(s) to finish
+07:57:05 done  run command (29 s): Duration: 28s Command exited with code 0. Command output: src/app/globals.css 175ms (unchanged) src/components/admin/property-form.tsx 508ms (unchanged) src/components/sections/properties-map/propert
+07:57:05 said  Running lint, automated tests, and the production build now to verify the loader removal and map layering fixes.
+07:57:11 said  I completely removed the page loader overlay, route-loader components, and custom loader animations, restoring the original lightweight route loading skeletons. I also isolated the stacking context and lowered the base layer order across all map containers and overlays so map panes, controls, and floating property cards always stay cleanly underneath the navbar, sticky filter bar, and other interface elements. Automated linting, all twenty-three tests, and the production build passed after the final edit, while live visual inspection in a browser was not run here.
+07:57:12 note  The builder's turn ended (12088441 tokens in, 88651 out)
+07:57:12 stage Checking the build…
+07:57:12 stage Checking the build (1 of 2): build…
+07:57:22 stage Checking the build (2 of 2): own-tests…
+07:57:24 done  Check build: `npm run build --if-present` passed.
+07:57:24 done  Check own-tests: `npm test` passed.
+07:57:24 stage Ready: all 2 checks pass.
+07:57:24 stage Ready: all 2 checks pass.

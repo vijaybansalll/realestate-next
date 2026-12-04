@@ -22,10 +22,10 @@ const LazyPropertiesExplorerMap = dynamic(
 function MapSectionSkeleton() {
   return (
     <div className="w-full overflow-hidden border-y border-border bg-card">
-      <div className="w-full px-5 py-5 sm:px-8 lg:px-14">
+      <div className="w-full border-b border-border px-5 py-5 sm:px-8 lg:px-14">
         <div className="h-9 w-64 animate-pulse rounded-[4px] bg-secondary" />
       </div>
-      <div className="flex h-[clamp(25rem,55vh,36rem)] w-full animate-pulse items-center justify-center bg-secondary">
+      <div className="flex h-[clamp(26rem,58vh,38rem)] w-full animate-pulse items-center justify-center bg-secondary">
         <span className="text-xs text-muted-foreground">
           Loading interactive map...
         </span>
@@ -79,7 +79,10 @@ export function PropertiesMapSection({
     <section
       id={id}
       ref={sectionRef}
-      className={cn("w-full scroll-mt-24 py-20 sm:py-28", className)}
+      className={cn(
+        "relative isolate z-0 w-full scroll-mt-24 py-20 sm:py-28",
+        className
+      )}
     >
       <div className="w-full px-5 sm:px-8 lg:px-14">
         <SectionHeader

@@ -559,8 +559,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
       if (saveRes.failureReason === "unauthorized") {
         toast.error("Admin Session Expired", {
-          description:
-            saveRes.error || "Please sign in again to save changes.",
+          description: saveRes.error || "Please sign in again to save changes.",
         });
         router.push("/login");
         return;
@@ -579,8 +578,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         }
 
         const errorMsg =
-          saveRes.error ||
-          "Could not confirm save with the Supabase database.";
+          saveRes.error || "Could not confirm save with the Supabase database.";
         setSaveErrorBanner({
           reason: saveRes.failureReason || "database_error",
           message: errorMsg,
@@ -714,9 +712,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 </Badge>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Your changes were kept in this browser&apos;s local preview cache so
-                you do not lose your work, but Supabase did not confirm the
-                save:{" "}
+                Your changes were kept in this browser&apos;s local preview
+                cache so you do not lose your work, but Supabase did not confirm
+                the save:{" "}
                 <strong className="font-medium text-foreground">
                   {saveErrorBanner.message}
                 </strong>
@@ -761,11 +759,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       public.properties
                     </code>{" "}
                     table exists, but Postgres denied access to the API key role
-                    (
-                    <code className="font-mono text-foreground">
-                      anon
-                    </code>
-                    , error code 42501). Table privileges and RLS policy must be granted in SQL Editor.
+                    (<code className="font-mono text-foreground">anon</code>,
+                    error code 42501). Table privileges and RLS policy must be
+                    granted in SQL Editor.
                   </>
                 ) : (
                   <>
@@ -776,7 +772,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     does not exist yet in your Supabase project
                     {supabaseProjectRef ? (
                       <>
-                        {" "}(
+                        {" "}
+                        (
                         <code className="font-mono text-foreground">
                           {supabaseProjectRef}
                         </code>
@@ -825,7 +822,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             <div className="flex-1 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-foreground">
-                  Potential Duplicate Listing Detected ({duplicateMatches.length})
+                  Potential Duplicate Listing Detected (
+                  {duplicateMatches.length})
                 </h3>
                 <Badge
                   variant="outline"
@@ -835,7 +833,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground">
-                This draft shares a similar title, address/location, map pin, or image with an existing listing:
+                This draft shares a similar title, address/location, map pin, or
+                image with an existing listing:
               </p>
               <ul className="space-y-1.5 text-xs">
                 {duplicateMatches.slice(0, 3).map((match) => (
@@ -1013,7 +1012,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     Photography &amp; Cover Selection
                   </CardTitle>
                   <CardDescription className="mt-0.5 text-xs text-muted-foreground">
-                    Upload curated architectural photos. Drag or reorder thumbnails; the first frame is the public cover image.
+                    Upload curated architectural photos. Drag or reorder
+                    thumbnails; the first frame is the public cover image.
                   </CardDescription>
                 </div>
                 <Badge
@@ -1105,7 +1105,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
               {currentImages.length > 0 ? (
                 <div className="space-y-2 pt-2">
                   <p className="text-[11px] text-muted-foreground">
-                    Drag photos to rearrange gallery order or use arrows. First image sets the public cover.
+                    Drag photos to rearrange gallery order or use arrows. First
+                    image sets the public cover.
                   </p>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {currentImages.map((imgUrl, index) => {
@@ -1154,7 +1155,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                           <div className="absolute top-2 left-2 z-10 flex items-center gap-1">
                             {isCover ? (
                               <Badge className="flex items-center gap-1 bg-primary px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
-                                <StarIcon className="size-3 fill-current text-accent" /> Cover
+                                <StarIcon className="size-3 fill-current text-accent" />{" "}
+                                Cover
                               </Badge>
                             ) : (
                               <Badge className="flex items-center gap-0.5 bg-image-overlay/80 px-1.5 py-0.5 text-[10px] font-medium text-image-overlay-foreground">
@@ -1230,7 +1232,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
               ) : (
                 <div className="rounded-[2px] border border-dashed border-border bg-secondary/40 p-5 text-center">
                   <p className="text-xs text-muted-foreground">
-                    No images uploaded yet. Browse files above or paste an image URL.
+                    No images uploaded yet. Browse files above or paste an image
+                    URL.
                   </p>
                 </div>
               )}
@@ -1247,7 +1250,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     Precise Map Coordinates
                   </CardTitle>
                   <CardDescription className="mt-0.5 text-xs text-muted-foreground">
-                    Search an area or drag the marker to set coordinates shown on public detail pages.
+                    Search an area or drag the marker to set coordinates shown
+                    on public detail pages.
                   </CardDescription>
                 </div>
                 {hasValidCoordinates(formData.latitude, formData.longitude) && (
@@ -1475,7 +1479,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       size="sm"
                       variant="outline"
                       onClick={() => {
-                        if (!newPoiName.trim() || !newPoiDistance.trim()) return;
+                        if (!newPoiName.trim() || !newPoiDistance.trim())
+                          return;
                         setFormData((prev) => ({
                           ...prev,
                           nearbyPointsOfInterest: [
@@ -1586,7 +1591,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       Ownership &amp; Detail Verification
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Confirms title deed, survey, and listing specifics have been reviewed.
+                      Confirms title deed, survey, and listing specifics have
+                      been reviewed.
                     </p>
                   </div>
                   <Switch

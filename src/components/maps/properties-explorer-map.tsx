@@ -1,8 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Compass, Globe, MapPin, Search, X } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Globe,
+  MapPin,
+  Search,
+  X,
+} from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +19,7 @@ import { useProperties } from "@/hooks";
 import {
   DEFAULT_MAP_CENTER,
   extractRegionLabel,
+  formatCoordinates,
   formatShortPrice,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
@@ -46,7 +56,6 @@ export function PropertiesExplorerMap({
   showSearchAndPurpose = true,
   className,
 }: PropertiesExplorerMapProps) {
-  const router = useRouter();
   const { properties: sourceProperties } = useProperties({
     externalProperties,
     refreshOnFocus: true,
@@ -61,6 +70,7 @@ export function PropertiesExplorerMap({
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
 
   // Google Maps refs
@@ -73,6 +83,7 @@ export function PropertiesExplorerMap({
   const lLeafletRef = useRef<LeafletModule | null>(null);
   const lMarkersLayerRef = useRef<LeafletNamespace.LayerGroup | null>(null);
   const lMarkerMapRef = useRef<Map<string, LeafletNamespace.Marker>>(new Map());
+  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   const regionOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -117,12 +128,43 @@ export function PropertiesExplorerMap({
     showSearchAndPurpose,
   ]);
 
-  const navigateToProperty = useCallback(
-    (propertyId: string) => {
-      router.push(`/properties/${propertyId}`);
-    },
-    [router]
-  );
+  const selectedProperty = useMemo(() => {
+    if (!selectedId) return null;
+    return visibleProperties.find((prop) => prop.id === selectedId) ?? null;
+  }, [selectedId, visibleProperties]);
+
+  const selectedIndex = useMemo(() => {
+    if (!selectedProperty) return -1;
+    return visibleProperties.findIndex((p) => p.id === selectedProperty.id);
+  }, [selectedProperty, visibleProperties]);
+
+  // Keep selected list item scrolled into view inside the rail
+  useEffect(() => {
+    if (!selectedProperty) return;
+    const el = itemRefs.current.get(selectedProperty.id);
+    el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedProperty]);
+
+  const focusPropertyOnMap = useCallback((prop: Property) => {
+    setSelectedId(prop.id);
+    const coords = resolvePropertyCoordinates(prop);
+
+    if (gMapRef.current) {
+      gMapRef.current.panTo({ lat: coords.lat, lng: coords.lng });
+      const currentZoom = gMapRef.current.getZoom() ?? 4;
+      if (currentZoom < 12) {
+        gMapRef.current.setZoom(13);
+      }
+      return;
+    }
+
+    if (lMapRef.current) {
+      const targetZoom = Math.max(lMapRef.current.getZoom(), 13);
+      lMapRef.current.flyTo([coords.lat, coords.lng], targetZoom, {
+        duration: 0.65,
+      });
+    }
+  }, []);
 
   const fitAllProperties = useCallback((list: Property[]) => {
     if (gMapRef.current && gMapsNsRef.current) {
@@ -233,7 +275,7 @@ export function PropertiesExplorerMap({
 
       for (const prop of visibleProperties) {
         const coords = resolvePropertyCoordinates(prop);
-        const isHighlighted = prop.id === hoveredId;
+        const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
 
         const overlay = createGooglePricePillOverlay(maps, map, {
           position: coords,
@@ -243,7 +285,7 @@ export function PropertiesExplorerMap({
           onHoverChange: (hovered) => {
             setHoveredId(hovered ? prop.id : null);
           },
-          onClick: () => navigateToProperty(prop.id),
+          onClick: () => focusPropertyOnMap(prop),
         });
 
         gOverlaysRef.current.set(prop.id, overlay);
@@ -263,7 +305,7 @@ export function PropertiesExplorerMap({
 
     for (const prop of visibleProperties) {
       const coords = resolvePropertyCoordinates(prop);
-      const isHighlighted = prop.id === hoveredId;
+      const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
 
       const marker = L.marker([coords.lat, coords.lng], {
         icon: createPricePillMarkerIcon(L, {
@@ -286,7 +328,7 @@ export function PropertiesExplorerMap({
       marker.on("mouseout", () =>
         setHoveredId((prev) => (prev === prop.id ? null : prev))
       );
-      marker.on("click", () => navigateToProperty(prop.id));
+      marker.on("click", () => focusPropertyOnMap(prop));
 
       lMarkerMapRef.current.set(prop.id, marker);
     }
@@ -303,7 +345,7 @@ export function PropertiesExplorerMap({
       for (const prop of visibleProperties) {
         const overlay = gOverlaysRef.current.get(prop.id);
         if (!overlay) continue;
-        overlay.setActive(prop.id === hoveredId);
+        overlay.setActive(prop.id === hoveredId || prop.id === selectedId);
       }
       return;
     }
@@ -314,7 +356,7 @@ export function PropertiesExplorerMap({
     for (const prop of visibleProperties) {
       const marker = lMarkerMapRef.current.get(prop.id);
       if (!marker) continue;
-      const isHighlighted = prop.id === hoveredId;
+      const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
       marker.setIcon(
         createPricePillMarkerIcon(L, {
           priceLabel: formatShortPrice(prop.price, prop.purpose),
@@ -323,15 +365,26 @@ export function PropertiesExplorerMap({
       );
       marker.setZIndexOffset(isHighlighted ? 500 : 0);
     }
-  }, [mapReady, visibleProperties, hoveredId, useGoogle]);
+  }, [mapReady, visibleProperties, hoveredId, selectedId, useGoogle]);
 
   const handleResetLocal = () => {
     setSelectedRegion("all");
     setPurposeFilter("all");
     setSearchQuery("");
+    setSelectedId(null);
     if (visibleProperties.length === 0 && onResetFilters) {
       onResetFilters();
     }
+  };
+
+  const handleStepProperty = (delta: -1 | 1) => {
+    if (visibleProperties.length === 0) return;
+    const nextIdx =
+      selectedIndex < 0
+        ? 0
+        : (selectedIndex + delta + visibleProperties.length) %
+          visibleProperties.length;
+    focusPropertyOnMap(visibleProperties[nextIdx]);
   };
 
   const emptyOverlay = visibleProperties.length === 0 && (
@@ -355,16 +408,20 @@ export function PropertiesExplorerMap({
     </div>
   );
 
+  const selectedCoords = selectedProperty
+    ? resolvePropertyCoordinates(selectedProperty)
+    : null;
+
   return (
     <div
       className={cn(
-        "w-full overflow-hidden border-y border-border bg-card",
+        "relative isolate z-0 w-full overflow-hidden border-y border-border bg-card",
         className
       )}
     >
-      {/* Top Location Explorer Toolbar (aligned with site container) */}
+      {/* Top Location Explorer Toolbar */}
       <div className="border-b border-border">
-        <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6 lg:px-8">
+        <div className="w-full space-y-3 px-5 py-4 sm:px-8 lg:px-14">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {showSearchAndPurpose ? (
               <div className="flex flex-1 flex-wrap items-center gap-2.5">
@@ -415,8 +472,8 @@ export function PropertiesExplorerMap({
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Compass className="size-4 text-accent" />
                 <span>
-                  Select a location filter or click any pinned property to view
-                  its details
+                  Click any location or map pin to preview the residence and
+                  jump to its site
                 </span>
               </div>
             )}
@@ -435,7 +492,10 @@ export function PropertiesExplorerMap({
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => fitAllProperties(visibleProperties)}
+                onClick={() => {
+                  setSelectedId(null);
+                  fitAllProperties(visibleProperties);
+                }}
                 className="h-8 cursor-pointer text-xs"
               >
                 <Globe className="mr-1.5 size-3.5 text-muted-foreground" />
@@ -448,7 +508,10 @@ export function PropertiesExplorerMap({
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
               <button
                 type="button"
-                onClick={() => setSelectedRegion("all")}
+                onClick={() => {
+                  setSelectedRegion("all");
+                  setSelectedId(null);
+                }}
                 className={cn(
                   "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                   activeRegion === "all"
@@ -463,7 +526,10 @@ export function PropertiesExplorerMap({
                 <button
                   key={region}
                   type="button"
-                  onClick={() => setSelectedRegion(region)}
+                  onClick={() => {
+                    setSelectedRegion(region);
+                    setSelectedId(null);
+                  }}
                   className={cn(
                     "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                     activeRegion === region
@@ -479,30 +545,215 @@ export function PropertiesExplorerMap({
         </div>
       </div>
 
-      {/* Full-Width Map Canvas */}
-      <div className="relative w-full">
-        {useGoogle ? (
-          <GoogleMap
-            center={DEFAULT_MAP_CENTER}
-            zoom={4}
-            scrollWheelZoom={false}
-            onMapReady={handleGoogleMapReady}
-            onLoadError={() => setGoogleFailed(true)}
-            className="h-[clamp(25rem,55vh,36rem)] w-full rounded-none border-0"
-          >
-            {emptyOverlay}
-          </GoogleMap>
-        ) : (
-          <LeafletMap
-            center={DEFAULT_MAP_CENTER}
-            zoom={4}
-            scrollWheelZoom={false}
-            onMapReady={handleLeafletMapReady}
-            className="h-[clamp(25rem,55vh,36rem)] w-full rounded-none border-0"
-          >
-            {emptyOverlay}
-          </LeafletMap>
-        )}
+      {/* Location Rail + Interactive Map Canvas */}
+      <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr]">
+        {/* Interactive Locations Browser Rail */}
+        <aside
+          data-lenis-prevent
+          aria-label="Pinned property locations"
+          className="custom-scrollbar order-2 max-h-[260px] divide-y divide-border overflow-y-auto border-t border-border bg-background/60 lg:order-1 lg:h-[clamp(26rem,58vh,38rem)] lg:max-h-none lg:border-t-0 lg:border-r"
+        >
+          {visibleProperties.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+              <p className="text-xs font-medium text-foreground">
+                No residences in this view
+              </p>
+              <p className="mt-1 text-[11px] text-muted-foreground">
+                Adjust region or search filters to browse pinned sites.
+              </p>
+            </div>
+          ) : (
+            visibleProperties.map((prop) => {
+              const isSelected = prop.id === selectedProperty?.id;
+              const isHovered = prop.id === hoveredId;
+              return (
+                <button
+                  key={prop.id}
+                  ref={(el) => {
+                    if (el) {
+                      itemRefs.current.set(prop.id, el);
+                    } else {
+                      itemRefs.current.delete(prop.id);
+                    }
+                  }}
+                  type="button"
+                  onClick={() => focusPropertyOnMap(prop)}
+                  onMouseEnter={() => setHoveredId(prop.id)}
+                  onMouseLeave={() =>
+                    setHoveredId((prev) => (prev === prop.id ? null : prev))
+                  }
+                  className={cn(
+                    "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors",
+                    isSelected
+                      ? "bg-secondary/80"
+                      : isHovered
+                        ? "bg-secondary/45"
+                        : "hover:bg-secondary/30"
+                  )}
+                >
+                  <div className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                    {prop.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={prop.image}
+                        alt={prop.title}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                        <MapPin className="size-4" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs font-semibold text-foreground">
+                        {prop.title}
+                      </span>
+                      <span className="shrink-0 font-mono text-[11px] font-semibold text-accent">
+                        {formatShortPrice(prop.price, prop.purpose)}
+                      </span>
+                    </div>
+                    <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                      <MapPin className="size-3 shrink-0 text-accent" />
+                      <span className="truncate">{prop.location}</span>
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {prop.bedrooms} Beds · {prop.bathrooms} Baths ·{" "}
+                      {prop.homeAreaSqM} m²
+                    </p>
+                  </div>
+                </button>
+              );
+            })
+          )}
+        </aside>
+
+        {/* Full Map Canvas + Floating Selected Residence Preview */}
+        <div className="relative isolate z-0 order-1 w-full lg:order-2">
+          {useGoogle ? (
+            <GoogleMap
+              center={DEFAULT_MAP_CENTER}
+              zoom={4}
+              scrollWheelZoom={false}
+              onMapReady={handleGoogleMapReady}
+              onLoadError={() => setGoogleFailed(true)}
+              className="h-[clamp(26rem,58vh,38rem)] w-full rounded-none border-0"
+            >
+              {emptyOverlay}
+            </GoogleMap>
+          ) : (
+            <LeafletMap
+              center={DEFAULT_MAP_CENTER}
+              zoom={4}
+              scrollWheelZoom={false}
+              onMapReady={handleLeafletMapReady}
+              className="h-[clamp(26rem,58vh,38rem)] w-full rounded-none border-0"
+            >
+              {emptyOverlay}
+            </LeafletMap>
+          )}
+
+          {/* Selected Residence Floating Card */}
+          {selectedProperty && selectedCoords && (
+            <div className="pointer-events-auto absolute right-3 bottom-3 left-3 z-[460] mx-auto max-w-md overflow-hidden rounded-[4px] border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
+              <div className="flex items-stretch gap-3 p-3">
+                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                  {selectedProperty.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={selectedProperty.image}
+                      alt={selectedProperty.title}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center">
+                      <MapPin className="size-5 text-accent" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex min-w-0 flex-1 flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[10px] font-medium tracking-[0.14em] text-accent uppercase">
+                        {selectedProperty.purpose === "buy"
+                          ? "For Acquisition"
+                          : "Private Lease"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(null)}
+                        aria-label="Close property preview"
+                        className="cursor-pointer rounded-[2px] p-0.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    </div>
+
+                    <h3 className="truncate font-heading text-lg leading-tight font-medium text-foreground">
+                      {selectedProperty.title}
+                    </h3>
+                    <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                      <MapPin className="size-3 shrink-0 text-accent" />
+                      <span className="truncate">
+                        {selectedProperty.location}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/70 pt-2">
+                    <div>
+                      <span className="block text-xs font-semibold text-foreground">
+                        {selectedProperty.formattedPrice}
+                      </span>
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        {formatCoordinates(
+                          selectedCoords.lat,
+                          selectedCoords.lng
+                        )}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1">
+                      {visibleProperties.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleStepProperty(-1)}
+                            aria-label="Previous location"
+                            title="Previous location"
+                            className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary"
+                          >
+                            <ChevronLeft className="size-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStepProperty(1)}
+                            aria-label="Next location"
+                            title="Next location"
+                            className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary"
+                          >
+                            <ChevronRight className="size-3.5" />
+                          </button>
+                        </>
+                      )}
+
+                      <Link
+                        href={`/properties/${selectedProperty.id}`}
+                        className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                      >
+                        <span>View</span>
+                        <ArrowUpRight className="size-3" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

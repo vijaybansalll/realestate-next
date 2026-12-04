@@ -203,10 +203,15 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               {property.title}
             </h1>
 
-            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <a
+              href="#property-location-map"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
               <MapPin className="size-4 shrink-0 text-accent" />
-              <span>{property.location}</span>
-            </p>
+              <span className="underline-offset-4 hover:underline">
+                {property.location}
+              </span>
+            </a>
           </div>
 
           <div className="flex flex-col gap-3 md:items-end">
@@ -247,6 +252,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
               </p>
             </section>
 
+            {/* Always-Visible Exact Property Location Map */}
+            <section
+              id="property-location-map"
+              className="scroll-mt-28 border-t border-border/70 pt-10"
+            >
+              <PropertyDetailMap property={property} />
+            </section>
+
             {/* Collapsible Secondary Information */}
             <div className="divide-y divide-border/70 border-y border-border/70">
               <details className="group py-6">
@@ -261,15 +274,13 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
               <details className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-foreground">
-                  <span>Location Map &amp; Nearby Points of Interest</span>
+                  <span>Nearby Points of Interest</span>
                   <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
                 </summary>
-                <div id="property-location-map" className="space-y-10 pt-6">
-                  <PropertyDetailMap property={property} />
+                <div className="pt-6">
                   <PropertyNearbyPois property={property} />
                 </div>
               </details>
-
             </div>
           </div>
 

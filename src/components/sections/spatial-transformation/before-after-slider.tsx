@@ -331,7 +331,7 @@ export function BeforeAfterSlider({
   };
 
   const chip =
-    "pointer-events-none absolute top-3 rounded-[4px] bg-image-overlay/75 px-2.5 py-1 text-xs font-medium text-image-overlay-foreground backdrop-blur-sm";
+    "pointer-events-none absolute top-3 rounded-[4px] border border-border/70 bg-image-overlay/90 px-2.5 py-1 text-xs font-medium text-image-overlay-foreground shadow-sm backdrop-blur-sm";
 
   return (
     <div
@@ -355,8 +355,11 @@ export function BeforeAfterSlider({
         className
       )}
     >
-      <div className="absolute inset-0">{after}</div>
-      <motion.div className="absolute inset-0" style={{ clipPath }}>
+      <div className="absolute inset-0 h-full w-full">{after}</div>
+      <motion.div
+        className="absolute inset-0 h-full w-full"
+        style={{ clipPath }}
+      >
         {before}
       </motion.div>
 
