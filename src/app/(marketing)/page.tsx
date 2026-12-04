@@ -79,7 +79,7 @@ export default function Home() {
           title="Architectural Perspectives"
           description="Completed commissions alongside early site plans and structural timber studies."
           size="lg"
-          className="mb-10 sm:mb-14"
+          className="mb-0"
         />
         <StickyShowcase />
       </section>
