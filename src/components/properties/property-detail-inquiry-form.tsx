@@ -14,8 +14,17 @@ import {
 import type { Property, ViewingMode } from "@/types";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
-import { getAvailableViewingSchedule, type ViewingDateOption } from "@/lib/viewing-slots";
+import {
+  getAvailableViewingSchedule,
+  type ViewingDateOption,
+} from "@/lib/viewing-slots";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
+import {
+  type ContactFieldErrors,
+  type ContactFormValues,
+  validateContactField,
+  validateContactFields,
+} from "@/lib/contact-validation";
 import { cn } from "@/lib/utils";
 
 interface PropertyDetailInquiryFormProps {
@@ -57,6 +66,29 @@ export function PropertyDetailInquiryForm({
     phone: "",
     message: "",
   });
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
+  const [touched, setTouched] = useState<
+    Record<keyof ContactFormValues, boolean>
+  >({
+    name: false,
+    email: false,
+    phone: false,
+    message: false,
+  });
+
+  const handleFieldChange = (field: keyof ContactFormValues, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (touched[field] || errors[field]) {
+      const nextErr = validateContactField(field, value);
+      setErrors((prev) => ({ ...prev, [field]: nextErr }));
+    }
+  };
+
+  const handleFieldBlur = (field: keyof ContactFormValues, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const nextErr = validateContactField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: nextErr }));
+  };
 
   const handleDateChange = (isoDate: string) => {
     setSelectedDate(isoDate);
@@ -68,16 +100,29 @@ export function PropertyDetailInquiryForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim()) {
-      toast.error("Please enter your name.");
+    const nextErrors = validateContactFields(formData);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        message: true,
+      });
+      const firstError =
+        nextErrors.name ||
+        nextErrors.email ||
+        nextErrors.phone ||
+        nextErrors.message;
+      if (firstError) {
+        toast.error("Please check your contact details", {
+          description: firstError,
+        });
+      }
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
+    setErrors({});
     setIsSubmitting(true);
 
     try {
@@ -150,7 +195,8 @@ export function PropertyDetailInquiryForm({
             </span>
           )}
           <p className="mt-2 text-xs text-muted-foreground">
-            {viewingMode === "in-person" ? "In-person tour" : "Virtual tour"} for{" "}
+            {viewingMode === "in-person" ? "In-person tour" : "Virtual tour"}{" "}
+            for{" "}
             <strong className="font-medium text-foreground">
               {property.title}
             </strong>{" "}
@@ -176,13 +222,19 @@ export function PropertyDetailInquiryForm({
   }
 
   const formStep =
-    formData.name.trim() && formData.email.includes("@") ? 2 : effectiveDate ? 2 : 1;
+    formData.name.trim() && formData.email.includes("@")
+      ? 2
+      : effectiveDate
+        ? 2
+        : 1;
 
   return (
-    <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+    <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
       <FormProgressSteps
         steps={["Select Slot", "Your Details", "Confirmed"]}
-        currentStep={formData.name.trim() || formData.email.trim() ? 2 : formStep}
+        currentStep={
+          formData.name.trim() || formData.email.trim() ? 2 : formStep
+        }
       />
       {/* Viewing Mode Selector */}
       <div>
@@ -275,40 +327,62 @@ export function PropertyDetailInquiryForm({
 
       <div>
         <label className="mb-1 block text-xs font-medium text-foreground">
-          Full Name
+          Full Name <span className="text-accent">*</span>
         </label>
         <div className="relative">
           <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             required
             type="text"
+            maxLength={120}
+            aria-invalid={Boolean(errors.name)}
             placeholder="Sir / Lady Harrison"
             value={formData.name}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, name: e.target.value }))
-            }
-            className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30 focus:outline-none"
+            onChange={(e) => handleFieldChange("name", e.target.value)}
+            onBlur={(e) => handleFieldBlur("name", e.target.value)}
+            className={cn(
+              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              errors.name
+                ? "border-destructive focus:border-destructive focus:ring-destructive/20"
+                : "border-border focus:border-ring focus:ring-ring/30"
+            )}
           />
         </div>
+        {errors.name && (
+          <p role="alert" className="mt-1 text-[11px] text-destructive">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div>
         <label className="mb-1 block text-xs font-medium text-foreground">
-          Email Address
+          Email Address <span className="text-accent">*</span>
         </label>
         <div className="relative">
           <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             required
             type="email"
+            maxLength={254}
+            aria-invalid={Boolean(errors.email)}
             placeholder="harrison@estate-family.com"
             value={formData.email}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, email: e.target.value }))
-            }
-            className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30 focus:outline-none"
+            onChange={(e) => handleFieldChange("email", e.target.value)}
+            onBlur={(e) => handleFieldBlur("email", e.target.value)}
+            className={cn(
+              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              errors.email
+                ? "border-destructive focus:border-destructive focus:ring-destructive/20"
+                : "border-border focus:border-ring focus:ring-ring/30"
+            )}
           />
         </div>
+        {errors.email && (
+          <p role="alert" className="mt-1 text-[11px] text-destructive">
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div>
@@ -319,14 +393,25 @@ export function PropertyDetailInquiryForm({
           <Phone className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="tel"
+            maxLength={40}
+            aria-invalid={Boolean(errors.phone)}
             placeholder="+1 (555) 019-2834"
             value={formData.phone}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, phone: e.target.value }))
-            }
-            className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30 focus:outline-none"
+            onChange={(e) => handleFieldChange("phone", e.target.value)}
+            onBlur={(e) => handleFieldBlur("phone", e.target.value)}
+            className={cn(
+              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              errors.phone
+                ? "border-destructive focus:border-destructive focus:ring-destructive/20"
+                : "border-border focus:border-ring focus:ring-ring/30"
+            )}
           />
         </div>
+        {errors.phone && (
+          <p role="alert" className="mt-1 text-[11px] text-destructive">
+            {errors.phone}
+          </p>
+        )}
       </div>
 
       <div>
@@ -337,14 +422,25 @@ export function PropertyDetailInquiryForm({
           <MessageSquare className="absolute top-3 left-3 size-4 text-muted-foreground" />
           <textarea
             rows={2}
+            maxLength={2000}
+            aria-invalid={Boolean(errors.message)}
             placeholder="Specific questions or NDA requirements..."
             value={formData.message}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, message: e.target.value }))
-            }
-            className="w-full resize-none rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30 focus:outline-none"
+            onChange={(e) => handleFieldChange("message", e.target.value)}
+            onBlur={(e) => handleFieldBlur("message", e.target.value)}
+            className={cn(
+              "w-full resize-none rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              errors.message
+                ? "border-destructive focus:border-destructive focus:ring-destructive/20"
+                : "border-border focus:border-ring focus:ring-ring/30"
+            )}
           />
         </div>
+        {errors.message && (
+          <p role="alert" className="mt-1 text-[11px] text-destructive">
+            {errors.message}
+          </p>
+        )}
       </div>
 
       <Button

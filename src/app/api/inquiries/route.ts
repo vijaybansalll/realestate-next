@@ -26,6 +26,12 @@ const inquiryRequestSchema = z
       .string()
       .trim()
       .max(40, "Phone number must be 40 characters or fewer.")
+      .refine((val) => {
+        if (!val) return true;
+        if (!/^[+\d\s().-]+$/.test(val)) return false;
+        const digits = val.replace(/\D/g, "");
+        return digits.length >= 7 && digits.length <= 15;
+      }, "Please enter a valid phone number.")
       .optional(),
     message: z
       .string()
@@ -223,8 +229,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error:
-          "Unable to deliver inquiry right now. Please try again shortly.",
+        error: "Unable to deliver inquiry right now. Please try again shortly.",
       },
       { status: 500 }
     );

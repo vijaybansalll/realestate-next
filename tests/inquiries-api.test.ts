@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, mock } from "bun:test";
+import { validateContactFields } from "@/lib/contact-validation";
 import { resetRateLimiter } from "@/lib/rate-limit";
 
 mock.module("nodemailer", () => ({
@@ -44,7 +45,10 @@ describe("Inquiry endpoint validation & rate limiting", () => {
     expect(badJson.status).toBe(400);
 
     const hugeHeader = await POST(
-      makeRequest({ name: "Test", email: "test@example.com" }, { contentLength: 32000 })
+      makeRequest(
+        { name: "Test", email: "test@example.com" },
+        { contentLength: 32000 }
+      )
     );
     expect(hugeHeader.status).toBe(413);
 
@@ -139,5 +143,44 @@ describe("Inquiry endpoint validation & rate limiting", () => {
       )
     );
     expect(burstBlocked.status).toBe(429);
+  });
+
+  it("validates contact form fields and rejects malformed phone numbers", async () => {
+    const errors = validateContactFields(
+      {
+        name: "123",
+        email: "bad@email",
+        phone: "not-a-phone",
+        message: "hi",
+      },
+      { requireMessage: true, minMessageLength: 10 }
+    );
+    expect(errors.name).toBeTruthy();
+    expect(errors.email).toBeTruthy();
+    expect(errors.phone).toBeTruthy();
+    expect(errors.message).toBeTruthy();
+
+    const validErrors = validateContactFields(
+      {
+        name: "Elena Vance",
+        email: "elena@example.com",
+        phone: "+1 (555) 234-5678",
+        message: "I would like to schedule a private architectural tour.",
+      },
+      { requireMessage: true, minMessageLength: 10 }
+    );
+    expect(Object.keys(validErrors)).toHaveLength(0);
+
+    const badPhoneRes = await POST(
+      makeRequest(
+        {
+          name: "John Buyer",
+          email: "phonecheck@example.com",
+          phone: "abc-123",
+        },
+        { ip: "198.51.100.88" }
+      )
+    );
+    expect(badPhoneRes.status).toBe(400);
   });
 });

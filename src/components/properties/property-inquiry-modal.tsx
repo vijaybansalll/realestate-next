@@ -26,6 +26,12 @@ import {
   type ViewingDateOption,
 } from "@/lib/viewing-slots";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
+import {
+  type ContactFieldErrors,
+  type ContactFormValues,
+  validateContactField,
+  validateContactFields,
+} from "@/lib/contact-validation";
 import { cn } from "@/lib/utils";
 
 interface PropertyInquiryModalProps {
@@ -72,21 +78,65 @@ export function PropertyInquiryModal({
     phone: "",
     notes: "",
   });
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
+  const [touched, setTouched] = useState<
+    Record<keyof ContactFormValues, boolean>
+  >({
+    name: false,
+    email: false,
+    phone: false,
+    message: false,
+  });
+
+  const handleFieldChange = (field: keyof ContactFormValues, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field === "message" ? "notes" : field]: value,
+    }));
+    if (touched[field] || errors[field]) {
+      const nextErr = validateContactField(field, value);
+      setErrors((prev) => ({ ...prev, [field]: nextErr }));
+    }
+  };
+
+  const handleFieldBlur = (field: keyof ContactFormValues, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const nextErr = validateContactField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: nextErr }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!property) return;
 
-    if (!formData.name.trim()) {
-      toast.error("Please provide your name.");
+    const nextErrors = validateContactFields({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.notes,
+    });
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        message: true,
+      });
+      const firstError =
+        nextErrors.name ||
+        nextErrors.email ||
+        nextErrors.phone ||
+        nextErrors.message;
+      if (firstError) {
+        toast.error("Please check your contact details", {
+          description: firstError,
+        });
+      }
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
+    setErrors({});
     setIsSubmitting(true);
 
     try {
@@ -217,43 +267,65 @@ export function PropertyInquiryModal({
             </div>
 
             {/* Inquiry Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
                 <label className="mb-1 block text-xs font-medium text-foreground">
-                  Full Name
+                  Full Name <span className="text-accent">*</span>
                 </label>
                 <div className="relative">
                   <User className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     required
                     type="text"
+                    maxLength={120}
+                    aria-invalid={Boolean(errors.name)}
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
+                    onChange={(e) => handleFieldChange("name", e.target.value)}
+                    onBlur={(e) => handleFieldBlur("name", e.target.value)}
                     placeholder="Lord / Lady / Dr. Harrison"
-                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+                    className={cn(
+                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      errors.name
+                        ? "border-destructive focus:border-destructive"
+                        : "border-border focus:border-foreground"
+                    )}
                   />
                 </div>
+                {errors.name && (
+                  <p role="alert" className="mt-1 text-[11px] text-destructive">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-foreground">
-                  Email Address
+                  Email Address <span className="text-accent">*</span>
                 </label>
                 <div className="relative">
                   <Mail className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     required
                     type="email"
+                    maxLength={254}
+                    aria-invalid={Boolean(errors.email)}
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
+                    onChange={(e) => handleFieldChange("email", e.target.value)}
+                    onBlur={(e) => handleFieldBlur("email", e.target.value)}
                     placeholder="harrison@estate-family.com"
-                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+                    className={cn(
+                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      errors.email
+                        ? "border-destructive focus:border-destructive"
+                        : "border-border focus:border-foreground"
+                    )}
                   />
                 </div>
+                {errors.email && (
+                  <p role="alert" className="mt-1 text-[11px] text-destructive">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -264,14 +336,25 @@ export function PropertyInquiryModal({
                   <Phone className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="tel"
+                    maxLength={40}
+                    aria-invalid={Boolean(errors.phone)}
                     value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
+                    onChange={(e) => handleFieldChange("phone", e.target.value)}
+                    onBlur={(e) => handleFieldBlur("phone", e.target.value)}
                     placeholder="+1 (555) 019-2834"
-                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+                    className={cn(
+                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      errors.phone
+                        ? "border-destructive focus:border-destructive"
+                        : "border-border focus:border-foreground"
+                    )}
                   />
                 </div>
+                {errors.phone && (
+                  <p role="alert" className="mt-1 text-[11px] text-destructive">
+                    {errors.phone}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -344,14 +427,27 @@ export function PropertyInquiryModal({
                   <MessageSquare className="absolute top-3 left-3 size-4 text-muted-foreground" />
                   <textarea
                     rows={3}
+                    maxLength={2000}
+                    aria-invalid={Boolean(errors.message)}
                     value={formData.notes}
                     onChange={(e) =>
-                      setFormData({ ...formData, notes: e.target.value })
+                      handleFieldChange("message", e.target.value)
                     }
+                    onBlur={(e) => handleFieldBlur("message", e.target.value)}
                     placeholder="Discuss helicopter transfer, spatial staging, or NDA requirements..."
-                    className="w-full rounded-[4px] border border-border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
+                    className={cn(
+                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      errors.message
+                        ? "border-destructive focus:border-destructive"
+                        : "border-border focus:border-foreground"
+                    )}
                   />
                 </div>
+                {errors.message && (
+                  <p role="alert" className="mt-1 text-[11px] text-destructive">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <div className="pt-2">

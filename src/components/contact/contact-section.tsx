@@ -14,7 +14,12 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/config/site";
@@ -24,6 +29,12 @@ import {
   SectionDescription,
 } from "@/components/common";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
+import {
+  type ContactFieldErrors,
+  type ContactFormValues,
+  validateContactField,
+  validateContactFields,
+} from "@/lib/contact-validation";
 
 export interface ContactInfoItem {
   icon: React.ReactNode;
@@ -107,23 +118,77 @@ function ContactForm() {
     phone: "",
     message: "",
   });
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
+  const [touched, setTouched] = useState<
+    Record<keyof ContactFormValues, boolean>
+  >({
+    name: false,
+    email: false,
+    phone: false,
+    message: false,
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [confirmationRef, setConfirmationRef] = useState<string | null>(null);
 
+  const validationOptions = {
+    requireMessage: true,
+    minMessageLength: 10,
+    maxMessageLength: 2000,
+  };
+
+  const handleFieldChange = (field: keyof ContactFormValues, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field === "name" ? "fullName" : field]: value,
+    }));
+    if (touched[field] || errors[field]) {
+      const nextErr = validateContactField(field, value, validationOptions);
+      setErrors((prev) => ({ ...prev, [field]: nextErr }));
+    }
+  };
+
+  const handleFieldBlur = (field: keyof ContactFormValues, value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const nextErr = validateContactField(field, value, validationOptions);
+    setErrors((prev) => ({ ...prev, [field]: nextErr }));
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!formData.fullName.trim()) {
-      toast.error("Please enter your full name.");
+    const nextErrors = validateContactFields(
+      {
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+      },
+      validationOptions
+    );
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        message: true,
+      });
+      const firstError =
+        nextErrors.name ||
+        nextErrors.email ||
+        nextErrors.phone ||
+        nextErrors.message;
+      if (firstError) {
+        toast.error("Please check the highlighted fields", {
+          description: firstError,
+        });
+      }
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
-
+    setErrors({});
     setIsSubmitting(true);
 
     try {
@@ -201,6 +266,13 @@ function ContactForm() {
             onClick={() => {
               setIsSubmitted(false);
               setConfirmationRef(null);
+              setErrors({});
+              setTouched({
+                name: false,
+                email: false,
+                phone: false,
+                message: false,
+              });
               setFormData({ fullName: "", email: "", phone: "", message: "" });
             }}
           >
@@ -212,67 +284,93 @@ function ContactForm() {
   }
 
   const contactStep =
-    formData.fullName.trim() && formData.email.includes("@") ? 2 : 1;
+    !validateContactField("name", formData.fullName, validationOptions) &&
+    !validateContactField("email", formData.email, validationOptions)
+      ? 2
+      : 1;
 
   return (
-    <form className="w-full space-y-4" onSubmit={handleSubmit}>
+    <form className="w-full space-y-4" noValidate onSubmit={handleSubmit}>
       <FormProgressSteps
         steps={["Your Details", "Your Message", "Confirmed"]}
         currentStep={contactStep}
       />
       <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="full-name">Full name</FieldLabel>
+        <Field data-invalid={Boolean(errors.name) || undefined}>
+          <FieldLabel htmlFor="full-name">
+            Full name <span className="text-accent">*</span>
+          </FieldLabel>
           <Input
             autoComplete="name"
             id="full-name"
             placeholder="John Doe"
             required
+            maxLength={120}
+            aria-invalid={Boolean(errors.name)}
             value={formData.fullName}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, fullName: e.target.value }))
-            }
+            onChange={(e) => handleFieldChange("name", e.target.value)}
+            onBlur={(e) => handleFieldBlur("name", e.target.value)}
           />
+          <FieldError className="text-xs">{errors.name}</FieldError>
         </Field>
-        <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
+        <Field data-invalid={Boolean(errors.email) || undefined}>
+          <FieldLabel htmlFor="email">
+            Email <span className="text-accent">*</span>
+          </FieldLabel>
           <Input
             autoComplete="email"
             id="email"
             placeholder="johndoe@example.com"
             type="email"
             required
+            maxLength={254}
+            aria-invalid={Boolean(errors.email)}
             value={formData.email}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, email: e.target.value }))
-            }
+            onChange={(e) => handleFieldChange("email", e.target.value)}
+            onBlur={(e) => handleFieldBlur("email", e.target.value)}
           />
+          <FieldError className="text-xs">{errors.email}</FieldError>
         </Field>
-        <Field>
-          <FieldLabel htmlFor="phone">Phone</FieldLabel>
+        <Field data-invalid={Boolean(errors.phone) || undefined}>
+          <div className="flex items-center justify-between">
+            <FieldLabel htmlFor="phone">Phone</FieldLabel>
+            <span className="text-[11px] text-muted-foreground">Optional</span>
+          </div>
           <Input
             autoComplete="tel"
             id="phone"
             placeholder="+1 (555) 123-4567"
             type="tel"
+            maxLength={40}
+            aria-invalid={Boolean(errors.phone)}
             value={formData.phone}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, phone: e.target.value }))
-            }
+            onChange={(e) => handleFieldChange("phone", e.target.value)}
+            onBlur={(e) => handleFieldBlur("phone", e.target.value)}
           />
+          <FieldError className="text-xs">{errors.phone}</FieldError>
         </Field>
-        <Field>
-          <FieldLabel htmlFor="message">Message</FieldLabel>
+        <Field data-invalid={Boolean(errors.message) || undefined}>
+          <div className="flex items-center justify-between">
+            <FieldLabel htmlFor="message">
+              Message <span className="text-accent">*</span>
+            </FieldLabel>
+            <span className="text-[11px] text-muted-foreground tabular-nums">
+              {formData.message.trim().length} / 2,000
+            </span>
+          </div>
           <Textarea
             autoComplete="off"
             id="message"
             placeholder="Tell us about the property or service you are interested in..."
             rows={3}
+            required
+            maxLength={2000}
+            aria-invalid={Boolean(errors.message)}
             value={formData.message}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, message: e.target.value }))
-            }
+            onChange={(e) => handleFieldChange("message", e.target.value)}
+            onBlur={(e) => handleFieldBlur("message", e.target.value)}
           />
+          <FieldError className="text-xs">{errors.message}</FieldError>
         </Field>
       </FieldGroup>
       <Button
