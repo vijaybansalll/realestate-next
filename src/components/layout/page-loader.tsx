@@ -32,36 +32,25 @@ export function PageLoader() {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const minWait = reduced ? 80 : 380;
-    const startedAt = performance.now();
-    let done = false;
     let fadeTimer = 0;
     let hideTimer = 0;
 
-    const finish = () => {
-      if (done) return;
-      done = true;
-      const delay = Math.max(0, minWait - (performance.now() - startedAt));
-      fadeTimer = window.setTimeout(() => {
-        setFading(true);
-        hideTimer = window.setTimeout(
-          () => setVisible(false),
-          reduced ? 0 : 280
-        );
-      }, delay);
-    };
-
-    if (document.readyState === "complete") {
-      finish();
-    } else {
-      window.addEventListener("load", finish, { once: true });
-    }
-
-    const maxTimer = window.setTimeout(finish, 750);
+    // Reveal right after initial hydration paint so LCP is never stalled by media downloads
+    const rafId = window.requestAnimationFrame(() => {
+      fadeTimer = window.setTimeout(
+        () => {
+          setFading(true);
+          hideTimer = window.setTimeout(
+            () => setVisible(false),
+            reduced ? 0 : 220
+          );
+        },
+        reduced ? 0 : 120
+      );
+    });
 
     return () => {
-      window.removeEventListener("load", finish);
-      window.clearTimeout(maxTimer);
+      window.cancelAnimationFrame(rafId);
       window.clearTimeout(fadeTimer);
       window.clearTimeout(hideTimer);
     };

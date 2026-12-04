@@ -55,8 +55,14 @@ export function PropertyTable({
 
   useEffect(() => {
     let mounted = true;
+    const params = new URLSearchParams(window.location.search);
+    const initialPurpose = params.get("purpose");
     Promise.resolve().then(() => {
-      if (mounted) setReferenceNowMs(Date.now());
+      if (!mounted) return;
+      setReferenceNowMs(Date.now());
+      if (initialPurpose === "buy" || initialPurpose === "rent") {
+        setPurposeFilter(initialPurpose);
+      }
     });
     return () => {
       mounted = false;
@@ -232,24 +238,26 @@ export function PropertyTable({
 
           {/* Type & Status Filter */}
           <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
-            {["all", "featured", "verified", "stale", "estate", "villa"].map((t) => (
-              <button
-                type="button"
-                key={t}
-                onClick={() => setTypeFilter(t)}
-                className={`cursor-pointer rounded-[3px] px-2 py-1 text-xs font-medium capitalize transition-colors sm:px-2.5 ${
-                  typeFilter === t
-                    ? "border border-border bg-card text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t === "all"
-                  ? "All Types"
-                  : t === "stale"
-                    ? `Stale (${staleCount})`
-                    : t}
-              </button>
-            ))}
+            {["all", "featured", "verified", "stale", "estate", "villa"].map(
+              (t) => (
+                <button
+                  type="button"
+                  key={t}
+                  onClick={() => setTypeFilter(t)}
+                  className={`cursor-pointer rounded-[3px] px-2 py-1 text-xs font-medium capitalize transition-colors sm:px-2.5 ${
+                    typeFilter === t
+                      ? "border border-border bg-card text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {t === "all"
+                    ? "All Types"
+                    : t === "stale"
+                      ? `Stale (${staleCount})`
+                      : t}
+                </button>
+              )
+            )}
           </div>
         </div>
       </div>
@@ -260,7 +268,9 @@ export function PropertyTable({
           <div className="flex items-center gap-2">
             <AlertTriangle className="size-4 shrink-0 text-accent" />
             <span>
-              <strong>{staleCount}</strong> listing{staleCount === 1 ? " has" : "s have"} not been refreshed in 45+ days and should be reviewed.
+              <strong>{staleCount}</strong> listing
+              {staleCount === 1 ? " has" : "s have"} not been refreshed in 45+
+              days and should be reviewed.
             </span>
           </div>
           <Button
@@ -519,24 +529,25 @@ export function PropertyTable({
                           <ShieldCheck className="size-2.5" /> Verified
                         </Badge>
                       )}
-                      {referenceNowMs !== null && (() => {
-                        const fresh = evaluateListingFreshness(
-                          property,
-                          referenceNowMs
-                        );
-                        return (
-                          <Badge
-                            variant="outline"
-                            className={`inline-flex items-center gap-1 px-1.5 py-0 text-[10px] font-medium ${
-                              fresh.isStale
-                                ? "border-accent/50 bg-accent/10 font-semibold text-accent"
-                                : "border-border text-muted-foreground"
-                            }`}
-                          >
-                            <Clock className="size-2.5" /> {fresh.badgeLabel}
-                          </Badge>
-                        );
-                      })()}
+                      {referenceNowMs !== null &&
+                        (() => {
+                          const fresh = evaluateListingFreshness(
+                            property,
+                            referenceNowMs
+                          );
+                          return (
+                            <Badge
+                              variant="outline"
+                              className={`inline-flex items-center gap-1 px-1.5 py-0 text-[10px] font-medium ${
+                                fresh.isStale
+                                  ? "border-accent/50 bg-accent/10 font-semibold text-accent"
+                                  : "border-border text-muted-foreground"
+                              }`}
+                            >
+                              <Clock className="size-2.5" /> {fresh.badgeLabel}
+                            </Badge>
+                          );
+                        })()}
                       {localOnlyIds?.has(property.id) && (
                         <Badge
                           variant="outline"
@@ -554,18 +565,15 @@ export function PropertyTable({
 
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground sm:gap-3">
                     <span className="flex items-center gap-1">
-                      <BedIcon className="size-3" />{" "}
-                      {property.bedrooms} Beds
+                      <BedIcon className="size-3" /> {property.bedrooms} Beds
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <BathIcon className="size-3" />{" "}
-                      {property.bathrooms} Baths
+                      <BathIcon className="size-3" /> {property.bathrooms} Baths
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Maximize2Icon className="size-3" />{" "}
-                      {property.size}
+                      <Maximize2Icon className="size-3" /> {property.size}
                     </span>
                   </div>
                 </div>

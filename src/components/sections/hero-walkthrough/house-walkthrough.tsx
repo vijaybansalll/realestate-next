@@ -68,6 +68,7 @@ export function HouseWalkthrough() {
     let lastFallbackBitmap: ImageBitmap | null = null;
 
     let hasFirstCanvasFrame = false;
+    let isSectionVisible = true;
     let rafId = 0;
     let isRunning = false;
     let lastTimestamp = performance.now();
@@ -283,12 +284,28 @@ export function HouseWalkthrough() {
 
     const scheduleTick = () => {
       if (reducedMotion || isRunning) return;
+      if (!isSectionVisible && lastDrawnIdx !== -1) return;
       isRunning = true;
       lastTimestamp = performance.now();
       rafId = window.requestAnimationFrame(tick);
     };
 
     wakeLoopRef.current = scheduleTick;
+
+    let visibilityObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = Boolean(entries[0]?.isIntersecting);
+          isSectionVisible = visible;
+          if (visible) {
+            scheduleTick();
+          }
+        },
+        { rootMargin: "200px 0px" }
+      );
+      visibilityObserver.observe(section);
+    }
 
     syncCanvasSize();
     const resizeObserver = new ResizeObserver(() => {
@@ -384,6 +401,7 @@ export function HouseWalkthrough() {
       wakeLoopRef.current = null;
       abortController.abort();
       if (rafId) window.cancelAnimationFrame(rafId);
+      visibilityObserver?.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("scroll", handleNativeScroll);
       video.removeEventListener("seeked", flushVideoSeek);

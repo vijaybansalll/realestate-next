@@ -3180,3 +3180,142 @@
 08:11:35 done  Check own-tests: `npm test` passed.
 08:11:35 stage Ready: all 2 checks pass.
 08:11:35 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 09:55:49 UTC ---
+09:55:49 stage Getting the builder ready…
+09:55:50 stage Improving the build…
+09:55:50 note  Asking Antigravity…
+09:56:10 start read file
+09:56:10 done  read file: 99 lines, 3380 bytes
+09:56:10 start read file
+09:56:10 done  read file: 289 lines, 12627 bytes
+09:56:10 start read file
+09:56:10 done  read file: 226 lines, 6962 bytes
+09:56:10 start read file
+09:56:10 done  read file: 20 lines, 542 bytes
+09:56:26 start write file
+09:56:26 done  write file
+09:56:32 start run command
+09:56:48 out   root agent idle; waiting for 1 background task(s) to finish
+09:56:55 done  run command (22 s): Duration: 23s Command exited with code 0. Command output: src/components/admin/dashboard-stats.tsx 179ms $ bun eslint bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session se
+09:56:55 said  Running lint, automated tests, and the production build now to verify the updated admin top stats.
+09:57:00 said  I updated the admin dashboard top stats to display four cards: available sell properties, available rent properties, total emails sent by users (fetched live from submitted client inquiries alongside the count of new inquiries), and total portfolio valuation with the overall listing count. Automated linting, all twenty-four tests, and the production build passed after the change, while live browser inspection of the populated dashboard was not run here.
+09:57:02 note  The builder's turn ended (21012059 tokens in, 126746 out)
+09:57:02 stage Checking the build…
+09:57:02 stage Checking the build (1 of 2): build…
+09:57:10 stage Checking the build (2 of 2): own-tests…
+09:57:11 done  Check build: `npm run build --if-present` passed.
+09:57:11 done  Check own-tests: `npm test` passed.
+09:57:11 stage Ready: all 2 checks pass.
+09:57:11 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 10:07:41 UTC ---
+10:07:41 stage Getting the builder ready…
+10:07:41 stage Improving the build…
+10:07:41 note  Asking Antigravity…
+10:08:05 start read file
+10:08:05 done  read file: 451 lines, 14265 bytes
+10:08:05 start read file
+10:08:05 done  read file: 987 lines, 27491 bytes
+10:08:05 start read file
+10:08:05 done  read file: 148 lines, 5453 bytes
+10:08:05 start read file
+10:08:05 done  read file: 426 lines, 11703 bytes
+10:08:05 start read file
+10:08:05 done  read file: 190 lines, 6020 bytes
+10:08:20 start read file
+10:08:20 done  read file: 323 lines, 9762 bytes
+10:08:20 start read file
+10:08:20 done  read file: 192 lines, 6540 bytes
+10:08:32 start read file
+10:08:33 done  read file: 323 lines, 9762 bytes
+10:08:38 start read file
+10:08:39 done  read file: 323 lines, 9762 bytes
+10:08:56 start edit file
+10:08:56 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+10:08:56 start edit file
+10:08:56 done  edit file
+10:08:56 start edit file
+10:08:56 done  edit file
+10:08:56 start edit file
+10:08:56 done  edit file
+10:09:02 start read file
+10:09:02 done  read file: 162 lines, 4632 bytes
+10:09:02 start read file
+10:09:02 done  read file: 762 lines, 28433 bytes
+10:09:02 start read file
+10:09:03 done  read file: 762 lines, 28433 bytes
+10:09:15 start edit file
+10:09:15 done  edit file
+10:09:15 start edit file
+10:09:15 done  edit file
+10:09:15 start edit file
+10:09:15 done  edit file
+10:09:15 start edit file
+10:09:15 done  edit file
+10:09:21 start read file
+10:09:21 done  read file: 987 lines, 27491 bytes
+10:09:34 start edit file
+10:09:34 done  edit file
+10:09:34 start edit file
+10:09:34 done  edit file
+10:09:34 start edit file
+10:09:34 done  edit file
+10:09:34 start edit file
+10:09:34 done  edit file
+10:09:34 start edit file
+10:09:34 done  edit file
+10:09:40 start read file
+10:09:40 done  read file: 451 lines, 14265 bytes
+10:09:40 start read file
+10:09:40 done  read file: 192 lines, 6540 bytes
+10:09:51 start edit file
+10:09:51 done  edit file
+10:09:51 start edit file
+10:09:51 done  edit file
+10:09:51 start edit file
+10:09:51 done  edit file
+10:09:51 start edit file
+10:09:51 done  edit file
+10:09:57 start read file
+10:09:57 done  read file: 209 lines, 7122 bytes
+10:10:03 start edit file
+10:10:03 done  edit file
+10:10:12 start run command
+10:10:23 done  run command (11 s): Duration: 11s Command exited with code 1. Command output: src/components/layout/page-loader.tsx 169ms (unchanged) src/components/sections/sticky-showcase/sticky-showcase.tsx 45ms (unchanged) src/app/
+10:10:26 said  Running lint, automated tests, and the production build now to verify the performance and efficiency improvements.
+10:10:34 start edit file
+10:10:34 done  edit file
+10:10:34 start edit file
+10:10:34 done  edit file
+10:10:39 start run command
+10:10:54 out   root agent idle; waiting for 1 background task(s) to finish
+10:11:01 done  run command (21 s): Duration: 22s Command exited with code 0. Command output: src/components/maps/properties-explorer-map.tsx 299ms (unchanged) $ bun eslint bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pas
+10:11:01 said  Fixed the hook declaration order in the map explorer and re-running lint, automated tests, and the production build now.
+10:11:07 said  I sped up initial page reveal so the loader no longer waits on background media, added short-lived property caching and equivalence checks to cut duplicate database queries and re-renders, and parallelized property detail page data loading. I also reduced scroll and hover work across the hero walkthrough, sticky showcase, navigation bar, and interactive map explorer by pausing off-screen video rendering, debouncing layout refreshes, lazy-loading map rail thumbnails, and updating only changed map pins. Automated linting, all twenty-four tests, and the production build passed after the final edi…
+10:11:12 note  The builder's turn ended (28087697 tokens in, 147250 out)
+10:11:12 note  You added: add links to the admin stats
+10:11:12 stage Reading what you added…
+10:11:12 stage Improving the build…
+10:11:12 note  Asking Antigravity…
+10:11:27 start read file
+10:11:27 done  read file: 144 lines, 4726 bytes
+10:11:27 start read file
+10:11:27 done  read file: 627 lines, 25220 bytes
+10:11:41 start edit file
+10:11:41 done  edit file
+10:11:41 start edit file
+10:11:41 done  edit file
+10:11:41 start edit file
+10:11:41 done  edit file
+10:11:47 start run command
+10:12:01 out   root agent idle; waiting for 1 background task(s) to finish
+10:12:08 done  run command (20 s): Duration: 21s Command exited with code 0. Command output: src/components/admin/dashboard-stats.tsx 181ms (unchanged) src/components/admin/property-table.tsx 101ms $ bun eslint bun test v1.4.4 (38afee
+10:12:08 said  Running lint, automated tests, and the production build now to verify the clickable admin stats links.
+10:12:13 said  I turned each of the four admin dashboard stat cards into clickable links with hover feedback—linking Available Sell Properties and Available Rent Properties to the properties directory pre-filtered by sale or rent, Emails Sent by Users to the client inquiries page, and Portfolio Valuation to the full property directory. Automated linting, all twenty-four tests, and the production build passed after the change, while live browser navigation between those links was not run here.
+10:12:15 note  The builder's turn ended (30037881 tokens in, 151111 out)
+10:12:15 stage Checking the build…
+10:12:15 stage Checking the build (1 of 2): build…
+10:12:23 stage Checking the build (2 of 2): own-tests…
+10:12:25 done  Check build: `npm run build --if-present` passed.
+10:12:25 done  Check own-tests: `npm test` passed.
+10:12:25 stage Ready: all 2 checks pass.
+10:12:25 stage Ready: all 2 checks pass.

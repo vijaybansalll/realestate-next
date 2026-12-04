@@ -17,50 +17,68 @@ interface NavbarProps {
 }
 
 function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
+  const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const lastAuthCheckAtRef = useRef<number>(0);
+  const prevPathRef = useRef<string>(pathname);
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const { savedIds } = useVisitorPreferences();
-  const pathname = usePathname();
   const isHome = pathname === "/";
 
   const updateScrollState = useCallback(() => {
     if (!isHome) {
-      setHasScrolledPastHero(false);
+      setHasScrolledPastHero((prev) => (prev ? false : prev));
       return;
     }
 
     const hero = document.getElementById("walkthrough");
     if (!hero) {
-      setHasScrolledPastHero(window.scrollY > 20);
+      const next = window.scrollY > 20;
+      setHasScrolledPastHero((prev) => (prev === next ? prev : next));
       return;
     }
 
     const headerHeight = headerRef.current?.offsetHeight ?? 80;
-    setHasScrolledPastHero(
-      hero.getBoundingClientRect().bottom <= headerHeight
-    );
+    const next = hero.getBoundingClientRect().bottom <= headerHeight;
+    setHasScrolledPastHero((prev) => (prev === next ? prev : next));
   }, [isHome]);
 
   // Hook into Lenis for real-time 60fps scroll detection
   useLenis(updateScrollState);
 
-  // Native scroll / resize fallback and initial state sync on route changes
+  // Native resize fallback and initial state sync on route changes
   useEffect(() => {
     const sync = () => updateScrollState();
     const rafId = window.requestAnimationFrame(sync);
-    window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync, { passive: true });
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
   }, [updateScrollState]);
 
-  // Re-verify authentication status on mount and when pathname changes
+  // Verify authentication status on mount and when crossing auth/admin routes
   useEffect(() => {
+    const prevPath = prevPathRef.current;
+    prevPathRef.current = pathname;
+    const now = Date.now();
+    const crossedAuthBoundary =
+      prevPath.startsWith("/login") ||
+      prevPath.startsWith("/admin") ||
+      pathname.startsWith("/login") ||
+      pathname.startsWith("/admin");
+
+    if (
+      lastAuthCheckAtRef.current > 0 &&
+      !crossedAuthBoundary &&
+      now - lastAuthCheckAtRef.current < 60_000
+    ) {
+      return;
+    }
+
     let isMounted = true;
+    lastAuthCheckAtRef.current = now;
     checkAuthStatus().then((authed) => {
       if (isMounted) {
         setIsLoggedIn(authed);

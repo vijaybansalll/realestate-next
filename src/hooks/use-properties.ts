@@ -18,6 +18,27 @@ export interface UsePropertiesOptions {
   refreshOnFocus?: boolean;
 }
 
+function arePropertyListsEquivalent(a: Property[], b: Property[]): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const p1 = a[i];
+    const p2 = b[i];
+    if (
+      p1.id !== p2.id ||
+      p1.updatedAt !== p2.updatedAt ||
+      p1.price !== p2.price ||
+      p1.title !== p2.title ||
+      p1.latitude !== p2.latitude ||
+      p1.longitude !== p2.longitude ||
+      p1.featured !== p2.featured
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
  * Loads, caches, and subscribes to the active properties catalog with identical
  * SSR/client initial output so hydration never mismatches.
@@ -37,11 +58,17 @@ export function useProperties({
     let isMounted = true;
     let resolvedNetwork = false;
 
+    const commitList = (nextList: Property[]) => {
+      setInternalProperties((prev) =>
+        arePropertyListsEquivalent(prev, nextList) ? prev : nextList
+      );
+    };
+
     Promise.resolve().then(() => {
       if (!isMounted || resolvedNetwork) return;
       const cached = getInitialProperties();
       if (cached.length > 0) {
-        setInternalProperties(cached);
+        commitList(cached);
       }
     });
 
@@ -51,7 +78,7 @@ export function useProperties({
           resolvedNetwork = true;
           if (!isMounted) return;
           if (Array.isArray(res.data)) {
-            setInternalProperties(res.data);
+            commitList(res.data);
           }
           setIsLoaded(true);
         })
@@ -65,7 +92,7 @@ export function useProperties({
     const unsubscribe = subscribeToProperties((updatedList) => {
       resolvedNetwork = true;
       if (isMounted) {
-        setInternalProperties(updatedList);
+        commitList(updatedList);
         setIsLoaded(true);
       }
     });

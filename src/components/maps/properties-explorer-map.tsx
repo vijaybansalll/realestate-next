@@ -84,6 +84,7 @@ export function PropertiesExplorerMap({
   const lMarkersLayerRef = useRef<LeafletNamespace.LayerGroup | null>(null);
   const lMarkerMapRef = useRef<Map<string, LeafletNamespace.Marker>>(new Map());
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const prevHighlightedIdsRef = useRef<Set<string>>(new Set());
 
   const regionOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -127,6 +128,14 @@ export function PropertiesExplorerMap({
     searchQuery,
     showSearchAndPurpose,
   ]);
+
+  const propertyByIdMap = useMemo(() => {
+    const map = new Map<string, Property>();
+    for (const prop of visibleProperties) {
+      map.set(prop.id, prop);
+    }
+    return map;
+  }, [visibleProperties]);
 
   const selectedProperty = useMemo(() => {
     if (!selectedId) return null;
@@ -334,18 +343,36 @@ export function PropertiesExplorerMap({
     }
 
     fitAllProperties(visibleProperties);
+    prevHighlightedIdsRef.current = new Set(
+      [hoveredId, selectedId].filter((id): id is string => Boolean(id))
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapReady, visibleProperties, useGoogle]);
 
-  // Update pin highlight state without re-fitting bounds
+  // Update only markers whose highlight state changed (O(1) per hover/select)
   useEffect(() => {
     if (!mapReady) return;
 
+    const nextActive = new Set<string>();
+    if (hoveredId) nextActive.add(hoveredId);
+    if (selectedId) nextActive.add(selectedId);
+
+    const changedIds = new Set<string>();
+    for (const id of prevHighlightedIdsRef.current) {
+      if (!nextActive.has(id)) changedIds.add(id);
+    }
+    for (const id of nextActive) {
+      if (!prevHighlightedIdsRef.current.has(id)) changedIds.add(id);
+    }
+    prevHighlightedIdsRef.current = nextActive;
+
+    if (changedIds.size === 0) return;
+
     if (useGoogle) {
-      for (const prop of visibleProperties) {
-        const overlay = gOverlaysRef.current.get(prop.id);
+      for (const id of changedIds) {
+        const overlay = gOverlaysRef.current.get(id);
         if (!overlay) continue;
-        overlay.setActive(prop.id === hoveredId || prop.id === selectedId);
+        overlay.setActive(nextActive.has(id));
       }
       return;
     }
@@ -353,10 +380,11 @@ export function PropertiesExplorerMap({
     const L = lLeafletRef.current;
     if (!L) return;
 
-    for (const prop of visibleProperties) {
-      const marker = lMarkerMapRef.current.get(prop.id);
-      if (!marker) continue;
-      const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
+    for (const id of changedIds) {
+      const marker = lMarkerMapRef.current.get(id);
+      const prop = propertyByIdMap.get(id);
+      if (!marker || !prop) continue;
+      const isHighlighted = nextActive.has(id);
       marker.setIcon(
         createPricePillMarkerIcon(L, {
           priceLabel: formatShortPrice(prop.price, prop.purpose),
@@ -365,7 +393,7 @@ export function PropertiesExplorerMap({
       );
       marker.setZIndexOffset(isHighlighted ? 500 : 0);
     }
-  }, [mapReady, visibleProperties, hoveredId, selectedId, useGoogle]);
+  }, [mapReady, propertyByIdMap, hoveredId, selectedId, useGoogle]);
 
   const handleResetLocal = () => {
     setSelectedRegion("all");
@@ -597,6 +625,8 @@ export function PropertiesExplorerMap({
                       <img
                         src={prop.image}
                         alt={prop.title}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     ) : (

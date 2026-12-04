@@ -26,38 +26,35 @@ export function StickyShowcase({
 }: StickyShowcaseProps) {
   const container = useRef<HTMLDivElement>(null);
   const stickyCardsRef = useRef<HTMLDivElement>(null);
+  const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleRefresh = () => {
+    if (refreshTimerRef.current) {
+      clearTimeout(refreshTimerRef.current);
+    }
+    refreshTimerRef.current = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+  };
 
   // Synchronize ScrollTrigger with Lenis smooth-scroll ticks
   useLenis(() => {
     ScrollTrigger.update();
   });
 
-  // Multi-stage refresh to ensure ScrollTrigger coordinates are 100% accurate
-  // even as upstream images, fonts, and dynamic heights finish loading.
+  // Debounced refresh so images, fonts, and resizes trigger a single layout pass
   useEffect(() => {
-    const refresh = () => {
-      ScrollTrigger.refresh();
-    };
-
-    // Staged refreshes as surrounding layout settles
-    const timer1 = setTimeout(refresh, 100);
-    const timer2 = setTimeout(refresh, 500);
-    const timer3 = setTimeout(refresh, 1200);
-
-    // Refresh when all window assets finish loading
-    window.addEventListener("load", refresh);
-    window.addEventListener("resize", refresh);
+    window.addEventListener("resize", scheduleRefresh, { passive: true });
 
     if (typeof document !== "undefined" && document.fonts?.ready) {
-      document.fonts.ready.then(refresh).catch(() => {});
+      document.fonts.ready.then(scheduleRefresh).catch(() => {});
     }
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-      window.removeEventListener("load", refresh);
-      window.removeEventListener("resize", refresh);
+      if (refreshTimerRef.current) {
+        clearTimeout(refreshTimerRef.current);
+      }
+      window.removeEventListener("resize", scheduleRefresh);
     };
   }, []);
 
@@ -159,7 +156,7 @@ export function StickyShowcase({
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                 loading="lazy"
-                onLoad={() => ScrollTrigger.refresh()}
+                onLoad={scheduleRefresh}
                 className="pointer-events-none object-cover select-none"
                 draggable={false}
               />

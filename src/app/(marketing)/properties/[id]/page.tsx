@@ -89,8 +89,16 @@ export async function generateMetadata({
 
 export default async function PropertyDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const propRes = await fetchPropertyById(id);
-  const property = propRes.data || ALL_PROPERTIES.find((p) => p.id === id);
+  const [propRes, allPropsRes] = await Promise.all([
+    fetchPropertyById(id),
+    fetchProperties(),
+  ]);
+  const allProps =
+    allPropsRes.data.length > 0 ? allPropsRes.data : ALL_PROPERTIES;
+  const property =
+    propRes.data ||
+    allProps.find((p) => p.id === id) ||
+    ALL_PROPERTIES.find((p) => p.id === id);
 
   if (!property) {
     notFound();
@@ -135,9 +143,6 @@ export default async function PropertyDetailPage({ params }: PageProps) {
   };
 
   // Personalized recommendations scored by location, budget, type, and features
-  const allPropsRes = await fetchProperties();
-  const allProps =
-    allPropsRes.data.length > 0 ? allPropsRes.data : ALL_PROPERTIES;
   const recommendations = getRecommendedProperties(property, allProps, 3);
 
   return (

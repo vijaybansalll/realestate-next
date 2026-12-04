@@ -10,10 +10,7 @@ import type { Property } from "@/types";
 export { mapPropertyToRow, mapRowToProperty };
 
 export type PersistenceFailureReason =
-  | "unconfigured"
-  | "database_error"
-  | "network_error"
-  | "unauthorized";
+  "unconfigured" | "database_error" | "network_error" | "unauthorized";
 
 export interface MutationResult<T> {
   data: T;
@@ -139,6 +136,8 @@ export function resetSupabaseCacheForTests() {
   inMemoryLocalOnlyIds = new Set();
   cachedClient = null;
   inFlightFetchProperties = null;
+  lastBrowserFetchAt = 0;
+  lastBrowserFetchResult = null;
 }
 
 // Upload multiple property images via authenticated admin upload endpoint (with local data-url preview fallback)
@@ -310,6 +309,8 @@ export function subscribeToProperties(
 
 export function notifyPropertiesChanged(updatedProperties?: Property[]) {
   const props = updatedProperties || inMemoryProperties;
+  lastBrowserFetchAt = 0;
+  lastBrowserFetchResult = null;
   savePropertiesToCache(props);
 
   listeners.forEach((fn) => {
@@ -383,7 +384,10 @@ export type FetchPropertiesResult = {
   error?: string;
 };
 
+const BROWSER_FETCH_TTL_MS = 15_000;
 let inFlightFetchProperties: Promise<FetchPropertiesResult> | null = null;
+let lastBrowserFetchAt = 0;
+let lastBrowserFetchResult: FetchPropertiesResult | null = null;
 
 async function fetchPropertiesInternal(): Promise<FetchPropertiesResult> {
   const supabase = getSupabaseClient();
@@ -442,10 +446,25 @@ export async function fetchProperties(): Promise<FetchPropertiesResult> {
     return fetchPropertiesInternal();
   }
 
+  if (
+    lastBrowserFetchResult &&
+    Date.now() - lastBrowserFetchAt < BROWSER_FETCH_TTL_MS
+  ) {
+    return lastBrowserFetchResult;
+  }
+
   if (!inFlightFetchProperties) {
-    inFlightFetchProperties = fetchPropertiesInternal().finally(() => {
-      inFlightFetchProperties = null;
-    });
+    inFlightFetchProperties = fetchPropertiesInternal()
+      .then((res) => {
+        if (res.isLiveSupabase) {
+          lastBrowserFetchAt = Date.now();
+          lastBrowserFetchResult = res;
+        }
+        return res;
+      })
+      .finally(() => {
+        inFlightFetchProperties = null;
+      });
   }
 
   return inFlightFetchProperties;
@@ -542,7 +561,8 @@ export async function createProperty(
           savedLocallyOnly: false,
           failureReason: "unauthorized",
           error:
-            result?.error || "Your admin session expired. Please sign in again.",
+            result?.error ||
+            "Your admin session expired. Please sign in again.",
         };
       }
 
@@ -670,8 +690,7 @@ export async function updateProperty(
     markPropertyLocalOnly(id, true);
     notifyPropertiesChanged(updatedList);
     const updatedProperty =
-      updatedList.find((p) => p.id === id) ||
-      ({ id, ...updates } as Property);
+      updatedList.find((p) => p.id === id) || ({ id, ...updates } as Property);
 
     return {
       data: updatedProperty,
@@ -709,16 +728,15 @@ export async function updateProperty(
           savedLocallyOnly: false,
           failureReason: "unauthorized",
           error:
-            result?.error || "Your admin session expired. Please sign in again.",
+            result?.error ||
+            "Your admin session expired. Please sign in again.",
         };
       }
 
       if (response.ok && result?.success && result.data) {
         const updated = result.data;
         const currentList = getInitialProperties();
-        const updatedList = currentList.map((p) =>
-          p.id === id ? updated : p
-        );
+        const updatedList = currentList.map((p) => (p.id === id ? updated : p));
         markPropertyLocalOnly(id, false);
         notifyPropertiesChanged(updatedList);
         return {
@@ -769,9 +787,7 @@ export async function updateProperty(
       if (!error && data) {
         const updated = mapRowToProperty(data);
         const currentList = getInitialProperties();
-        const updatedList = currentList.map((p) =>
-          p.id === id ? updated : p
-        );
+        const updatedList = currentList.map((p) => (p.id === id ? updated : p));
         markPropertyLocalOnly(id, false);
         notifyPropertiesChanged(updatedList);
         return {
@@ -828,7 +844,8 @@ export async function deleteProperty(id: string): Promise<{
           savedLocallyOnly: false,
           failureReason: "unauthorized",
           error:
-            result?.error || "Your admin session expired. Please sign in again.",
+            result?.error ||
+            "Your admin session expired. Please sign in again.",
         };
       }
 
