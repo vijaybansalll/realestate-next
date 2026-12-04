@@ -29,7 +29,6 @@ import {
   PlusIcon,
   Loader2Icon,
   ImageIcon,
-  ArrowLeftIcon,
   BuildingIcon,
   LayersIcon,
   SparklesIcon,
@@ -63,6 +62,7 @@ import {
 } from "@/lib/supabase";
 import { findPotentialDuplicates } from "@/lib/duplicates";
 import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
+import { AdminPageHeader } from "@/components/admin/layout";
 import {
   DEFAULT_MAP_CENTER,
   formatCoordinates,
@@ -628,68 +628,50 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 pb-16">
-      {/* Top Action Header Bar */}
-      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Link
-            href="/admin/properties"
-            className="mb-2 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeftIcon className="size-3.5" />
-            Back to Properties Directory
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="flex items-center gap-2 font-sans text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              <BuildingIcon className="size-5 shrink-0 text-accent sm:size-6" />
-              <span className="line-clamp-1">
-                {mode === "edit"
-                  ? `Edit Listing: ${formData.title || "Estate"}`
-                  : "Add New Estate Listing"}
-              </span>
-            </h1>
-            <Badge
-              variant="outline"
-              className="border-border text-[10px] text-muted-foreground sm:text-xs"
+    <form onSubmit={handleSubmit} className="space-y-6 pb-12">
+      <AdminPageHeader
+        backHref="/admin/properties"
+        backLabel="Back to Properties Directory"
+        icon={<BuildingIcon className="size-4" />}
+        title={
+          mode === "edit"
+            ? `Edit Listing: ${formData.title || "Estate"}`
+            : "Add New Estate Listing"
+        }
+        badge={mode === "edit" ? "Edit Mode" : "New Listing"}
+        description="Set core details, pricing, location pin, and gallery media."
+        actions={
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
+            <Link
+              href="/admin/properties"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "h-9 justify-center text-xs"
+              )}
             >
-              {mode === "edit" ? "Edit Mode" : "New Listing"}
-            </Badge>
+              Cancel
+            </Link>
+
+            <Button
+              type="submit"
+              variant="primary"
+              disabled={isSubmitting || isUploading}
+              className="h-9 cursor-pointer justify-center gap-1.5 text-xs font-semibold"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2Icon className="size-3.5 animate-spin" />
+                  Saving...
+                </>
+              ) : mode === "edit" ? (
+                "Save Changes"
+              ) : (
+                "Publish Property"
+              )}
+            </Button>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Set core details, pricing, location pin, and gallery media.
-          </p>
-        </div>
-
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
-          <Link
-            href="/admin/properties"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "sm" }),
-              "h-9 justify-center text-xs"
-            )}
-          >
-            Cancel
-          </Link>
-
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={isSubmitting || isUploading}
-            className="h-9 cursor-pointer justify-center gap-1.5 text-xs font-semibold"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2Icon className="size-3.5 animate-spin" />
-                Saving...
-              </>
-            ) : mode === "edit" ? (
-              "Save Changes"
-            ) : (
-              "Publish Property"
-            )}
-          </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Database Save Failure Alert Banner */}
       {saveErrorBanner && (

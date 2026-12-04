@@ -3,3 +3,4 @@ export { Footer } from "./footer";
 export { Logo } from "./logo";
 export { SmoothScroll } from "./smooth-scroll";
 export { WhatsAppButton } from "./whatsapp-button";
+export { PageLoader, SimpleLoaderSpinner } from "./page-loader";

@@ -3009,3 +3009,111 @@
 07:57:24 done  Check own-tests: `npm test` passed.
 07:57:24 stage Ready: all 2 checks pass.
 07:57:24 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 07:58:37 UTC ---
+07:58:37 stage Getting the builder ready…
+07:58:37 stage Improving the build…
+07:58:37 note  Asking Antigravity…
+07:58:49 start read file
+07:58:49 done  read file: 70 lines, 1737 bytes
+07:58:49 start read file
+07:58:49 done  read file: 5 lines, 206 bytes
+07:59:00 start write file
+07:59:01 done  write file
+07:59:01 start write file
+07:59:02 done  write file
+07:59:02 start edit file
+07:59:03 done  edit file (1 s)
+07:59:03 start edit file
+07:59:04 done  edit file
+07:59:04 start edit file
+07:59:05 done  edit file (1 s)
+07:59:09 start run command
+07:59:25 out   root agent idle; waiting for 1 background task(s) to finish
+07:59:38 done  run command (28 s): Duration: 28s Command exited with code 0. Command output: src/components/layout/page-loader.tsx 185ms src/app/loading.tsx 9ms src/components/layout/index.ts 8ms src/app/layout.tsx 34ms $ bun eslint b
+07:59:38 said  Running lint, automated tests, and the production build now to verify the simple page loader.
+07:59:43 said  I added a simple, lightweight page loader that shows a clean bronze spinner and brand title briefly as the site loads, fades out smoothly, and displays a thin top progress line while navigating between pages. Automated linting, all twenty-three tests, and the production build passed after the change, while live visual inspection in a browser was not performed here.
+07:59:44 note  The builder's turn ended (13324177 tokens in, 92567 out)
+07:59:44 stage Checking the build…
+07:59:44 stage Checking the build (1 of 2): build…
+07:59:58 stage Checking the build (2 of 2): own-tests…
+08:00:00 done  Check build: `npm run build --if-present` passed.
+08:00:00 done  Check own-tests: `npm test` passed.
+08:00:00 stage Ready: all 2 checks pass.
+08:00:00 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-04 08:00:32 UTC ---
+08:00:32 stage Getting the builder ready…
+08:00:32 stage Improving the build…
+08:00:33 note  Asking Antigravity…
+08:00:45 start read file
+08:00:45 done  read file: 53 lines, 1558 bytes
+08:00:45 start read file
+08:00:45 done  read file: 11 lines, 347 bytes
+08:00:45 start read file
+08:00:45 done  read file: 287 lines, 12753 bytes
+08:00:45 start read file
+08:00:45 done  read file: 11 lines, 415 bytes
+08:00:45 start read file
+08:00:45 done  read file: 22 lines, 563 bytes
+08:00:50 start read file
+08:00:50 done  read file: 475 lines, 15699 bytes
+08:00:50 start read file
+08:00:50 done  read file: 475 lines, 15699 bytes
+08:00:50 start read file
+08:00:50 done  read file: 488 lines, 18214 bytes
+08:00:50 start read file
+08:00:50 done  read file: 12 lines, 403 bytes
+08:00:50 start read file
+08:00:50 done  read file: 560 lines, 20056 bytes
+08:01:01 start read file
+08:01:01 done  read file: 488 lines, 18214 bytes
+08:01:01 start read file
+08:01:01 done  read file: 99 lines, 3380 bytes
+08:01:01 start read file
+08:01:01 done  read file: 40 lines, 1306 bytes
+08:01:12 start read file
+08:01:12 done  read file: 12 lines, 411 bytes
+08:01:12 start read file
+08:01:12 done  read file: 6 lines, 282 bytes
+08:01:20 start write file
+08:01:22 done  write file (1 s)
+08:01:22 start edit file
+08:01:23 done  edit file (1 s)
+08:01:23 start edit file
+08:01:24 done  edit file (1 s)
+08:01:24 start edit file
+08:01:25 done  edit file (1 s)
+08:01:48 start edit file
+08:01:49 done  edit file (1 s)
+08:01:49 start edit file
+08:01:51 done  edit file (1 s)
+08:01:51 start edit file
+08:01:52 done  edit file (1 s)
+08:01:52 start edit file
+08:01:53 done  edit file (1 s)
+08:01:53 start edit file
+08:01:54 done  edit file (1 s)
+08:01:54 start edit file
+08:01:56 done  edit file (1 s)
+08:01:56 start edit file
+08:01:57 done  edit file (1 s)
+08:01:57 start edit file
+08:01:58 done  edit file (1 s)
+08:01:58 start edit file
+08:01:59 done  edit file (1 s)
+08:02:04 start run command
+08:02:06 done  run command (1 s): Command exited with code 0. Command output: src\components\admin\property-form.tsx:32: ArrowLeftIcon,
+08:02:10 start edit file
+08:02:12 done  edit file (1 s)
+08:02:12 start run command
+08:02:28 out   root agent idle; waiting for 1 background task(s) to finish
+08:02:40 done  run command (28 s): Duration: 26s Command exited with code 0. Command output: src/components/admin/layout/admin-page-header.tsx 149ms (unchanged) src/components/admin/layout/index.ts 4ms (unchanged) src/components/admin
+08:02:40 said  Running lint, automated tests, and the production build now to verify the consistent admin layout updates.
+08:02:48 said  I unified the container width, top breadcrumb bar, spacing, and page header layout across every admin page—covering Overview, Properties, Add and Edit Property, Client Inquiries, and Email Templates—so all headings, icons, badges, descriptions, and action buttons follow one consistent structure. I also aligned the metric summary cards on the Inquiries page with the Overview cards so all admin panels share matching borders and proportions. Automated linting, all twenty-three tests, and the production build passed after the final edit, while live visual inspection across admin pages in a browser…
+08:02:50 note  The builder's turn ended (16107404 tokens in, 107353 out)
+08:02:50 stage Checking the build…
+08:02:50 stage Checking the build (1 of 2): build…
+08:03:00 stage Checking the build (2 of 2): own-tests…
+08:03:02 done  Check build: `npm run build --if-present` passed.
+08:03:02 done  Check own-tests: `npm test` passed.
+08:03:02 stage Ready: all 2 checks pass.
+08:03:02 stage Ready: all 2 checks pass.

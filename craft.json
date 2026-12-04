@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796371044227,
+  "updated_ms": 1796371382291,
   "checks": [
     {
       "round": 1,
@@ -370,6 +370,42 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796371044211
+    },
+    {
+      "round": 21,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796371198187
+    },
+    {
+      "round": 21,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796371200022
+    },
+    {
+      "round": 22,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796371380522
+    },
+    {
+      "round": 22,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796371382278
     }
   ],
   "agent_session": "fe1f722a-ca7a-46d4-ad38-4c1452516c00",
@@ -377,7 +413,7 @@
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "Running lint, automated tests, and the production build now to verify the loader removal and map layering fixes.\nI completely removed the page loader overlay, route-loader components, and custom loader animations, restoring the original lightweight route loading skeletons. I also isolated the stacking context and lowered the base layer order across all map containers and overlays so map panes, controls, and floating property cards always stay cleanly underneath the navbar, sticky filter bar, and other interface elements. Automated linting, all twenty-three tests, and the production build passed after the final edit, while live visual inspection in a browser was not run here.",
+  "last_reply": "Running lint, automated tests, and the production build now to verify the consistent admin layout updates.\nI unified the container width, top breadcrumb bar, spacing, and page header layout across every admin page—covering Overview, Properties, Add and Edit Property, Client Inquiries, and Email Templates—so all headings, icons, badges, descriptions, and action buttons follow one consistent structure. I also aligned the metric summary cards on the Inquiries page with the Overview cards so all admin panels share matching borders and proportions. Automated linting, all twenty-three tests, and the production build passed after the final edit, while live visual inspection across admin pages in a browser was not performed here.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

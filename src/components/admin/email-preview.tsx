@@ -20,10 +20,10 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { AdminPageHeader } from "@/components/admin/layout";
 import {
   type EmailTemplateType,
   type ContactEmailPayload,
@@ -78,19 +78,23 @@ const TEMPLATE_METADATA: Record<
 };
 
 export function EmailPreviewClient() {
-  const [selectedTemplate, setSelectedTemplate] =
-    useState<EmailTemplateType>("inquiry-notification");
+  const [selectedTemplate, setSelectedTemplate] = useState<EmailTemplateType>(
+    "inquiry-notification"
+  );
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const theme = "light" as const;
   const [showBanner, setShowBanner] = useState<boolean>(true);
-  const [viewMode, setViewMode] = useState<"preview" | "text" | "html">("preview");
+  const [viewMode, setViewMode] = useState<"preview" | "text" | "html">(
+    "preview"
+  );
 
   const [testEmailAddress, setTestEmailAddress] = useState("");
   const [isSendingTest, setIsSendingTest] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
   // Editable sample payload
-  const [payload, setPayload] = useState<ContactEmailPayload>(defaultSamplePayload);
+  const [payload, setPayload] =
+    useState<ContactEmailPayload>(defaultSamplePayload);
   const [isEditingData, setIsEditingData] = useState(false);
 
   // Render the template with isWebPreview: true so images render seamlessly in browser
@@ -150,61 +154,48 @@ export function EmailPreviewClient() {
 
   return (
     <div className="space-y-6">
-      {/* Top Header Card */}
-      <div className="flex flex-col gap-4 rounded-[2px] border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-sans text-2xl font-semibold tracking-tight text-foreground">
-              Email Templates
-            </h1>
-            <Badge
-              variant="outline"
-              className="border-border bg-secondary text-muted-foreground"
-            >
-              Client &amp; Concierge System
-            </Badge>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Preview, test, and inspect the responsive email system for CN Estates concierge communications.
-          </p>
-        </div>
-
-        {/* Send Test Email Form */}
-        <form
-          onSubmit={handleSendTestEmail}
-          className="flex flex-col gap-2 sm:flex-row sm:items-center"
-        >
-          <div className="relative min-w-[240px]">
-            <Input
-              type="email"
-              placeholder="Send test to your email..."
-              value={testEmailAddress}
-              onChange={(e) => setTestEmailAddress(e.target.value)}
-              className="h-9 pr-8 text-xs"
-            />
-            <Mail className="absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          </div>
-          <Button
-            type="submit"
-            variant="primary"
-            size="sm"
-            disabled={isSendingTest || !testEmailAddress}
-            className="h-9 gap-1.5 px-3 text-xs"
+      <AdminPageHeader
+        title="Email Templates"
+        icon={<Mail className="size-4" />}
+        badge="Client & Concierge System"
+        description="Preview, test, and inspect the responsive email system for CN Estates concierge communications."
+        actions={
+          <form
+            onSubmit={handleSendTestEmail}
+            className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center"
           >
-            {isSendingTest ? (
-              <>
-                <Loader2 className="size-3.5 animate-spin" />
-                <span>Sending...</span>
-              </>
-            ) : (
-              <>
-                <Send className="size-3.5" />
-                <span>Send Test</span>
-              </>
-            )}
-          </Button>
-        </form>
-      </div>
+            <div className="relative min-w-[230px]">
+              <Input
+                type="email"
+                placeholder="Send test to your email..."
+                value={testEmailAddress}
+                onChange={(e) => setTestEmailAddress(e.target.value)}
+                className="h-9 pr-8 text-xs"
+              />
+              <Mail className="absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            </div>
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              disabled={isSendingTest || !testEmailAddress}
+              className="h-9 gap-1.5 px-3 text-xs font-semibold"
+            >
+              {isSendingTest ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" />
+                  <span>Sending...</span>
+                </>
+              ) : (
+                <>
+                  <Send className="size-3.5" />
+                  <span>Send Test</span>
+                </>
+              )}
+            </Button>
+          </form>
+        }
+      />
 
       {/* Template Selection Tabs */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -238,9 +229,7 @@ export function EmailPreviewClient() {
                 <span
                   className={cn(
                     "text-[10px] font-semibold tracking-wider uppercase",
-                    isSelected
-                      ? "text-accent"
-                      : "text-muted-foreground"
+                    isSelected ? "text-accent" : "text-muted-foreground"
                   )}
                 >
                   {meta.target}
@@ -356,7 +345,9 @@ export function EmailPreviewClient() {
             className="h-8 gap-1.5 text-xs"
           >
             <User className="size-3.5" />
-            <span>{isEditingData ? "Hide Sample Data" : "Edit Sample Data"}</span>
+            <span>
+              {isEditingData ? "Hide Sample Data" : "Edit Sample Data"}
+            </span>
           </Button>
 
           {/* Copy HTML Button */}
@@ -466,7 +457,10 @@ export function EmailPreviewClient() {
               />
             </div>
             <div className="sm:col-span-3">
-              <Label className="text-xs">Custom Banner URL (Optional, defaults to architectural villa banner)</Label>
+              <Label className="text-xs">
+                Custom Banner URL (Optional, defaults to architectural villa
+                banner)
+              </Label>
               <Input
                 placeholder="https://... or /email-banner.jpg"
                 value={payload.propertyImage || ""}
@@ -496,16 +490,12 @@ export function EmailPreviewClient() {
         {/* Subject Bar Display */}
         <div className="flex items-center gap-2 border-b border-border bg-card px-4 py-2.5 text-xs">
           <span className="font-semibold text-muted-foreground">Subject:</span>
-          <span className="font-mono text-foreground">
-            {rendered.subject}
-          </span>
+          <span className="font-mono text-foreground">{rendered.subject}</span>
         </div>
 
         {/* View Mode: Interactive Iframe Preview */}
         {viewMode === "preview" && (
-          <div
-            className="flex min-h-[720px] items-start justify-center bg-background p-4 transition-colors sm:p-8"
-          >
+          <div className="flex min-h-[720px] items-start justify-center bg-background p-4 transition-colors sm:p-8">
             <div
               className={cn(
                 "overflow-hidden rounded-[2px] transition-all duration-300",
@@ -528,7 +518,8 @@ export function EmailPreviewClient() {
         {viewMode === "text" && (
           <div className="p-6">
             <div className="mb-2 text-xs font-semibold text-muted-foreground">
-              Plain Text Fallback (Used by screen readers, smart watches, and text-only clients):
+              Plain Text Fallback (Used by screen readers, smart watches, and
+              text-only clients):
             </div>
             <pre className="max-h-[600px] overflow-auto rounded-[2px] border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.text}

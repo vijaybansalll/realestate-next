@@ -19,9 +19,11 @@ function AppShellInner({
   return (
     <SidebarProvider>
       <AppSidebar pathname={activePath} />
-      <SidebarInset className="min-h-screen max-w-full overflow-x-hidden bg-background p-4 text-foreground transition-colors duration-200 sm:p-6">
-        <AppHeader pathname={activePath} />
-        <div className="flex flex-1 flex-col gap-5 sm:gap-6">{children}</div>
+      <SidebarInset className="min-h-screen max-w-full overflow-x-hidden bg-background p-4 text-foreground transition-colors duration-200 sm:p-6 lg:p-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6">
+          <AppHeader pathname={activePath} />
+          <div className="flex flex-1 flex-col gap-6">{children}</div>
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

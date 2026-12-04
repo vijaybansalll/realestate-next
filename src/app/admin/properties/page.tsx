@@ -33,7 +33,7 @@ import {
   DownloadIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Heading, Text } from "@/components/common";
+import { AdminPageHeader } from "@/components/admin/layout";
 
 export default function PropertiesAdminPage() {
   const router = useRouter();
@@ -171,7 +171,9 @@ export default function PropertiesAdminPage() {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    toast.success(`Exported ${items.length} listing(s) as ${format.toUpperCase()}`);
+    toast.success(
+      `Exported ${items.length} listing(s) as ${format.toUpperCase()}`
+    );
   };
 
   const handleBulkUpdate = async (
@@ -265,7 +267,8 @@ export default function PropertiesAdminPage() {
         const res = await createProperty(item);
         if (res.failureReason === "unauthorized") {
           toast.error("Admin Session Expired", {
-            description: res.error || "Please sign in again to import listings.",
+            description:
+              res.error || "Please sign in again to import listings.",
           });
           router.push("/login");
           return;
@@ -298,88 +301,83 @@ export default function PropertiesAdminPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header bar */}
-      <div className="flex flex-col gap-3.5 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Heading as="h1" size="md" className="flex items-center gap-2 font-sans text-foreground">
-            <BuildingIcon className="size-5 text-accent sm:size-6" />
-            Properties Directory
-          </Heading>
-          <Text variant="muted" size="xs" className="mt-1">
-            Manage listings, pricing, verification state, and portfolio exports.
-          </Text>
-        </div>
-
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <input
-            ref={importInputRef}
-            type="file"
-            accept=".json,.csv,application/json,text/csv"
-            onChange={handleImportFile}
-            className="hidden"
-          />
-
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={isImporting}
-            onClick={() => importInputRef.current?.click()}
-            className="h-9 cursor-pointer gap-1.5 text-xs"
-          >
-            <UploadIcon className="size-3.5 text-muted-foreground" />
-            {isImporting ? "Importing..." : "Import"}
-          </Button>
-
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={properties.length === 0}
-            onClick={() => handleExportProperties(properties, "csv")}
-            className="h-9 cursor-pointer gap-1.5 text-xs"
-          >
-            <DownloadIcon className="size-3.5 text-muted-foreground" />
-            CSV
-          </Button>
-
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            disabled={properties.length === 0}
-            onClick={() => handleExportProperties(properties, "json")}
-            className="h-9 cursor-pointer gap-1.5 text-xs"
-          >
-            <DownloadIcon className="size-3.5 text-muted-foreground" />
-            JSON
-          </Button>
-
-          <Button
-            size="icon"
-            variant="outline"
-            onClick={() => loadProperties(true)}
-            disabled={isLoading}
-            className="size-9 shrink-0 cursor-pointer text-muted-foreground hover:text-foreground"
-            title="Refresh listings"
-          >
-            <RefreshCwIcon
-              className={`size-4 ${isLoading ? "animate-spin" : ""}`}
+      <AdminPageHeader
+        title="Properties Directory"
+        icon={<BuildingIcon className="size-4" />}
+        badge={`${properties.length} Listed`}
+        description="Manage listings, pricing, verification state, and portfolio exports."
+        actions={
+          <>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept=".json,.csv,application/json,text/csv"
+              onChange={handleImportFile}
+              className="hidden"
             />
-          </Button>
 
-          <Link
-            href="/admin/properties/new"
-            className={cn(
-              buttonVariants({ variant: "primary", size: "sm" }),
-              "h-9 flex-1 justify-center gap-1.5 text-xs font-semibold sm:flex-initial"
-            )}
-          >
-            <PlusIcon className="size-4" />
-            Add Property
-          </Link>
-        </div>
-      </div>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={isImporting}
+              onClick={() => importInputRef.current?.click()}
+              className="h-9 cursor-pointer gap-1.5 text-xs"
+            >
+              <UploadIcon className="size-3.5 text-muted-foreground" />
+              {isImporting ? "Importing..." : "Import"}
+            </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={properties.length === 0}
+              onClick={() => handleExportProperties(properties, "csv")}
+              className="h-9 cursor-pointer gap-1.5 text-xs"
+            >
+              <DownloadIcon className="size-3.5 text-muted-foreground" />
+              CSV
+            </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={properties.length === 0}
+              onClick={() => handleExportProperties(properties, "json")}
+              className="h-9 cursor-pointer gap-1.5 text-xs"
+            >
+              <DownloadIcon className="size-3.5 text-muted-foreground" />
+              JSON
+            </Button>
+
+            <Button
+              size="icon"
+              variant="outline"
+              onClick={() => loadProperties(true)}
+              disabled={isLoading}
+              className="size-9 shrink-0 cursor-pointer text-muted-foreground hover:text-foreground"
+              title="Refresh listings"
+            >
+              <RefreshCwIcon
+                className={`size-4 ${isLoading ? "animate-spin" : ""}`}
+              />
+            </Button>
+
+            <Link
+              href="/admin/properties/new"
+              className={cn(
+                buttonVariants({ variant: "primary", size: "sm" }),
+                "h-9 flex-1 justify-center gap-1.5 text-xs font-semibold sm:flex-initial"
+              )}
+            >
+              <PlusIcon className="size-4" />
+              Add Property
+            </Link>
+          </>
+        }
+      />
 
       {/* Supabase Connection Warning Banner */}
       {dbStatus &&
@@ -411,7 +409,8 @@ export default function PropertiesAdminPage() {
                       table exists, but Postgres denied access to the API key
                       role (
                       <code className="font-mono text-foreground">anon</code>,
-                      error code 42501). Table privileges and RLS policy must be granted in SQL Editor.
+                      error code 42501). Table privileges and RLS policy must be
+                      granted in SQL Editor.
                     </>
                   ) : (
                     <>
@@ -422,7 +421,8 @@ export default function PropertiesAdminPage() {
                       does not exist in your Supabase project
                       {supabaseProjectRef ? (
                         <>
-                          {" "}(
+                          {" "}
+                          (
                           <code className="font-mono text-foreground">
                             {supabaseProjectRef}
                           </code>

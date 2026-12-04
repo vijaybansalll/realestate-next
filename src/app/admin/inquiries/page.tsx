@@ -16,9 +16,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/components/ui/sonner";
-import { Heading, Text } from "@/components/common";
+import { AdminPageHeader } from "@/components/admin/layout";
 import type { InquiryRecord, InquiryStatus } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -73,7 +73,9 @@ export default function AdminInquiriesPage() {
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLiveDb, setIsLiveDb] = useState(false);
-  const [statusFilter, setStatusFilter] = useState<"all" | InquiryStatus>("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | InquiryStatus>(
+    "all"
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
 
@@ -126,15 +128,20 @@ export default function AdminInquiriesPage() {
 
   const handleUpdate = async (
     id: string,
-    patch: Partial<Pick<InquiryRecord, "status" | "assignedTo" | "notes" | "followUpDate">>
+    patch: Partial<
+      Pick<InquiryRecord, "status" | "assignedTo" | "notes" | "followUpDate">
+    >
   ) => {
     setSavingId(id);
     try {
-      const res = await fetch(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(patch),
-      });
+      const res = await fetch(
+        `/api/admin/inquiries/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        }
+      );
       const json = (await res.json()) as {
         success?: boolean;
         data?: InquiryRecord;
@@ -158,9 +165,12 @@ export default function AdminInquiriesPage() {
   const handleDelete = async (id: string) => {
     setSavingId(id);
     try {
-      const res = await fetch(`/api/admin/inquiries/${encodeURIComponent(id)}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `/api/admin/inquiries/${encodeURIComponent(id)}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (res.ok) {
         setInquiries((prev) => prev.filter((item) => item.id !== id));
         toast.success("Inquiry Deleted");
@@ -199,24 +209,12 @@ export default function AdminInquiriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3.5 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Heading as="h1" size="md" className="flex items-center gap-2 font-sans text-foreground">
-            <Inbox className="size-5 text-accent sm:size-6" />
-            Client Inquiries
-          </Heading>
-          <Text variant="muted" size="xs" className="mt-1">
-            Review incoming viewing requests, assign advisors, and track follow-up status.
-          </Text>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Badge
-            variant="outline"
-            className="border-border text-[11px] text-muted-foreground"
-          >
-            {isLiveDb ? "Live Supabase Store" : "Server Memory Store"}
-          </Badge>
+      <AdminPageHeader
+        title="Client Inquiries"
+        icon={<Inbox className="size-4" />}
+        badge={isLiveDb ? "Live Supabase Store" : "Server Memory Store"}
+        description="Review incoming viewing requests, assign advisors, and track follow-up status."
+        actions={
           <Button
             size="sm"
             variant="outline"
@@ -229,23 +227,46 @@ export default function AdminInquiriesPage() {
             />
             Refresh
           </Button>
-        </div>
-      </div>
+        }
+      />
 
-      {/* Status Summary Row */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* Status Summary Row (aligned with Portfolio Overview metric cards) */}
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         {STATUS_OPTIONS.map((opt) => (
           <Card
             key={opt.value}
             size="sm"
             className="border-border bg-card shadow-none"
           >
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-muted-foreground">
+            <CardHeader className="flex flex-row items-center justify-between pb-1.5">
+              <CardTitle className="font-sans text-xs font-medium text-muted-foreground">
                 {opt.label}
-              </p>
-              <p className="mt-1 text-2xl font-semibold text-foreground tabular-nums">
+              </CardTitle>
+              <span
+                className={cn(
+                  "size-2 rounded-full",
+                  opt.value === "new"
+                    ? "bg-accent"
+                    : opt.value === "contacted"
+                      ? "bg-info"
+                      : opt.value === "scheduled"
+                        ? "bg-success"
+                        : "bg-muted-foreground"
+                )}
+              />
+            </CardHeader>
+            <CardContent className="space-y-1">
+              <p className="text-xl font-semibold tracking-tight text-foreground tabular-nums sm:text-2xl">
                 {counts[opt.value]}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {opt.value === "new"
+                  ? "Awaiting first response"
+                  : opt.value === "contacted"
+                    ? "Active correspondence"
+                    : opt.value === "scheduled"
+                      ? "Private viewing booked"
+                      : "Completed inquiries"}
               </p>
             </CardContent>
           </Card>
@@ -274,7 +295,7 @@ export default function AdminInquiriesPage() {
                 className={cn(
                   "cursor-pointer rounded-[3px] px-3 py-1 text-xs font-medium capitalize transition-colors",
                   statusFilter === st
-                    ? "bg-card text-foreground border border-border"
+                    ? "border border-border bg-card text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -294,9 +315,12 @@ export default function AdminInquiriesPage() {
       ) : filtered.length === 0 ? (
         <div className="rounded-[2px] border border-dashed border-border bg-card p-12 text-center">
           <Inbox className="mx-auto mb-2 size-7 text-accent" />
-          <p className="text-sm font-semibold text-foreground">No inquiries found</p>
+          <p className="text-sm font-semibold text-foreground">
+            No inquiries found
+          </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Client contact forms and viewing appointment bookings appear here automatically.
+            Client contact forms and viewing appointment bookings appear here
+            automatically.
           </p>
         </div>
       ) : (
@@ -353,7 +377,9 @@ export default function AdminInquiriesPage() {
                           <span className="inline-flex items-center gap-1 font-medium text-success">
                             <Calendar className="size-3.5" />
                             {inq.preferredDate}
-                            {inq.preferredTimeSlot ? ` • ${inq.preferredTimeSlot}` : ""}
+                            {inq.preferredTimeSlot
+                              ? ` • ${inq.preferredTimeSlot}`
+                              : ""}
                           </span>
                         )}
                         <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">

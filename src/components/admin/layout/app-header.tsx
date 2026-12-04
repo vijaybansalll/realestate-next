@@ -26,11 +26,13 @@ export function AppHeader({ pathname }: { pathname?: string }) {
   }
 
   return (
-    <header className={cn("mb-4 flex items-center gap-2 px-1 sm:mb-6 sm:px-2")}>
+    <header
+      className={cn("flex items-center gap-2 border-b border-border/60 pb-3")}
+    >
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <CustomSidebarTrigger />
         <Separator
-          className="h-4 data-[orientation=vertical]:self-center opacity-60"
+          className="h-4 opacity-60 data-[orientation=vertical]:self-center"
           orientation="vertical"
         />
         <AppBreadcrumbs page={activeItem} />

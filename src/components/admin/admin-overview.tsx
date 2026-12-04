@@ -15,11 +15,13 @@ import { useProperties } from "@/hooks";
 import { cn } from "@/lib/utils";
 import {
   Building2,
+  LayoutGrid,
   Plus,
   ArrowRight,
   Layers,
   MapPin,
 } from "lucide-react";
+import { AdminPageHeader } from "./layout";
 
 export function AdminOverview() {
   const { properties: allProperties } = useProperties({
@@ -29,29 +31,24 @@ export function AdminOverview() {
   const recentProperties = allProperties.slice(0, 6);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      {/* Private Office Header: clear title, brief context, one primary action */}
-      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Portfolio Overview
-          </h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Active residences, valuations, and recent updates across CN Estates.
-          </p>
-        </div>
-
-        <Link
-          href="/admin/properties/new"
-          className={cn(
-            buttonVariants({ variant: "primary", size: "sm" }),
-            "w-full gap-1.5 text-xs font-semibold sm:w-auto"
-          )}
-        >
-          <Plus className="size-4" />
-          Add New Estate
-        </Link>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Portfolio Overview"
+        icon={<LayoutGrid className="size-4" />}
+        description="Active residences, valuations, and recent updates across CN Estates."
+        actions={
+          <Link
+            href="/admin/properties/new"
+            className={cn(
+              buttonVariants({ variant: "primary", size: "sm" }),
+              "h-9 w-full gap-1.5 text-xs font-semibold sm:w-auto"
+            )}
+          >
+            <Plus className="size-4" />
+            Add New Estate
+          </Link>
+        }
+      />
 
       {/* Compact Metrics Grid */}
       <DashboardStats properties={allProperties} />
@@ -105,7 +102,8 @@ export function AdminOverview() {
                           Portfolio Currently Empty
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Create your first property listing to begin managing inventory.
+                          Create your first property listing to begin managing
+                          inventory.
                         </p>
                         <Link
                           href="/admin/properties/new"
@@ -146,7 +144,9 @@ export function AdminOverview() {
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
                               {prop.bhk ? `${prop.bhk} BHK · ` : ""}
-                              {prop.homeAreaSqM ? `${prop.homeAreaSqM} m²` : prop.size || "Estate"}
+                              {prop.homeAreaSqM
+                                ? `${prop.homeAreaSqM} m²`
+                                : prop.size || "Estate"}
                             </span>
                           </div>
                         </div>
@@ -249,7 +249,9 @@ export function AdminOverview() {
                   <div className="flex items-center justify-between border-t border-border/60 pt-2">
                     <span className="text-[11px] text-muted-foreground">
                       {prop.bhk ? `${prop.bhk} BHK · ` : ""}
-                      {prop.homeAreaSqM ? `${prop.homeAreaSqM} m²` : prop.size || "Estate"}
+                      {prop.homeAreaSqM
+                        ? `${prop.homeAreaSqM} m²`
+                        : prop.size || "Estate"}
                     </span>
                     <Link
                       href={`/admin/properties/${prop.id}/edit`}
@@ -269,8 +271,8 @@ export function AdminOverview() {
 
         <div className="flex flex-col justify-between gap-2 border-t border-border bg-secondary/30 p-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:p-3.5">
           <span>
-            Showing {recentProperties.length} of {allProperties.length} residences
-            in portfolio
+            Showing {recentProperties.length} of {allProperties.length}{" "}
+            residences in portfolio
           </span>
           <Link
             href="/admin/properties"

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Cormorant_Garamond, Instrument_Sans, Inter } from "next/font/google";
+import { PageLoader } from "@/components/layout/page-loader";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -62,6 +64,9 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen overflow-x-clip bg-background font-sans text-foreground transition-colors duration-200"
       >
+        <Suspense fallback={null}>
+          <PageLoader />
+        </Suspense>
         {children}
         <Toaster />
       </body>
