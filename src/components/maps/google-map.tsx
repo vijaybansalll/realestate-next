@@ -275,7 +275,7 @@ export function GoogleMap({
           </button>
 
           {/* Custom Theme-Matched Zoom Controls */}
-          <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md">
+          <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
             <button
               type="button"
               onClick={handleZoomIn}

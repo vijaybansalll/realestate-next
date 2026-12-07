@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/sonner";
 import {
   DEFAULT_MAP_CENTER,
+  findKnownLocationCoordinates,
   formatCoordinates,
   hasValidCoordinates,
   reverseGeocodeNominatim,
@@ -51,12 +52,9 @@ export function PropertyLocationPicker({
   onChange,
   onLocationTextSuggest,
 }: PropertyLocationPickerProps) {
-  const initialLat = hasValidCoordinates(latitude, longitude)
-    ? Number(latitude)
-    : DEFAULT_MAP_CENTER.lat;
-  const initialLng = hasValidCoordinates(latitude, longitude)
-    ? Number(longitude)
-    : DEFAULT_MAP_CENTER.lng;
+  const isExplicitPin = hasValidCoordinates(latitude, longitude);
+  const initialLat = isExplicitPin ? Number(latitude) : DEFAULT_MAP_CENTER.lat;
+  const initialLng = isExplicitPin ? Number(longitude) : DEFAULT_MAP_CENTER.lng;
 
   const [googleFailed, setGoogleFailed] = useState(false);
   const useGoogle = isGoogleMapsConfigured() && !googleFailed;
@@ -81,6 +79,7 @@ export function PropertyLocationPicker({
   const onChangeRef = useRef(onChange);
   const onLocationTextSuggestRef = useRef(onLocationTextSuggest);
   const locationTextRef = useRef(locationText);
+  const latestCoordsRef = useRef({ lat: initialLat, lng: initialLng });
   const reverseGeocodeRequestRef = useRef(0);
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -91,6 +90,9 @@ export function PropertyLocationPicker({
   useEffect(() => {
     locationTextRef.current = locationText;
   }, [locationText]);
+  useEffect(() => {
+    latestCoordsRef.current = { lat: initialLat, lng: initialLng };
+  }, [initialLat, initialLng]);
 
   const commitCoords = useCallback((lat: number, lng: number) => {
     const roundedLat = Number(lat.toFixed(6));
@@ -175,9 +177,11 @@ export function PropertyLocationPicker({
   const handleGoogleMapReady = useCallback(
     ({ maps, map }: { maps: typeof google.maps; map: google.maps.Map }) => {
       gMapRef.current = map;
+      const start = latestCoordsRef.current;
+      map.setCenter({ lat: start.lat, lng: start.lng });
 
       const marker = new maps.Marker({
-        position: { lat: initialLat, lng: initialLng },
+        position: { lat: start.lat, lng: start.lng },
         map,
         draggable: true,
         icon: {
@@ -222,8 +226,10 @@ export function PropertyLocationPicker({
   const handleLeafletMapReady = useCallback(
     ({ L, map }: { L: LeafletModule; map: LeafletMapInstance }) => {
       lMapRef.current = map;
+      const start = latestCoordsRef.current;
+      map.setView([start.lat, start.lng], map.getZoom(), { animate: false });
 
-      const marker = L.marker([initialLat, initialLng], {
+      const marker = L.marker([start.lat, start.lng], {
         draggable: true,
         icon: createPinMarkerIcon(L, { pulsing: true }),
       }).addTo(map);
@@ -265,8 +271,19 @@ export function PropertyLocationPicker({
     setIsSearching(true);
     try {
       const results = await searchAddressNominatim(q);
-      setSearchResults(results);
       if (results.length === 0) {
+        const known = findKnownLocationCoordinates(q);
+        if (known) {
+          commitCoords(known.lat, known.lng);
+          moveMarkerAndView(known.lat, known.lng, 13);
+          setSearchResults([]);
+          toast.info("Centered on region", {
+            description:
+              "Click anywhere on the map or drag the pin to refine the exact property spot.",
+          });
+          return;
+        }
+        setSearchResults([]);
         toast.info("No matching locations found", {
           description:
             "Try a broader city or neighborhood name, then click the map to drop the exact pin.",
@@ -277,12 +294,25 @@ export function PropertyLocationPicker({
         onLocationTextSuggestRef.current?.(first.displayName);
         moveMarkerAndView(first.lat, first.lng, 15);
         setSearchResults([]);
+      } else {
+        setSearchResults(results);
       }
     } catch {
-      toast.error("Location search unavailable", {
-        description:
-          "Could not reach address lookup. You can still click or drag the pin directly on the map.",
-      });
+      const known = findKnownLocationCoordinates(q);
+      if (known) {
+        commitCoords(known.lat, known.lng);
+        moveMarkerAndView(known.lat, known.lng, 13);
+        setSearchResults([]);
+        toast.info("Centered on region", {
+          description:
+            "Live street search is offline. Drag the pin or click the map to fine-tune.",
+        });
+      } else {
+        toast.error("Location search unavailable", {
+          description:
+            "Could not reach address lookup. You can still click or drag the pin directly on the map.",
+        });
+      }
     } finally {
       setIsSearching(false);
     }
@@ -353,7 +383,9 @@ export function PropertyLocationPicker({
       {/* Bottom-left Live Coordinate Badge */}
       <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-1.5">
         <Badge className="border border-border bg-popover/95 px-2.5 py-1 font-mono text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
-          {formatCoordinates(initialLat, initialLng)}
+          {isExplicitPin
+            ? formatCoordinates(initialLat, initialLng)
+            : "Default preview — click map to pinpoint"}
         </Badge>
         {!useGoogle && (
           <Badge className="border border-border bg-popover/95 px-2 py-1 text-[10px] font-normal text-muted-foreground backdrop-blur-md">

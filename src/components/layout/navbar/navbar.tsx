@@ -10,6 +10,7 @@ import { checkAuthStatus } from "@/app/(auth)/login/actions";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavMenu } from "./nav-menu";
 import { NavigationSheet } from "./navigation-sheet";
+import { NavbarSearchModal, NavbarSearchTrigger } from "./navbar-search";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
@@ -23,6 +24,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const prevPathRef = useRef<string>(pathname);
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { savedIds } = useVisitorPreferences();
   const isHome = pathname === "/";
 
@@ -101,9 +103,9 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
-      <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-14">
+      <div className="flex h-full w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8 lg:px-14">
         {/* Brand / Logo */}
-        <div className="flex items-center gap-8">
+        <div className="flex shrink-0 items-center">
           <Link
             href="/"
             className="group flex items-center gap-2 transition-opacity hover:opacity-90"
@@ -111,20 +113,34 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           >
             <Logo
               className={cn(
-                "h-8 w-auto transition-colors sm:h-9",
+                "h-8 w-auto text-[1.35rem] transition-colors sm:h-9 sm:text-[1.65rem]",
                 isTransparent ? "text-white" : "text-foreground"
               )}
             />
           </Link>
         </div>
 
-        {/* Desktop Navigation Menu */}
-        <div className="hidden items-center justify-center md:flex">
+        {/* Mobile Center Search Bar */}
+        <div className="flex min-w-0 flex-1 justify-center px-1 md:hidden">
+          <NavbarSearchTrigger
+            variant="mobile"
+            isTransparent={isTransparent}
+            onClick={() => setSearchOpen(true)}
+          />
+        </div>
+
+        {/* Desktop Navigation Menu + Search Bar After Content Menu */}
+        <div className="hidden min-w-0 items-center justify-center gap-2 md:flex lg:gap-3">
           <NavMenu isScrolled={!isTransparent} isLoggedIn={isLoggedIn} />
+          <NavbarSearchTrigger
+            variant="desktop"
+            isTransparent={isTransparent}
+            onClick={() => setSearchOpen(true)}
+          />
         </div>
 
         {/* Right Quiet Actions / Mobile Trigger */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <Link
             href="/saved"
             aria-label={`Saved properties (${savedIds.length})`}
@@ -145,7 +161,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                     : "fill-accent text-accent")
               )}
             />
-            <span className="hidden sm:inline">Saved</span>
+            <span className="hidden lg:inline">Saved</span>
             {savedIds.length > 0 && (
               <span
                 className={cn(
@@ -161,7 +177,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <Link
             href="/contact-us"
             className={cn(
-              "hidden rounded-[4px] px-4 py-2 text-xs font-medium transition-colors sm:inline-flex",
+              "hidden rounded-[4px] px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
                 ? "border border-white/75 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
@@ -179,6 +195,8 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           </div>
         </div>
       </div>
+
+      <NavbarSearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

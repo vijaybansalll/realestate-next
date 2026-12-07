@@ -387,7 +387,7 @@ self.onmessage = async (e) => {
     const bytes = new Uint8Array(buffer);
     for (let i = 0; i < totalSamples; i++) {
       if (err) break;
-      while ((decoder.decodeQueueSize > 8 || inFlight > 3) && !err) {
+      while ((decoder.decodeQueueSize > 8 || inFlight >= 6) && !err) {
         await new Promise((r) => setTimeout(r, 2));
       }
       if (err) break;
@@ -497,9 +497,9 @@ export async function streamMp4BlobsInWorker(
       {
         buffer: transferBuf,
         track,
-        maxFrames: options.maxFrames ?? 360,
-        maxWidth: options.maxWidth ?? 1280,
-        quality: options.quality ?? 0.9,
+        maxFrames: options.maxFrames ?? 96,
+        maxWidth: options.maxWidth ?? 960,
+        quality: options.quality ?? 0.82,
       },
       [transferBuf]
     );

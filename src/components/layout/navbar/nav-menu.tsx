@@ -28,13 +28,13 @@ export function NavMenu({
       className={cn("flex items-center", className)}
       aria-label="Main Navigation"
     >
-      <ul className="m-0 flex list-none items-center gap-1 p-0 lg:gap-2">
+      <ul className="m-0 flex list-none items-center gap-0.5 p-0 lg:gap-1.5">
         {displayItems.map((item) => (
           <li key={item.title}>
             <Link
               href={item.href}
               className={cn(
-                "inline-flex items-center justify-center rounded-[4px] px-3.5 py-1.5 text-sm font-medium tracking-wide transition-colors duration-200 select-none",
+                "inline-flex items-center justify-center rounded-[4px] px-2.5 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap transition-colors duration-200 select-none lg:px-3.5 lg:text-sm",
                 isScrolled
                   ? "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                   : "text-white/90 hover:bg-white/10 hover:text-white"

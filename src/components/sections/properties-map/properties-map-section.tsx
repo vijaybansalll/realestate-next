@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -40,6 +39,7 @@ export interface PropertiesMapSectionProps {
   onResetFilters?: () => void;
   showSearchAndPurpose?: boolean;
   showViewAllButton?: boolean;
+  showPropertyList?: boolean;
   className?: string;
 }
 
@@ -49,36 +49,12 @@ export function PropertiesMapSection({
   onResetFilters,
   showSearchAndPurpose = true,
   showViewAllButton = true,
+  showPropertyList = true,
   className,
 }: PropertiesMapSectionProps) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [shouldMountMap, setShouldMountMap] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      const idTimer = setTimeout(() => setShouldMountMap(true), 0);
-      return () => clearTimeout(idTimer);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldMountMap(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "350px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id={id}
-      ref={sectionRef}
       className={cn(
         "relative isolate z-0 w-full scroll-mt-24 py-20 sm:py-28",
         className
@@ -105,15 +81,12 @@ export function PropertiesMapSection({
         />
       </div>
 
-      {shouldMountMap ? (
-        <LazyPropertiesExplorerMap
-          properties={properties}
-          onResetFilters={onResetFilters}
-          showSearchAndPurpose={showSearchAndPurpose}
-        />
-      ) : (
-        <MapSectionSkeleton />
-      )}
+      <LazyPropertiesExplorerMap
+        properties={properties}
+        onResetFilters={onResetFilters}
+        showSearchAndPurpose={showSearchAndPurpose}
+        showPropertyList={showPropertyList}
+      />
     </section>
   );
 }

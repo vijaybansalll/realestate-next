@@ -3,8 +3,98 @@
 import { useState, useMemo, useCallback } from "react";
 import { ALL_PROPERTIES } from "@/data";
 import { useProperties } from "@/hooks";
-import type { PropertyFilters } from "@/types";
+import type { PropertyFilters, PropertyType } from "@/types";
 import { INITIAL_FILTERS } from "./constants";
+
+const VALID_TYPES = new Set<PropertyType>([
+  "estate",
+  "villa",
+  "penthouse",
+  "townhouse",
+  "apartment",
+]);
+
+const VALID_BHK = new Set(["all", "1", "2", "3", "4", "5+"]);
+
+export function parsePropertyFilterParams(
+  params: Pick<URLSearchParams, "get">,
+  base: PropertyFilters = INITIAL_FILTERS
+): PropertyFilters {
+  const next: PropertyFilters = { ...base };
+
+  const rawPurpose = params.get("purpose")?.toLowerCase().trim();
+  if (rawPurpose === "buy" || rawPurpose === "rent" || rawPurpose === "all") {
+    next.purpose = rawPurpose;
+    if (rawPurpose === "rent" && next.maxBudget > 100000) {
+      next.minBudget = 0;
+      next.maxBudget = 50000;
+    } else if (
+      (rawPurpose === "buy" || rawPurpose === "all") &&
+      next.maxBudget <= 50000
+    ) {
+      next.minBudget = 0;
+      next.maxBudget = 50000000;
+    }
+  }
+
+  const rawSearch = (params.get("search") ?? params.get("q") ?? "").trim();
+  if (rawSearch) {
+    next.search = rawSearch;
+  }
+
+  const rawType = (params.get("type") ?? params.get("propertyType") ?? "")
+    .toLowerCase()
+    .trim();
+  if (rawType === "all" || VALID_TYPES.has(rawType as PropertyType)) {
+    next.propertyType = rawType as PropertyFilters["propertyType"];
+  }
+
+  const rawLocation = (
+    params.get("location") ??
+    params.get("area") ??
+    ""
+  ).trim();
+  if (rawLocation) {
+    next.location = rawLocation.toLowerCase() === "all" ? "all" : rawLocation;
+  }
+
+  const rawBhk = params.get("bhk")?.trim();
+  if (rawBhk && VALID_BHK.has(rawBhk)) {
+    next.bhk = rawBhk;
+  }
+
+  return next;
+}
+
+export function buildPropertiesSearchHref(filters: {
+  purpose?: "all" | "buy" | "rent";
+  search?: string;
+  propertyType?: string;
+  location?: string;
+  bhk?: string;
+}): string {
+  const params = new URLSearchParams();
+
+  if (filters.purpose && filters.purpose !== "all") {
+    params.set("purpose", filters.purpose);
+  }
+  const trimmedSearch = filters.search?.trim();
+  if (trimmedSearch) {
+    params.set("search", trimmedSearch);
+  }
+  if (filters.propertyType && filters.propertyType !== "all") {
+    params.set("type", filters.propertyType);
+  }
+  if (filters.location && filters.location !== "all") {
+    params.set("location", filters.location);
+  }
+  if (filters.bhk && filters.bhk !== "all") {
+    params.set("bhk", filters.bhk);
+  }
+
+  const query = params.toString();
+  return query ? `/properties?${query}` : "/properties";
+}
 
 export interface ActiveChip {
   id: string;
@@ -12,7 +102,10 @@ export interface ActiveChip {
   onRemove: () => void;
 }
 
-export function usePropertyFilters(initial = INITIAL_FILTERS) {
+export function usePropertyFilters(
+  initial = INITIAL_FILTERS,
+  onAfterReset?: () => void
+) {
   const { properties: propertiesList, isLoaded } = useProperties({
     refreshOnFocus: true,
   });
@@ -35,7 +128,8 @@ export function usePropertyFilters(initial = INITIAL_FILTERS) {
   const handleReset = useCallback(() => {
     setFilters(INITIAL_FILTERS);
     setPage(1);
-  }, []);
+    onAfterReset?.();
+  }, [onAfterReset]);
 
   const handlePurposeChange = useCallback((mode: "all" | "buy" | "rent") => {
     setFilters((prev) => {
@@ -59,109 +153,125 @@ export function usePropertyFilters(initial = INITIAL_FILTERS) {
   const filteredProperties = useMemo(() => {
     const dataSource =
       isLoaded || propertiesList.length > 0 ? propertiesList : ALL_PROPERTIES;
-    return dataSource.filter((property) => {
-      // 1. Purpose filter (Buy vs Rent)
-      if (filters.purpose !== "all" && property.purpose !== filters.purpose) {
-        return false;
-      }
-
-      // 2. Search query (Name, Location, or Features)
-      if (filters.search.trim()) {
-        const q = filters.search.toLowerCase().trim();
-        const matchTitle = property.title.toLowerCase().includes(q);
-        const matchLocation = property.location.toLowerCase().includes(q);
-        const matchFeature = property.features?.some((f) =>
-          f.toLowerCase().includes(q)
-        );
-        if (!matchTitle && !matchLocation && !matchFeature) return false;
-      }
-
-      // 3. Property Type filter
-      if (
-        filters.propertyType !== "all" &&
-        property.type !== filters.propertyType
-      ) {
-        return false;
-      }
-
-      // 4. Location / Region filter
-      if (
-        filters.location !== "all" &&
-        !property.location
-          .toLowerCase()
-          .includes(filters.location.toLowerCase())
-      ) {
-        return false;
-      }
-
-      // 5. BHK Bedrooms filter
-      if (filters.bhk !== "all") {
-        if (filters.bhk === "5+") {
-          if (property.bhk < 5) return false;
-        } else {
-          if (property.bhk !== Number(filters.bhk)) return false;
+    return dataSource
+      .filter((property) => {
+        // 1. Purpose filter (Buy vs Rent)
+        if (filters.purpose !== "all" && property.purpose !== filters.purpose) {
+          return false;
         }
-      }
 
-      // 6. Bathrooms filter
-      if (filters.bathrooms > 0 && property.bathrooms < filters.bathrooms) {
-        return false;
-      }
+        // 2. Search query (Name, Address/Location, Type, Size/Area, Features, or Overview)
+        if (filters.search.trim()) {
+          const q = filters.search.toLowerCase().trim();
+          const matchTitle = property.title.toLowerCase().includes(q);
+          const matchLocation = property.location.toLowerCase().includes(q);
+          const matchType = property.type.toLowerCase().includes(q);
+          const matchSize = property.size.toLowerCase().includes(q);
+          const matchDescription = (property.description || "")
+            .toLowerCase()
+            .includes(q);
+          const matchFeature = property.features?.some((f) =>
+            f.toLowerCase().includes(q)
+          );
+          if (
+            !matchTitle &&
+            !matchLocation &&
+            !matchType &&
+            !matchSize &&
+            !matchDescription &&
+            !matchFeature
+          ) {
+            return false;
+          }
+        }
 
-      // 7. Luxury Only
-      if (filters.luxuryOnly && !property.isLuxury) {
-        return false;
-      }
+        // 3. Property Type filter
+        if (
+          filters.propertyType !== "all" &&
+          property.type !== filters.propertyType
+        ) {
+          return false;
+        }
 
-      // 8. Featured Only
-      if (filters.featuredOnly && !property.featured) {
-        return false;
-      }
+        // 4. Location / Region filter
+        if (
+          filters.location !== "all" &&
+          !property.location
+            .toLowerCase()
+            .includes(filters.location.toLowerCase())
+        ) {
+          return false;
+        }
 
-      // 9. Pool / Spa
-      if (
-        filters.hasPool &&
-        !property.features?.some((f) => f.toLowerCase().includes("pool"))
-      ) {
-        return false;
-      }
+        // 5. BHK Bedrooms filter
+        if (filters.bhk !== "all") {
+          if (filters.bhk === "5+") {
+            if (property.bhk < 5) return false;
+          } else {
+            if (property.bhk !== Number(filters.bhk)) return false;
+          }
+        }
 
-      // 10. Budget Range
-      if (
-        property.price < filters.minBudget ||
-        property.price > filters.maxBudget
-      ) {
-        return false;
-      }
+        // 6. Bathrooms filter
+        if (filters.bathrooms > 0 && property.bathrooms < filters.bathrooms) {
+          return false;
+        }
 
-      // 11. Home Area (m²)
-      if (
-        property.homeAreaSqM < filters.minHomeArea ||
-        property.homeAreaSqM > filters.maxHomeArea
-      ) {
-        return false;
-      }
+        // 7. Luxury Only
+        if (filters.luxuryOnly && !property.isLuxury) {
+          return false;
+        }
 
-      // 12. Land Area (m²)
-      if (
-        property.landAreaSqM < filters.minLandArea ||
-        property.landAreaSqM > filters.maxLandArea
-      ) {
-        return false;
-      }
+        // 8. Featured Only
+        if (filters.featuredOnly && !property.featured) {
+          return false;
+        }
 
-      return true;
-    }).sort((a, b) => {
-      if (filters.sortBy === "price-asc") return a.price - b.price;
-      if (filters.sortBy === "price-desc") return b.price - a.price;
-      if (filters.sortBy === "homeArea-desc")
-        return b.homeAreaSqM - a.homeAreaSqM;
+        // 9. Pool / Spa
+        if (
+          filters.hasPool &&
+          !property.features?.some((f) => f.toLowerCase().includes("pool"))
+        ) {
+          return false;
+        }
 
-      // Default "featured":
-      if (a.featured && !b.featured) return -1;
-      if (!a.featured && b.featured) return 1;
-      return b.price - a.price;
-    });
+        // 10. Budget Range
+        if (
+          property.price < filters.minBudget ||
+          property.price > filters.maxBudget
+        ) {
+          return false;
+        }
+
+        // 11. Home Area (m²)
+        if (
+          property.homeAreaSqM < filters.minHomeArea ||
+          property.homeAreaSqM > filters.maxHomeArea
+        ) {
+          return false;
+        }
+
+        // 12. Land Area (m²)
+        if (
+          property.landAreaSqM < filters.minLandArea ||
+          property.landAreaSqM > filters.maxLandArea
+        ) {
+          return false;
+        }
+
+        return true;
+      })
+      .sort((a, b) => {
+        if (filters.sortBy === "price-asc") return a.price - b.price;
+        if (filters.sortBy === "price-desc") return b.price - a.price;
+        if (filters.sortBy === "homeArea-desc")
+          return b.homeAreaSqM - a.homeAreaSqM;
+
+        // Default "featured":
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return b.price - a.price;
+      });
   }, [filters, propertiesList, isLoaded]);
 
   // Active filter count
@@ -340,7 +450,10 @@ export function usePropertyFilters(initial = INITIAL_FILTERS) {
     totalPages,
     setPage: handlePageChange,
     setPageSize: handlePageSizeChange,
-    totalCount: (isLoaded || propertiesList.length > 0 ? propertiesList : ALL_PROPERTIES).length,
+    totalCount: (isLoaded || propertiesList.length > 0
+      ? propertiesList
+      : ALL_PROPERTIES
+    ).length,
     filteredCount: filteredProperties.length,
     activeChips,
     activeFiltersCount,

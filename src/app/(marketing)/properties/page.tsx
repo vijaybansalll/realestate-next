@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PropertiesCatalog } from "@/components/properties";
 import { siteConfig } from "@/config/site";
+import PropertiesLoading from "./loading";
 
 export const metadata: Metadata = {
   title: `Selected Residences | ${siteConfig.name}`,
@@ -25,7 +27,9 @@ export const metadata: Metadata = {
 export default function PropertiesPage() {
   return (
     <main className="min-h-screen bg-background pb-24 text-foreground transition-colors duration-200">
-      <PropertiesCatalog />
+      <Suspense fallback={<PropertiesLoading />}>
+        <PropertiesCatalog />
+      </Suspense>
     </main>
   );
 }

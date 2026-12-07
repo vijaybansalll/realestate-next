@@ -32,20 +32,35 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   { keywords: ["malibu"], coords: { lat: 34.0259, lng: -118.7798 } },
   { keywords: ["bel air"], coords: { lat: 34.1002, lng: -118.4595 } },
   { keywords: ["pacific palisades"], coords: { lat: 34.0489, lng: -118.5264 } },
-  { keywords: ["venice beach", "venice"], coords: { lat: 33.985, lng: -118.4695 } },
+  {
+    keywords: ["venice beach", "venice"],
+    coords: { lat: 33.985, lng: -118.4695 },
+  },
   { keywords: ["los angeles"], coords: { lat: 34.0522, lng: -118.2437 } },
-  { keywords: ["presidio heights", "san francisco"], coords: { lat: 37.7885, lng: -122.4581 } },
+  {
+    keywords: ["presidio heights", "san francisco"],
+    coords: { lat: 37.7885, lng: -122.4581 },
+  },
   { keywords: ["california"], coords: { lat: 34.0522, lng: -118.2437 } },
   { keywords: ["tribeca"], coords: { lat: 40.7163, lng: -74.0086 } },
   { keywords: ["soho"], coords: { lat: 40.7233, lng: -74.003 } },
-  { keywords: ["manhattan", "new york"], coords: { lat: 40.758, lng: -73.9855 } },
-  { keywords: ["jersey city", "new jersey"], coords: { lat: 40.7178, lng: -74.0431 } },
+  {
+    keywords: ["manhattan", "new york"],
+    coords: { lat: 40.758, lng: -73.9855 },
+  },
+  {
+    keywords: ["jersey city", "new jersey"],
+    coords: { lat: 40.7178, lng: -74.0431 },
+  },
   { keywords: ["paradise valley"], coords: { lat: 33.5312, lng: -111.9426 } },
   { keywords: ["scottsdale"], coords: { lat: 33.4942, lng: -111.9261 } },
   { keywords: ["arizona"], coords: { lat: 33.4484, lng: -112.074 } },
   { keywords: ["aspen"], coords: { lat: 39.1911, lng: -106.8175 } },
   { keywords: ["colorado"], coords: { lat: 39.5501, lng: -105.7821 } },
-  { keywords: ["chelsea", "kensington", "london"], coords: { lat: 51.4875, lng: -0.1687 } },
+  {
+    keywords: ["chelsea", "kensington", "london"],
+    coords: { lat: 51.4875, lng: -0.1687 },
+  },
   { keywords: ["austin", "texas"], coords: { lat: 30.2672, lng: -97.7431 } },
   { keywords: ["miami", "florida"], coords: { lat: 25.7617, lng: -80.1918 } },
   { keywords: ["palm beach"], coords: { lat: 26.7056, lng: -80.0364 } },
@@ -94,9 +109,22 @@ function deterministicOffset(seed: string): Coordinates {
   for (let i = 0; i < seed.length; i++) {
     hash = (hash * 31 + seed.charCodeAt(i)) | 0;
   }
-  const latOffset = (((hash & 0xff) / 255) - 0.5) * 0.012;
-  const lngOffset = ((((hash >> 8) & 0xff) / 255) - 0.5) * 0.012;
+  const latOffset = ((hash & 0xff) / 255 - 0.5) * 0.012;
+  const lngOffset = (((hash >> 8) & 0xff) / 255 - 0.5) * 0.012;
   return { lat: latOffset, lng: lngOffset };
+}
+
+export function findKnownLocationCoordinates(
+  query: string
+): Coordinates | null {
+  const loc = query.trim().toLowerCase();
+  if (!loc) return null;
+  for (const entry of KNOWN_LOCATION_COORDINATES) {
+    if (entry.keywords.some((kw) => loc.includes(kw))) {
+      return { ...entry.coords };
+    }
+  }
+  return null;
 }
 
 export function resolvePropertyCoordinates(
@@ -115,16 +143,14 @@ export function resolvePropertyCoordinates(
     return { ...seeded, isApproximate: false };
   }
 
-  const loc = (property.location || "").toLowerCase();
-  for (const entry of KNOWN_LOCATION_COORDINATES) {
-    if (entry.keywords.some((kw) => loc.includes(kw))) {
-      const offset = deterministicOffset(property.id || loc);
-      return {
-        lat: Number((entry.coords.lat + offset.lat).toFixed(6)),
-        lng: Number((entry.coords.lng + offset.lng).toFixed(6)),
-        isApproximate: true,
-      };
-    }
+  const known = findKnownLocationCoordinates(property.location || "");
+  if (known) {
+    const offset = deterministicOffset(property.id || property.location || "");
+    return {
+      lat: Number((known.lat + offset.lat).toFixed(6)),
+      lng: Number((known.lng + offset.lng).toFixed(6)),
+      isApproximate: true,
+    };
   }
 
   const offset = deterministicOffset(property.id || "default");
@@ -141,7 +167,10 @@ export function formatCoordinates(lat: number, lng: number): string {
   return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
 }
 
-export function formatShortPrice(price: number, purpose: "buy" | "rent"): string {
+export function formatShortPrice(
+  price: number,
+  purpose: "buy" | "rent"
+): string {
   if (!Number.isFinite(price) || price <= 0) return "$0";
   const suffix = purpose === "rent" ? "/mo" : "";
   if (price >= 1_000_000) {
@@ -236,7 +265,11 @@ export async function reverseGeocodeNominatim(
   const addr = data.address;
   if (addr) {
     const locality =
-      addr.neighbourhood || addr.suburb || addr.city || addr.town || addr.village;
+      addr.neighbourhood ||
+      addr.suburb ||
+      addr.city ||
+      addr.town ||
+      addr.village;
     const region = addr.state || addr.country;
     if (locality && region && locality !== region) {
       return `${locality}, ${region}`;

@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Property } from "@/types";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { Property, PropertyFilters } from "@/types";
 import { PropertiesPagination } from "./properties-pagination";
-import { usePropertyFilters } from "./use-property-filters";
+import {
+  parsePropertyFilterParams,
+  usePropertyFilters,
+} from "./use-property-filters";
 import { PropertiesHeader } from "./properties-header";
 import { PropertiesControlBar } from "./properties-control-bar";
 import { PropertiesActiveChips } from "./properties-active-chips";
@@ -15,7 +19,13 @@ import { RecentlyViewedSection } from "./recently-viewed-section";
 import { ListingAlertsWidget } from "./listing-alerts-widget";
 import { PropertiesMapSection } from "@/components/sections/properties-map";
 
-export function PropertiesCatalog() {
+function PropertiesCatalogContent({
+  initialFilters,
+  onClearQuery,
+}: {
+  initialFilters: PropertyFilters;
+  onClearQuery: () => void;
+}) {
   const {
     filters,
     filterSheetOpen,
@@ -32,7 +42,7 @@ export function PropertiesCatalog() {
     totalCount,
     filteredCount,
     activeChips,
-  } = usePropertyFilters();
+  } = usePropertyFilters(initialFilters, onClearQuery);
 
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
     null
@@ -145,6 +155,31 @@ export function PropertiesCatalog() {
         onClose={() => setSelectedProperty(null)}
       />
     </>
+  );
+}
+
+export function PropertiesCatalog() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const paramsKey = searchParams.toString();
+
+  const initialFilters = useMemo(
+    () => parsePropertyFilterParams(new URLSearchParams(paramsKey)),
+    [paramsKey]
+  );
+
+  const handleClearQuery = useCallback(() => {
+    if (paramsKey) {
+      router.replace("/properties", { scroll: false });
+    }
+  }, [paramsKey, router]);
+
+  return (
+    <PropertiesCatalogContent
+      key={paramsKey || "default"}
+      initialFilters={initialFilters}
+      onClearQuery={handleClearQuery}
+    />
   );
 }
 

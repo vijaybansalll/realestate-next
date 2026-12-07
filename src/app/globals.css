@@ -244,6 +244,10 @@ h2,
   border: none !important;
 }
 
+.leaflet-container.leaflet-touch-cooperative {
+  touch-action: pan-y !important;
+}
+
 @keyframes pageFadeIn {
   from {
     opacity: 0;

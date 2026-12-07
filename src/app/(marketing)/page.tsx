@@ -66,6 +66,7 @@ export default function Home() {
 
       <PropertiesMapSection
         id="locations-map"
+        showPropertyList={false}
         className="bg-card/50 py-16 sm:py-24"
       />
 

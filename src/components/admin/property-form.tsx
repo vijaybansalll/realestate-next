@@ -64,7 +64,6 @@ import { findPotentialDuplicates } from "@/lib/duplicates";
 import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
 import { AdminPageHeader } from "@/components/admin/layout";
 import {
-  DEFAULT_MAP_CENTER,
   formatCoordinates,
   hasValidCoordinates,
   resolvePropertyCoordinates,
@@ -122,8 +121,8 @@ const AMENITY_CONFIGS: {
 const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   title: "",
   location: "",
-  latitude: DEFAULT_MAP_CENTER.lat,
-  longitude: DEFAULT_MAP_CENTER.lng,
+  latitude: undefined,
+  longitude: undefined,
   purpose: "buy",
   type: "estate",
   price: 5500000,
@@ -1236,15 +1235,23 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     on public detail pages.
                   </CardDescription>
                 </div>
-                {hasValidCoordinates(formData.latitude, formData.longitude) && (
+                {hasValidCoordinates(formData.latitude, formData.longitude) ? (
                   <Badge
                     variant="outline"
                     className="self-start border-border font-mono text-[11px] text-muted-foreground sm:self-auto"
                   >
+                    Pin-pointed:{" "}
                     {formatCoordinates(
                       Number(formData.latitude),
                       Number(formData.longitude)
                     )}
+                  </Badge>
+                ) : (
+                  <Badge
+                    variant="outline"
+                    className="self-start border-accent/40 text-[11px] text-accent sm:self-auto"
+                  >
+                    Click map to pinpoint (or uses address region)
                   </Badge>
                 )}
               </div>

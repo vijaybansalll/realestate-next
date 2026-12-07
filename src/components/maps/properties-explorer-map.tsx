@@ -47,6 +47,7 @@ export interface PropertiesExplorerMapProps {
   properties?: Property[];
   onResetFilters?: () => void;
   showSearchAndPurpose?: boolean;
+  showPropertyList?: boolean;
   className?: string;
 }
 
@@ -54,6 +55,7 @@ export function PropertiesExplorerMap({
   properties: externalProperties,
   onResetFilters,
   showSearchAndPurpose = true,
+  showPropertyList = true,
   className,
 }: PropertiesExplorerMapProps) {
   const { properties: sourceProperties } = useProperties({
@@ -301,6 +303,9 @@ export function PropertiesExplorerMap({
       }
 
       fitAllProperties(visibleProperties);
+      prevHighlightedIdsRef.current = new Set(
+        [hoveredId, selectedId].filter((id): id is string => Boolean(id))
+      );
       return;
     }
 
@@ -574,94 +579,106 @@ export function PropertiesExplorerMap({
       </div>
 
       {/* Location Rail + Interactive Map Canvas */}
-      <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr]">
+      <div
+        className={cn(
+          "grid grid-cols-1",
+          showPropertyList && "lg:grid-cols-[340px_1fr]"
+        )}
+      >
         {/* Interactive Locations Browser Rail */}
-        <aside
-          data-lenis-prevent
-          aria-label="Pinned property locations"
-          className="custom-scrollbar order-2 max-h-[260px] divide-y divide-border overflow-y-auto border-t border-border bg-background/60 lg:order-1 lg:h-[clamp(26rem,58vh,38rem)] lg:max-h-none lg:border-t-0 lg:border-r"
-        >
-          {visibleProperties.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-              <p className="text-xs font-medium text-foreground">
-                No residences in this view
-              </p>
-              <p className="mt-1 text-[11px] text-muted-foreground">
-                Adjust region or search filters to browse pinned sites.
-              </p>
-            </div>
-          ) : (
-            visibleProperties.map((prop) => {
-              const isSelected = prop.id === selectedProperty?.id;
-              const isHovered = prop.id === hoveredId;
-              return (
-                <button
-                  key={prop.id}
-                  ref={(el) => {
-                    if (el) {
-                      itemRefs.current.set(prop.id, el);
-                    } else {
-                      itemRefs.current.delete(prop.id);
+        {showPropertyList && (
+          <aside
+            data-lenis-prevent
+            aria-label="Pinned property locations"
+            className="custom-scrollbar order-2 max-h-[260px] divide-y divide-border overflow-y-auto border-t border-border bg-background/60 lg:order-1 lg:h-[clamp(26rem,58vh,38rem)] lg:max-h-none lg:border-t-0 lg:border-r"
+          >
+            {visibleProperties.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                <p className="text-xs font-medium text-foreground">
+                  No residences in this view
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  Adjust region or search filters to browse pinned sites.
+                </p>
+              </div>
+            ) : (
+              visibleProperties.map((prop) => {
+                const isSelected = prop.id === selectedProperty?.id;
+                const isHovered = prop.id === hoveredId;
+                return (
+                  <button
+                    key={prop.id}
+                    ref={(el) => {
+                      if (el) {
+                        itemRefs.current.set(prop.id, el);
+                      } else {
+                        itemRefs.current.delete(prop.id);
+                      }
+                    }}
+                    type="button"
+                    onClick={() => focusPropertyOnMap(prop)}
+                    onMouseEnter={() => setHoveredId(prop.id)}
+                    onMouseLeave={() =>
+                      setHoveredId((prev) => (prev === prop.id ? null : prev))
                     }
-                  }}
-                  type="button"
-                  onClick={() => focusPropertyOnMap(prop)}
-                  onMouseEnter={() => setHoveredId(prop.id)}
-                  onMouseLeave={() =>
-                    setHoveredId((prev) => (prev === prop.id ? null : prev))
-                  }
-                  className={cn(
-                    "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors",
-                    isSelected
-                      ? "bg-secondary/80"
-                      : isHovered
-                        ? "bg-secondary/45"
-                        : "hover:bg-secondary/30"
-                  )}
-                >
-                  <div className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
-                    {prop.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={prop.image}
-                        alt={prop.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                        <MapPin className="size-4" />
-                      </div>
+                    className={cn(
+                      "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors",
+                      isSelected
+                        ? "bg-secondary/80"
+                        : isHovered
+                          ? "bg-secondary/45"
+                          : "hover:bg-secondary/30"
                     )}
-                  </div>
-
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-foreground">
-                        {prop.title}
-                      </span>
-                      <span className="shrink-0 font-mono text-[11px] font-semibold text-accent">
-                        {formatShortPrice(prop.price, prop.purpose)}
-                      </span>
+                  >
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                      {prop.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={prop.image}
+                          alt={prop.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                          <MapPin className="size-4" />
+                        </div>
+                      )}
                     </div>
-                    <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
-                      <MapPin className="size-3 shrink-0 text-accent" />
-                      <span className="truncate">{prop.location}</span>
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">
-                      {prop.bedrooms} Beds · {prop.bathrooms} Baths ·{" "}
-                      {prop.homeAreaSqM} m²
-                    </p>
-                  </div>
-                </button>
-              );
-            })
-          )}
-        </aside>
+
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-xs font-semibold text-foreground">
+                          {prop.title}
+                        </span>
+                        <span className="shrink-0 font-mono text-[11px] font-semibold text-accent">
+                          {formatShortPrice(prop.price, prop.purpose)}
+                        </span>
+                      </div>
+                      <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                        <MapPin className="size-3 shrink-0 text-accent" />
+                        <span className="truncate">{prop.location}</span>
+                      </p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {prop.bedrooms} Beds · {prop.bathrooms} Baths ·{" "}
+                        {prop.homeAreaSqM} m²
+                      </p>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </aside>
+        )}
 
         {/* Full Map Canvas + Floating Selected Residence Preview */}
-        <div className="relative isolate z-0 order-1 w-full lg:order-2">
+        <div
+          className={cn(
+            "relative isolate z-0 w-full",
+            showPropertyList && "order-1 lg:order-2"
+          )}
+        >
           {useGoogle ? (
             <GoogleMap
               center={DEFAULT_MAP_CENTER}

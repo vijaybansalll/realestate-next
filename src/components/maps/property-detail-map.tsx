@@ -25,6 +25,33 @@ import {
   type LeafletModule,
 } from "./leaflet-map";
 
+function buildPopupHtml(prop: Property, lat: number, lng: number): string {
+  const safeTitle = escapeHtml(prop.title);
+  const safeLocation = escapeHtml(prop.location);
+  const safePrice = escapeHtml(prop.formattedPrice);
+  const safeImg = escapeHtml(prop.image || "");
+
+  return `
+    <div style="width:240px;overflow:hidden;background:#FBFAF7;color:#242321;">
+      ${
+        safeImg
+          ? `<div style="position:relative;height:112px;width:100%;overflow:hidden;">
+              <img src="${safeImg}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              <span style="position:absolute;bottom:8px;left:8px;padding:2px 8px;border-radius:3px;background:#242321;color:#FBFAF7;font-size:11px;font-weight:600;border:1px solid rgba(138,112,75,0.5);">
+                ${safePrice}
+              </span>
+            </div>`
+          : ""
+      }
+      <div style="padding:10px 12px 12px;">
+        <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3;color:#242321;">${safeTitle}</p>
+        <p style="margin:4px 0 0;font-size:11px;color:#716D66;">${safeLocation}</p>
+        <p style="margin:6px 0 0;font-family:monospace;font-size:10px;color:#8A704B;">${formatCoordinates(lat, lng)}</p>
+      </div>
+    </div>
+  `;
+}
+
 export interface PropertyDetailMapProps {
   property: Property;
 }
@@ -32,8 +59,6 @@ export interface PropertyDetailMapProps {
 export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
   const [syncedProperty, setSyncedProperty] = useState<Property | null>(null);
   const [googleFailed, setGoogleFailed] = useState(false);
-  const [shouldMountMap, setShouldMountMap] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const liveProperty =
     syncedProperty && syncedProperty.id === property.id
@@ -46,29 +71,16 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
   const gMarkerRef = useRef<google.maps.Marker | null>(null);
   const gInfoWindowRef = useRef<google.maps.InfoWindow | null>(null);
 
+  const lLeafletRef = useRef<LeafletModule | null>(null);
   const lMapRef = useRef<LeafletMapInstance | null>(null);
   const lMarkerRef = useRef<LeafletNamespace.Marker | null>(null);
 
+  const latestLivePropertyRef = useRef(liveProperty);
+  const latestCoordsRef = useRef(coords);
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      const t = setTimeout(() => setShouldMountMap(true), 0);
-      return () => clearTimeout(t);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldMountMap(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "500px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    latestLivePropertyRef.current = liveProperty;
+    latestCoordsRef.current = coords;
+  }, [liveProperty, coords]);
 
   useEffect(() => {
     let isMounted = true;
@@ -91,65 +103,55 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
     };
   }, [property.id]);
 
-  // Keep map marker in sync if live property coordinates update
+  // Keep map marker, popup, and label in sync if live property updates
   useEffect(() => {
+    const popupHtml = buildPopupHtml(liveProperty, coords.lat, coords.lng);
+
     if (gMarkerRef.current && gMapRef.current) {
       gMarkerRef.current.setPosition({ lat: coords.lat, lng: coords.lng });
+      gMarkerRef.current.setTitle(liveProperty.title);
+      gInfoWindowRef.current?.setContent(popupHtml);
       gMapRef.current.setCenter({ lat: coords.lat, lng: coords.lng });
     }
     if (lMarkerRef.current && lMapRef.current) {
       lMarkerRef.current.setLatLng([coords.lat, coords.lng]);
+      if (lLeafletRef.current) {
+        lMarkerRef.current.setIcon(
+          createPinMarkerIcon(lLeafletRef.current, {
+            pulsing: true,
+            label: liveProperty.formattedPrice,
+          })
+        );
+      }
+      lMarkerRef.current.setPopupContent(popupHtml);
       lMapRef.current.panTo([coords.lat, coords.lng], { animate: true });
     }
-  }, [coords.lat, coords.lng]);
-
-  const buildPopupHtml = useCallback(
-    (prop: Property, lat: number, lng: number) => {
-      const safeTitle = escapeHtml(prop.title);
-      const safeLocation = escapeHtml(prop.location);
-      const safePrice = escapeHtml(prop.formattedPrice);
-      const safeImg = escapeHtml(prop.image || "");
-
-      return `
-      <div style="width:240px;overflow:hidden;background:#FBFAF7;color:#242321;">
-        ${
-          safeImg
-            ? `<div style="position:relative;height:112px;width:100%;overflow:hidden;">
-                <img src="${safeImg}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;" />
-                <span style="position:absolute;bottom:8px;left:8px;padding:2px 8px;border-radius:3px;background:#242321;color:#FBFAF7;font-size:11px;font-weight:600;border:1px solid rgba(138,112,75,0.5);">
-                  ${safePrice}
-                </span>
-              </div>`
-            : ""
-        }
-        <div style="padding:10px 12px 12px;">
-          <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3;color:#242321;">${safeTitle}</p>
-          <p style="margin:4px 0 0;font-size:11px;color:#716D66;">${safeLocation}</p>
-          <p style="margin:6px 0 0;font-family:monospace;font-size:10px;color:#8A704B;">${formatCoordinates(lat, lng)}</p>
-        </div>
-      </div>
-    `;
-    },
-    []
-  );
+  }, [liveProperty, coords.lat, coords.lng]);
 
   const handleGoogleMapReady = useCallback(
     ({ maps, map }: { maps: typeof google.maps; map: google.maps.Map }) => {
       gMapRef.current = map;
+      const currentProp = latestLivePropertyRef.current;
+      const currentCoords = latestCoordsRef.current;
+      map.setCenter({ lat: currentCoords.lat, lng: currentCoords.lng });
 
       const marker = new maps.Marker({
-        position: { lat: coords.lat, lng: coords.lng },
+        position: { lat: currentCoords.lat, lng: currentCoords.lng },
         map,
         icon: {
           url: GOOGLE_PIN_SVG_DATA_URL,
           scaledSize: new maps.Size(34, 42),
           anchor: new maps.Point(17, 40),
         },
-        title: liveProperty.title,
+        title: currentProp.title,
       });
 
       const infoWindow = new maps.InfoWindow({
-        content: buildPopupHtml(liveProperty, coords.lat, coords.lng),
+        content: buildPopupHtml(
+          currentProp,
+          currentCoords.lat,
+          currentCoords.lng
+        ),
       });
 
       const clickListener = marker.addListener("click", () => {
@@ -168,24 +170,32 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
         gMapRef.current = null;
       };
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 
   const handleLeafletMapReady = useCallback(
     ({ L, map }: { L: LeafletModule; map: LeafletMapInstance }) => {
+      lLeafletRef.current = L;
       lMapRef.current = map;
+      const currentProp = latestLivePropertyRef.current;
+      const currentCoords = latestCoordsRef.current;
+      map.setView([currentCoords.lat, currentCoords.lng], map.getZoom(), {
+        animate: false,
+      });
 
-      const marker = L.marker([coords.lat, coords.lng], {
+      const marker = L.marker([currentCoords.lat, currentCoords.lng], {
         icon: createPinMarkerIcon(L, {
           pulsing: true,
-          label: liveProperty.formattedPrice,
+          label: currentProp.formattedPrice,
         }),
       }).addTo(map);
 
-      marker.bindPopup(buildPopupHtml(liveProperty, coords.lat, coords.lng), {
-        maxWidth: 260,
-      });
+      marker.bindPopup(
+        buildPopupHtml(currentProp, currentCoords.lat, currentCoords.lng),
+        {
+          maxWidth: 260,
+        }
+      );
 
       lMarkerRef.current = marker;
 
@@ -193,9 +203,9 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
         marker.remove();
         lMarkerRef.current = null;
         lMapRef.current = null;
+        lLeafletRef.current = null;
       };
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 
@@ -217,7 +227,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
   };
 
   return (
-    <div ref={containerRef} className="relative isolate z-0 space-y-5">
+    <div className="relative isolate z-0 space-y-5">
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-border/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -265,13 +275,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
       </div>
 
       {/* Interactive Pin-Pointed Residence Map */}
-      {!shouldMountMap ? (
-        <div className="flex h-[340px] w-full animate-pulse items-center justify-center rounded-[2px] border border-border bg-secondary sm:h-[400px]">
-          <span className="text-xs text-muted-foreground">
-            Loading property map...
-          </span>
-        </div>
-      ) : useGoogleJs ? (
+      {useGoogleJs ? (
         <GoogleMap
           center={{ lat: coords.lat, lng: coords.lng }}
           zoom={15}

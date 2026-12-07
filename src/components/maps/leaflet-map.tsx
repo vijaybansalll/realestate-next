@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Hand, Lock, Minus, Plus } from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { cn } from "@/lib/utils";
@@ -123,6 +123,21 @@ export function LeafletMap({
   }, [onMapReady]);
 
   const [isReady, setIsReady] = useState(false);
+  const [touchPanUnlocked, setTouchPanUnlocked] = useState(false);
+  const touchPanUnlockedRef = useRef(false);
+
+  useEffect(() => {
+    touchPanUnlockedRef.current = touchPanUnlocked;
+    const container = containerRef.current;
+    const map = mapRef.current;
+    if (!container || !map || scrollWheelZoom) return;
+    if (touchPanUnlocked) {
+      container.classList.remove("leaflet-touch-cooperative");
+      map.dragging.enable();
+    } else {
+      container.classList.add("leaflet-touch-cooperative");
+    }
+  }, [touchPanUnlocked, scrollWheelZoom]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -131,13 +146,15 @@ export function LeafletMap({
     let cancelled = false;
     let userCleanup: void | (() => void);
     let resizeObserver: ResizeObserver | null = null;
+    let removeTouchHandlers: (() => void) | null = null;
 
     async function init() {
       const leafletModule = await import("leaflet");
       const L = (leafletModule.default ?? leafletModule) as LeafletModule;
       if (cancelled || !containerRef.current) return;
 
-      const map = L.map(containerRef.current, {
+      const el = containerRef.current;
+      const map = L.map(el, {
         center: [center.lat, center.lng],
         zoom,
         minZoom,
@@ -152,13 +169,86 @@ export function LeafletMap({
         subdomains: "abcd",
       }).addTo(map);
 
+      if (!scrollWheelZoom) {
+        if (!touchPanUnlockedRef.current) {
+          el.classList.add("leaflet-touch-cooperative");
+        }
+
+        const handlePointerDown = (e: PointerEvent) => {
+          if (e.pointerType === "mouse") {
+            el.classList.remove("leaflet-touch-cooperative");
+            map.dragging.enable();
+          } else if (
+            e.pointerType === "touch" &&
+            !touchPanUnlockedRef.current
+          ) {
+            map.dragging.disable();
+            el.classList.add("leaflet-touch-cooperative");
+          }
+        };
+
+        const handleTouchStart = (e: TouchEvent) => {
+          if (touchPanUnlockedRef.current) {
+            el.classList.remove("leaflet-touch-cooperative");
+            map.dragging.enable();
+            return;
+          }
+          if (e.touches.length >= 2) {
+            el.classList.remove("leaflet-touch-cooperative");
+            map.dragging.enable();
+          } else {
+            map.dragging.disable();
+            el.classList.add("leaflet-touch-cooperative");
+          }
+        };
+
+        const handleTouchEnd = (e: TouchEvent) => {
+          if (!touchPanUnlockedRef.current && e.touches.length === 0) {
+            map.dragging.disable();
+            el.classList.add("leaflet-touch-cooperative");
+          }
+        };
+
+        el.addEventListener("pointerdown", handlePointerDown, {
+          capture: true,
+          passive: true,
+        });
+        el.addEventListener("touchstart", handleTouchStart, {
+          capture: true,
+          passive: true,
+        });
+        el.addEventListener("touchend", handleTouchEnd, {
+          capture: true,
+          passive: true,
+        });
+        el.addEventListener("touchcancel", handleTouchEnd, {
+          capture: true,
+          passive: true,
+        });
+
+        removeTouchHandlers = () => {
+          el.removeEventListener("pointerdown", handlePointerDown, {
+            capture: true,
+          });
+          el.removeEventListener("touchstart", handleTouchStart, {
+            capture: true,
+          });
+          el.removeEventListener("touchend", handleTouchEnd, {
+            capture: true,
+          });
+          el.removeEventListener("touchcancel", handleTouchEnd, {
+            capture: true,
+          });
+        };
+      }
+
       mapRef.current = map;
       setIsReady(true);
 
       resizeObserver = new ResizeObserver(() => {
         map.invalidateSize({ animate: false });
       });
-      resizeObserver.observe(containerRef.current);
+      resizeObserver.observe(el);
 
       if (onMapReadyRef.current) {
         userCleanup = onMapReadyRef.current({ L, map });
@@ -169,6 +259,7 @@ export function LeafletMap({
 
     return () => {
       cancelled = true;
+      removeTouchHandlers?.();
       if (typeof userCleanup === "function") {
         userCleanup();
       }
@@ -195,7 +286,7 @@ export function LeafletMap({
 
   return (
     <div
-      data-lenis-prevent={scrollWheelZoom ? "" : undefined}
+      data-lenis-prevent={scrollWheelZoom || touchPanUnlocked ? "" : undefined}
       className={cn(
         "relative isolate z-0 w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
         className
@@ -207,9 +298,36 @@ export function LeafletMap({
         aria-label="Interactive property map"
       />
 
+      {/* Mobile Touch Pan Toggle (lets 1-finger swipe scroll the page cleanly by default) */}
+      {isReady && !scrollWheelZoom && (
+        <button
+          type="button"
+          onClick={() => setTouchPanUnlocked((prev) => !prev)}
+          aria-pressed={touchPanUnlocked}
+          className={cn(
+            "pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11px] font-medium shadow-md backdrop-blur-md transition-colors md:hidden",
+            touchPanUnlocked
+              ? "border-accent bg-primary text-primary-foreground"
+              : "border-border bg-popover/95 text-popover-foreground hover:bg-secondary"
+          )}
+        >
+          {touchPanUnlocked ? (
+            <>
+              <Lock className="size-3.5 text-accent" />
+              <span>Scroll Page</span>
+            </>
+          ) : (
+            <>
+              <Hand className="size-3.5 text-accent" />
+              <span>Pan Map</span>
+            </>
+          )}
+        </button>
+      )}
+
       {/* Custom Theme-Matched Zoom Controls */}
       {isReady && (
-        <div className="pointer-events-auto absolute right-3 bottom-7 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md">
+        <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
           <button
             type="button"
             onClick={handleZoomIn}
