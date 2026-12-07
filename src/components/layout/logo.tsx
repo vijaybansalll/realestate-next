@@ -12,14 +12,17 @@ export function Logo({ className, ...props }: LogoProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap font-heading text-[1.65rem] leading-none font-medium tracking-[-0.045em] text-current",
+        "inline-flex items-center gap-1 font-heading text-[1.65rem] leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-current",
         className
       )}
       role="img"
       aria-label="CN Estates"
       {...rest}
     >
-      CN Estates
+      CN{" "}
+      <span className="inline-flex items-center font-heading text-[1.65rem] leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-neutral-500">
+        Estates
+      </span>
     </span>
   );
 }

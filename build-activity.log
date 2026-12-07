@@ -4549,3 +4549,102 @@
 09:54:27 done  Check own-tests: `npm test` passed.
 09:54:27 stage Ready: all 2 checks pass.
 09:54:27 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 10:37:22 UTC ---
+10:37:22 stage Getting the builder ready…
+10:37:22 stage Improving the build…
+10:37:22 note  Asking Antigravity…
+10:37:41 start read file
+10:37:41 done  read file: 28 lines, 850 bytes
+10:37:41 start run command
+10:37:41 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\app\(auth)\login\page.tsx D:\vijay\realestate-next\src\app\(marketing)\compare\page.tsx D:\vijay\realestate-next\src\app\(ma
+10:37:47 start read file
+10:37:47 done  read file: 327 lines, 12048 bytes
+10:37:47 start read file
+10:37:47 done  read file: 17 lines, 570 bytes
+10:37:47 start read file
+10:37:47 done  read file: 551 lines, 19632 bytes
+10:37:47 start read file
+10:37:47 done  read file: 34 lines, 1141 bytes
+10:37:52 start read file
+10:37:52 done  read file: 327 lines, 12048 bytes
+10:37:52 start read file
+10:37:52 done  read file: 218 lines, 6473 bytes
+10:37:52 start read file
+10:37:52 done  read file
+10:37:52 start read file
+10:37:52 done  read file
+10:37:54 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 7m2s.
+10:37:54 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 7m2s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"90ccb7c4-7f45-4c29-b710-6a8fbe168456-860"}
+10:37:54 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 7m2s.
+10:37:56 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-07-103756-12404-0.log
+10:37:56 note  The builder's turn ended (77347066 tokens in, 435878 out)
+10:37:56 stage The builder stopped (Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 7m2s.). Picking up where it left off…
+10:38:26 note  Asking Antigravity…
+10:38:34 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 6m21s.
+10:38:34 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 6m21s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"90ccb7c4-7f45-4c29-b710-6a8fbe168456-863"}
+10:38:34 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 6m21s.
+10:38:36 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-07-103836-12404-1.log
+10:38:36 note  The builder's turn ended (77347066 tokens in, 435878 out)
+10:38:36 stage The builder stopped (Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 6m21s.). Picking up where it left off…
+10:39:36 note  Asking Antigravity…
+10:39:46 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 5m9s.
+10:39:46 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 5m9s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"90ccb7c4-7f45-4c29-b710-6a8fbe168456-866"}
+10:39:46 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 5m9s.
+10:39:51 note  The builder's turn ended (77347066 tokens in, 435878 out)
+10:39:51 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 5m9s.
+--- Craft Anything 0.6.1: a run started 2026-12-07 10:51:36 UTC ---
+10:51:36 stage Getting the builder ready…
+10:51:36 stage Improving the build…
+10:51:37 note  Asking Antigravity…
+10:51:55 start run command
+10:51:56 done  run command: Command exited with code 0. Command output: favicon.ico favicon.png logo-dark-email.png logo-email.png
+10:51:56 start read file
+10:51:56 done  read file: 75 lines, 1843 bytes
+10:51:56 start run command
+10:51:56 done  run command: Command exited with code 0. Command output: base-layout.ts client-confirmation.ts index.ts inquiry-notification.ts types.ts viewing-request.ts
+10:52:02 start read file
+10:52:02 done  read file: 270 lines, 7101 bytes
+10:52:02 start read file
+10:52:02 done  read file: 41 lines, 1118 bytes
+10:52:02 start run command
+10:52:03 done  run command: Command exited with code 0. No output from the command.
+10:52:11 start run command
+10:52:12 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\lib\email-templates\base-layout.ts:28: // For actual email sending, use the CID attachment "cid:brand-logo" D:\vijay\realesta
+10:52:15 start read file
+10:52:16 done  read file: 218 lines, 6473 bytes
+10:52:25 start run command
+10:52:26 done  run command: Command exited with code 0. No output from the command.
+10:52:36 start edit file
+10:52:36 done  edit file
+10:52:36 start edit file
+10:52:36 done  edit file
+10:52:36 start edit file
+10:52:36 done  edit file
+10:52:36 start edit file
+10:52:36 done  edit file
+10:52:36 start read file
+10:52:36 done  read file: 186 lines, 5426 bytes
+10:52:41 start read file
+10:52:41 done  read file: 186 lines, 5426 bytes
+10:52:48 start edit file
+10:52:48 done  edit file
+10:52:48 start edit file
+10:52:48 done  edit file
+10:53:01 start run command
+10:53:15 out   root agent idle; waiting for 1 background task(s) to finish
+10:53:20 done  run command (18 s): Duration: 19s Command exited with code 0. Command output: src/lib/email-templates/base-layout.ts 180ms src/lib/email.ts 54ms tests/inquiries-api.test.ts 75ms (unchanged) bun test v1.4.4 (38afee6c8)
+10:53:20 said  All 39 automated tests passed and ESLint is finishing now.
+10:53:26 start run command
+10:53:40 done  run command (13 s): Duration: 14s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 67ms - Cache Components enabled - Partial Pr
+10:53:49 said  Building the production bundle and verifying formatting now.
+10:53:59 start run command
+10:54:00 done  run command (1 s): Command exited with code 0. Command output: ▲ Next.js 16.4.6 - Local: http://localhost:3194 - Network: http://192.168.0.122:3194 ✓ Ready in 174ms ✓ Running next.config.ts took 48ms GET
+10:54:06 said  I updated all email templates and sent email previews to use the same clean "CN Estates" serif wordmark logo as the website header instead of the older gold roof emblem. I also removed the extra logo image file attachment from outgoing emails, and verified all 39 tests, code linting, and production build checks pass cleanly.
+10:54:08 note  The builder's turn ended (81765508 tokens in, 445524 out)
+10:54:08 stage Checking the build…
+10:54:08 stage Checking the build (1 of 2): build…
+10:54:17 stage Checking the build (2 of 2): own-tests…
+10:54:19 done  Check build: `npm run build --if-present` passed.
+10:54:19 done  Check own-tests: `npm test` passed.
+10:54:19 stage Ready: all 2 checks pass.
+10:54:19 stage Ready: all 2 checks pass.

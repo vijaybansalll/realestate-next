@@ -23,16 +23,6 @@ export function renderEmailBaseLayout({
   const isWebPreview = Boolean(options.isWebPreview);
   const showBanner = options.showBanner !== false;
 
-  // Logo source determination:
-  // For web preview, use direct public asset path.
-  // For actual email sending, use the CID attachment "cid:brand-logo"
-  const defaultLogoFile = isDark ? "/logo-dark-email.png" : "/logo-email.png";
-  const logoSrc = options.customLogoUrl
-    ? options.customLogoUrl
-    : isWebPreview
-    ? defaultLogoFile
-    : "cid:brand-logo";
-
   // Banner source determination:
   // Can use customBannerUrl from options, or bannerImageUrl from payload, or default to email-banner.jpg
   const defaultBannerFile = "/email-banner.jpg";
@@ -40,8 +30,8 @@ export function renderEmailBaseLayout({
   const bannerSrc = effectiveBannerUrl
     ? effectiveBannerUrl
     : isWebPreview
-    ? defaultBannerFile
-    : "cid:header-banner";
+      ? defaultBannerFile
+      : "cid:header-banner";
 
   const currentYear = new Date().getFullYear();
 
@@ -214,6 +204,9 @@ export function renderEmailBaseLayout({
         background-color: #12100e !important;
         border-color: #292524 !important;
       }
+      .logo-wordmark-secondary {
+        color: #a8a29e !important;
+      }
     }
   </style>
 </head>
@@ -257,14 +250,18 @@ export function renderEmailBaseLayout({
             <td style="height: 3px; background: linear-gradient(90deg, #b38343 0%, #e5c378 50%, #b38343 100%); line-height: 3px; font-size: 3px;">&nbsp;</td>
           </tr>
 
-          <!-- Header with Logo -->
+          <!-- Header with Website Wordmark Logo -->
           <tr>
             <td align="center" class="mobile-header-padding" style="padding: 28px 40px 22px 40px; border-bottom: 1px solid ${colors.divider};">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td align="center">
                     <a href="${siteConfig.url}" target="_blank" rel="noopener noreferrer" style="display: inline-block; text-decoration: none;">
-                      <img src="${logoSrc}" alt="${siteConfig.name}" width="150" height="auto" style="display: block; max-width: 150px; width: 150px; height: auto; border: 0; outline: none; margin: 0 auto;" />
+                      ${
+                        options.customLogoUrl
+                          ? `<img src="${options.customLogoUrl}" alt="${siteConfig.name}" width="150" height="auto" style="display: block; max-width: 150px; width: 150px; height: auto; border: 0; outline: none; margin: 0 auto;" />`
+                          : `<span class="text-title" role="img" aria-label="${siteConfig.name}" style="display: inline-block; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; color: ${colors.textPrimary}; white-space: nowrap;">CN <span class="logo-wordmark-secondary" style="color: ${isDark ? "#a8a29e" : "#737373"}; font-weight: 500;">Estates</span></span>`
+                      }
                     </a>
                   </td>
                 </tr>

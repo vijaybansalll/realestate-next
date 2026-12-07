@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, mock } from "bun:test";
 import { validateContactFields } from "@/lib/contact-validation";
+import { renderEmailTemplate } from "@/lib/email-templates";
 import { resetRateLimiter } from "@/lib/rate-limit";
 
 mock.module("nodemailer", () => ({
@@ -182,5 +183,32 @@ describe("Inquiry endpoint validation & rate limiting", () => {
       )
     );
     expect(badPhoneRes.status).toBe(400);
+  });
+
+  it("renders the website CN Estates wordmark logo across all email templates", () => {
+    const sample = {
+      name: "Lord Sterling Archer",
+      email: "sterling@example.com",
+      message: "Requesting private brochure.",
+      propertyTitle: "Villa Lumina Estate",
+    };
+
+    for (const template of [
+      "inquiry-notification",
+      "client-confirmation",
+      "viewing-request",
+    ] as const) {
+      for (const isWebPreview of [true, false]) {
+        const rendered = renderEmailTemplate(template, sample, {
+          isWebPreview,
+          theme: "light",
+        });
+        expect(rendered.html).toContain('aria-label="CN Estates"');
+        expect(rendered.html).toContain("Cormorant Garamond");
+        expect(rendered.html).not.toContain("/logo-email.png");
+        expect(rendered.html).not.toContain("/logo-dark-email.png");
+        expect(rendered.html).not.toContain("cid:brand-logo");
+      }
+    }
   });
 });

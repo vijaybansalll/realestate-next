@@ -43,21 +43,13 @@ function getTransporter() {
 }
 
 /**
- * Returns the default logo and real estate house banner attachments for CID embedding.
+ * Returns default banner attachment for CID embedding when using the local banner asset.
  */
 function getEmailAttachments(customBannerUrl?: string) {
-  const attachments: Array<{ filename: string; path: string; cid: string }> = [];
+  const attachments: Array<{ filename: string; path: string; cid: string }> =
+    [];
 
   try {
-    const logoPath = path.join(process.cwd(), "public", "logo-email.png");
-    if (fs.existsSync(logoPath)) {
-      attachments.push({
-        filename: "logo.png",
-        path: logoPath,
-        cid: "brand-logo", // matches <img src="cid:brand-logo" />
-      });
-    }
-
     // Attach default real estate house banner as CID attachment if using local default
     if (!customBannerUrl) {
       const bannerPath = path.join(process.cwd(), "public", "email-banner.jpg");
@@ -75,7 +67,6 @@ function getEmailAttachments(customBannerUrl?: string) {
 
   return attachments;
 }
-
 
 export interface SendInquiryOptions {
   /**
@@ -111,7 +102,9 @@ export async function sendInquiryEmail(
   );
 
   if (recipientList.length === 0) {
-    throw new Error("No recipient email configured. Please check EMAIL_USER in .env");
+    throw new Error(
+      "No recipient email configured. Please check EMAIL_USER in .env"
+    );
   }
 
   const senderUser = process.env.EMAIL_USER?.trim();
@@ -162,7 +155,10 @@ export async function sendInquiryEmail(
       clientMessageId = clientInfo.messageId;
     } catch (clientErr) {
       // Log client dispatch issue without breaking the primary notification
-      console.warn("Client confirmation auto-reply could not be sent:", clientErr);
+      console.warn(
+        "Client confirmation auto-reply could not be sent:",
+        clientErr
+      );
     }
   }
 
