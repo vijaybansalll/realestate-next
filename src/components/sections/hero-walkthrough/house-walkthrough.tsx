@@ -7,8 +7,8 @@ import { streamMp4BlobsInWorker } from "@/lib/mp4-frames";
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
 const MAX_BITMAP_CACHE = 128;
 const MAX_CONCURRENT_DECODES = 4;
-const MAX_CANVAS_WIDTH = 1600;
-const MAX_CANVAS_HEIGHT = 1000;
+const MAX_CANVAS_WIDTH = 2560;
+const MAX_CANVAS_HEIGHT = 1440;
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
@@ -28,6 +28,8 @@ function drawBitmapCover(
   const drawH = bitmap.height * scale;
   const offsetX = (targetW - drawW) * 0.5;
   const offsetY = (targetH - drawH) * 0.5;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, offsetX, offsetY, drawW, drawH);
 }
 
@@ -90,7 +92,7 @@ export function HouseWalkthrough() {
 
     const syncCanvasSize = () => {
       const rect = sticky.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       let nextW = Math.max(2, Math.round(rect.width * dpr));
       let nextH = Math.max(2, Math.round(rect.height * dpr));
       if (nextW > MAX_CANVAS_WIDTH || nextH > MAX_CANVAS_HEIGHT) {
@@ -368,9 +370,9 @@ export function HouseWalkthrough() {
 
           const isMobile = window.innerWidth < 768;
           await streamMp4BlobsInWorker(buffer, {
-            maxFrames: isMobile ? 64 : 96,
-            maxWidth: isMobile ? 640 : 960,
-            quality: 0.82,
+            maxFrames: isMobile ? 72 : 96,
+            maxWidth: isMobile ? 960 : 1280,
+            quality: isMobile ? 0.91 : 0.94,
             signal: abortController.signal,
             onFrame: (slot, blob, slotsTotal) => {
               if (abortController.signal.aborted) return;

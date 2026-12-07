@@ -3850,3 +3850,37 @@
 06:58:58 done  Check own-tests: `npm test` passed.
 06:58:58 stage Ready: all 2 checks pass.
 06:58:58 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 07:17:08 UTC ---
+07:17:08 stage Getting the builder ready…
+07:17:08 stage Improving the build…
+07:17:08 note  Asking Antigravity…
+07:17:34 start read file
+07:17:34 done  read file: 507 lines, 14427 bytes
+07:17:34 start read file
+07:17:34 done  read file: 490 lines, 15378 bytes
+07:17:34 start read file
+07:17:34 done  read file: 490 lines, 15378 bytes
+07:17:46 start update steps
+07:17:46 done  update steps: OK
+07:17:46 start edit file
+07:17:46 done  edit file
+07:17:46 start edit file
+07:17:46 done  edit file
+07:17:51 start update steps
+07:17:51 done  update steps: OK
+07:17:51 start run command
+07:17:52 done  run command: Command exited with code 0. Command output: src/lib/mp4-frames.ts 213ms (unchanged) src/components/sections/hero-walkthrough/house-walkthrough.tsx 94ms (unchanged)
+07:17:57 start run command
+07:18:17 done  run command (20 s): Duration: 20s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+07:18:19 said  I am running the automated tests, linter, production build, and formatting checks after restoring full-resolution high-clarity rendering on the hero walkthrough animation, and will share the result once they finish.
+07:18:23 start update steps
+07:18:23 done  update steps: OK
+07:18:29 said  I restored the hero walkthrough animation to full native HD resolution with higher image encoding quality, high-quality image smoothing, and full Retina canvas sharpness so every frame looks crisp while staying cached for smooth scrolling. All automated tests, linting, formatting checks, and the production build passed after these changes.
+07:18:33 note  The builder's turn ended (34994671 tokens in, 203659 out)
+07:18:33 stage Checking the build…
+07:18:33 stage Checking the build (1 of 2): build…
+07:18:41 stage Checking the build (2 of 2): own-tests…
+07:18:42 done  Check build: `npm run build --if-present` passed.
+07:18:42 done  Check own-tests: `npm test` passed.
+07:18:42 stage Ready: all 2 checks pass.
+07:18:42 stage Ready: all 2 checks pass.

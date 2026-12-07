@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796626738707,
+  "updated_ms": 1796627922777,
   "checks": [
     {
       "round": 1,
@@ -604,6 +604,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796626738695
+    },
+    {
+      "round": 34,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796627921092
+    },
+    {
+      "round": 34,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796627922765
     }
   ],
   "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
@@ -611,7 +629,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "I am running the automated tests, linter, production build, and formatting checks after moving the search bar into the desktop and mobile navigation bar, and will share the result once they finish.\nI moved the search bar into the navigation bar—appearing right after the main menu links on desktop and centered between the logo and menu controls on mobile—while keeping the hero walkthrough clear of any overlay bar. Clicking the bar or using the keyboard shortcut opens the search modal with Buy, Rent, property type, name, and area filters that redirect straight to the properties page. All automated tests, linting, formatting checks, and the production build passed after these changes.",
+  "last_reply": "I am running the automated tests, linter, production build, and formatting checks after restoring full-resolution high-clarity rendering on the hero walkthrough animation, and will share the result once they finish.\nI restored the hero walkthrough animation to full native HD resolution with higher image encoding quality, high-quality image smoothing, and full Retina canvas sharpness so every frame looks crisp while staying cached for smooth scrolling. All automated tests, linting, formatting checks, and the production build passed after these changes.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

@@ -337,7 +337,12 @@ self.onmessage = async (e) => {
     const acquireCanvas = () => {
       if (freeCanvases.length > 0) return freeCanvases.pop();
       const c = new OffscreenCanvas(targetW, targetH);
-      return { canvas: c, ctx: c.getContext("2d", { alpha: false }) };
+      const cCtx = c.getContext("2d", { alpha: false });
+      if (cCtx) {
+        cCtx.imageSmoothingEnabled = true;
+        cCtx.imageSmoothingQuality = "high";
+      }
+      return { canvas: c, ctx: cCtx };
     };
 
     let emittedIndex = 0;
@@ -498,8 +503,8 @@ export async function streamMp4BlobsInWorker(
         buffer: transferBuf,
         track,
         maxFrames: options.maxFrames ?? 96,
-        maxWidth: options.maxWidth ?? 960,
-        quality: options.quality ?? 0.82,
+        maxWidth: options.maxWidth ?? 1280,
+        quality: options.quality ?? 0.94,
       },
       [transferBuf]
     );
