@@ -41,15 +41,13 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase || !hasServiceRoleKey()) {
+  if (!supabase) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: !supabase
-          ? "Supabase is not configured on the server."
-          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
+        error: "Supabase is not configured on the server.",
       },
       { status: 503 }
     );
@@ -91,12 +89,12 @@ export async function POST(request: Request) {
         {
           success: false,
           isLiveSupabase: false,
-          failureReason: "database_error",
+          failureReason: needsServiceRole ? "unconfigured" : "database_error",
           error: needsServiceRole
-            ? "Database rejected write because SUPABASE_SERVICE_ROLE_KEY is missing in server environment."
+            ? "Database requires SUPABASE_SERVICE_ROLE_KEY in the server environment for writes."
             : error?.message || "Database insert failed.",
         },
-        { status: needsServiceRole ? 403 : 500 }
+        { status: needsServiceRole ? 503 : 500 }
       );
     }
 

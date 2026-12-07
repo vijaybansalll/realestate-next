@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    proxyClientMaxBodySize: "100mb",
   },
   async redirects() {
     return [

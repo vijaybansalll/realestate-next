@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { GET as getNearbyPois } from "@/app/api/nearby-pois/route";
+import { POST as resolveMapsLinkRoute } from "@/app/api/admin/resolve-maps-link/route";
+import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "@/lib/auth";
 import { ALL_PROPERTIES } from "@/data/properties";
 import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness";
 import {
@@ -15,6 +17,11 @@ import {
   isGenericPoiName,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
+import {
+  buildGoogleMapsLaunchUrl,
+  isShortGoogleMapsUrl,
+  parseGoogleMapsCoordinates,
+} from "@/lib/google-maps";
 import { clearNearbyPoiCacheForTests } from "@/lib/poi-server";
 import { resetRateLimiter } from "@/lib/rate-limit";
 import { mapPropertyToRow, mapRowToProperty } from "@/lib/supabase-mapper";
@@ -293,6 +300,106 @@ describe("Property geo & map pin utilities", () => {
       expect(body.pois.map((p) => p.name)).toContain("New Noor Hospital");
       expect(body.pois.map((p) => p.name)).toContain("Kurla Terminus");
       expect(body.pois.map((p) => p.name)).toContain("Phoenix Marketcity");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("parses coordinates from Google Maps URLs, plain pins, and resolves short share links", async () => {
+    const placePin = parseGoogleMapsCoordinates(
+      "https://www.google.com/maps/place/Greystone+Mansion/@34.09195,-118.40373,17z/data=!3m1!4b1!4m6!3m5!1s0x80c2bc!8m2!3d34.092111!4d-118.401222!16s"
+    );
+    expect(placePin).toEqual({
+      lat: 34.092111,
+      lng: -118.401222,
+      label: "Greystone Mansion",
+    });
+
+    expect(
+      parseGoogleMapsCoordinates(
+        "https://www.google.com/maps/@19.076,72.8777,15z"
+      )
+    ).toEqual({ lat: 19.076, lng: 72.8777, label: undefined });
+
+    expect(
+      parseGoogleMapsCoordinates(
+        "https://www.google.com/maps/search/?api=1&query=51.4875,-0.1687"
+      )
+    ).toEqual({ lat: 51.4875, lng: -0.1687, label: undefined });
+
+    expect(parseGoogleMapsCoordinates("34.090123, -118.406543")).toEqual({
+      lat: 34.090123,
+      lng: -118.406543,
+      label: undefined,
+    });
+
+    expect(parseGoogleMapsCoordinates("34.0901° N, 118.4065° W")).toEqual({
+      lat: 34.0901,
+      lng: -118.4065,
+      label: undefined,
+    });
+
+    expect(parseGoogleMapsCoordinates("0, 0")).toBeNull();
+    expect(isShortGoogleMapsUrl("https://maps.app.goo.gl/abc123")).toBe(true);
+    expect(isShortGoogleMapsUrl("https://evil.example.com/map")).toBe(false);
+    expect(buildGoogleMapsLaunchUrl({ lat: 19.076, lng: 72.8777 })).toBe(
+      "https://www.google.com/maps/search/?api=1&query=19.076,72.8777"
+    );
+
+    const unauth = await resolveMapsLinkRoute(
+      new Request("http://localhost:3000/api/admin/resolve-maps-link", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ url: "34.0901, -118.4065" }),
+      })
+    );
+    expect(unauth.status).toBe(401);
+
+    const token = await createAdminSessionToken("admin");
+    const nonGoogleRes = await resolveMapsLinkRoute(
+      new Request("http://localhost:3000/api/admin/resolve-maps-link", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
+        },
+        body: JSON.stringify({ url: "https://internal.localhost/admin" }),
+      })
+    );
+    expect(nonGoogleRes.status).toBe(422);
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async () => {
+      const res = new Response("<html></html>", { status: 200 });
+      Object.defineProperty(res, "url", {
+        value:
+          "https://www.google.com/maps/place/Marine+Drive/@18.9432,72.823,17z/data=!3d18.9438!4d72.8234",
+      });
+      return res;
+    }) as unknown as typeof fetch;
+
+    try {
+      const shortRes = await resolveMapsLinkRoute(
+        new Request("http://localhost:3000/api/admin/resolve-maps-link", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
+          },
+          body: JSON.stringify({ url: "https://maps.app.goo.gl/test123" }),
+        })
+      );
+      expect(shortRes.status).toBe(200);
+      const shortJson = (await shortRes.json()) as {
+        success: boolean;
+        lat: number;
+        lng: number;
+        label?: string;
+      };
+      expect(shortJson.success).toBe(true);
+      expect(shortJson.lat).toBe(18.9438);
+      expect(shortJson.lng).toBe(72.8234);
+      expect(shortJson.label).toBe("Marine Drive");
     } finally {
       globalThis.fetch = originalFetch;
     }

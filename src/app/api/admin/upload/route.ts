@@ -12,7 +12,7 @@ const ALLOWED_IMAGE_MIME_TYPES = new Set([
   "image/webp",
   "image/avif",
 ]);
-const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB per image
+const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25 MB per image
 const MAX_FILES_PER_REQUEST = 10;
 
 export async function POST(request: Request) {
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: `File "${file.name}" exceeds the 10 MB size limit.`,
+          error: `File "${file.name}" exceeds the 25 MB size limit.`,
         },
         { status: 413 }
       );
@@ -77,15 +77,13 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase || !hasServiceRoleKey()) {
+  if (!supabase) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: !supabase
-          ? "Supabase storage is not configured on the server."
-          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
+        error: "Supabase storage is not configured on the server.",
       },
       { status: 503 }
     );
@@ -121,12 +119,12 @@ export async function POST(request: Request) {
         {
           success: false,
           isLiveSupabase: false,
-          failureReason: "database_error",
+          failureReason: needsServiceRole ? "unconfigured" : "database_error",
           error: needsServiceRole
-            ? "Storage upload rejected because SUPABASE_SERVICE_ROLE_KEY is missing in server environment."
+            ? "Storage upload requires SUPABASE_SERVICE_ROLE_KEY in server environment."
             : error.message,
         },
-        { status: needsServiceRole ? 403 : 500 }
+        { status: needsServiceRole ? 503 : 500 }
       );
     }
 

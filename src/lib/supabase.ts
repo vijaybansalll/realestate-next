@@ -70,7 +70,7 @@ export const getSupabaseClient = (): SupabaseClient | null => {
   return cachedClient;
 };
 
-// Helper: read File as base64 data URL for local preview fallback
+// Helper: read File as base64 data URL (downscaling oversized images for compact local fallback)
 export function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -78,6 +78,64 @@ export function readFileAsDataUrl(file: File): Promise<string> {
     reader.onerror = (err) => reject(err);
     reader.readAsDataURL(file);
   });
+}
+
+async function readCompactFallbackDataUrl(file: File): Promise<string> {
+  const raw = await readFileAsDataUrl(file);
+  if (
+    typeof document === "undefined" ||
+    file.size <= 350_000 ||
+    !file.type.startsWith("image/")
+  ) {
+    return raw;
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxDim = 1600;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(raw);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL("image/jpeg", 0.82);
+        resolve(compressed.length < raw.length ? compressed : raw);
+      } catch {
+        resolve(raw);
+      }
+    };
+    img.onerror = () => resolve(raw);
+    img.src = raw;
+  });
+}
+
+export function dataUrlToImageFile(dataUrl: string, index = 0): File | null {
+  if (typeof File === "undefined" || !dataUrl.startsWith("data:image/")) {
+    return null;
+  }
+  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (!match) return null;
+  const mimeType = match[1];
+  const ext = mimeType.split("/")[1]?.replace("jpeg", "jpg") || "jpg";
+  try {
+    const binary = atob(match[2]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new File([bytes], `property-image-${Date.now()}-${index}.${ext}`, {
+      type: mimeType,
+    });
+  } catch {
+    return null;
+  }
 }
 
 // Track IDs that have local-only unsynced modifications
@@ -140,7 +198,7 @@ export function resetSupabaseCacheForTests() {
   lastBrowserFetchResult = null;
 }
 
-// Upload multiple property images via authenticated admin upload endpoint (with local data-url preview fallback)
+// Upload multiple property images via authenticated admin upload endpoint (per-file to avoid request size limits)
 export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
   urls: string[];
   isLiveSupabase: boolean;
@@ -149,64 +207,78 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
   error?: string;
 }> {
   if (typeof window !== "undefined") {
-    try {
-      const formData = new FormData();
-      for (const file of files) {
+    const urls: string[] = [];
+    let allUploadedLive = true;
+    let firstFailureReason: PersistenceFailureReason | undefined;
+    let firstError: string | undefined;
+
+    for (const file of files) {
+      try {
+        const formData = new FormData();
         formData.append("files", file);
-      }
 
-      const response = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
+        const response = await fetch("/api/admin/upload", {
+          method: "POST",
+          body: formData,
+        });
 
-      const payload = (await response.json().catch(() => null)) as {
-        success?: boolean;
-        urls?: string[];
-        isLiveSupabase?: boolean;
-        failureReason?: PersistenceFailureReason;
-        error?: string;
-      } | null;
+        const payload = (await response.json().catch(() => null)) as {
+          success?: boolean;
+          urls?: string[];
+          isLiveSupabase?: boolean;
+          failureReason?: PersistenceFailureReason;
+          error?: string;
+        } | null;
 
-      if (response.status === 401) {
-        return {
-          urls: [],
-          isLiveSupabase: false,
-          savedLocallyOnly: false,
-          failureReason: "unauthorized",
-          error: "Your admin session expired. Please sign in again.",
-        };
-      }
+        if (response.status === 401) {
+          return {
+            urls: [],
+            isLiveSupabase: false,
+            savedLocallyOnly: false,
+            failureReason: "unauthorized",
+            error: "Your admin session expired. Please sign in again.",
+          };
+        }
 
-      if (response.ok && payload?.success && Array.isArray(payload.urls)) {
-        return {
-          urls: payload.urls,
-          isLiveSupabase: true,
-          savedLocallyOnly: false,
-        };
-      }
+        if (
+          response.ok &&
+          payload?.success &&
+          Array.isArray(payload.urls) &&
+          payload.urls[0]
+        ) {
+          urls.push(payload.urls[0]);
+          continue;
+        }
 
-      const fallbackUrls = await Promise.all(files.map(readFileAsDataUrl));
-      return {
-        urls: fallbackUrls,
-        isLiveSupabase: false,
-        savedLocallyOnly: true,
-        failureReason: payload?.failureReason || "database_error",
-        error:
+        allUploadedLive = false;
+        firstFailureReason ||= payload?.failureReason || "database_error";
+        firstError ||=
           payload?.error ||
-          `Storage upload failed (HTTP ${response.status}). Using local preview only.`,
-      };
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err);
-      const fallbackUrls = await Promise.all(files.map(readFileAsDataUrl));
+          `Storage upload failed (HTTP ${response.status}). Using local preview only.`;
+        urls.push(await readCompactFallbackDataUrl(file));
+      } catch (err: unknown) {
+        allUploadedLive = false;
+        firstFailureReason ||= "network_error";
+        firstError ||= err instanceof Error ? err.message : String(err);
+        urls.push(await readCompactFallbackDataUrl(file));
+      }
+    }
+
+    if (allUploadedLive && urls.length === files.length) {
       return {
-        urls: fallbackUrls,
-        isLiveSupabase: false,
-        savedLocallyOnly: true,
-        failureReason: "network_error",
-        error: message,
+        urls,
+        isLiveSupabase: true,
+        savedLocallyOnly: false,
       };
     }
+
+    return {
+      urls,
+      isLiveSupabase: false,
+      savedLocallyOnly: true,
+      failureReason: firstFailureReason,
+      error: firstError,
+    };
   }
 
   const uploadedUrls = await Promise.all(files.map(readFileAsDataUrl));

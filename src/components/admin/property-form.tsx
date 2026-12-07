@@ -54,6 +54,7 @@ import {
 import { toast } from "@/components/ui/sonner";
 import {
   createProperty,
+  dataUrlToImageFile,
   updateProperty,
   uploadPropertyImagesToSupabase,
   fetchPropertyById,
@@ -563,6 +564,46 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
     setIsSubmitting(true);
     try {
+      // If any images are embedded data URLs (e.g. from an offline draft), upload them to storage first to keep the property JSON lightweight
+      let normalizedImages = [...currentImages];
+      let normalizedCover = coverImage;
+      const rawDataUrls = [
+        ...normalizedImages.filter((u) => u.startsWith("data:image/")),
+        ...(normalizedCover.startsWith("data:image/") &&
+        !normalizedImages.includes(normalizedCover)
+          ? [normalizedCover]
+          : []),
+      ];
+
+      if (rawDataUrls.length > 0) {
+        const filesToUpload = rawDataUrls
+          .map((u, idx) => dataUrlToImageFile(u, idx))
+          .filter((f): f is File => f !== null);
+        if (filesToUpload.length > 0) {
+          const uploadRes = await uploadPropertyImagesToSupabase(filesToUpload);
+          if (uploadRes.failureReason === "unauthorized") {
+            toast.error("Admin Session Expired", {
+              description:
+                uploadRes.error || "Please sign in again to save changes.",
+            });
+            router.push("/login");
+            return;
+          }
+          const replacedMap = new Map<string, string>();
+          rawDataUrls.forEach((rawUrl, idx) => {
+            if (uploadRes.urls[idx]) {
+              replacedMap.set(rawUrl, uploadRes.urls[idx]);
+            }
+          });
+          normalizedImages = normalizedImages.map(
+            (u) => replacedMap.get(u) || u
+          );
+          if (normalizedCover && replacedMap.has(normalizedCover)) {
+            normalizedCover = replacedMap.get(normalizedCover)!;
+          }
+        }
+      }
+
       const specsData: PropertySpecs = {
         homeAreaSqM: Number(
           formData.homeAreaSqM || formData.specs?.homeAreaSqM || 200
@@ -595,10 +636,41 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           });
 
       const numericPrice = Number(formData.price);
+      const bedroomsCount = Math.max(
+        1,
+        Math.round(Number(formData.bedrooms || formData.specs?.bedrooms || 3))
+      );
+      const bathroomsCount = Math.max(
+        1,
+        Math.round(Number(formData.bathrooms || formData.specs?.bathrooms || 2))
+      );
+      const bhkCount = Math.max(
+        1,
+        Math.round(Number(formData.bhk || bedroomsCount))
+      );
+      const garageCount = Math.max(
+        0,
+        Math.round(Number(formData.garage ?? formData.specs?.garage ?? 1))
+      );
+      const homeArea = Math.max(
+        1,
+        Number(formData.homeAreaSqM || formData.specs?.homeAreaSqM || 200)
+      );
+      const landArea = Math.max(
+        1,
+        Number(formData.landAreaSqM || formData.specs?.landAreaSqM || 300)
+      );
       const formattedPriceStr = `$${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
 
       const payload: Partial<Property> = {
         ...formData,
+        bhk: bhkCount,
+        bedrooms: bedroomsCount,
+        bathrooms: bathroomsCount,
+        garage: garageCount,
+        homeAreaSqM: homeArea,
+        landAreaSqM: landArea,
+        price: numericPrice,
         latitude: resolvedCoords.lat,
         longitude: resolvedCoords.lng,
         featured: Boolean(formData.featured),
@@ -611,11 +683,11 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             ? formData.nearbyPointsOfInterest
             : undefined,
         specs: specsData,
-        image: coverImage,
+        image: normalizedCover || normalizedImages[0] || "",
         images:
-          currentImages.length > 0
-            ? currentImages
-            : [coverImage].filter(Boolean),
+          normalizedImages.length > 0
+            ? normalizedImages
+            : [normalizedCover].filter(Boolean),
         formattedPrice: formattedPriceStr,
       };
 

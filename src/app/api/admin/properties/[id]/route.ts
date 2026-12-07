@@ -7,6 +7,7 @@ import {
   isMissingCoordinateColumnError,
   mapRowToProperty,
   propertyUpdateSchema,
+  propertyWriteSchema,
 } from "@/lib/supabase-admin";
 import type { Property } from "@/types";
 
@@ -53,15 +54,13 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase || !hasServiceRoleKey()) {
+  if (!supabase) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: !supabase
-          ? "Supabase is not configured on the server."
-          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
+        error: "Supabase is not configured on the server.",
       },
       { status: 503 }
     );
@@ -92,6 +91,39 @@ export async function PATCH(request: Request, context: RouteContext) {
       error = retry.error;
     }
 
+    // If the row didn't exist in Supabase yet (e.g. an unseeded catalog item edited in admin), upsert when full payload is present
+    if (error?.code === "PGRST116") {
+      const fullParsed = propertyWriteSchema.safeParse(rawBody);
+      if (fullParsed.success) {
+        const fullInput = fullParsed.data as Partial<Property>;
+        const fullRow = { id, ...buildServerPropertyRow(fullInput) };
+        let upsertRes = await supabase
+          .from("properties")
+          .upsert([fullRow])
+          .select()
+          .single();
+        if (
+          upsertRes.error &&
+          isMissingCoordinateColumnError(upsertRes.error.message)
+        ) {
+          upsertRes = await supabase
+            .from("properties")
+            .upsert([
+              {
+                id,
+                ...buildServerPropertyRow(fullInput, {
+                  embedCoordsInSpecs: true,
+                }),
+              },
+            ])
+            .select()
+            .single();
+        }
+        data = upsertRes.data;
+        error = upsertRes.error;
+      }
+    }
+
     if (error || !data) {
       const needsServiceRole =
         !hasServiceRoleKey() &&
@@ -103,12 +135,12 @@ export async function PATCH(request: Request, context: RouteContext) {
         {
           success: false,
           isLiveSupabase: false,
-          failureReason: "database_error",
+          failureReason: needsServiceRole ? "unconfigured" : "database_error",
           error: needsServiceRole
-            ? "Database rejected update because SUPABASE_SERVICE_ROLE_KEY is missing in server environment."
+            ? "Database requires SUPABASE_SERVICE_ROLE_KEY in the server environment for updates."
             : error?.message || "Database update failed.",
         },
-        { status: needsServiceRole ? 403 : 500 }
+        { status: needsServiceRole ? 503 : 500 }
       );
     }
 
@@ -150,15 +182,13 @@ export async function DELETE(request: Request, context: RouteContext) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase || !hasServiceRoleKey()) {
+  if (!supabase) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: !supabase
-          ? "Supabase is not configured on the server."
-          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
+        error: "Supabase is not configured on the server.",
       },
       { status: 503 }
     );
@@ -178,12 +208,12 @@ export async function DELETE(request: Request, context: RouteContext) {
         {
           success: false,
           isLiveSupabase: false,
-          failureReason: "database_error",
+          failureReason: needsServiceRole ? "unconfigured" : "database_error",
           error: needsServiceRole
-            ? "Database rejected delete because SUPABASE_SERVICE_ROLE_KEY is missing in server environment."
+            ? "Database requires SUPABASE_SERVICE_ROLE_KEY in the server environment for deletes."
             : error.message,
         },
-        { status: needsServiceRole ? 403 : 500 }
+        { status: needsServiceRole ? 503 : 500 }
       );
     }
 

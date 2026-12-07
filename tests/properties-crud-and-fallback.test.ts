@@ -5,8 +5,10 @@ import {
   PATCH as updatePropertyRoute,
   DELETE as deletePropertyRoute,
 } from "@/app/api/admin/properties/[id]/route";
+import nextConfig from "../next.config";
 import {
   createProperty,
+  dataUrlToImageFile,
   deleteProperty,
   fetchProperties,
   fetchPropertyById,
@@ -167,34 +169,114 @@ describe("Property CRUD routes & Supabase unavailable fallback", () => {
     expect(afterDelete.data).toBeNull();
   });
 
-  it("reports 503 unconfigured when public Supabase keys exist without SUPABASE_SERVICE_ROLE_KEY", async () => {
+  it("saves via anon/publishable client when RLS permits and falls back to 503 unconfigured when RLS blocks writes", async () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon-public-key";
     process.env.SUPABASE_SERVICE_ROLE_KEY = "";
 
     const token = await createAdminSessionToken("admin");
-    const res = await createPropertyRoute(
-      new Request("http://localhost:3000/api/admin/properties", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
-        },
-        body: JSON.stringify({
+    const originalFetch = globalThis.fetch;
+
+    // Case 1: Database permits insert with public key & missing lat/lng column -> retries with embedCoordsInSpecs and returns 201
+    let insertAttempt = 0;
+    globalThis.fetch = (async () => {
+      insertAttempt += 1;
+      if (insertAttempt === 1) {
+        return new Response(
+          JSON.stringify({
+            code: "PGRST204",
+            message:
+              "Could not find the 'latitude' column of 'properties' in the schema cache",
+          }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          id: "prop-test-created",
           title: "Harbor Glass Residence",
           location: "Malibu, California",
-          latitude: 34.0259,
-          longitude: -118.7798,
           purpose: "buy",
           type: "villa",
           price: 9500000,
+          specs: { __latitude: 34.0259, __longitude: -118.7798 },
         }),
-      })
-    );
+        { status: 201, headers: { "Content-Type": "application/json" } }
+      );
+    }) as unknown as typeof fetch;
 
-    expect(res.status).toBe(503);
-    const json = await res.json();
-    expect(json.isLiveSupabase).toBe(false);
-    expect(json.failureReason).toBe("unconfigured");
+    try {
+      const okRes = await createPropertyRoute(
+        new Request("http://localhost:3000/api/admin/properties", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
+          },
+          body: JSON.stringify({
+            title: "Harbor Glass Residence",
+            location: "Malibu, California",
+            latitude: 34.0259,
+            longitude: -118.7798,
+            purpose: "buy",
+            type: "villa",
+            price: 9500000,
+          }),
+        })
+      );
+      expect(okRes.status).toBe(201);
+      const okJson = await okRes.json();
+      expect(okJson.isLiveSupabase).toBe(true);
+      expect(okJson.data.latitude).toBe(34.0259);
+
+      // Case 2: Database rejects public key write via RLS -> returns 503 unconfigured cleanly
+      globalThis.fetch = (async () =>
+        new Response(
+          JSON.stringify({
+            code: "42501",
+            message: "new row violates row-level security policy",
+          }),
+          { status: 403, headers: { "Content-Type": "application/json" } }
+        )) as unknown as typeof fetch;
+
+      const blockedRes = await createPropertyRoute(
+        new Request("http://localhost:3000/api/admin/properties", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
+          },
+          body: JSON.stringify({
+            title: "Harbor Glass Residence",
+            location: "Malibu, California",
+            latitude: 34.0259,
+            longitude: -118.7798,
+            purpose: "buy",
+            type: "villa",
+            price: 9500000,
+          }),
+        })
+      );
+
+      expect(blockedRes.status).toBe(503);
+      const blockedJson = await blockedRes.json();
+      expect(blockedJson.isLiveSupabase).toBe(false);
+      expect(blockedJson.failureReason).toBe("unconfigured");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("configures generous proxy body limits and converts embedded image data URLs for upload", () => {
+    expect(nextConfig.experimental?.proxyClientMaxBodySize).toBe("100mb");
+
+    const png1x1Base64 =
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+    const file = dataUrlToImageFile(png1x1Base64, 0);
+    expect(file).not.toBeNull();
+    expect(file!.type).toBe("image/png");
+    expect(file!.size).toBeGreaterThan(0);
+
+    expect(dataUrlToImageFile("https://example.com/photo.jpg")).toBeNull();
   });
 });

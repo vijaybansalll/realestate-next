@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Compass,
   Crosshair,
+  ExternalLink,
   Loader2,
   MapPin,
   Navigation,
@@ -27,9 +28,11 @@ import {
 } from "@/lib/geo";
 import {
   GOOGLE_PIN_SVG_DATA_URL,
+  buildGoogleMapsLaunchUrl,
   isGoogleMapsConfigured,
 } from "@/lib/google-maps";
 import { GoogleMap } from "./google-map";
+import { GoogleMapsPinDialog } from "./google-maps-pin-dialog";
 import {
   LeafletMap,
   createPinMarkerIcon,
@@ -67,6 +70,7 @@ export function PropertyLocationPicker({
   const [suggestedAddress, setSuggestedAddress] = useState<string | null>(null);
   const [latEditingDraft, setLatEditingDraft] = useState<string | null>(null);
   const [lngEditingDraft, setLngEditingDraft] = useState<string | null>(null);
+  const [isGooglePickerOpen, setIsGooglePickerOpen] = useState(false);
 
   // Google Maps refs
   const gMapRef = useRef<google.maps.Map | null>(null);
@@ -480,6 +484,29 @@ export function PropertyLocationPicker({
               <Compass className="mr-1.5 size-3.5 text-accent" />
               Focus Pin
             </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                if (!useGoogle) {
+                  const launchUrl = buildGoogleMapsLaunchUrl(
+                    isExplicitPin
+                      ? { lat: initialLat, lng: initialLng }
+                      : undefined,
+                    locationText
+                  );
+                  window.open(launchUrl, "_blank", "noopener,noreferrer");
+                }
+                setIsGooglePickerOpen(true);
+              }}
+              title="Open Google Maps to pick and sync pin location"
+              className="h-9 cursor-pointer border-accent/50 text-xs font-medium text-foreground hover:bg-accent/10"
+            >
+              <ExternalLink className="mr-1.5 size-3.5 text-accent" />
+              Google Maps
+            </Button>
           </div>
         </div>
 
@@ -523,6 +550,7 @@ export function PropertyLocationPicker({
           center={{ lat: initialLat, lng: initialLng }}
           zoom={14}
           scrollWheelZoom={true}
+          allowLayerToggle={true}
           onMapReady={handleLeafletMapReady}
           className="h-[340px] sm:h-[380px]"
         >
@@ -667,6 +695,27 @@ export function PropertyLocationPicker({
             </button>
           </div>
         )}
+
+      {isGooglePickerOpen && (
+        <GoogleMapsPinDialog
+          key={`gmaps-${initialLat}-${initialLng}`}
+          open={isGooglePickerOpen}
+          onClose={() => setIsGooglePickerOpen(false)}
+          initialCoords={{ lat: initialLat, lng: initialLng }}
+          locationText={locationText}
+          hasInteractiveApiKey={useGoogle}
+          onApplyPin={(pin) => {
+            commitCoords(pin.lat, pin.lng);
+            moveMarkerAndView(pin.lat, pin.lng, 16);
+            if (pin.label && !locationTextRef.current?.trim()) {
+              onLocationTextSuggestRef.current?.(pin.label);
+            }
+            toast.success("Pinned from Google Maps", {
+              description: `${formatCoordinates(pin.lat, pin.lng)} applied to property.`,
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

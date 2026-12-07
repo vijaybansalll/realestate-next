@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796630334138,
+  "updated_ms": 1796637267036,
   "checks": [
     {
       "round": 1,
@@ -694,6 +694,78 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796630334118
+    },
+    {
+      "round": 39,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796630909665
+    },
+    {
+      "round": 39,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796630911859
+    },
+    {
+      "round": 40,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796631267049
+    },
+    {
+      "round": 40,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796631269122
+    },
+    {
+      "round": 41,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796636204448
+    },
+    {
+      "round": 41,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796636206800
+    },
+    {
+      "round": 42,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796637264950
+    },
+    {
+      "round": 42,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796637267018
     }
   ],
   "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
@@ -701,7 +773,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "Checking the Overpass map endpoints to see why nearby places are failing to load.\nTesting coastal lookup behavior between Photon and Nominatim endpoints.\nTesting live Nearby Highlights lookups across Beverly Hills, Mumbai, Paris, and Malibu.\nVerifying the tightened radius and speed improvements on Mumbai and Malibu coordinates.\nAll 36 automated tests passed and ESLint is finishing now.\nBuilding the production application now.\nI fixed the Nearby Highlights lookup by moving it to a reliable server-side map search that combines multiple OpenStreetMap sources, filters out generic unnamed entries, and picks the closest real parks, dining spots, transit stations, schools, shops, and hospitals around the exact pinned coordinates. Moving or updating a map pin now also prioritizes the pinned coordinates over older typed address text when generating highlights, and all 36 tests, linting, and production build checks passed.",
+  "last_reply": "All 38 automated tests passed and ESLint is finishing now.\nBuilding the production bundle and verifying formatting now.\n\nI added clear 3-step pinning instructions inside the Google Maps popup showing how to right-click any spot in Google Maps, click the copied numbers at the top (or Share to copy the link), and click \"Paste & Sync Pin\" to apply it, while labeling the popup map as read-only preview so it is clear where to drop the pin. I also added a \"Street\" and \"Satellite\" view switcher directly onto the main interactive map so you can switch to satellite imagery and click or drag the gold pin directly without leaving the page, and verified all 38 tests, linting, and production build checks pass.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

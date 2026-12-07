@@ -16,6 +16,7 @@ export interface LeafletMapProps {
   minZoom?: number;
   maxZoom?: number;
   scrollWheelZoom?: boolean;
+  allowLayerToggle?: boolean;
   className?: string;
   onMapReady?: (ctx: {
     L: LeafletModule;
@@ -27,6 +28,10 @@ export interface LeafletMapProps {
 const OSM_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const SATELLITE_TILE_URL =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const SATELLITE_ATTRIBUTION =
+  "Imagery &copy; Esri, Maxar, Earthstar Geographics";
 
 export function escapeHtml(str: string): string {
   return str
@@ -110,12 +115,14 @@ export function LeafletMap({
   minZoom = 2,
   maxZoom = 19,
   scrollWheelZoom = false,
+  allowLayerToggle = false,
   className,
   onMapReady,
   children,
 }: LeafletMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LeafletMapInstance | null>(null);
+  const tileLayerRef = useRef<LeafletNamespace.TileLayer | null>(null);
   const onMapReadyRef = useRef(onMapReady);
 
   useEffect(() => {
@@ -123,6 +130,7 @@ export function LeafletMap({
   }, [onMapReady]);
 
   const [isReady, setIsReady] = useState(false);
+  const [mapStyle, setMapStyle] = useState<"street" | "satellite">("street");
   const [touchPanUnlocked, setTouchPanUnlocked] = useState(false);
   const touchPanUnlockedRef = useRef(false);
 
@@ -163,11 +171,12 @@ export function LeafletMap({
         scrollWheelZoom,
       });
 
-      L.tileLayer(OSM_TILE_URL, {
+      const baseLayer = L.tileLayer(OSM_TILE_URL, {
         attribution: TILE_ATTRIBUTION,
         maxZoom,
         subdomains: "abcd",
       }).addTo(map);
+      tileLayerRef.current = baseLayer;
 
       if (!scrollWheelZoom) {
         if (!touchPanUnlockedRef.current) {
@@ -270,6 +279,7 @@ export function LeafletMap({
         mapRef.current.remove();
         mapRef.current = null;
       }
+      tileLayerRef.current = null;
       setIsReady(false);
     };
     // Initialize map once; external callbacks update layers/markers cleanly.
@@ -282,6 +292,19 @@ export function LeafletMap({
 
   const handleZoomOut = () => {
     mapRef.current?.zoomOut();
+  };
+
+  const handleSwitchLayer = (nextStyle: "street" | "satellite") => {
+    setMapStyle(nextStyle);
+    const layer = tileLayerRef.current;
+    if (!layer) return;
+    if (nextStyle === "satellite") {
+      layer.setUrl(SATELLITE_TILE_URL);
+      layer.options.attribution = SATELLITE_ATTRIBUTION;
+    } else {
+      layer.setUrl(OSM_TILE_URL);
+      layer.options.attribution = TILE_ATTRIBUTION;
+    }
   };
 
   return (
@@ -297,6 +320,36 @@ export function LeafletMap({
         className="h-full min-h-[260px] w-full"
         aria-label="Interactive property map"
       />
+
+      {/* Street / Satellite Switcher */}
+      {isReady && allowLayerToggle && (
+        <div className="pointer-events-auto absolute top-3 right-3 z-[400] flex overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md">
+          <button
+            type="button"
+            onClick={() => handleSwitchLayer("street")}
+            className={cn(
+              "cursor-pointer px-2.5 py-1 text-[11px] font-medium transition-colors",
+              mapStyle === "street"
+                ? "bg-primary text-primary-foreground"
+                : "text-popover-foreground hover:bg-secondary"
+            )}
+          >
+            Street
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchLayer("satellite")}
+            className={cn(
+              "cursor-pointer border-l border-border px-2.5 py-1 text-[11px] font-medium transition-colors",
+              mapStyle === "satellite"
+                ? "bg-primary text-primary-foreground"
+                : "text-popover-foreground hover:bg-secondary"
+            )}
+          >
+            Satellite
+          </button>
+        </div>
+      )}
 
       {/* Mobile Touch Pan Toggle (lets 1-finger swipe scroll the page cleanly by default) */}
       {isReady && !scrollWheelZoom && (
