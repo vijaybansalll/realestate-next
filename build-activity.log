@@ -4781,3 +4781,21 @@
 12:50:00 done  Check own-tests: `npm test` passed.
 12:50:00 stage Ready: all 2 checks pass.
 12:50:00 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 12:51:18 UTC ---
+12:51:18 stage Getting the builder ready…
+12:51:18 stage Improving the build…
+12:51:19 note  Asking Antigravity…
+12:51:34 start run command
+12:51:35 done  run command: Command exited with code 0. Command output: rm 'attachments/picture-1.png' rm 'capture/README.md' rm 'inbox/build-progress.json' rm 'investigation.cany/journal/2026-12-02.jsonl' rm 'investigation.can
+12:51:40 start run command
+12:51:55 out   root agent idle; waiting for 1 background task(s) to finish
+12:52:00 done  run command (20 s): Duration: 20s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+12:52:00 said  Tests passed; linting and building now.
+12:52:05 said  I removed those ignored folders from Git tracking while keeping every local file safe on your computer, so the next time you commit and push your project to GitHub those folders will be removed from your repository and stay ignored afterward. After making this change, all 39 tests, linting, and production build checks passed with zero errors.
+12:52:08 note  The builder's turn ended (92704333 tokens in, 469624 out)
+12:52:08 stage Checking the build…
+12:52:08 note  Nothing the check looks at has changed since it last worked, so its results stand.
+12:52:08 done  Check build: `npm run build --if-present` passed.
+12:52:08 done  Check own-tests: `npm test` passed.
+12:52:08 stage Ready: all 2 checks pass.
+12:52:08 stage Ready: all 2 checks pass.
