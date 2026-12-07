@@ -42,7 +42,7 @@ export function PropertyNearbyPois({ property }: { property: Property }) {
               className="flex items-start justify-between gap-3 py-3.5"
             >
               <div className="flex items-start gap-3">
-                <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <Icon className="mt-2 size-4 shrink-0 text-muted-foreground" />
                 <div>
                   <span className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
                     {poi.category}
