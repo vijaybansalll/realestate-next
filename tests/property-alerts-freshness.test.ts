@@ -130,4 +130,32 @@ describe("Listing alert subscription API", () => {
       true
     );
   });
+
+  it("treats 'all' location as wildcard rather than substring filter", async () => {
+    const res = await subscribeAlert(
+      new Request("http://localhost:3000/api/alerts", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-forwarded-for": "198.51.100.89",
+        },
+        body: JSON.stringify({
+          email: "wildcard@example.com",
+          purpose: "all",
+          propertyType: "all",
+          location: "all",
+          frequency: "weekly",
+        }),
+      })
+    );
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as {
+      success: boolean;
+      matchingCount: number;
+      alert: { location: string };
+    };
+    expect(json.success).toBe(true);
+    expect(json.alert.location).toBe("");
+    expect(json.matchingCount).toBe(ALL_PROPERTIES.length);
+  });
 });

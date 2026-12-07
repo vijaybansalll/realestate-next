@@ -359,8 +359,9 @@ export function initSupabaseRealtime() {
               .order("created_at", { ascending: false });
 
             if (!error && data) {
-              const mapped = data.map(mapRowToProperty);
-              clearAllLocalOnlyMarkers();
+              const mapped = mergeLocalOnlyProperties(
+                data.map(mapRowToProperty)
+              );
               notifyPropertiesChanged(mapped);
             }
           } catch (err) {
@@ -389,6 +390,30 @@ let inFlightFetchProperties: Promise<FetchPropertiesResult> | null = null;
 let lastBrowserFetchAt = 0;
 let lastBrowserFetchResult: FetchPropertiesResult | null = null;
 
+function mergeLocalOnlyProperties(remoteList: Property[]): Property[] {
+  const localIds = getLocalOnlyPropertyIds();
+  if (localIds.size === 0) return remoteList;
+
+  const localById = new Map<string, Property>();
+  for (const item of getInitialProperties()) {
+    if (localIds.has(item.id)) {
+      localById.set(item.id, item);
+    }
+  }
+  if (localById.size === 0) return remoteList;
+
+  const mergedRemote = remoteList.map((item) => {
+    const localOverride = localById.get(item.id);
+    if (localOverride) {
+      localById.delete(item.id);
+      return localOverride;
+    }
+    return item;
+  });
+
+  return [...localById.values(), ...mergedRemote];
+}
+
 async function fetchPropertiesInternal(): Promise<FetchPropertiesResult> {
   const supabase = getSupabaseClient();
 
@@ -413,8 +438,7 @@ async function fetchPropertiesInternal(): Promise<FetchPropertiesResult> {
       }
 
       if (data) {
-        const mapped = data.map(mapRowToProperty);
-        clearAllLocalOnlyMarkers();
+        const mapped = mergeLocalOnlyProperties(data.map(mapRowToProperty));
         savePropertiesToCache(mapped);
         return {
           data: mapped,
@@ -473,6 +497,13 @@ export async function fetchProperties(): Promise<FetchPropertiesResult> {
 export async function fetchPropertyById(
   id: string
 ): Promise<{ data: Property | null; isLiveSupabase: boolean; error?: string }> {
+  if (getLocalOnlyPropertyIds().has(id)) {
+    const localFound = getInitialProperties().find((p) => p.id === id) || null;
+    if (localFound) {
+      return { data: localFound, isLiveSupabase: false };
+    }
+  }
+
   const supabase = getSupabaseClient();
 
   if (supabase) {

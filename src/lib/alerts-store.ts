@@ -22,12 +22,21 @@ export function resetAlertsStoreForTests() {
 
 export const listingAlertCreateSchema = z
   .object({
-    email: z.string().trim().email("Please enter a valid email address.").max(160),
+    email: z
+      .string()
+      .trim()
+      .email("Please enter a valid email address.")
+      .max(160),
     purpose: z.enum(["all", "buy", "rent"]).default("all"),
     propertyType: z
       .enum(["all", "estate", "villa", "penthouse", "townhouse", "apartment"])
       .default("all"),
-    location: z.string().trim().max(160).default(""),
+    location: z
+      .string()
+      .trim()
+      .max(160)
+      .transform((v) => (v.toLowerCase() === "all" ? "" : v))
+      .default(""),
     maxPrice: z.coerce.number().min(1000).max(2_000_000_000).optional(),
     minBedrooms: z.coerce.number().int().min(1).max(20).optional(),
     frequency: z.enum(["instant", "weekly"]).default("instant"),
@@ -77,9 +86,11 @@ export function matchesListingAlert(
   if (alert.propertyType !== "all" && property.type !== alert.propertyType) {
     return false;
   }
+  const normalizedLocation = alert.location.trim().toLowerCase();
   if (
-    alert.location.trim() &&
-    !property.location.toLowerCase().includes(alert.location.trim().toLowerCase())
+    normalizedLocation &&
+    normalizedLocation !== "all" &&
+    !property.location.toLowerCase().includes(normalizedLocation)
   ) {
     return false;
   }

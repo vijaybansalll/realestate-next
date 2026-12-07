@@ -166,4 +166,35 @@ describe("Property CRUD routes & Supabase unavailable fallback", () => {
     const afterDelete = await fetchPropertyById(created.data.id);
     expect(afterDelete.data).toBeNull();
   });
+
+  it("reports 503 unconfigured when public Supabase keys exist without SUPABASE_SERVICE_ROLE_KEY", async () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon-public-key";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "";
+
+    const token = await createAdminSessionToken("admin");
+    const res = await createPropertyRoute(
+      new Request("http://localhost:3000/api/admin/properties", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          cookie: `${ADMIN_SESSION_COOKIE}=${token}`,
+        },
+        body: JSON.stringify({
+          title: "Harbor Glass Residence",
+          location: "Malibu, California",
+          latitude: 34.0259,
+          longitude: -118.7798,
+          purpose: "buy",
+          type: "villa",
+          price: 9500000,
+        }),
+      })
+    );
+
+    expect(res.status).toBe(503);
+    const json = await res.json();
+    expect(json.isLiveSupabase).toBe(false);
+    expect(json.failureReason).toBe("unconfigured");
+  });
 });

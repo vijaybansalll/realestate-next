@@ -15,7 +15,7 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Privacy and cookie preferences"
-      className="fixed right-4 bottom-20 left-4 z-40 max-w-md rounded-[4px] border border-border bg-popover p-4 shadow-lg md:right-auto md:bottom-4"
+      className="fixed right-4 bottom-20 left-4 z-50 max-w-md rounded-[4px] border border-border bg-popover p-4 shadow-lg md:right-auto md:bottom-4"
     >
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[4px] border border-border bg-secondary text-accent">
@@ -27,7 +27,9 @@ export function ConsentBanner() {
               Your Privacy &amp; Browsing Preferences
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              We use essential storage for security, saved homes, and comparisons. You can also opt in to optional session history, analytics, and alert preferences.
+              We use essential storage for security, saved homes, and
+              comparisons. You can also opt in to optional session history,
+              analytics, and alert preferences.
             </p>
           </div>
 

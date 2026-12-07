@@ -3884,3 +3884,401 @@
 07:18:42 done  Check own-tests: `npm test` passed.
 07:18:42 stage Ready: all 2 checks pass.
 07:18:42 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 07:24:35 UTC ---
+07:24:35 stage Getting the builder ready…
+07:24:35 stage Improving the build…
+07:24:35 note  Asking Antigravity…
+07:24:54 start read file
+07:24:54 done  read file: 153 lines, 7277 bytes
+07:24:54 start read file
+07:24:54 done  read file: 69 lines, 2233 bytes
+07:24:54 start read file
+07:24:55 done  read file: 1695 lines, 65720 bytes
+07:25:10 start read file
+07:25:10 done  read file: 133 lines, 4409 bytes
+07:25:15 start read file
+07:25:15 done  read file: 296 lines, 8812 bytes
+07:25:20 start read file
+07:25:20 done  read file: 296 lines, 8812 bytes
+07:25:37 start update steps
+07:25:37 done  update steps: OK
+07:25:37 start edit file
+07:25:37 done  edit file
+07:25:54 start edit file
+07:25:54 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+07:26:14 start write file
+07:26:14 done  write file
+07:26:22 start update steps
+07:26:22 done  update steps: OK
+07:26:22 start read file
+07:26:23 done  read file: 1695 lines, 65720 bytes
+07:26:23 start read file
+07:26:23 done  read file: 1695 lines, 65720 bytes
+07:26:23 start read file
+07:26:23 done  read file: 1695 lines, 65720 bytes
+07:26:27 start read file
+07:26:27 done  read file: 1695 lines, 65720 bytes
+07:26:49 start edit file
+07:26:49 done  edit file
+07:26:58 start edit file
+07:26:58 done  edit file
+07:27:04 start update steps
+07:27:04 done  update steps: OK
+07:27:04 start read file
+07:27:04 done  read file: 105 lines, 3742 bytes
+07:27:12 start edit file
+07:27:12 done  edit file
+07:27:18 start run command
+07:27:19 done  run command (1 s): Command exited with code 0. Command output: src/lib/geo.ts 248ms src/lib/freshness.ts 69ms src/components/admin/property-form.tsx 247ms (unchanged) tests/geo-maps.test.ts 17ms (unchanged)
+07:27:25 start run command
+07:27:42 out   root agent idle; waiting for 1 background task(s) to finish
+07:27:52 done  run command (26 s): Duration: 27s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+07:27:52 said  I am running the automated tests, linter, production build, and formatting checks after adding automatic nearby highlights detection from the admin map pin, and will share the result once they finish.
+07:27:58 start update steps
+07:27:58 done  update steps: OK
+07:28:02 said  Whenever the admin places or moves the property pin on the map, Nearby Highlights now automatically populates with nearby parks, dining, transit, schools, shopping, and healthcare spots (using live map landmark data with a regional fallback if offline). Admins can also add, remove, or click a button to refresh highlights from the current map pin without overwriting any manual edits. All automated tests, linting, formatting checks, and the production build passed after these changes.
+07:28:07 note  The builder's turn ended (42563187 tokens in, 229300 out)
+07:28:07 stage Checking the build…
+07:28:07 stage Checking the build (1 of 2): build…
+07:28:16 stage Checking the build (2 of 2): own-tests…
+07:28:18 done  Check build: `npm run build --if-present` passed.
+07:28:18 done  Check own-tests: `npm test` passed.
+07:28:18 stage Ready: all 2 checks pass.
+07:28:18 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 07:36:11 UTC ---
+07:36:11 stage Getting the builder ready…
+07:36:11 stage Improving the build…
+07:36:12 note  Asking Antigravity…
+07:36:33 start read file
+07:36:33 done  read file: 1822 lines, 70303 bytes
+07:36:33 start read file
+07:36:33 done  read file: 126 lines, 4442 bytes
+07:36:33 start read file
+07:36:33 done  read file: 121 lines, 3163 bytes
+07:36:42 start run command
+07:36:44 done  run command (1 s): Command exited with code 0. Command output: { configured: true, hasServiceRole: false, } select test: { count: 1, error: undefined, code: undefined, }
+07:36:53 start run command
+07:36:53 done  run command: Command exited with code 0. Command output: schema: true env keys status: { urlSet: true, anonSet: true, serviceRoleLen: 0, serviceRoleStartsWithPlaceholder: false, }
+07:37:04 start read file
+07:37:04 done  read file: 138 lines, 3764 bytes
+07:37:04 start read file
+07:37:04 done  read file: 475 lines, 15557 bytes
+07:37:13 start read file
+07:37:13 done  read file: 226 lines, 6962 bytes
+07:37:13 start read file
+07:37:13 done  read file: 20 lines, 542 bytes
+07:37:30 start run command
+07:37:31 done  run command: Command exited with code 0. Command output: src\app\api\admin\properties\route.ts:5: getSupabaseAdminClient, src\app\api\admin\properties\route.ts:6: hasServiceRoleKey, src\app\api\admin\proper
+07:37:44 start run command
+07:37:44 done  run command: Command exited with code 0. Command output: src\app\admin\properties\page.tsx:13: getLocalOnlyPropertyIds, src\app\admin\properties\page.tsx:48: getLocalOnlyPropertyIds() src\app\admin\proper
+07:38:10 start read file
+07:38:10 done  read file: 1004 lines, 28059 bytes
+07:38:10 start read file
+07:38:10 done  read file: 201 lines, 5270 bytes
+07:38:17 start read file
+07:38:17 done  read file: 1004 lines, 28059 bytes
+07:38:25 start read file
+07:38:25 done  read file: 1004 lines, 28059 bytes
+07:38:41 start update steps
+07:38:41 done  update steps: OK
+07:38:41 start edit file
+07:38:41 done  edit file
+07:38:41 start edit file
+07:38:41 done  edit file
+07:38:41 start edit file
+07:38:41 done  edit file
+07:38:47 start update steps
+07:38:47 done  update steps: OK
+07:38:47 start read file
+07:38:47 done  read file: 1004 lines, 28059 bytes
+07:38:47 start read file
+07:38:47 done  read file: 1822 lines, 70303 bytes
+07:39:06 start edit file
+07:39:06 done  edit file
+07:39:06 start edit file
+07:39:06 done  edit file
+07:39:12 start read file
+07:39:12 done  read file: 1034 lines, 28921 bytes
+07:39:20 start update steps
+07:39:20 done  update steps: OK
+07:39:20 start edit file
+07:39:20 done  edit file
+07:39:20 start edit file
+07:39:21 done  edit file
+07:39:26 start run command
+07:39:29 done  run command (2 s): Command exited with code 0. Command output: src/app/api/admin/properties/route.ts 248ms src/app/api/admin/properties/[id]/route.ts 195ms src/app/api/admin/upload/route.ts 185ms src/lib/supabase.ts 52
+07:39:34 start run command
+07:39:50 out   root agent idle; waiting for 1 background task(s) to finish
+07:40:01 done  run command (27 s): Duration: 28s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+07:40:01 said  I am running the automated tests, linter, production build, and formatting checks after fixing the missing service-role key fallback and local-only property persistence, and will share the result once they finish.
+07:40:07 start update steps
+07:40:07 done  update steps: OK
+07:40:12 said  Your project currently has the public Supabase read keys configured without the server service-role key, which caused Supabase to reject new property writes with that error and block saving. I updated the admin property and upload routes to detect the missing server key cleanly and preserve locally added or edited listings alongside live reads, so you can now add properties in local preview mode without getting stuck (though adding your Supabase service-role key to the environment is still required for permanent database saves). All automated tests, linting, formatting checks, and the producti…
+07:40:14 note  The builder's turn ended (51773169 tokens in, 254389 out)
+07:40:14 stage Checking the build…
+07:40:14 stage Checking the build (1 of 2): build…
+07:40:23 stage Checking the build (2 of 2): own-tests…
+07:40:24 done  Check build: `npm run build --if-present` passed.
+07:40:24 done  Check own-tests: `npm test` passed.
+07:40:24 stage Ready: all 2 checks pass.
+07:40:24 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 07:41:26 UTC ---
+07:41:26 stage Getting the builder ready…
+07:41:26 stage Improving the build…
+07:41:26 note  Asking Antigravity…
+07:41:55 start update steps
+07:41:55 done  update steps: OK
+07:41:55 start run command
+07:41:56 done  run command: Command exited with code 0. Command output: FullName -------- D:\vijay\re
+07:41:56 start read file
+07:41:56 done  read file: 42 lines, 1275 bytes
+07:41:56 start read file
+07:41:56 done  read file: 120 lines, 4369 bytes
+07:41:56 start read file
+07:41:56 done  read file: 290 lines, 9867 bytes
+07:42:03 start read file
+07:42:03 done  read file: 76 lines, 3422 bytes
+07:42:03 start read file
+07:42:03 done  read file: 223 lines, 9120 bytes
+07:42:03 start read file
+07:42:03 done  read file: 22 lines, 617 bytes
+07:42:03 start read file
+07:42:03 done  read file: 11 lines, 347 bytes
+07:42:03 start read file
+07:42:03 done  read file: 203 lines, 8816 bytes
+07:42:11 start read file
+07:42:11 done  read file: 61 lines, 2259 bytes
+07:42:11 start read file
+07:42:11 done  read file: 63 lines, 2223 bytes
+07:42:11 start read file
+07:42:11 done  read file: 146 lines, 4525 bytes
+07:42:11 start read file
+07:42:11 done  read file: 59 lines, 3039 bytes
+07:42:18 start read file
+07:42:18 done  read file: 18 lines, 502 bytes
+07:42:18 start read file
+07:42:18 done  read file: 102 lines, 3139 bytes
+07:42:18 start read file
+07:42:18 done  read file: 235 lines, 8708 bytes
+07:42:18 start read file
+07:42:18 done  read file: 89 lines, 3349 bytes
+07:42:26 start read file
+07:42:26 done  read file: 78 lines, 3105 bytes
+07:42:26 start read file
+07:42:26 done  read file: 64 lines, 2242 bytes
+07:42:26 start read file
+07:42:26 done  read file: 289 lines, 12627 bytes
+07:42:26 start read file
+07:42:26 done  read file: 445 lines, 13950 bytes
+07:42:48 start read file
+07:42:48 done  read file: 12 lines, 403 bytes
+07:42:48 start read file
+07:42:48 done  read file: 514 lines, 18935 bytes
+07:42:48 start read file
+07:42:48 done  read file: 466 lines, 16290 bytes
+07:42:48 start read file
+07:42:48 done  read file: 2 lines, 71 bytes
+07:43:19 start update steps
+07:43:19 done  update steps: OK
+07:43:19 start read file
+07:43:19 done  read file: 186 lines, 5785 bytes
+07:43:19 start read file
+07:43:19 done  read file: 230 lines, 9474 bytes
+07:43:19 start read file
+07:43:19 done  read file: 77 lines, 1908 bytes
+07:43:23 start read file
+07:43:23 done  read file: 349 lines, 13057 bytes
+07:43:23 start read file
+07:43:23 done  read file: 235 lines, 8708 bytes
+07:43:25 start read file
+07:43:25 done  read file: 349 lines, 13057 bytes
+07:43:32 start read file
+07:43:32 done  read file: 1035 lines, 28937 bytes
+07:43:35 start run command
+07:43:35 done  run command: Command exited with code 1. Command output: rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path wa
+07:43:38 start run command
+07:43:39 done  run command: Command exited with code 0. No output from the command.
+07:43:42 start run command
+07:43:43 done  run command: Command exited with code 0. Command output: src\hooks\index.ts:8: useProperties, src\hooks\index.ts:9: type UsePropertiesOptions, src\hooks\use-properties.ts:12:export interface UsePropertiesOp
+07:43:46 start read file
+07:43:46 done  read file: 135 lines, 3632 bytes
+07:44:05 start edit file
+07:44:05 done  edit file
+07:44:05 start edit file
+07:44:05 done  edit file
+07:44:05 start edit file
+07:44:05 done  edit file
+07:44:05 start write file
+07:44:05 done  write file
+07:44:05 start write file
+07:44:05 done  write file
+07:44:13 start write file
+07:44:13 done  write file
+07:44:17 start run command
+07:44:17 done  run command: Command exited with code 0. Command output: auth-security.test.ts features-and-admin-tools.test.ts geo-maps.test.ts hero-search-filters.test.ts inquiries-api.test.ts mp4-frames.test.ts properti
+07:44:21 start update steps
+07:44:21 done  update steps: OK
+07:44:21 start read file
+07:44:21 done  read file: 133 lines, 4409 bytes
+07:44:24 start read file
+07:44:24 done  read file: 175 lines, 5148 bytes
+07:44:29 start read file
+07:44:29 done  read file: 133 lines, 4409 bytes
+07:44:36 start edit file
+07:44:36 done  edit file
+07:44:36 start edit file
+07:44:36 done  edit file
+07:44:36 start edit file
+07:44:36 done  edit file
+07:44:40 start run command
+07:44:41 done  run command (1 s): Command exited with code 0. Command output: src/components/properties/listing-alerts-widget.tsx 257ms src/components/properties/properties-catalog.tsx 37ms (unchanged) src/components/privacy/consent-
+07:44:44 start run command
+07:44:57 out   root agent idle; waiting for 1 background task(s) to finish
+07:44:57 done  run command (13 s): Duration: 13s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+07:44:57 said  Tests passed cleanly (35 pass across 8 files) and ESLint is finishing now.
+07:45:02 start run command
+07:45:15 done  run command (12 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 31ms - Cache Components enabled - Partial Pr
+07:45:16 said  Building the production Next.js bundle now.
+07:45:23 start update steps
+07:45:23 done  update steps: OK
+07:45:23 start run command
+07:45:26 done  run command (2 s): Command exited with code 0. Command output: ▲ Next.js 16.4.6 - Local: http://localhost:3199 - Network: http://192.168.0.122:3199 ✓ Ready in 180ms ✓ Running next.config.ts took 38ms GET
+07:45:31 start run command
+07:45:32 done  run command: Command exited with code 0. Command output: Checking formatting... All matched files use Prettier code style!
+07:45:32 start update steps
+07:45:32 done  update steps: OK
+07:45:36 said  I tested all pages, navigation links, listing alerts, admin protections, API endpoints, and mobile overlays across the application, and fixed three issues discovered during the audit. Listing alert subscriptions now treat an unselected location filter cleanly instead of matching no homes, locally cached new properties open their full detail page with maps and gallery instead of showing a missing page error, and the privacy cookie banner now layers above the floating WhatsApp button on mobile screens so nothing overlaps. All 35 automated tests, code linting, production build checks, and live ro…
+07:45:37 note  The builder's turn ended (56304238 tokens in, 280001 out)
+07:45:37 stage Checking the build…
+07:45:37 stage Checking the build (1 of 2): build…
+07:45:46 stage Checking the build (2 of 2): own-tests…
+07:45:48 done  Check build: `npm run build --if-present` passed.
+07:45:48 done  Check own-tests: `npm test` passed.
+07:45:48 stage Ready: all 2 checks pass.
+07:45:48 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 07:51:07 UTC ---
+07:51:07 stage Getting the builder ready…
+07:51:07 stage Improving the build…
+07:51:08 note  Asking Antigravity…
+07:51:18 start run command
+07:51:19 done  run command: Command exited with code 0. Command output: src\lib\freshness.ts:140:export function getSuggestedNearbyPoisForLocation( src\lib\geo.ts:405:export async function fetchNearbyPoisByCoordinates( src\
+07:51:22 start run command
+07:51:22 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\components\admin\property-form.tsx:64: import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness"; D:\vijay\realesta
+07:51:25 start read file
+07:51:25 done  read file: 1823 lines, 70347 bytes
+07:51:25 start read file
+07:51:25 done  read file: 1823 lines, 70347 bytes
+07:51:25 start read file
+07:51:25 done  read file: 518 lines, 15335 bytes
+07:51:25 start read file
+07:51:25 done  read file: 540 lines, 13374 bytes
+07:51:33 start read file
+07:51:33 done  read file: 1823 lines, 70347 bytes
+07:51:33 start read file
+07:51:33 done  read file: 540 lines, 13374 bytes
+07:51:33 start read file
+07:51:33 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+07:51:36 start read file
+07:51:36 done  read file: 1823 lines, 70347 bytes
+07:51:36 start read file
+07:51:36 done  read file: 1823 lines, 70347 bytes
+07:51:36 start read file
+07:51:36 done  read file: 674 lines, 22739 bytes
+07:51:39 start read file
+07:51:39 done  read file: 674 lines, 22739 bytes
+07:51:39 start read file
+07:51:39 done  read file: 1823 lines, 70347 bytes
+07:51:39 start read file
+07:51:39 done  read file: 540 lines, 13374 bytes
+07:51:48 start read file
+07:51:48 done  read file: 674 lines, 22739 bytes
+07:51:48 start read file
+07:51:48 done  read file: 1823 lines, 70347 bytes
+07:51:48 start read file
+07:51:48 done  read file: 518 lines, 15335 bytes
+07:51:53 start read file
+07:51:53 done  read file: 69 lines, 2233 bytes
+07:51:53 start run command
+07:51:53 done  run command: Command exited with code 1. Command output: 2 | import { fetchNearbyPoisByCoordinates } from ./src/lib/geo; ^ error: Expected string but found "."
+07:51:57 start run command
+07:52:08 done  run command (11 s): Duration: 11s Command exited with code 0. Command output: BH: 0 [] MUM: 0 []
+07:52:10 start read file
+07:52:10 done  read file: 1823 lines, 70347 bytes
+07:52:15 start run command
+07:52:16 done  run command: Command exited with code 1. Command output: 3 | https://overpass-api.de/api/interpreter, ^ error: Expected "]" but found ":" at D:\vijay\realestate-next\[eval]:3:8 6 | ]; ^ erro
+07:52:22 start run command
+07:52:34 done  run command (12 s): Duration: 12s Command exited with code 0. Command output: https://overpass-api.de/api/interpreter ERR 10002ms TimeoutError: The operation timed out. https://overpass.kumi.systems/api/interpreter 429
+07:52:35 said  Checking the Overpass map endpoints to see why nearby places are failing to load.
+07:52:44 start run command
+07:52:50 done  run command (5 s): Command exited with code 0. Command output: Overpass https://overpass-api.de/api/interpreter ERR 528ms SyntaxError: JSON Parse error: Unrecognized token '#' Overpass https://overpass.kumi.systems/api
+07:52:55 start run command
+07:53:03 done  run command (7 s): Command exited with code 1. Command output: TimeoutError: The operation timed out. DOMException { stack: "", code: 23, name: "TimeoutError", message: "The operation timed out.", INDEX_SIZE_
+07:53:08 start run command
+07:53:10 done  run command (2 s): Command exited with code 0. Command output: Photon-park 200 1026ms {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"osm_type":"N","osm_id":13088720351,"osm_key":"leisure","osm
+07:53:14 start run command
+07:53:16 done  run command (2 s): Command exited with code 0. Command output: Photon-rev features: 17 [ { name: "Janata Tawa Grill", k: "tourism", v: "hotel", }, { name: "Santa Cruz – Chembur Link Road", k: "h
+07:53:22 start run command
+07:53:28 done  run command (5 s): Command exited with code 0. Command output: Photon-rev+tag: 200 {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"osm_type":"W","osm_id":534715083,"osm_key":"leisure","osm_valu
+07:53:33 start run command
+07:53:37 done  run command (4 s): Command exited with code 0. Command output: Beverly Hills 200 1004ms count: 40 [ { name: "Demonstration Garden", k: "leisure", v: "garden", coords: [ -118.4015493, 34.0900712 ], }
+07:53:52 start read file
+07:53:52 done  read file: 157 lines, 5528 bytes
+07:53:52 start read file
+07:53:52 done  read file: 1823 lines, 70347 bytes
+07:54:05 start run command
+07:54:10 done  run command (5 s): Command exited with code 1. Command output: Beverly Hills 1064ms total raw: 51 closest by tag: [ { name: "Demonstration Garden", k: "leisure:garden", dist: 0.46, }, { name: "Col
+07:54:16 start run command
+07:54:30 out   root agent idle; waiting for 1 background task(s) to finish
+07:54:38 done  run command (21 s): Duration: 21s Command exited with code 1. Command output: TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url? path: "https://photon.komoot.io/reverse?lat=34.0259&lon
+07:54:38 said  Testing coastal lookup behavior between Photon and Nominatim endpoints.
+07:54:48 start run command
+07:54:58 done  run command (9 s): Command exited with code 0. Command output: Malibu Photon-rev failed: TimeoutError: The operation timed out. Malibu Nom park: [] Paris Photon-rev failed: TimeoutError: The operation timed out. Paris
+07:55:46 start edit file
+07:55:46 done  edit file
+07:56:05 start write file
+07:56:05 done  write file
+07:56:05 start write file
+07:56:05 done  write file
+07:56:05 start edit file
+07:56:05 done  edit file
+07:56:05 start edit file
+07:56:05 done  edit file
+07:56:05 start edit file
+07:56:05 done  edit file
+07:56:11 start run command
+07:56:45 done  run command (33 s): Duration: 34s Command exited with code 0. Command output: Beverly Hills 7526ms count: 6 - Healthcare : Cedars-Sinai Medical Center ( 2.9 km 7 min drive ) - Parks : Holmby Park ( 2.9 km 7 min driv
+07:56:45 said  Testing live Nearby Highlights lookups across Beverly Hills, Mumbai, Paris, and Malibu.
+07:56:58 start edit file
+07:56:58 done  edit file
+07:56:58 start edit file
+07:56:58 done  edit file
+07:56:58 start edit file
+07:56:58 done  edit file
+07:57:03 start run command
+07:57:20 done  run command (17 s): Duration: 18s Command exited with code 0. Command output: Beverly Hills 5185ms count: 6 - Schools : Hawthorne Elementary School ( 1.2 km 3 min drive ) - Dining : Doheny Room ( 1.8 km 5 min drive
+07:57:20 said  Verifying the tightened radius and speed improvements on Mumbai and Malibu coordinates.
+07:57:33 start edit file
+07:57:33 done  edit file
+07:57:33 start edit file
+07:57:33 done  edit file
+07:57:33 start edit file
+07:57:33 done  edit file
+07:57:38 start run command
+07:57:40 done  run command (1 s): Command exited with code 0. Command output: src/lib/geo.ts 273ms (unchanged) src/lib/poi-server.ts 51ms src/app/api/nearby-pois/route.ts 23ms src/lib/freshness.ts 39ms (unchanged) src/components/admi
+07:57:43 start run command
+07:57:57 done  run command (13 s): Duration: 14s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+07:57:57 said  All 36 automated tests passed and ESLint is finishing now.
+07:58:01 start run command
+07:58:19 done  run command (18 s): Duration: 19s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 32ms - Cache Components enabled - Partial Pr
+07:58:19 said  Building the production application now.
+07:58:24 start run command
+07:58:33 done  run command (8 s): Command exited with code 0. Command output: Checking formatting... All matched files use Prettier code style! ▲ Next.js 16.4.6 - Local: http://localhost:3198 - Network: http://192.168.0
+07:58:36 said  I fixed the Nearby Highlights lookup by moving it to a reliable server-side map search that combines multiple OpenStreetMap sources, filters out generic unnamed entries, and picks the closest real parks, dining spots, transit stations, schools, shops, and hospitals around the exact pinned coordinates. Moving or updating a map pin now also prioritizes the pinned coordinates over older typed address text when generating highlights, and all 36 tests, linting, and production build checks passed.
+07:58:40 note  The builder's turn ended (60894344 tokens in, 341142 out)
+07:58:40 stage Checking the build…
+07:58:40 stage Checking the build (1 of 2): build…
+07:58:51 stage Checking the build (2 of 2): own-tests…
+07:58:54 done  Check build: `npm run build --if-present` passed.
+07:58:54 done  Check own-tests: `npm test` passed.
+07:58:54 stage Ready: all 2 checks pass.
+07:58:54 stage Ready: all 2 checks pass.

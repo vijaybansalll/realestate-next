@@ -1,14 +1,22 @@
 import { describe, expect, it } from "bun:test";
+import { GET as getNearbyPois } from "@/app/api/nearby-pois/route";
 import { ALL_PROPERTIES } from "@/data/properties";
+import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness";
 import {
   buildGoogleMapsUrl,
+  calculateDistanceKm,
   extractRegionLabel,
+  fetchNearbyPoisByCoordinates,
   findKnownLocationCoordinates,
   formatCoordinates,
   formatShortPrice,
   hasValidCoordinates,
+  inferKnownLocationLabel,
+  isGenericPoiName,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
+import { clearNearbyPoiCacheForTests } from "@/lib/poi-server";
+import { resetRateLimiter } from "@/lib/rate-limit";
 import { mapPropertyToRow, mapRowToProperty } from "@/lib/supabase-mapper";
 
 describe("Property geo & map pin utilities", () => {
@@ -101,5 +109,192 @@ describe("Property geo & map pin utilities", () => {
     const mappedEmbedded = mapRowToProperty({ id: "geo-2", ...embeddedRow });
     expect(mappedEmbedded.latitude).toBe(34.033123);
     expect(mappedEmbedded.longitude).toBe(-118.781456);
+  });
+
+  it("infers nearby highlights from coordinates and Overpass POI responses", async () => {
+    expect(calculateDistanceKm(34.0901, -118.4065, 34.0901, -118.4065)).toBe(0);
+    expect(inferKnownLocationLabel(39.1911, -106.8175)).toBe("aspen");
+
+    const coordFallback = getSuggestedNearbyPoisForLocation(
+      "",
+      39.1911,
+      -106.8175
+    );
+    expect(coordFallback.length).toBeGreaterThanOrEqual(4);
+    expect(coordFallback[0]?.name.toLowerCase()).toContain("aspen");
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({
+          elements: [
+            {
+              lat: 34.092,
+              lon: -118.407,
+              tags: { name: "Franklin Canyon Park", leisure: "park" },
+            },
+            {
+              lat: 34.094,
+              lon: -118.405,
+              tags: { name: "Polo Lounge", amenity: "restaurant" },
+            },
+            {
+              lat: 34.091,
+              lon: -118.408,
+              tags: { name: "Beverly Transit Hub", amenity: "bus_station" },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      )) as unknown as typeof fetch;
+
+    try {
+      const livePois = await fetchNearbyPoisByCoordinates(34.0901, -118.4065);
+      expect(livePois.length).toBe(3);
+      expect(livePois.map((p) => p.category)).toContain("Parks");
+      expect(livePois.map((p) => p.category)).toContain("Dining");
+      expect(livePois.map((p) => p.category)).toContain("Transit");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("prioritizes pinned coordinates over stale location text and resolves /api/nearby-pois", async () => {
+    resetRateLimiter();
+    clearNearbyPoiCacheForTests();
+
+    expect(isGenericPoiName("park")).toBe(true);
+    expect(isGenericPoiName("park 2")).toBe(true);
+    expect(isGenericPoiName("Diamond Garden")).toBe(false);
+
+    // Pinned coordinates in Aspen should override an unrelated string label
+    const mismatchedFallback = getSuggestedNearbyPoisForLocation(
+      "Beverly Hills, California",
+      39.1911,
+      -106.8175
+    );
+    expect(mismatchedFallback[0]?.name.toLowerCase()).toContain("aspen");
+
+    const badReq = await getNearbyPois(
+      new Request("http://localhost:3000/api/nearby-pois?lat=0&lng=0")
+    );
+    expect(badReq.status).toBe(400);
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("photon.komoot.io/reverse")) {
+        return new Response(
+          JSON.stringify({
+            features: [
+              {
+                geometry: { coordinates: [72.8816, 19.0772] },
+                properties: {
+                  name: "Gandhi Maidan",
+                  osm_key: "leisure",
+                  osm_value: "park",
+                },
+              },
+              {
+                geometry: { coordinates: [72.878, 19.0762] },
+                properties: {
+                  name: "park 2",
+                  osm_key: "leisure",
+                  osm_value: "park",
+                },
+              },
+              {
+                geometry: { coordinates: [72.8785, 19.0765] },
+                properties: {
+                  name: "New Noor Hospital",
+                  osm_key: "amenity",
+                  osm_value: "hospital",
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+
+      if (url.includes("nominatim.openstreetmap.org/search")) {
+        const parsed = new URL(url);
+        const q = parsed.searchParams.get("q");
+        if (q === "restaurant") {
+          return new Response(
+            JSON.stringify([
+              {
+                name: "Deluxe Dining Room",
+                lat: "19.074",
+                lon: "72.877",
+              },
+            ]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        if (q === "station") {
+          return new Response(
+            JSON.stringify([
+              {
+                name: "Kurla Terminus",
+                lat: "19.069",
+                lon: "72.88",
+              },
+            ]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        if (q === "school") {
+          return new Response(
+            JSON.stringify([
+              {
+                name: "Mount Litera International School",
+                lat: "19.067",
+                lon: "72.868",
+              },
+            ]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        if (q === "supermarket") {
+          return new Response(
+            JSON.stringify([
+              {
+                name: "Phoenix Marketcity",
+                lat: "19.086",
+                lon: "72.889",
+              },
+            ]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        return new Response("[]", { status: 200 });
+      }
+
+      return new Response("{}", { status: 404 });
+    }) as unknown as typeof fetch;
+
+    try {
+      const okRes = await getNearbyPois(
+        new Request(
+          "http://localhost:3000/api/nearby-pois?lat=19.076&lng=72.8777",
+          { headers: { "x-forwarded-for": "198.51.100.77" } }
+        )
+      );
+      expect(okRes.status).toBe(200);
+      const body = (await okRes.json()) as {
+        success: boolean;
+        pois: Array<{ name: string; category: string }>;
+      };
+      expect(body.success).toBe(true);
+      expect(body.pois.length).toBe(6);
+      expect(body.pois.some((p) => p.name === "park 2")).toBe(false);
+      expect(body.pois.map((p) => p.name)).toContain("Gandhi Maidan");
+      expect(body.pois.map((p) => p.name)).toContain("New Noor Hospital");
+      expect(body.pois.map((p) => p.name)).toContain("Kurla Terminus");
+      expect(body.pois.map((p) => p.name)).toContain("Phoenix Marketcity");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });

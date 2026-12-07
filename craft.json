@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796627922777,
+  "updated_ms": 1796630334138,
   "checks": [
     {
       "round": 1,
@@ -622,6 +622,78 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796627922765
+    },
+    {
+      "round": 35,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796628496488
+    },
+    {
+      "round": 35,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796628498207
+    },
+    {
+      "round": 36,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796629223090
+    },
+    {
+      "round": 36,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796629224856
+    },
+    {
+      "round": 37,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796629546468
+    },
+    {
+      "round": 37,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796629548295
+    },
+    {
+      "round": 38,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796630331896
+    },
+    {
+      "round": 38,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796630334118
     }
   ],
   "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
@@ -629,7 +701,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "I am running the automated tests, linter, production build, and formatting checks after restoring full-resolution high-clarity rendering on the hero walkthrough animation, and will share the result once they finish.\nI restored the hero walkthrough animation to full native HD resolution with higher image encoding quality, high-quality image smoothing, and full Retina canvas sharpness so every frame looks crisp while staying cached for smooth scrolling. All automated tests, linting, formatting checks, and the production build passed after these changes.",
+  "last_reply": "Checking the Overpass map endpoints to see why nearby places are failing to load.\nTesting coastal lookup behavior between Photon and Nominatim endpoints.\nTesting live Nearby Highlights lookups across Beverly Hills, Mumbai, Paris, and Malibu.\nVerifying the tightened radius and speed improvements on Mumbai and Malibu coordinates.\nAll 36 automated tests passed and ESLint is finishing now.\nBuilding the production application now.\nI fixed the Nearby Highlights lookup by moving it to a reliable server-side map search that combines multiple OpenStreetMap sources, filters out generic unnamed entries, and picks the closest real parks, dining spots, transit stations, schools, shops, and hospitals around the exact pinned coordinates. Moving or updating a map pin now also prioritizes the pinned coordinates over older typed address text when generating highlights, and all 36 tests, linting, and production build checks passed.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

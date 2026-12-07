@@ -28,7 +28,9 @@ export function ListingAlertsWidget({
   const [propertyType, setPropertyType] = useState<"all" | PropertyType>(
     defaultPropertyType
   );
-  const [location, setLocation] = useState(defaultLocation);
+  const [location, setLocation] = useState(
+    defaultLocation === "all" ? "" : defaultLocation
+  );
   const [maxPrice, setMaxPrice] = useState<string>(
     defaultMaxPrice ? String(defaultMaxPrice) : ""
   );
@@ -90,10 +92,7 @@ export function ListingAlertsWidget({
   };
 
   return (
-    <section
-      id="alerts"
-      className="my-16 border-t border-border pt-14"
-    >
+    <section id="alerts" className="my-16 border-t border-border pt-14">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-md space-y-2.5">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
@@ -104,7 +103,8 @@ export function ListingAlertsWidget({
             Receive notices when matching residences list
           </h2>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            Record your preferred neighborhood, residence type, and budget for instant or weekly updates as new homes enter the portfolio.
+            Record your preferred neighborhood, residence type, and budget for
+            instant or weekly updates as new homes enter the portfolio.
           </p>
         </div>
 
@@ -116,8 +116,11 @@ export function ListingAlertsWidget({
             </div>
             <p className="text-muted-foreground">
               Your criteria matches{" "}
-              <strong className="text-foreground">{subscribedSummary.matchingCount}</strong>{" "}
-              active residence{subscribedSummary.matchingCount === 1 ? "" : "s"}. New listings will be sent automatically.
+              <strong className="text-foreground">
+                {subscribedSummary.matchingCount}
+              </strong>{" "}
+              active residence{subscribedSummary.matchingCount === 1 ? "" : "s"}
+              . New listings will be sent automatically.
             </p>
             <button
               type="button"
@@ -164,9 +167,7 @@ export function ListingAlertsWidget({
             <select
               value={purpose}
               onChange={(e) =>
-                setPurpose(
-                  e.target.value as "all" | PropertyPurpose
-                )
+                setPurpose(e.target.value as "all" | PropertyPurpose)
               }
               aria-label="Purchase or lease"
               className="rounded-[4px] border border-border bg-card px-3 py-2 text-xs text-foreground"

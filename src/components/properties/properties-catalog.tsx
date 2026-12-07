@@ -138,7 +138,7 @@ function PropertiesCatalogContent({
         <ListingAlertsWidget
           defaultPurpose={filters.purpose}
           defaultPropertyType={filters.propertyType}
-          defaultLocation={filters.location}
+          defaultLocation={filters.location === "all" ? "" : filters.location}
         />
       </div>
 

@@ -1,4 +1,4 @@
-import type { Property } from "@/types";
+import type { NearbyPoi, NearbyPoiCategory, Property } from "@/types";
 
 export interface Coordinates {
   lat: number;
@@ -125,6 +125,47 @@ export function findKnownLocationCoordinates(
     }
   }
   return null;
+}
+
+export function calculateDistanceKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const r = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  return 2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function inferKnownLocationLabel(
+  lat: number,
+  lng: number
+): string | null {
+  if (!hasValidCoordinates(lat, lng)) return null;
+  let bestKeyword: string | null = null;
+  let bestDist = Infinity;
+  for (const entry of KNOWN_LOCATION_COORDINATES) {
+    const dist = calculateDistanceKm(
+      lat,
+      lng,
+      entry.coords.lat,
+      entry.coords.lng
+    );
+    if (dist < 35 && dist < bestDist) {
+      bestDist = dist;
+      bestKeyword = entry.keywords[0] || null;
+    }
+  }
+  return bestKeyword;
 }
 
 export function resolvePropertyCoordinates(
@@ -293,4 +334,256 @@ export function extractRegionLabel(location: string): string {
     return parts[parts.length - 1];
   }
   return parts[0] || "Other";
+}
+
+export function classifyOsmTags(
+  tags?: Record<string, string>
+): NearbyPoiCategory | null {
+  if (!tags) return null;
+  if (
+    tags.leisure === "park" ||
+    tags.leisure === "garden" ||
+    tags.leisure === "nature_reserve" ||
+    tags.natural === "beach"
+  ) {
+    return "Parks";
+  }
+  if (
+    tags.amenity === "restaurant" ||
+    tags.amenity === "cafe" ||
+    tags.amenity === "bistro"
+  ) {
+    return "Dining";
+  }
+  if (
+    tags.railway === "station" ||
+    tags.railway === "subway_entrance" ||
+    tags.railway === "tram_stop" ||
+    tags.railway === "halt" ||
+    tags.amenity === "bus_station" ||
+    tags.amenity === "ferry_terminal" ||
+    tags.aeroway === "aerodrome" ||
+    tags.public_transport === "station"
+  ) {
+    return "Transit";
+  }
+  if (
+    tags.amenity === "school" ||
+    tags.amenity === "college" ||
+    tags.amenity === "university" ||
+    tags.amenity === "kindergarten"
+  ) {
+    return "Schools";
+  }
+  if (
+    tags.shop === "mall" ||
+    tags.shop === "supermarket" ||
+    tags.shop === "department_store" ||
+    tags.shop === "bakery"
+  ) {
+    return "Shopping";
+  }
+  if (
+    tags.amenity === "hospital" ||
+    tags.amenity === "clinic" ||
+    tags.amenity === "pharmacy" ||
+    tags.amenity === "doctors"
+  ) {
+    return "Healthcare";
+  }
+  return null;
+}
+
+const GENERIC_POI_NAMES = new Set([
+  "park",
+  "garden",
+  "restaurant",
+  "cafe",
+  "coffee",
+  "school",
+  "college",
+  "hospital",
+  "clinic",
+  "pharmacy",
+  "mall",
+  "supermarket",
+  "station",
+  "bus stop",
+  "bus station",
+  "subway",
+  "toilets",
+  "parking",
+  "atm",
+  "fuel",
+]);
+
+export function isGenericPoiName(name: string): boolean {
+  const normalized = name.trim().toLowerCase();
+  if (!normalized || normalized.length < 2) return true;
+  const withoutTrailingIndex = normalized.replace(/\s+#?\d+$/, "").trim();
+  return (
+    GENERIC_POI_NAMES.has(normalized) ||
+    GENERIC_POI_NAMES.has(withoutTrailingIndex)
+  );
+}
+
+export function formatPoiTravelEstimate(distanceKm: number): {
+  distance: string;
+  travelTime: string;
+} {
+  const roundedKm = Math.max(0.1, Number(distanceKm.toFixed(1)));
+  const distance = `${roundedKm} km`;
+  if (roundedKm <= 0.8) {
+    const walkMins = Math.max(2, Math.round(roundedKm * 12));
+    return { distance, travelTime: `${walkMins} min walk` };
+  }
+  const driveMins = Math.max(3, Math.round(roundedKm * 2.5));
+  return { distance, travelTime: `${driveMins} min drive` };
+}
+
+export interface PoiCandidate extends NearbyPoi {
+  distKm: number;
+}
+
+export function selectBalancedNearbyPois(
+  candidates: PoiCandidate[],
+  limit = 6
+): NearbyPoi[] {
+  const sorted = [...candidates].sort((a, b) => a.distKm - b.distKm);
+  const selected: NearbyPoi[] = [];
+  const usedCategories = new Set<NearbyPoiCategory>();
+  const usedNames = new Set<string>();
+
+  // First pass: pick closest item per category for balanced highlights
+  for (const item of sorted) {
+    if (selected.length >= limit) break;
+    if (usedCategories.has(item.category)) continue;
+    usedCategories.add(item.category);
+    usedNames.add(item.name.toLowerCase());
+    selected.push({
+      name: item.name,
+      category: item.category,
+      distance: item.distance,
+      travelTime: item.travelTime,
+    });
+  }
+
+  // Second pass: fill remaining slots with closest remaining POIs
+  for (const item of sorted) {
+    if (selected.length >= limit) break;
+    if (usedNames.has(item.name.toLowerCase())) continue;
+    usedNames.add(item.name.toLowerCase());
+    selected.push({
+      name: item.name,
+      category: item.category,
+      distance: item.distance,
+      travelTime: item.travelTime,
+    });
+  }
+
+  return selected;
+}
+
+/**
+ * Fetches real nearby points of interest around exact map coordinates.
+ * In browser sessions, routes through /api/nearby-pois so multi-provider
+ * lookups run server-side with compliant headers and caching.
+ */
+export async function fetchNearbyPoisByCoordinates(
+  lat: number,
+  lng: number,
+  options: { signal?: AbortSignal; limit?: number } = {}
+): Promise<NearbyPoi[]> {
+  if (!hasValidCoordinates(lat, lng)) return [];
+  const limit = options.limit ?? 6;
+
+  if (typeof window !== "undefined") {
+    try {
+      const apiRes = await fetch(
+        `/api/nearby-pois?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&limit=${limit}`,
+        { signal: options.signal }
+      );
+      if (apiRes.ok) {
+        const apiJson = (await apiRes.json()) as { pois?: NearbyPoi[] };
+        if (Array.isArray(apiJson.pois) && apiJson.pois.length > 0) {
+          return apiJson.pois.slice(0, limit);
+        }
+      }
+    } catch {
+      if (options.signal?.aborted) return [];
+    }
+  }
+
+  const query = `[out:json][timeout:5];
+(
+  nwr["leisure"~"^(park|garden|nature_reserve)$"]["name"](around:3000,${lat},${lng});
+  nwr["amenity"~"^(restaurant|cafe|school|college|university|hospital|clinic|pharmacy|bus_station|ferry_terminal)$"]["name"](around:3000,${lat},${lng});
+  nwr["railway"~"^(station|subway_entrance|tram_stop)$"]["name"](around:3000,${lat},${lng});
+  nwr["shop"~"^(mall|supermarket|department_store)$"]["name"](around:3000,${lat},${lng});
+);
+out center 40;`;
+
+  const timeoutController = new AbortController();
+  const timeoutId = setTimeout(() => timeoutController.abort(), 5500);
+  const onExternalAbort = () => timeoutController.abort();
+  options.signal?.addEventListener("abort", onExternalAbort, { once: true });
+
+  try {
+    const res = await fetch("https://overpass-api.de/api/interpreter", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        Accept: "application/json",
+      },
+      body: `data=${encodeURIComponent(query)}`,
+      signal: timeoutController.signal,
+    });
+
+    if (!res.ok) return [];
+
+    const payload = (await res.json()) as {
+      elements?: Array<{
+        lat?: number;
+        lon?: number;
+        center?: { lat?: number; lon?: number };
+        tags?: Record<string, string>;
+      }>;
+    };
+
+    const candidates: PoiCandidate[] = [];
+    const seenNames = new Set<string>();
+
+    for (const el of payload.elements || []) {
+      const name = (el.tags?.["name:en"] || el.tags?.name || "").trim();
+      if (!name || isGenericPoiName(name)) continue;
+      const normalized = name.toLowerCase();
+      if (seenNames.has(normalized)) continue;
+
+      const category = classifyOsmTags(el.tags);
+      if (!category) continue;
+
+      const elLat = el.lat ?? el.center?.lat;
+      const elLng = el.lon ?? el.center?.lon;
+      if (typeof elLat !== "number" || typeof elLng !== "number") continue;
+
+      seenNames.add(normalized);
+      const distKm = calculateDistanceKm(lat, lng, elLat, elLng);
+      const { distance, travelTime } = formatPoiTravelEstimate(distKm);
+
+      candidates.push({
+        name: name.slice(0, 120),
+        category,
+        distance: distance.slice(0, 40),
+        travelTime: travelTime.slice(0, 40),
+        distKm,
+      });
+    }
+
+    return selectBalancedNearbyPois(candidates, limit);
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timeoutId);
+    options.signal?.removeEventListener("abort", onExternalAbort);
+  }
 }

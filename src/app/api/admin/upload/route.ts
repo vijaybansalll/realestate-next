@@ -77,13 +77,15 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase) {
+  if (!supabase || !hasServiceRoleKey()) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: "Supabase storage is not configured on the server.",
+        error: !supabase
+          ? "Supabase storage is not configured on the server."
+          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
       },
       { status: 503 }
     );
@@ -91,7 +93,11 @@ export async function POST(request: Request) {
 
   const uploadedUrls: string[] = [];
   for (const file of files) {
-    const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
+    const ext =
+      file.name
+        .split(".")
+        .pop()
+        ?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
     const cleanName = file.name.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 48);
     const filePath = `properties/${Date.now()}_${Math.random().toString(36).substring(2, 7)}_${cleanName}.${ext}`;
 

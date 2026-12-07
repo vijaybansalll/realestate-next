@@ -41,13 +41,15 @@ export async function POST(request: Request) {
   }
 
   const supabase = getSupabaseAdminClient();
-  if (!supabase) {
+  if (!supabase || !hasServiceRoleKey()) {
     return NextResponse.json(
       {
         success: false,
         isLiveSupabase: false,
         failureReason: "unconfigured",
-        error: "Supabase is not configured on the server.",
+        error: !supabase
+          ? "Supabase is not configured on the server."
+          : "SUPABASE_SERVICE_ROLE_KEY is missing in the server environment.",
       },
       { status: 503 }
     );
@@ -107,7 +109,8 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Database request failed.";
+    const message =
+      err instanceof Error ? err.message : "Database request failed.";
     return NextResponse.json(
       {
         success: false,

@@ -61,9 +61,11 @@ import {
   testSupabaseConnection,
 } from "@/lib/supabase";
 import { findPotentialDuplicates } from "@/lib/duplicates";
+import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness";
 import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
 import { AdminPageHeader } from "@/components/admin/layout";
 import {
+  fetchNearbyPoisByCoordinates,
   formatCoordinates,
   hasValidCoordinates,
   resolvePropertyCoordinates,
@@ -183,6 +185,11 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
     "Parks" | "Dining" | "Transit" | "Schools" | "Shopping" | "Healthcare"
   >("Parks");
   const [newPoiDistance, setNewPoiDistance] = useState("");
+  const [isAutoFillingPois, setIsAutoFillingPois] = useState(false);
+  const hasManuallyEditedPoisRef = useRef(false);
+  const poiDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const poiAbortRef = useRef<AbortController | null>(null);
+  const poiRequestSeqRef = useRef(0);
   const [saveErrorBanner, setSaveErrorBanner] = useState<{
     reason: string;
     message: string;
@@ -206,8 +213,73 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
     });
     return () => {
       isMounted = false;
+      if (poiDebounceRef.current) {
+        clearTimeout(poiDebounceRef.current);
+      }
+      poiAbortRef.current?.abort();
     };
   }, []);
+
+  const schedulePoiAutoFill = (
+    lat: number,
+    lng: number,
+    locationHint?: string,
+    options: { force?: boolean; immediate?: boolean } = {}
+  ) => {
+    if (!hasValidCoordinates(lat, lng)) return;
+    if (hasManuallyEditedPoisRef.current && !options.force) return;
+    if (options.force) {
+      hasManuallyEditedPoisRef.current = false;
+    }
+
+    if (poiDebounceRef.current) {
+      clearTimeout(poiDebounceRef.current);
+      poiDebounceRef.current = null;
+    }
+    poiAbortRef.current?.abort();
+
+    const seq = ++poiRequestSeqRef.current;
+    const runLookup = async () => {
+      const controller = new AbortController();
+      poiAbortRef.current = controller;
+      setIsAutoFillingPois(true);
+
+      try {
+        const livePois = await fetchNearbyPoisByCoordinates(lat, lng, {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted || seq !== poiRequestSeqRef.current) {
+          return;
+        }
+        if (hasManuallyEditedPoisRef.current && !options.force) return;
+
+        setFormData((prev) => ({
+          ...prev,
+          nearbyPointsOfInterest:
+            livePois.length > 0
+              ? livePois
+              : getSuggestedNearbyPoisForLocation(
+                  prev.location || locationHint || "",
+                  lat,
+                  lng
+                ),
+        }));
+      } finally {
+        if (seq === poiRequestSeqRef.current) {
+          setIsAutoFillingPois(false);
+        }
+      }
+    };
+
+    if (options.immediate) {
+      void runLookup();
+    } else {
+      setIsAutoFillingPois(true);
+      poiDebounceRef.current = setTimeout(() => {
+        void runLookup();
+      }, 350);
+    }
+  };
 
   const duplicateMatches = useMemo(
     () => findPotentialDuplicates(formData, existingProperties, propertyId),
@@ -568,7 +640,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         if (saveRes.failureReason === "unconfigured") {
           toast.warning("Saved in Local Preview Only", {
             description:
-              "Supabase is not configured. This listing is stored in browser cache only.",
+              saveRes.error ||
+              "Supabase write access is not configured. This listing is stored in browser cache only.",
             duration: 6000,
           });
           router.refresh();
@@ -1268,6 +1341,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     latitude: lat,
                     longitude: lng,
                   }));
+                  schedulePoiAutoFill(lat, lng);
                 }}
                 onLocationTextSuggest={(suggested) => {
                   handleChange("location", suggested);
@@ -1411,18 +1485,69 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           </details>
 
           {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
-          <details className="group rounded-[2px] border border-border bg-card">
+          <details
+            open={
+              Boolean(formData.nearbyPointsOfInterest?.length) ||
+              isAutoFillingPois
+            }
+            className="group rounded-[2px] border border-border bg-card"
+          >
             <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
               <span>Nearby Highlights</span>
               <span className="text-xs font-normal text-muted-foreground">
-                Optional details
+                {isAutoFillingPois
+                  ? "Finding nearby places..."
+                  : formData.nearbyPointsOfInterest?.length
+                    ? `${formData.nearbyPointsOfInterest.length} highlights from map`
+                    : "Auto-filled from map pin"}
               </span>
             </summary>
             <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3">
-              <div className="space-y-2 sm:col-span-3">
-                <Label className="text-xs font-medium text-foreground">
-                  Custom Nearby Points of Interest (Optional)
-                </Label>
+              <div className="space-y-3 sm:col-span-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label className="text-xs font-medium text-foreground">
+                    Nearby Points of Interest (Auto-filled from map pin)
+                  </Label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={isAutoFillingPois}
+                    onClick={() => {
+                      const coords = hasValidCoordinates(
+                        formData.latitude,
+                        formData.longitude
+                      )
+                        ? {
+                            lat: Number(formData.latitude),
+                            lng: Number(formData.longitude),
+                          }
+                        : resolvePropertyCoordinates({
+                            id: propertyId || "new",
+                            location: formData.location || "",
+                          });
+                      schedulePoiAutoFill(
+                        coords.lat,
+                        coords.lng,
+                        formData.location,
+                        { force: true, immediate: true }
+                      );
+                    }}
+                    className="h-7 cursor-pointer text-[11px]"
+                  >
+                    {isAutoFillingPois ? (
+                      <>
+                        <Loader2Icon className="mr-1.5 size-3 animate-spin" />
+                        Detecting...
+                      </>
+                    ) : (
+                      <>
+                        <SparklesIcon className="mr-1.5 size-3 text-accent" />
+                        Auto-fill from Map Pin
+                      </>
+                    )}
+                  </Button>
+                </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
                   <Input
                     value={newPoiName}
@@ -1470,6 +1595,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       onClick={() => {
                         if (!newPoiName.trim() || !newPoiDistance.trim())
                           return;
+                        hasManuallyEditedPoisRef.current = true;
                         setFormData((prev) => ({
                           ...prev,
                           nearbyPointsOfInterest: [
@@ -1500,18 +1626,20 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                           className="gap-1.5 py-1 text-[11px]"
                         >
                           <span>
-                            {poi.category}: {poi.name} ({poi.distance})
+                            {poi.category}: {poi.name} ({poi.distance}
+                            {poi.travelTime ? ` · ${poi.travelTime}` : ""})
                           </span>
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
+                              hasManuallyEditedPoisRef.current = true;
                               setFormData((prev) => ({
                                 ...prev,
                                 nearbyPointsOfInterest: (
                                   prev.nearbyPointsOfInterest || []
                                 ).filter((_, i) => i !== idx),
-                              }))
-                            }
+                              }));
+                            }}
                             aria-label={`Remove ${poi.name}`}
                             className="cursor-pointer text-destructive"
                           >
