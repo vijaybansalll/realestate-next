@@ -151,3 +151,15 @@
 {"caller":"ui","duration_ms":1,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T10:53:19Z","tool":"project_pins_list","ts":1796640799}
 {"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T10:54:19Z","tool":"project_pins_list","ts":1796640859}
 {"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T11:32:31Z","tool":"project_pins_list","ts":1796643151}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:35:38Z","tool":"project_pins_list","ts":1796646938}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:45:21Z","tool":"project_pins_list","ts":1796647521}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:47:51Z","tool":"project_pins_list","ts":1796647671}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:48:18Z","tool":"project_pins_list","ts":1796647698}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:48:27Z","tool":"project_pins_list","ts":1796647707}
+{"caller":"ui","duration_ms":1,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:49:03Z","tool":"project_pins_list","ts":1796647743}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:49:42Z","tool":"project_pins_list","ts":1796647782}
+{"caller":"ui","duration_ms":1,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:49:52Z","tool":"project_pins_list","ts":1796647792}
+{"caller":"ui","duration_ms":1,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:49:58Z","tool":"project_pins_list","ts":1796647798}
+{"caller":"ui","duration_ms":0,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:50:00Z","tool":"project_pins_list","ts":1796647800}
+{"caller":"ui","duration_ms":2,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:50:03Z","tool":"project_pins_list","ts":1796647803}
+{"caller":"ui","duration_ms":1,"kind":"tool_call","ok":true,"params":{},"time":"2026-12-07T12:50:06Z","tool":"project_pins_list","ts":1796647806}

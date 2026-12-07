@@ -4648,3 +4648,136 @@
 10:54:19 done  Check own-tests: `npm test` passed.
 10:54:19 stage Ready: all 2 checks pass.
 10:54:19 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 12:43:52 UTC ---
+12:43:52 stage Getting the builder ready…
+12:43:52 stage Improving the build…
+12:43:52 note  Asking Antigravity…
+12:44:33 start update steps
+12:44:33 done  update steps: OK
+12:44:33 start read file
+12:44:33 done  read file: 66 lines, 1715 bytes
+12:44:33 start run command
+12:44:34 done  run command: Command exited with code 0. Command output: .next attachments capture inbox investigation.cany node_modules public reference src supabase tests .env .env.example .gitignore .prettierign
+12:44:50 start update steps
+12:44:50 done  update steps: OK
+12:44:50 start run command
+12:44:50 done  run command: Command exited with code 0. Command output: === UNREACHABLE FROM APP/TESTS ENTRYPOINTS === === REVERSE REFERENCE COUNT FOR ALL CODE FILES (0 = NEVER IMPORTED BY CODE OR TESTS) === === PUBLIC ASSETS U
+12:45:04 start run command
+12:45:07 done  run command (2 s): Command exited with code 0. Command output: === SRC FILES WITH NO REAL NON-BARREL CONSUMERS === === BARREL FILES === === UNUSED EXPORTED SYMBOLS IN USED SRC FILES ===
+12:45:17 start run command
+12:45:21 done  run command (3 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/cf4fbc25-91c1-42b9-aedd-dec735ce40c3/.system_gener
+12:45:28 start read file
+12:45:28 done  read file: 166 lines, 11872 bytes
+12:45:28 start run command
+12:45:28 done  run command: Command exited with code 0. Command output: === capture === README.md === inbox === build-progress.json === reference === === attachments === picture-1.png
+12:45:37 start read file
+12:45:37 done  read file: 136 lines, 3278 bytes
+12:45:37 start read file
+12:45:37 done  read file: 99 lines, 2162 bytes
+12:45:37 start read file
+12:45:37 done  read file: 6 lines, 282 bytes
+12:45:37 start read file
+12:45:37 done  read file: 19 lines, 372 bytes
+12:45:46 start read file
+12:45:46 done  read file: 12 lines, 487 bytes
+12:45:46 start read file
+12:45:46 done  read file: 6 lines, 266 bytes
+12:45:46 start run command
+12:45:54 done  run command (7 s): Command exited with code 1. Command output: src/components/layout/navbar/nav-menu.tsx(4,1): error TS6133: 'React' is declared but its value is never read. src/components/properties/property-specs-gr
+12:45:54 start run command
+12:45:54 done  run command: Command exited with code 0. Command output: UNREFERENCED_DEPS: react-dom UNREFERENCED_DEVDEPS: @types/bun UNREFERENCED_DEVDEPS: @types/google.maps UNREFERENCED_DEVDEPS: @types/leaflet UNREFERENCED_DE
+12:46:05 start read file
+12:46:05 done  read file: 97 lines, 3190 bytes
+12:46:05 start read file
+12:46:05 done  read file: 151 lines, 4336 bytes
+12:46:05 start read file
+12:46:05 done  read file: 221 lines, 7662 bytes
+12:46:05 start read file
+12:46:05 done  read file: 62 lines, 1810 bytes
+12:46:13 start read file
+12:46:13 done  read file: 221 lines, 7662 bytes
+12:46:13 start read file
+12:46:13 done  read file: 5 lines, 142 bytes
+12:46:13 start read file
+12:46:13 done  read file: 52 lines, 1429 bytes
+12:46:13 start read file
+12:46:13 done  read file: 302 lines, 9003 bytes
+12:46:18 start run command
+12:46:19 done  run command: Command exited with code 0. Command output: src\data\properties.ts:680:export const LATEST_PROPERTIES: Property[] = [...ALL_PROPERTIES].sort((a, b) => { src\data\properties.ts:686:// Re-export FEA
+12:46:25 start read file
+12:46:25 done  read file: 687 lines, 20302 bytes
+12:46:36 start update steps
+12:46:36 done  update steps: OK
+12:46:36 start run command
+12:46:36 done  run command: Command exited with code 0. No output from the command.
+12:46:36 start edit file
+12:46:36 done  edit file
+12:46:36 start edit file
+12:46:36 done  edit file
+12:46:36 start edit file
+12:46:36 done  edit file
+12:46:36 start edit file
+12:46:37 done  edit file
+12:46:37 start write file
+12:46:37 done  write file
+12:46:37 start edit file
+12:46:37 done  edit file
+12:46:37 start edit file
+12:46:37 done  edit file
+12:46:37 start edit file
+12:46:37 done  edit file
+12:46:37 start edit file
+12:46:37 done  edit file
+12:46:45 start update steps
+12:46:45 done  update steps: OK
+12:46:45 start run command
+12:46:53 done  run command (7 s): Command exited with code 1. Command output: src/components/admin/index.ts 144ms (unchanged) src/components/common/index.ts 11ms src/components/layout/index.ts 9ms (unchanged) src/components/layout/pa
+12:47:00 start edit file
+12:47:00 done  edit file
+12:47:00 start edit file
+12:47:01 done  edit file
+12:47:09 start run command
+12:47:25 out   root agent idle; waiting for 1 background task(s) to finish
+12:47:31 done  run command (22 s): Duration: 22s Command exited with code 0. Command output: src/components/layout/page-loader.tsx 176ms (unchanged) src/components/layout/index.ts 4ms (unchanged) bun test v1.4.4 (38afee6c8) tests\aut
+12:47:31 said  Type checking and all 39 tests passed cleanly; ESLint is finishing now.
+12:47:38 start run command
+12:47:54 done  run command (15 s): Duration: 15s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 37ms - Cache Components enabled - Partial Pr
+12:47:54 said  Building the production bundle and verifying formatting now.
+12:48:00 start update steps
+12:48:00 done  update steps: OK
+12:48:05 said  I scanned the full codebase and removed unused files, legacy email logo images, dead helper components, unused data exports, and unused imports that were no longer referenced anywhere in the application. After the cleanup, all 39 tests, strict type checking, linting, formatting, and production build checks passed with zero errors.
+12:48:07 note  The builder's turn ended (88702664 tokens in, 464625 out)
+12:48:07 stage Checking the build…
+12:48:07 stage Checking the build (1 of 2): build…
+12:48:15 stage Checking the build (2 of 2): own-tests…
+12:48:18 done  Check build: `npm run build --if-present` passed.
+12:48:18 done  Check own-tests: `npm test` passed.
+12:48:18 stage Ready: all 2 checks pass.
+12:48:18 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-07 12:48:27 UTC ---
+12:48:27 stage Getting the builder ready…
+12:48:27 stage Improving the build…
+12:48:28 note  Asking Antigravity…
+12:48:42 start read file
+12:48:42 done  read file: 41 lines, 480 bytes
+12:48:42 start run command
+12:48:42 done  run command: Command exited with code 0. Command output: .git .next attachments capture inbox investigation.cany node_modules public reference src supabase tests .env .env.example .gitignore .prett
+12:48:50 start run command
+12:48:50 done  run command: Command exited with code 0. Command output: MM build-activity.log M craft.json MM feed.json M inbox/build-progress.json M investigation.cany/journal/2026-12-07.jsonl D public/logo-dark-email.png
+12:48:57 start read file
+12:48:57 done  read file: 6 lines, 48 bytes
+12:49:10 start edit file
+12:49:10 done  edit file
+12:49:16 start run command
+12:49:33 out   root agent idle; waiting for 1 background task(s) to finish
+12:49:36 done  run command (20 s): Duration: 20s Command exited with code 0. Command output: .gitignore:48:/reference/ reference/ bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protecti
+12:49:36 said  Updated the ignore rules and verified all 39 tests; linting and building now.
+12:49:44 said  I added the non-project workspace folders for attachments, captures, inbox progress, investigation logs, and references to the Git ignore rules so they will not be picked up for GitHub pushes. After updating the ignore file, all 39 tests, linting, and production build checks passed with zero errors.
+12:49:49 note  The builder's turn ended (91235819 tokens in, 467520 out)
+12:49:49 stage Checking the build…
+12:49:49 stage Checking the build (1 of 2): build…
+12:49:58 stage Checking the build (2 of 2): own-tests…
+12:50:00 done  Check build: `npm run build --if-present` passed.
+12:50:00 done  Check own-tests: `npm test` passed.
+12:50:00 stage Ready: all 2 checks pass.
+12:50:00 stage Ready: all 2 checks pass.

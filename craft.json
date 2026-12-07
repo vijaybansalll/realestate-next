@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796640859200,
+  "updated_ms": 1796647800644,
   "checks": [
     {
       "round": 1,
@@ -784,6 +784,42 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796640859184
+    },
+    {
+      "round": 44,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796647695924
+    },
+    {
+      "round": 44,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796647698133
+    },
+    {
+      "round": 45,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796647798577
+    },
+    {
+      "round": 45,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796647800625
     }
   ],
   "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
@@ -791,7 +827,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "All 39 automated tests passed and ESLint is finishing now.\nBuilding the production bundle and verifying formatting now.\n\nI updated all email templates and sent email previews to use the same clean \"CN Estates\" serif wordmark logo as the website header instead of the older gold roof emblem. I also removed the extra logo image file attachment from outgoing emails, and verified all 39 tests, code linting, and production build checks pass cleanly.",
+  "last_reply": "Updated the ignore rules and verified all 39 tests; linting and building now.\nI added the non-project workspace folders for attachments, captures, inbox progress, investigation logs, and references to the Git ignore rules so they will not be picked up for GitHub pushes. After updating the ignore file, all 39 tests, linting, and production build checks passed with zero errors.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

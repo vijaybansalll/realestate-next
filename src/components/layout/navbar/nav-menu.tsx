@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import React from "react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "@/data";
 import type { NavItem } from "@/types";

@@ -216,6 +216,4 @@ export function PropertiesPagination({
   );
 }
 
-// Backward compatibility alias
-export const Pagination14 = PropertiesPagination;
 export default PropertiesPagination;

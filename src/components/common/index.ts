@@ -9,11 +9,3 @@ export {
   type SectionBadgeProps,
   type HeadingLevel,
 } from "./section-header";
-
-export {
-  Heading,
-  Text,
-  type HeadingProps,
-  type TextProps,
-  type HeadingTag,
-} from "./typography";
