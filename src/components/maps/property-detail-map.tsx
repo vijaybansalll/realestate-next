@@ -32,21 +32,21 @@ function buildPopupHtml(prop: Property, lat: number, lng: number): string {
   const safeImg = escapeHtml(prop.image || "");
 
   return `
-    <div style="width:240px;overflow:hidden;background:#FBFAF7;color:#242321;">
+    <div style="width:240px;overflow:hidden;background:var(--card);color:var(--card-foreground);">
       ${
         safeImg
           ? `<div style="position:relative;height:112px;width:100%;overflow:hidden;">
               <img src="${safeImg}" alt="${safeTitle}" style="width:100%;height:100%;object-fit:cover;display:block;" />
-              <span style="position:absolute;bottom:8px;left:8px;padding:2px 8px;border-radius:3px;background:#242321;color:#FBFAF7;font-size:11px;font-weight:600;border:1px solid rgba(138,112,75,0.5);">
+              <span style="position:absolute;bottom:8px;left:8px;padding:2px 8px;border-radius:3px;background:var(--primary);color:var(--primary-foreground);font-size:11px;font-weight:600;border:1px solid var(--accent);">
                 ${safePrice}
               </span>
             </div>`
           : ""
       }
       <div style="padding:10px 12px 12px;">
-        <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3;color:#242321;">${safeTitle}</p>
-        <p style="margin:4px 0 0;font-size:11px;color:#716D66;">${safeLocation}</p>
-        <p style="margin:6px 0 0;font-family:monospace;font-size:10px;color:#8A704B;">${formatCoordinates(lat, lng)}</p>
+        <p style="margin:0;font-size:13px;font-weight:600;line-height:1.3;color:var(--card-foreground);">${safeTitle}</p>
+        <p style="margin:4px 0 0;font-size:11px;color:var(--muted-foreground);">${safeLocation}</p>
+        <p style="margin:6px 0 0;font-family:monospace;font-size:10px;color:var(--accent);">${formatCoordinates(lat, lng)}</p>
       </div>
     </div>
   `;

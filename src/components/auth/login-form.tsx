@@ -10,6 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { loginAction } from "@/app/(auth)/login/actions";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -89,19 +90,20 @@ export function LoginForm() {
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4 sm:p-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-[4px] border border-border bg-card px-3.5 py-1.5 text-xs sm:text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:gap-2 sm:text-sm"
           aria-label="Back to home"
         >
           <ArrowLeft className="size-3.5 sm:size-4" />
           <span>Home</span>
         </Link>
 
+        <ThemeToggle />
       </header>
 
       <div className="flex min-h-screen w-full">
         {/* Left Side: Login Form Section */}
         <div className="flex w-full flex-col items-center justify-center px-4 pt-20 pb-10 sm:p-12 lg:w-1/2">
-          <div className="relative flex w-full max-w-sm flex-col items-center rounded-[2px] border border-border bg-card p-6 sm:p-8 sm:border-transparent sm:bg-transparent">
+          <div className="relative flex w-full max-w-sm flex-col items-center rounded-[2px] border border-border bg-card p-6 sm:border-transparent sm:bg-transparent sm:p-8">
             {/* Architectural Frame Accents (Desktop Only) */}
             <div className="absolute inset-x-0 top-0 w-[calc(100%+4rem)] -translate-x-8 border-t border-border max-sm:hidden" />
             <div className="absolute inset-x-0 bottom-0 w-[calc(100%+4rem)] -translate-x-8 border-b border-border max-sm:hidden" />
@@ -117,7 +119,7 @@ export function LoginForm() {
             <Logo className="h-8 w-auto text-foreground" />
 
             {/* 2. Login Title */}
-            <h1 className="mt-4 text-xl sm:text-2xl font-medium tracking-tight text-foreground">
+            <h1 className="mt-4 text-xl font-medium tracking-tight text-foreground sm:text-2xl">
               Private Office
             </h1>
             <p className="mt-1 text-center text-xs text-muted-foreground">
@@ -138,7 +140,7 @@ export function LoginForm() {
                     <FieldLabel className="text-xs">User ID</FieldLabel>
                     <Input
                       aria-invalid={fieldState.invalid}
-                      className="h-11 sm:h-10 w-full text-sm"
+                      className="h-11 w-full text-sm sm:h-10"
                       placeholder="Enter user ID"
                       type="text"
                       autoComplete="username"
@@ -159,7 +161,7 @@ export function LoginForm() {
                     <FieldLabel className="text-xs">User Password</FieldLabel>
                     <Input
                       aria-invalid={fieldState.invalid}
-                      className="h-11 sm:h-10 w-full text-sm"
+                      className="h-11 w-full text-sm sm:h-10"
                       placeholder="Enter user password"
                       type="password"
                       autoComplete="current-password"
@@ -193,17 +195,26 @@ export function LoginForm() {
               {/* 5. Submit Button */}
               <Button
                 variant="primary"
-                className="mt-6 h-11 sm:h-10 w-full cursor-pointer text-sm font-semibold disabled:opacity-50"
+                className="mt-6 h-11 w-full cursor-pointer text-sm font-semibold disabled:opacity-50 sm:h-10"
                 disabled={formState.isLoading}
                 type="submit"
               >
-                {formState.isLoading ? "Signing in..." : "Sign in to Private Office"}
+                {formState.isLoading
+                  ? "Signing in..."
+                  : "Sign in to Private Office"}
               </Button>
 
               {/* Sample credentials helper */}
               <div className="pt-2 text-center">
                 <span className="text-[11px] text-muted-foreground">
-                  Demo access: <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">admin</code> / <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">password123</code>
+                  Demo access:{" "}
+                  <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                    admin
+                  </code>{" "}
+                  /{" "}
+                  <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                    password123
+                  </code>
                 </span>
               </div>
             </form>

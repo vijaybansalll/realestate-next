@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { AppBreadcrumbs } from "./app-breadcrumbs";
 import { CustomSidebarTrigger } from "./custom-sidebar-trigger";
 import { navLinks } from "./app-shared";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LayoutGridIcon, BuildingIcon } from "lucide-react";
 
 export function AppHeader({ pathname }: { pathname?: string }) {
@@ -27,7 +28,9 @@ export function AppHeader({ pathname }: { pathname?: string }) {
 
   return (
     <header
-      className={cn("flex items-center gap-2 border-b border-border/60 pb-3")}
+      className={cn(
+        "flex items-center justify-between gap-2 border-b border-border/60 pb-3"
+      )}
     >
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <CustomSidebarTrigger />
@@ -37,6 +40,7 @@ export function AppHeader({ pathname }: { pathname?: string }) {
         />
         <AppBreadcrumbs page={activeItem} />
       </div>
+      <ThemeToggle />
     </header>
   );
 }

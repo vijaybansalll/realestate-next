@@ -1,13 +1,16 @@
 "use client";
 
 import { Toaster as Sonner, toast } from "sonner";
+import { useTheme } from "@/components/theme/theme-provider";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const { resolvedTheme } = useTheme();
+
   return (
     <Sonner
-      theme="light"
+      theme={resolvedTheme}
       className="toaster group"
       richColors
       closeButton
@@ -16,8 +19,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           toast:
             "group toast group-[.toaster]:bg-popover group-[.toaster]:text-popover-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg group-[.toaster]:rounded-[4px] font-sans",
-          description:
-            "group-[.toast]:text-muted-foreground text-xs",
+          description: "group-[.toast]:text-muted-foreground text-xs",
           actionButton:
             "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground font-medium rounded-[4px]",
           cancelButton:

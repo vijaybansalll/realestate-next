@@ -20,7 +20,9 @@ export function PropertiesActiveChips({
       className="mb-6 flex flex-wrap items-center gap-1.5"
       aria-label="Active filters"
     >
-      <span className="mr-1 text-xs text-neutral-500">Active filters:</span>
+      <span className="mr-1 text-xs text-muted-foreground">
+        Active filters:
+      </span>
       {chips.map((chip) => (
         <span
           key={chip.id}

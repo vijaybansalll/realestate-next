@@ -161,15 +161,15 @@ export function StickyShowcase({
                 draggable={false}
               />
               {(card.title || card.subtitle) && (
-                <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-foreground/70 via-foreground/10 to-transparent p-6 text-left select-none sm:p-10">
+                <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-black/75 via-black/15 to-transparent p-6 text-left select-none sm:p-10">
                   <div className="max-w-2xl">
                     {card.title && (
-                      <h4 className="font-heading text-2xl font-normal tracking-tight text-background drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl md:text-5xl">
+                      <h4 className="font-heading text-2xl font-normal tracking-tight text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)] sm:text-4xl md:text-5xl">
                         {card.title}
                       </h4>
                     )}
                     {card.subtitle && (
-                      <p className="mt-3 max-w-xl text-sm leading-relaxed font-normal text-background/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.3)] sm:mt-4 sm:text-base md:text-lg">
+                      <p className="mt-3 max-w-xl text-sm leading-relaxed font-normal text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.3)] sm:mt-4 sm:text-base md:text-lg">
                         {card.subtitle}
                       </p>
                     )}

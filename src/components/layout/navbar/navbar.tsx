@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { checkAuthStatus } from "@/app/(auth)/login/actions";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavMenu } from "./nav-menu";
@@ -173,6 +174,11 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
               </span>
             )}
           </Link>
+
+          <ThemeToggle
+            isTransparent={isTransparent}
+            className="hidden sm:inline-flex"
+          />
 
           <Link
             href="/contact-us"

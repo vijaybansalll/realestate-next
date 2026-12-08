@@ -4799,3 +4799,199 @@
 12:52:08 done  Check own-tests: `npm test` passed.
 12:52:08 stage Ready: all 2 checks pass.
 12:52:08 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-08 04:15:08 UTC ---
+04:15:08 stage Getting the builder ready…
+04:15:08 stage Improving the build…
+04:15:09 note  Asking Antigravity…
+04:15:30 start update steps
+04:15:30 done  update steps: OK
+04:15:30 start read file
+04:15:30 done  read file: 270 lines, 7101 bytes
+04:15:30 start read file
+04:15:30 done  read file: 228 lines, 7754 bytes
+04:15:30 start run command
+04:15:31 done  run command: Command exited with code 0. Command output: src\components\admin\property-form.tsx:767: <div className="flex flex-col items-center justify-center gap-3 py-24 text-center text-sm text-neutral-400"> s
+04:15:41 start run command
+04:15:41 done  run command: Command exited with code 0. Command output: src\app\(marketing)\page.tsx:44: overlayColor="#FBFAF7" src\app\(marketing)\page.tsx:45: textColor="#242321" src\components\admin\property-table.tsx:201:
+04:15:41 start read file
+04:15:41 done  read file: 228 lines, 7754 bytes
+04:15:41 start read file
+04:15:41 done  read file: 121 lines, 4134 bytes
+04:15:41 start read file
+04:15:41 done  read file: 42 lines, 1322 bytes
+04:15:41 start read file
+04:15:41 done  read file: 203 lines, 8816 bytes
+04:15:49 start update steps
+04:15:49 done  update steps: OK
+04:15:49 start read file
+04:15:49 done  read file: 91 lines, 2597 bytes
+04:15:49 start read file
+04:15:49 done  read file: 426 lines, 11703 bytes
+04:15:49 start read file
+04:15:49 done  read file: 310 lines, 10835 bytes
+04:15:49 start read file
+04:15:49 done  read file: 230 lines, 9474 bytes
+04:15:49 start read file
+04:15:49 done  read file: 34 lines, 1110 bytes
+04:15:59 start read file
+04:15:59 done  read file: 426 lines, 11703 bytes
+04:15:59 start read file
+04:15:59 done  read file: 809 lines, 29939 bytes
+04:15:59 start read file
+04:15:59 done  read file: 306 lines, 9717 bytes
+04:15:59 start read file
+04:15:59 done  read file: 56 lines, 1613 bytes
+04:15:59 start read file
+04:15:59 done  read file: 90 lines, 2374 bytes
+04:16:06 start read file
+04:16:06 done  read file: 217 lines, 4233 bytes
+04:16:06 start read file
+04:16:06 done  read file: 809 lines, 29939 bytes
+04:16:06 start read file
+04:16:06 done  read file: 323 lines, 9762 bytes
+04:16:06 start read file
+04:16:06 done  read file: 465 lines, 16487 bytes
+04:16:13 start read file
+04:16:13 done  read file: 217 lines, 4233 bytes
+04:16:13 start read file
+04:16:13 done  read file: 809 lines, 29939 bytes
+04:16:13 start read file
+04:16:13 done  read file: 187 lines, 5876 bytes
+04:16:13 start read file
+04:16:13 done  read file: 551 lines, 19632 bytes
+04:16:20 start read file
+04:16:20 done  read file: 111 lines, 3423 bytes
+04:16:20 start read file
+04:16:20 done  read file: 34 lines, 1163 bytes
+04:16:20 start read file
+04:16:20 done  read file: 94 lines, 2650 bytes
+04:16:20 start read file
+04:16:20 done  read file: 66 lines, 2673 bytes
+04:16:20 start read file
+04:16:20 done  read file: 163 lines, 5639 bytes
+04:16:28 start run command
+04:16:28 done  run command: Command exited with code 0. Command output: src\app\(marketing)\compare\page.tsx:252: className="absolute top-2 right-2 flex size-6 cursor-pointer items-center justify-center rounded-[4px] bg-image-o
+04:16:37 start read file
+04:16:37 done  read file: 187 lines, 5876 bytes
+04:16:37 start read file
+04:16:37 done  read file: 76 lines, 3422 bytes
+04:16:37 start read file
+04:16:37 done  read file: 61 lines, 2259 bytes
+04:16:53 start read file
+04:16:53 done  read file: 223 lines, 9120 bytes
+04:16:53 start read file
+04:16:53 done  read file: 148 lines, 5453 bytes
+04:16:53 start read file
+04:16:53 done  read file: 146 lines, 4525 bytes
+04:17:09 start update steps
+04:17:09 done  update steps: OK
+04:17:09 start write file
+04:17:09 done  write file
+04:17:09 start write file
+04:17:09 done  write file
+04:17:22 start edit file
+04:17:23 done  edit file
+04:17:23 start edit file
+04:17:23 done  edit file
+04:17:23 start edit file
+04:17:23 done  edit file
+04:17:23 start edit file
+04:17:23 done  edit file
+04:17:23 start edit file
+04:17:23 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:34 start edit file
+04:17:34 done  edit file
+04:17:53 start read file
+04:17:53 done  read file: 569 lines, 21891 bytes
+04:17:53 start read file
+04:17:53 done  read file: 135 lines, 4538 bytes
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:17:53 start edit file
+04:17:53 done  edit file
+04:18:00 start read file
+04:18:00 done  read file: 261 lines, 7623 bytes
+04:18:00 start read file
+04:18:00 done  read file: 410 lines, 13831 bytes
+04:18:00 start read file
+04:18:00 done  read file: 551 lines, 19632 bytes
+04:18:15 start edit file
+04:18:15 done  edit file
+04:18:15 start edit file
+04:18:15 done  edit file
+04:18:15 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:16 start edit file
+04:18:16 done  edit file
+04:18:23 start read file
+04:18:23 done  read file: 332 lines, 10443 bytes
+04:18:30 start edit file
+04:18:30 done  edit file
+04:18:30 start update steps
+04:18:30 done  update steps: OK
+04:18:38 start run command
+04:18:53 out   root agent idle; waiting for 1 background task(s) to finish
+04:19:07 done  run command (29 s): Duration: 29s Command exited with code 0. Command output: src/components/theme/theme-provider.tsx 193ms (unchanged) src/components/theme/theme-toggle.tsx 18ms (unchanged) src/app/globals.css 61ms (un
+04:19:07 said  Formatting all updated dark-mode files and running type checks, automated tests, and ESLint now.
+04:19:16 start run command
+04:19:34 done  run command (18 s): Duration: 19s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 58ms - Cache Components enabled - Partial Pr
+04:19:34 said  Building the production bundle and verifying formatting now.
+04:19:52 start run command
+04:19:55 done  run command (2 s): Command exited with code 0. Command output: ▲ Next.js 16.4.6 - Local: http://localhost:3193 - Network: http://192.168.0.122:3193 ✓ Ready in 196ms ✓ Running next.config.ts took 54ms / ->
+04:20:01 start update steps
+04:20:01 done  update steps: OK
+04:20:06 said  I added a complete dark mode palette with automatic system preference detection, a light/dark theme switcher across the main navbar, mobile menu, login screen, admin header, and email template previewer, and instant pre-render theme initialization so there is no white flash on load. I also audited and updated hardcoded light-only backgrounds, photo overlays, modal backdrops, toast notifications, category gallery panels, street/satellite maps, map popups, and price markers across every page so they maintain clear contrast in both light and dark modes, with all 39 tests, linting, formatting, and…
+04:20:09 note  The builder's turn ended (103497557 tokens in, 509287 out)
+04:20:09 stage Checking the build…
+04:20:09 stage Checking the build (1 of 2): build…
+04:20:17 stage Checking the build (2 of 2): own-tests…
+04:20:19 done  Check build: `npm run build --if-present` passed.
+04:20:19 done  Check own-tests: `npm test` passed.
+04:20:19 stage Ready: all 2 checks pass.
+04:20:19 stage Ready: all 2 checks pass.

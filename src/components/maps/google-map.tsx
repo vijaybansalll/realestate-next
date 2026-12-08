@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Layers, Minus, Plus } from "lucide-react";
 import type { Coordinates } from "@/lib/geo";
-import { GOOGLE_MAPS_LIGHT_STYLE, loadGoogleMapsApi } from "@/lib/google-maps";
+import {
+  GOOGLE_MAPS_DARK_STYLE,
+  GOOGLE_MAPS_LIGHT_STYLE,
+  loadGoogleMapsApi,
+} from "@/lib/google-maps";
+import { useTheme } from "@/components/theme/theme-provider";
 import { cn } from "@/lib/utils";
 import { escapeHtml } from "./leaflet-map";
 
@@ -52,9 +57,11 @@ export function createGooglePricePillOverlay(
 
     private applyStyles() {
       if (!this.div) return;
-      const bg = currentActive ? "#242321" : "#FBFAF7";
-      const fg = currentActive ? "#FBFAF7" : "#242321";
-      const border = currentActive ? "#8A704B" : "#DDD8CE";
+      const bg = currentActive ? "var(--primary)" : "var(--card)";
+      const fg = currentActive
+        ? "var(--primary-foreground)"
+        : "var(--card-foreground)";
+      const border = currentActive ? "var(--accent)" : "var(--border)";
       const scale = currentActive ? "scale(1.12)" : "scale(1)";
 
       this.div.style.zIndex = currentActive ? "500" : "10";
@@ -62,7 +69,7 @@ export function createGooglePricePillOverlay(
         <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:${scale};transform-origin:bottom center;transition:transform 0.18s ease;cursor:pointer;">
           ${
             currentActive && safeTooltip
-              ? `<div style="position:absolute;bottom:100%;margin-bottom:6px;padding:4px 10px;border-radius:4px;background:#FBFAF7;color:#242321;border:1px solid #DDD8CE;font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(36,35,33,0.18);">${safeTooltip}</div>`
+              ? `<div style="position:absolute;bottom:100%;margin-bottom:6px;padding:4px 10px;border-radius:4px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,0.28);">${safeTooltip}</div>`
               : ""
           }
           <div style="padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1.5px solid ${border};font-size:11px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,0.32);">
@@ -151,6 +158,19 @@ export function GoogleMap({
 
   const [isReady, setIsReady] = useState(false);
   const [mapType, setMapType] = useState<"roadmap" | "hybrid">("roadmap");
+  const { resolvedTheme } = useTheme();
+  const resolvedThemeRef = useRef(resolvedTheme);
+  useEffect(() => {
+    resolvedThemeRef.current = resolvedTheme;
+    if (mapRef.current && mapType === "roadmap") {
+      mapRef.current.setOptions({
+        styles:
+          resolvedTheme === "dark"
+            ? GOOGLE_MAPS_DARK_STYLE
+            : GOOGLE_MAPS_LIGHT_STYLE,
+      });
+    }
+  }, [resolvedTheme, mapType]);
 
   useEffect(() => {
     onMapReadyRef.current = onMapReady;
@@ -189,7 +209,10 @@ export function GoogleMap({
           gestureHandling: scrollWheelZoom ? "greedy" : "cooperative",
           clickableIcons: true,
           mapTypeId: "roadmap",
-          styles: GOOGLE_MAPS_LIGHT_STYLE,
+          styles:
+            resolvedThemeRef.current === "dark"
+              ? GOOGLE_MAPS_DARK_STYLE
+              : GOOGLE_MAPS_LIGHT_STYLE,
         });
 
         mapRef.current = map;
@@ -224,7 +247,12 @@ export function GoogleMap({
     if (mapRef.current) {
       mapRef.current.setMapTypeId(nextType);
       mapRef.current.setOptions({
-        styles: nextType === "roadmap" ? GOOGLE_MAPS_LIGHT_STYLE : null,
+        styles:
+          nextType === "roadmap"
+            ? resolvedTheme === "dark"
+              ? GOOGLE_MAPS_DARK_STYLE
+              : GOOGLE_MAPS_LIGHT_STYLE
+            : null,
       });
     }
   };

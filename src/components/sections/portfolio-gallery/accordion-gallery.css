@@ -38,8 +38,8 @@
   outline: none;
   transform-style: preserve-3d;
   transform-origin: center center;
-  background: #fbfaf7;
-  box-shadow: 0 14px 34px -24px rgba(36, 35, 33, 0.2);
+  background: var(--card);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.25);
   will-change: flex-grow, transform;
   -webkit-tap-highlight-color: transparent;
   touch-action: pan-y;
@@ -119,7 +119,7 @@
   text-overflow: ellipsis;
   opacity: 0;
   text-shadow: none;
-  border: 1px solid rgba(36, 35, 33, 0.12);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   border-radius: 2px;
   background: color-mix(in srgb, var(--ag-overlay) 96%, transparent);
   padding: 8px 12px;

@@ -40,9 +40,9 @@ export default function Home() {
               defaultIndex={0}
               expandRatio={0.52}
               trigger="hover"
-              accentColor="#8A704B"
-              overlayColor="#FBFAF7"
-              textColor="#242321"
+              accentColor="var(--accent)"
+              overlayColor="var(--card)"
+              textColor="var(--card-foreground)"
               grayscale={false}
               showLabels
               className="residential-categories-gallery"

@@ -12,6 +12,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { NAV_ITEMS } from "@/data";
 import type { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
@@ -102,7 +103,13 @@ export function NavigationSheet({
           </nav>
         </div>
 
-        <div className="border-t border-border pt-6">
+        <div className="space-y-3 border-t border-border pt-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-muted-foreground">
+              Appearance
+            </span>
+            <ThemeToggle showLabel />
+          </div>
           <Button
             variant="primary"
             size="lg"

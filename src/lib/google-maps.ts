@@ -131,6 +131,32 @@ export const GOOGLE_MAPS_LIGHT_STYLE: google.maps.MapTypeStyle[] = [
   },
 ];
 
+export const GOOGLE_MAPS_DARK_STYLE: google.maps.MapTypeStyle[] = [
+  { elementType: "geometry", stylers: [{ color: "#1c1a17" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#a59f96" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#131210" }] },
+  {
+    featureType: "poi.park",
+    elementType: "geometry",
+    stylers: [{ color: "#1f2b22" }],
+  },
+  {
+    featureType: "road",
+    elementType: "geometry",
+    stylers: [{ color: "#2b2823" }],
+  },
+  {
+    featureType: "road.highway",
+    elementType: "geometry",
+    stylers: [{ color: "#3a352e" }],
+  },
+  {
+    featureType: "water",
+    elementType: "geometry",
+    stylers: [{ color: "#16212e" }],
+  },
+];
+
 const SHORT_GOOGLE_MAPS_HOSTS = new Set(["maps.app.goo.gl", "goo.gl", "g.co"]);
 
 export function isShortGoogleMapsUrl(input: string): boolean {

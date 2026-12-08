@@ -131,6 +131,53 @@ h2,
   --invert-foreground: #fbfaf7;
 }
 
+.dark {
+  color-scheme: dark;
+  --background: #131210;
+  --foreground: #f2efe9;
+  --card: #1b1916;
+  --card-foreground: #f2efe9;
+  --surface-raised: #23201c;
+  --image-overlay: #1b1916;
+  --image-overlay-foreground: #f2efe9;
+  --popover: #1e1c18;
+  --popover-foreground: #f2efe9;
+  --primary: #f2efe9;
+  --primary-foreground: #131210;
+  --secondary: #26231e;
+  --secondary-foreground: #f2efe9;
+  --muted: #26231e;
+  --muted-foreground: #a59f96;
+  --accent: #c8a26a;
+  --accent-foreground: #131210;
+  --destructive: oklch(0.65 0.2 25);
+  --border: #312d27;
+  --input: #312d27;
+  --ring: #c8a26a;
+  --chart-1: #c8a26a;
+  --chart-2: #f2efe9;
+  --chart-3: #a59f96;
+  --chart-4: #6c665d;
+  --chart-5: #312d27;
+  --sidebar: #161412;
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #f2efe9;
+  --sidebar-primary-foreground: #131210;
+  --sidebar-accent: #26231e;
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: #312d27;
+  --sidebar-ring: #c8a26a;
+  --destructive-foreground: #131210;
+  --success: #5d9b72;
+  --success-foreground: #131210;
+  --info: #7ea0c4;
+  --info-foreground: #131210;
+  --warning: #c8a26a;
+  --warning-foreground: #131210;
+  --invert: #f2efe9;
+  --invert-foreground: #131210;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -187,22 +234,26 @@ h2,
     "Segoe UI",
     Roboto,
     sans-serif;
-  background-color: #f5f3ef;
+  background-color: var(--background);
   background-image: radial-gradient(
-    rgba(36, 35, 33, 0.08) 1px,
+    color-mix(in srgb, var(--foreground) 10%, transparent) 1px,
     transparent 1px
   );
   background-size: 20px 20px;
+}
+
+.dark .leaflet-container[data-map-style="street"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
 }
 
 .leaflet-popup-content-wrapper {
   padding: 0 !important;
   overflow: hidden;
   border-radius: 4px !important;
-  border: 1px solid #ddd8ce;
-  background: #fbfaf7 !important;
-  color: #242321 !important;
-  box-shadow: 0 14px 32px -12px rgba(36, 35, 33, 0.18) !important;
+  border: 1px solid var(--border);
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.32) !important;
 }
 
 .leaflet-popup-content {
@@ -211,7 +262,7 @@ h2,
 }
 
 .leaflet-popup-tip {
-  background: #fbfaf7 !important;
+  background: var(--card) !important;
 }
 
 .leaflet-popup-close-button {
@@ -223,20 +274,35 @@ h2,
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  border: 1px solid #ddd8ce !important;
-  background: #fbfaf7 !important;
-  color: #242321 !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
   font-size: 16px !important;
   line-height: 1 !important;
   z-index: 20;
 }
 
+.leaflet-tooltip {
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25) !important;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: var(--border) !important;
+}
+
 .leaflet-control-attribution {
   font-size: 10px !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  color: #525252 !important;
+  background: color-mix(in srgb, var(--popover) 82%, transparent) !important;
+  color: var(--muted-foreground) !important;
   backdrop-filter: blur(6px);
   border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
 }
 
 .property-marker-wrapper {

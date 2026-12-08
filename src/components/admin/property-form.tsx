@@ -764,7 +764,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
   if (isLoadingProperty) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 py-24 text-center text-sm text-neutral-400">
+      <div className="flex flex-col items-center justify-center gap-3 py-24 text-center text-sm text-muted-foreground">
         <Loader2Icon className="size-6 animate-spin text-accent" />
         <span>Loading property details...</span>
       </div>

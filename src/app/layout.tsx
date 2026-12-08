@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Cormorant_Garamond, Instrument_Sans, Inter } from "next/font/google";
 import { PageLoader } from "@/components/layout/page-loader";
+import {
+  ThemeProvider,
+  THEME_INIT_SCRIPT,
+} from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -60,15 +64,20 @@ export default function RootLayout({
         inter.variable
       )}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen overflow-x-clip bg-background font-sans text-foreground transition-colors duration-200"
       >
-        <Suspense fallback={null}>
-          <PageLoader />
-        </Suspense>
-        {children}
-        <Toaster />
+        <ThemeProvider>
+          <Suspense fallback={null}>
+            <PageLoader />
+          </Suspense>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

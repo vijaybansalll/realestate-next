@@ -66,7 +66,7 @@ export function createPinMarkerIcon(
         }
         ${
           safeLabel
-            ? `<span style="position:absolute;bottom:44px;white-space:nowrap;padding:2px 8px;border-radius:4px;background:#FBFAF7;color:#242321;border:1px solid #DDD8CE;font-size:11px;font-weight:600;box-shadow:0 6px 16px rgba(36,35,33,0.18);">${safeLabel}</span>`
+            ? `<span style="position:absolute;bottom:44px;white-space:nowrap;padding:2px 8px;border-radius:4px;background:var(--card);color:var(--card-foreground);border:1px solid var(--border);font-size:11px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,0.28);">${safeLabel}</span>`
             : ""
         }
         <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.4));">
@@ -88,9 +88,9 @@ export function createPricePillMarkerIcon(
 ) {
   const { priceLabel, active = false } = options;
   const safePrice = escapeHtml(priceLabel);
-  const bg = active ? "#242321" : "#FBFAF7";
-  const fg = active ? "#FBFAF7" : "#242321";
-  const border = active ? "#8A704B" : "#DDD8CE";
+  const bg = active ? "var(--primary)" : "var(--card)";
+  const fg = active ? "var(--primary-foreground)" : "var(--card-foreground)";
+  const border = active ? "var(--accent)" : "var(--border)";
   const scale = active ? "scale(1.12)" : "scale(1)";
 
   return L.divIcon({
@@ -317,6 +317,7 @@ export function LeafletMap({
     >
       <div
         ref={containerRef}
+        data-map-style={mapStyle}
         className="h-full min-h-[260px] w-full"
         aria-label="Interactive property map"
       />

@@ -82,7 +82,7 @@ export function EmailPreviewClient() {
     "inquiry-notification"
   );
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
-  const theme = "light" as const;
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showBanner, setShowBanner] = useState<boolean>(true);
   const [viewMode, setViewMode] = useState<"preview" | "text" | "html">(
     "preview"
@@ -314,6 +314,34 @@ export function EmailPreviewClient() {
                 >
                   <Smartphone className="size-3.5" />
                   <span>Mobile</span>
+                </button>
+              </div>
+
+              {/* Light / Dark Email Preview Toggle */}
+              <div className="flex items-center rounded-[4px] border border-border p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setTheme("light")}
+                  className={cn(
+                    "cursor-pointer rounded-[3px] px-2 py-1 text-xs transition-colors",
+                    theme === "light"
+                      ? "bg-secondary font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Light
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme("dark")}
+                  className={cn(
+                    "cursor-pointer rounded-[3px] px-2 py-1 text-xs transition-colors",
+                    theme === "dark"
+                      ? "bg-secondary font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Dark
                 </button>
               </div>
 
