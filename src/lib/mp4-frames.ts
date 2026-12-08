@@ -301,11 +301,31 @@ export function parseMp4VideoTrack(buffer: ArrayBuffer): Mp4VideoTrack | null {
   };
 }
 
+export function computeSampleSlots(
+  totalSamples: number,
+  maxFrames: number
+): number[] {
+  if (totalSamples <= 0 || maxFrames <= 0) return [];
+  const totalSlots = Math.min(totalSamples, maxFrames);
+  const indices: number[] = [];
+  for (let slot = 0; slot < totalSlots; slot++) {
+    const sampleIdx =
+      totalSlots === 1
+        ? 0
+        : Math.min(
+            totalSamples - 1,
+            Math.round((slot * (totalSamples - 1)) / (totalSlots - 1))
+          );
+    indices.push(sampleIdx);
+  }
+  return indices;
+}
+
 const WORKER_SCRIPT = `
 self.onmessage = async (e) => {
-  const { buffer, track, maxFrames, maxWidth, quality } = e.data;
+  const { buffer, track, maxFrames } = e.data;
   try {
-    if (typeof VideoDecoder === "undefined" || typeof OffscreenCanvas === "undefined") {
+    if (typeof VideoDecoder === "undefined" || typeof createImageBitmap === "undefined") {
       self.postMessage({ type: "unsupported" });
       return;
     }
@@ -321,9 +341,6 @@ self.onmessage = async (e) => {
       return;
     }
 
-    const scale = Math.min(1, maxWidth / track.width);
-    const targetW = Math.max(2, Math.round(track.width * scale));
-    const targetH = Math.max(2, Math.round(track.height * scale));
     const totalSamples = track.samples.length;
     const totalSlots = Math.min(totalSamples, maxFrames);
 
@@ -332,18 +349,6 @@ self.onmessage = async (e) => {
       const sampleIdx = totalSlots === 1 ? 0 : Math.min(totalSamples - 1, Math.round((slot * (totalSamples - 1)) / (totalSlots - 1)));
       slotBySample.set(sampleIdx, slot);
     }
-
-    const freeCanvases = [];
-    const acquireCanvas = () => {
-      if (freeCanvases.length > 0) return freeCanvases.pop();
-      const c = new OffscreenCanvas(targetW, targetH);
-      const cCtx = c.getContext("2d", { alpha: false });
-      if (cCtx) {
-        cCtx.imageSmoothingEnabled = true;
-        cCtx.imageSmoothingQuality = "high";
-      }
-      return { canvas: c, ctx: cCtx };
-    };
 
     let emittedIndex = 0;
     let inFlight = 0;
@@ -359,19 +364,21 @@ self.onmessage = async (e) => {
           return;
         }
 
-        const workerCanvas = acquireCanvas();
         inFlight++;
-
-        workerCanvas.ctx.drawImage(frame, 0, 0, targetW, targetH);
-        frame.close();
-
-        const task = workerCanvas.canvas
-          .convertToBlob({ type: "image/jpeg", quality })
-          .then((blob) => {
-            self.postMessage({ type: "frame", slot, blob, totalSlots });
+        const task = createImageBitmap(frame)
+          .then((bitmap) => {
+            try {
+              self.postMessage({ type: "bitmap", slot, bitmap, totalSlots }, [bitmap]);
+            } catch (postErr) {
+              bitmap.close();
+              err = postErr;
+            }
+          })
+          .catch((bitmapErr) => {
+            err = bitmapErr;
           })
           .finally(() => {
-            freeCanvases.push(workerCanvas);
+            frame.close();
             inFlight--;
           });
         tasks.push(task);
@@ -392,7 +399,7 @@ self.onmessage = async (e) => {
     const bytes = new Uint8Array(buffer);
     for (let i = 0; i < totalSamples; i++) {
       if (err) break;
-      while ((decoder.decodeQueueSize > 8 || inFlight >= 6) && !err) {
+      while ((decoder.decodeQueueSize > 6 || inFlight >= 4) && !err) {
         await new Promise((r) => setTimeout(r, 2));
       }
       if (err) break;
@@ -423,17 +430,15 @@ self.onmessage = async (e) => {
 `;
 
 /**
- * Decodes all MP4 walkthrough frames off the main thread in a Web Worker using WebCodecs
- * and streams full-resolution JPEG Blobs progressively so scrolling stays crisp at 60/120fps.
+ * Decodes native-resolution MP4 walkthrough VideoFrames directly to transferable ImageBitmaps
+ * off the main thread without JPEG recompression, preserving 100% of the original video quality.
  */
-export async function streamMp4BlobsInWorker(
+export async function streamMp4BitmapsInWorker(
   buffer: ArrayBuffer,
   options: {
     maxFrames?: number;
-    maxWidth?: number;
-    quality?: number;
     signal?: AbortSignal;
-    onFrame: (slot: number, blob: Blob, totalSlots: number) => void;
+    onFrame: (slot: number, bitmap: ImageBitmap, totalSlots: number) => void;
     onFallback?: () => void;
   }
 ): Promise<void> {
@@ -471,12 +476,21 @@ export async function streamMp4BlobsInWorker(
 
     worker.onmessage = (evt: MessageEvent) => {
       const msg = evt.data as
-        | { type: "frame"; slot: number; blob: Blob; totalSlots: number }
+        | {
+            type: "bitmap";
+            slot: number;
+            bitmap: ImageBitmap;
+            totalSlots: number;
+          }
         | { type: "done"; totalSlots: number }
         | { type: "unsupported" };
 
-      if (msg.type === "frame") {
-        options.onFrame(msg.slot, msg.blob, msg.totalSlots);
+      if (msg.type === "bitmap") {
+        if (options.signal?.aborted) {
+          msg.bitmap.close();
+          return;
+        }
+        options.onFrame(msg.slot, msg.bitmap, msg.totalSlots);
       } else if (msg.type === "done") {
         options.signal?.removeEventListener("abort", onAbort);
         cleanup();
@@ -496,15 +510,13 @@ export async function streamMp4BlobsInWorker(
       resolve();
     };
 
-    // Pass a copy of buffer so caller can still retain its Blob fallback if needed
+    // Pass a copy of buffer so caller can retain its Blob fallback if needed
     const transferBuf = buffer.slice(0);
     worker.postMessage(
       {
         buffer: transferBuf,
         track,
-        maxFrames: options.maxFrames ?? 96,
-        maxWidth: options.maxWidth ?? 1280,
-        quality: options.quality ?? 0.94,
+        maxFrames: options.maxFrames ?? 120,
       },
       [transferBuf]
     );

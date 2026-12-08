@@ -20,7 +20,7 @@ export function Logo({ className, ...props }: LogoProps) {
       {...rest}
     >
       CN{" "}
-      <span className="inline-flex items-center font-heading text-[1.65rem] leading-none font-medium tracking-[-0.045em] whitespace-nowrap opacity-65">
+      <span className="inline-flex items-center font-heading leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-inherit opacity-65">
         Estates
       </span>
     </span>

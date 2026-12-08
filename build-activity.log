@@ -4995,3 +4995,46 @@
 04:20:19 done  Check own-tests: `npm test` passed.
 04:20:19 stage Ready: all 2 checks pass.
 04:20:19 stage Ready: all 2 checks pass.
+--- Craft Anything 0.6.1: a run started 2026-12-08 05:10:39 UTC ---
+05:10:39 stage Getting the builder ready…
+05:10:39 stage Improving the build…
+05:10:41 note  Asking Antigravity…
+05:11:03 start read file
+05:11:03 done  read file: 492 lines, 15469 bytes
+05:11:03 start read file
+05:11:03 done  read file: 512 lines, 14567 bytes
+05:11:03 start run command
+05:11:03 done  run command: Command exited with code 1. Command output: SyntaxError: Export named 'parseMp4H264Track' not found in module 'D:\vijay\realestate-next\src\lib\mp4-frames.ts'. Bun v1.4.4 (Windows x64)
+05:11:11 start read file
+05:11:11 done  read file: 512 lines, 14567 bytes
+05:11:11 start run command
+05:11:12 done  run command: Command exited with code 0. Command output: MP4 bytes: 7445388 track: { width: 1280, height: 720, samples: 360, durationSec: 15, codec: "avc1.64001f", }
+05:11:26 start run command
+05:11:26 done  run command: Command exited with code 0. Command output: Keyframe count: 2 indices: [ 0, 143 ] max gap: 143
+05:11:41 start read file
+05:11:41 done  read file: 492 lines, 15469 bytes
+05:11:52 start read file
+05:11:52 done  read file: 41 lines, 1558 bytes
+05:12:26 start edit file
+05:12:27 done  edit file
+05:12:27 start write file
+05:12:27 done  write file
+05:12:27 start edit file
+05:12:27 done  edit file
+05:12:27 start edit file
+05:12:27 done  edit file
+05:12:34 start run command
+05:12:49 out   root agent idle; waiting for 1 background task(s) to finish
+05:12:59 done  run command (25 s): Duration: 25s Command exited with code 0. Command output: src/lib/mp4-frames.ts 217ms src/components/sections/hero-walkthrough/house-walkthrough.tsx 107ms (unchanged) tests/mp4-frames.test.ts 18ms bu
+05:12:59 said  Formatting, 40 automated tests, and ESLint/build checks are running now.
+05:13:06 start run command
+05:13:07 done  run command (1 s): Command exited with code 0. Command output: Checking formatting... All matched files use Prettier code style!
+05:13:15 said  I removed the intermediate JPEG recompression and mobile downscaling from the hero walkthrough animation so decoded video frames transfer directly at full native resolution, matching the original video quality with faster frame decoding and increased desktop frame density (120 frames). All 40 tests, code linting, formatting, and production build checks passed with zero errors.
+05:13:20 note  The builder's turn ended (108299686 tokens in, 530586 out)
+05:13:20 stage Checking the build…
+05:13:20 stage Checking the build (1 of 2): build…
+05:13:29 stage Checking the build (2 of 2): own-tests…
+05:13:32 done  Check build: `npm run build --if-present` passed.
+05:13:32 done  Check own-tests: `npm test` passed.
+05:13:32 stage Ready: all 2 checks pass.
+05:13:32 stage Ready: all 2 checks pass.

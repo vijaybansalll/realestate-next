@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796703619527,
+  "updated_ms": 1796706812281,
   "checks": [
     {
       "round": 1,
@@ -856,6 +856,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796703619509
+    },
+    {
+      "round": 48,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796706809710
+    },
+    {
+      "round": 48,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796706812263
     }
   ],
   "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
@@ -863,7 +881,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "Formatting all updated dark-mode files and running type checks, automated tests, and ESLint now.\nBuilding the production bundle and verifying formatting now.\n\nI added a complete dark mode palette with automatic system preference detection, a light/dark theme switcher across the main navbar, mobile menu, login screen, admin header, and email template previewer, and instant pre-render theme initialization so there is no white flash on load. I also audited and updated hardcoded light-only backgrounds, photo overlays, modal backdrops, toast notifications, category gallery panels, street/satellite maps, map popups, and price markers across every page so they maintain clear contrast in both light and dark modes, with all 39 tests, linting, formatting, and production build checks passing.",
+  "last_reply": "Formatting, 40 automated tests, and ESLint/build checks are running now.\nI removed the intermediate JPEG recompression and mobile downscaling from the hero walkthrough animation so decoded video frames transfer directly at full native resolution, matching the original video quality with faster frame decoding and increased desktop frame density (120 frames). All 40 tests, code linting, formatting, and production build checks passed with zero errors.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

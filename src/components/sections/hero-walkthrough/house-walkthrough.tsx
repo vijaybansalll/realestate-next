@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
-import { streamMp4BlobsInWorker } from "@/lib/mp4-frames";
+import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
-const MAX_BITMAP_CACHE = 128;
-const MAX_CONCURRENT_DECODES = 4;
+const MAX_BITMAP_CACHE_DESKTOP = 128;
+const MAX_BITMAP_CACHE_MOBILE = 72;
 const MAX_CANVAS_WIDTH = 2560;
 const MAX_CANVAS_HEIGHT = 1440;
 
@@ -35,8 +35,8 @@ function drawBitmapCover(
 
 /**
  * Full-bleed scroll-driven architectural walkthrough hero backed exclusively by /video/home-walkthrough.mp4.
- * Decodes compact frames off the main thread via WebCodecs and keeps them cached in memory so scrolling
- * down and back up stays responsive without showing a separate loading image.
+ * Transfers full-resolution native VideoFrames directly as lossless ImageBitmaps without JPEG compression
+ * or resolution downscaling so every scrolled frame matches the original video quality.
  */
 export function HouseWalkthrough() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,18 +62,20 @@ export function HouseWalkthrough() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const isMobileViewport = window.innerWidth < 768;
+    const maxCacheSize = isMobileViewport
+      ? MAX_BITMAP_CACHE_MOBILE
+      : MAX_BITMAP_CACHE_DESKTOP;
+    const maxSlots = isMobileViewport ? 72 : 120;
+
     const ctx = canvas.getContext("2d", { alpha: false });
     const abortController = new AbortController();
 
     let objectVideoUrl: string | null = null;
     let totalSlots = 0;
     let isStreamComplete = false;
-    const frameBlobs: (Blob | undefined)[] = [];
     const bitmapCache = new Map<number, ImageBitmap>();
-    const pendingDecodes = new Map<number, Promise<void>>();
     let lastFallbackBitmap: ImageBitmap | null = null;
-    let activeDecodeCount = 0;
-    const decodeWaiters: (() => void)[] = [];
 
     let hasCanvasPainted = false;
     let rafId = 0;
@@ -112,11 +114,17 @@ export function HouseWalkthrough() {
     };
 
     const touchBitmapCache = (idx: number, bitmap: ImageBitmap) => {
-      if (bitmapCache.has(idx)) {
+      const previous = bitmapCache.get(idx);
+      if (previous && previous !== bitmap) {
+        if (previous !== lastFallbackBitmap) {
+          previous.close();
+        }
+        bitmapCache.delete(idx);
+      } else if (previous) {
         bitmapCache.delete(idx);
       }
       bitmapCache.set(idx, bitmap);
-      while (bitmapCache.size > MAX_BITMAP_CACHE) {
+      while (bitmapCache.size > maxCacheSize) {
         const oldestKey = bitmapCache.keys().next().value;
         if (oldestKey === undefined) break;
         const evicted = bitmapCache.get(oldestKey);
@@ -125,64 +133,6 @@ export function HouseWalkthrough() {
           evicted.close();
         }
       }
-    };
-
-    const acquireDecodeSlot = (): Promise<void> => {
-      if (activeDecodeCount < MAX_CONCURRENT_DECODES) {
-        activeDecodeCount++;
-        return Promise.resolve();
-      }
-      return new Promise((resolve) => {
-        decodeWaiters.push(resolve);
-      });
-    };
-
-    const releaseDecodeSlot = () => {
-      const next = decodeWaiters.shift();
-      if (next) {
-        next();
-      } else {
-        activeDecodeCount = Math.max(0, activeDecodeCount - 1);
-      }
-    };
-
-    const ensureFrameDecoded = (idx: number): Promise<void> => {
-      if (idx < 0 || idx >= totalSlots || abortController.signal.aborted) {
-        return Promise.resolve();
-      }
-      const blob = frameBlobs[idx];
-      if (!blob) return Promise.resolve();
-
-      const existing = bitmapCache.get(idx);
-      if (existing) {
-        touchBitmapCache(idx, existing);
-        return Promise.resolve();
-      }
-
-      const inFlight = pendingDecodes.get(idx);
-      if (inFlight) return inFlight;
-
-      const task = acquireDecodeSlot()
-        .then(() => {
-          if (abortController.signal.aborted) return;
-          return createImageBitmap(blob).then((bmp) => {
-            if (abortController.signal.aborted) {
-              bmp.close();
-              return;
-            }
-            touchBitmapCache(idx, bmp);
-          });
-        })
-        .catch(() => {
-          // Skip transient abort during cleanup
-        })
-        .finally(() => {
-          releaseDecodeSlot();
-          pendingDecodes.delete(idx);
-        });
-
-      pendingDecodes.set(idx, task);
-      return task;
     };
 
     const findNearestCachedBitmap = (
@@ -203,8 +153,9 @@ export function HouseWalkthrough() {
         }
       }
       if (nearest) return { idx: nearestIdx, bmp: nearest };
-      if (lastFallbackBitmap)
+      if (lastFallbackBitmap) {
         return { idx: lastDrawnIdx, bmp: lastFallbackBitmap };
+      }
       return null;
     };
 
@@ -242,25 +193,6 @@ export function HouseWalkthrough() {
         drawBitmapCover(ctx, fallback.bmp, canvasW, canvasH);
         lastDrawnIdx = fallback.idx;
       }
-
-      void ensureFrameDecoded(targetIdx).then(() => {
-        if (abortController.signal.aborted) return;
-        measureTargetProgress();
-        const currentIdx = clamp(
-          Math.round(targetProgress * (totalSlots - 1)),
-          0,
-          totalSlots - 1
-        );
-        if (currentIdx === targetIdx) {
-          const decodedBmp = bitmapCache.get(targetIdx);
-          if (decodedBmp && ctx) {
-            ctx.globalAlpha = 1;
-            drawBitmapCover(ctx, decodedBmp, canvasW, canvasH);
-            lastDrawnIdx = targetIdx;
-            lastFallbackBitmap = decodedBmp;
-          }
-        }
-      });
     };
 
     const flushVideoSeek = () => {
@@ -339,24 +271,25 @@ export function HouseWalkthrough() {
         0,
         totalSlots - 1
       );
-      if (slot !== activeSlot && !frameBlobs[activeSlot] && !isStreamComplete) {
+      if (
+        slot !== activeSlot &&
+        !bitmapCache.has(activeSlot) &&
+        !isStreamComplete
+      ) {
         return;
       }
 
-      const targetToDecode = frameBlobs[activeSlot] ? activeSlot : slot;
-      void ensureFrameDecoded(targetToDecode).then(() => {
-        if (abortController.signal.aborted || hasCanvasPainted) return;
-        const bmp =
-          bitmapCache.get(targetToDecode) ||
-          findNearestCachedBitmap(targetToDecode)?.bmp;
-        if (!bmp) return;
-        // Paint the real frame onto the canvas BEFORE fading it in
-        ctx.globalAlpha = 1;
-        drawBitmapCover(ctx, bmp, canvasW, canvasH);
-        lastDrawnIdx = targetToDecode;
-        lastFallbackBitmap = bmp;
-        revealCanvasNow();
-      });
+      const bmp =
+        bitmapCache.get(activeSlot) ||
+        bitmapCache.get(slot) ||
+        findNearestCachedBitmap(activeSlot)?.bmp;
+      if (!bmp) return;
+
+      ctx.globalAlpha = 1;
+      drawBitmapCover(ctx, bmp, canvasW, canvasH);
+      lastDrawnIdx = bitmapCache.has(activeSlot) ? activeSlot : slot;
+      lastFallbackBitmap = bmp;
+      revealCanvasNow();
     };
 
     if (!reducedMotion) {
@@ -368,24 +301,20 @@ export function HouseWalkthrough() {
         .then(async (buffer) => {
           if (abortController.signal.aborted) return;
 
-          const isMobile = window.innerWidth < 768;
-          await streamMp4BlobsInWorker(buffer, {
-            maxFrames: isMobile ? 72 : 96,
-            maxWidth: isMobile ? 960 : 1280,
-            quality: isMobile ? 0.91 : 0.94,
+          await streamMp4BitmapsInWorker(buffer, {
+            maxFrames: maxSlots,
             signal: abortController.signal,
-            onFrame: (slot, blob, slotsTotal) => {
-              if (abortController.signal.aborted) return;
+            onFrame: (slot, bitmap, slotsTotal) => {
+              if (abortController.signal.aborted) {
+                bitmap.close();
+                return;
+              }
               totalSlots = slotsTotal;
-              frameBlobs[slot] = blob;
+              touchBitmapCache(slot, bitmap);
 
               if (!hasCanvasPainted) {
                 tryActivateCanvasAtCurrentScroll(slot);
-              }
-
-              // Pre-decode frames into bitmapCache so scrolling up/down is instant
-              void ensureFrameDecoded(slot).then(() => {
-                if (abortController.signal.aborted || !hasCanvasPainted) return;
+              } else {
                 measureTargetProgress();
                 const activeSlot = clamp(
                   Math.round(targetProgress * (totalSlots - 1)),
@@ -395,7 +324,7 @@ export function HouseWalkthrough() {
                 if (slot === activeSlot) {
                   drawCanvasAtProgress(targetProgress, true);
                 }
-              });
+              }
             },
             onFallback: () => {
               if (abortController.signal.aborted || !videoRef.current) return;
@@ -415,14 +344,13 @@ export function HouseWalkthrough() {
           }
         })
         .catch(() => {
-          // <video> fallback remains active cleanly
+          // Native <video> fallback remains active cleanly
         });
     }
 
     return () => {
       wakeLoopRef.current = null;
       abortController.abort();
-      decodeWaiters.splice(0, decodeWaiters.length).forEach((fn) => fn());
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       window.removeEventListener("scroll", handleNativeScroll);
@@ -437,7 +365,6 @@ export function HouseWalkthrough() {
         lastFallbackBitmap.close();
         lastFallbackBitmap = null;
       }
-      frameBlobs.length = 0;
 
       if (objectVideoUrl) {
         URL.revokeObjectURL(objectVideoUrl);
