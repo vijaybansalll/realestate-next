@@ -516,7 +516,7 @@ export async function streamMp4BitmapsInWorker(
       {
         buffer: transferBuf,
         track,
-        maxFrames: options.maxFrames ?? 120,
+        maxFrames: options.maxFrames ?? 150,
       },
       [transferBuf]
     );

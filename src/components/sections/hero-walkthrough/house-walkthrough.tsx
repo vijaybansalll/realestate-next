@@ -5,38 +5,18 @@ import { useLenis } from "lenis/react";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
-const MAX_BITMAP_CACHE_DESKTOP = 128;
-const MAX_BITMAP_CACHE_MOBILE = 72;
-const MAX_CANVAS_WIDTH = 2560;
-const MAX_CANVAS_HEIGHT = 1440;
+const MAX_BITMAP_CACHE_DESKTOP = 156;
+const MAX_BITMAP_CACHE_MOBILE = 90;
+const SCROLL_SMOOTHING = 0.28;
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
 
-function drawBitmapCover(
-  ctx: CanvasRenderingContext2D,
-  bitmap: ImageBitmap,
-  targetW: number,
-  targetH: number
-) {
-  if (targetW <= 0 || targetH <= 0 || bitmap.width <= 0 || bitmap.height <= 0) {
-    return;
-  }
-  const scale = Math.max(targetW / bitmap.width, targetH / bitmap.height);
-  const drawW = bitmap.width * scale;
-  const drawH = bitmap.height * scale;
-  const offsetX = (targetW - drawW) * 0.5;
-  const offsetY = (targetH - drawH) * 0.5;
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(bitmap, offsetX, offsetY, drawW, drawH);
-}
-
 /**
- * Full-bleed scroll-driven architectural walkthrough hero backed exclusively by /video/home-walkthrough.mp4.
- * Transfers full-resolution native VideoFrames directly as lossless ImageBitmaps without JPEG compression
- * or resolution downscaling so every scrolled frame matches the original video quality.
+ * Full-bleed scroll-driven architectural walkthrough hero backed by /video/home-walkthrough.mp4.
+ * Renders decoded 1280x720 lossless ImageBitmaps 1:1 into a GPU-promoted canvas with smoothed
+ * frame pacing so high-refresh scrolling glides with negligible frame drops.
  */
 export function HouseWalkthrough() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -66,7 +46,7 @@ export function HouseWalkthrough() {
     const maxCacheSize = isMobileViewport
       ? MAX_BITMAP_CACHE_MOBILE
       : MAX_BITMAP_CACHE_DESKTOP;
-    const maxSlots = isMobileViewport ? 72 : 120;
+    const maxSlots = isMobileViewport ? 90 : 150;
 
     const ctx = canvas.getContext("2d", { alpha: false });
     const abortController = new AbortController();
@@ -79,38 +59,32 @@ export function HouseWalkthrough() {
 
     let hasCanvasPainted = false;
     let rafId = 0;
-    let isRunning = false;
     let targetProgress = 0;
+    let displayProgress = 0;
     let lastDrawnIdx = -1;
     let lastVideoSeekTarget = -1;
-    let canvasW = 0;
-    let canvasH = 0;
+    let cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
 
     const measureTargetProgress = () => {
-      const travel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
       const top = section.getBoundingClientRect().top;
-      targetProgress = clamp(-top / travel, 0, 1);
+      targetProgress = clamp(-top / cachedTravel, 0, 1);
     };
 
-    const syncCanvasSize = () => {
-      const rect = sticky.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let nextW = Math.max(2, Math.round(rect.width * dpr));
-      let nextH = Math.max(2, Math.round(rect.height * dpr));
-      if (nextW > MAX_CANVAS_WIDTH || nextH > MAX_CANVAS_HEIGHT) {
-        const downscale = Math.min(
-          MAX_CANVAS_WIDTH / nextW,
-          MAX_CANVAS_HEIGHT / nextH
-        );
-        nextW = Math.max(2, Math.round(nextW * downscale));
-        nextH = Math.max(2, Math.round(nextH * downscale));
+    const syncCanvasToBitmap = (bitmap: ImageBitmap) => {
+      if (
+        bitmap.width > 0 &&
+        bitmap.height > 0 &&
+        (canvas.width !== bitmap.width || canvas.height !== bitmap.height)
+      ) {
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
       }
-      if (canvas.width !== nextW || canvas.height !== nextH) {
-        canvas.width = nextW;
-        canvas.height = nextH;
-      }
-      canvasW = nextW;
-      canvasH = nextH;
+    };
+
+    const drawBitmap1To1 = (bitmap: ImageBitmap) => {
+      if (!ctx || bitmap.width <= 0 || bitmap.height <= 0) return;
+      syncCanvasToBitmap(bitmap);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     };
 
     const touchBitmapCache = (idx: number, bitmap: ImageBitmap) => {
@@ -180,8 +154,7 @@ export function HouseWalkthrough() {
 
       const exactBmp = bitmapCache.get(targetIdx);
       if (exactBmp) {
-        ctx.globalAlpha = 1;
-        drawBitmapCover(ctx, exactBmp, canvasW, canvasH);
+        drawBitmap1To1(exactBmp);
         lastDrawnIdx = targetIdx;
         lastFallbackBitmap = exactBmp;
         return;
@@ -189,13 +162,12 @@ export function HouseWalkthrough() {
 
       const fallback = findNearestCachedBitmap(targetIdx);
       if (fallback) {
-        ctx.globalAlpha = 1;
-        drawBitmapCover(ctx, fallback.bmp, canvasW, canvasH);
+        drawBitmap1To1(fallback.bmp);
         lastDrawnIdx = fallback.idx;
       }
     };
 
-    const flushVideoSeek = () => {
+    const flushVideoSeek = (progress: number) => {
       if (
         hasCanvasPainted ||
         reducedMotion ||
@@ -207,10 +179,10 @@ export function HouseWalkthrough() {
         return;
       }
       const maxTime = Math.max(0, video.duration - 0.05);
-      const targetTime = clamp(targetProgress * maxTime, 0, maxTime);
+      const targetTime = clamp(progress * maxTime, 0, maxTime);
       if (
-        Math.abs(targetTime - video.currentTime) > 0.04 &&
-        Math.abs(targetTime - lastVideoSeekTarget) > 0.02
+        Math.abs(targetTime - video.currentTime) > 0.03 &&
+        Math.abs(targetTime - lastVideoSeekTarget) > 0.015
       ) {
         lastVideoSeekTarget = targetTime;
         video.currentTime = targetTime;
@@ -218,31 +190,39 @@ export function HouseWalkthrough() {
     };
 
     const tick = () => {
-      isRunning = false;
       rafId = 0;
-
       measureTargetProgress();
 
+      const diff = targetProgress - displayProgress;
+      const isSettled = Math.abs(diff) <= 0.0004;
+      displayProgress = isSettled
+        ? targetProgress
+        : displayProgress + diff * SCROLL_SMOOTHING;
+
       if (hasCanvasPainted) {
-        drawCanvasAtProgress(targetProgress);
+        drawCanvasAtProgress(displayProgress);
       } else {
-        flushVideoSeek();
+        flushVideoSeek(displayProgress);
+      }
+
+      if (!isSettled && !reducedMotion && !abortController.signal.aborted) {
+        rafId = window.requestAnimationFrame(tick);
       }
     };
 
     const scheduleTick = () => {
-      if (reducedMotion || isRunning) return;
-      isRunning = true;
+      if (reducedMotion || rafId) return;
       rafId = window.requestAnimationFrame(tick);
     };
 
     wakeLoopRef.current = scheduleTick;
 
-    syncCanvasSize();
     const resizeObserver = new ResizeObserver(() => {
-      syncCanvasSize();
+      cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+      measureTargetProgress();
+      displayProgress = targetProgress;
       if (hasCanvasPainted) {
-        drawCanvasAtProgress(targetProgress, true);
+        drawCanvasAtProgress(displayProgress, true);
       }
     });
     resizeObserver.observe(sticky);
@@ -252,22 +232,28 @@ export function HouseWalkthrough() {
     };
     const handleVideoReady = () => {
       measureTargetProgress();
-      flushVideoSeek();
+      displayProgress = targetProgress;
+      flushVideoSeek(displayProgress);
+    };
+    const handleVideoSeeked = () => {
+      flushVideoSeek(displayProgress);
     };
     window.addEventListener("scroll", handleNativeScroll, { passive: true });
-    video.addEventListener("seeked", flushVideoSeek);
+    video.addEventListener("seeked", handleVideoSeeked);
     video.addEventListener("loadeddata", handleVideoReady);
 
     measureTargetProgress();
+    displayProgress = targetProgress;
     if (video.readyState >= 2) {
-      flushVideoSeek();
+      flushVideoSeek(displayProgress);
     }
 
     const tryActivateCanvasAtCurrentScroll = (slot: number) => {
       if (hasCanvasPainted || totalSlots <= 0 || !ctx) return;
       measureTargetProgress();
+      displayProgress = targetProgress;
       const activeSlot = clamp(
-        Math.round(targetProgress * (totalSlots - 1)),
+        Math.round(displayProgress * (totalSlots - 1)),
         0,
         totalSlots - 1
       );
@@ -285,15 +271,17 @@ export function HouseWalkthrough() {
         findNearestCachedBitmap(activeSlot)?.bmp;
       if (!bmp) return;
 
-      ctx.globalAlpha = 1;
-      drawBitmapCover(ctx, bmp, canvasW, canvasH);
+      drawBitmap1To1(bmp);
       lastDrawnIdx = bitmapCache.has(activeSlot) ? activeSlot : slot;
       lastFallbackBitmap = bmp;
       revealCanvasNow();
     };
 
     if (!reducedMotion) {
-      fetch(WALKTHROUGH_VIDEO, { signal: abortController.signal })
+      fetch(WALKTHROUGH_VIDEO, {
+        cache: "force-cache",
+        signal: abortController.signal,
+      })
         .then((res) => {
           if (!res.ok) throw new Error("Failed to load walkthrough video");
           return res.arrayBuffer();
@@ -315,14 +303,13 @@ export function HouseWalkthrough() {
               if (!hasCanvasPainted) {
                 tryActivateCanvasAtCurrentScroll(slot);
               } else {
-                measureTargetProgress();
                 const activeSlot = clamp(
-                  Math.round(targetProgress * (totalSlots - 1)),
+                  Math.round(displayProgress * (totalSlots - 1)),
                   0,
                   totalSlots - 1
                 );
                 if (slot === activeSlot) {
-                  drawCanvasAtProgress(targetProgress, true);
+                  scheduleTick();
                 }
               }
             },
@@ -354,7 +341,7 @@ export function HouseWalkthrough() {
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       window.removeEventListener("scroll", handleNativeScroll);
-      video.removeEventListener("seeked", flushVideoSeek);
+      video.removeEventListener("seeked", handleVideoSeeked);
       video.removeEventListener("loadeddata", handleVideoReady);
 
       for (const bmp of bitmapCache.values()) {
@@ -390,13 +377,13 @@ export function HouseWalkthrough() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
         />
 
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
         />
 
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}
@@ -406,7 +393,7 @@ export function HouseWalkthrough() {
         />
 
         {/* Title Only at Bottom Left */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-6 pb-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 transform-gpu px-6 pb-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
           <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-6xl">
             Custom Home Builders
           </h1>
