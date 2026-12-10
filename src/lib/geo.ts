@@ -16,8 +16,8 @@ export interface GeocodeResult {
 }
 
 export const DEFAULT_MAP_CENTER: Coordinates = {
-  lat: 34.0901,
-  lng: -118.4065,
+  lat: 56.1304,
+  lng: -106.3468,
 };
 
 /**
@@ -64,6 +64,16 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   { keywords: ["austin", "texas"], coords: { lat: 30.2672, lng: -97.7431 } },
   { keywords: ["miami", "florida"], coords: { lat: 25.7617, lng: -80.1918 } },
   { keywords: ["palm beach"], coords: { lat: 26.7056, lng: -80.0364 } },
+  { keywords: ["toronto", "ontario"], coords: { lat: 43.6532, lng: -79.3832 } },
+  { keywords: ["vancouver", "british columbia"], coords: { lat: 49.2827, lng: -123.1207 } },
+  { keywords: ["whistler"], coords: { lat: 50.1163, lng: -122.9574 } },
+  { keywords: ["victoria"], coords: { lat: 48.4284, lng: -123.3656 } },
+  { keywords: ["montreal", "quebec"], coords: { lat: 45.5017, lng: -73.5673 } },
+  { keywords: ["calgary", "banff", "alberta"], coords: { lat: 51.0447, lng: -114.0719 } },
+  { keywords: ["ottawa"], coords: { lat: 45.4215, lng: -75.6972 } },
+  { keywords: ["edmonton"], coords: { lat: 53.5461, lng: -113.4938 } },
+  { keywords: ["halifax", "nova scotia"], coords: { lat: 44.6488, lng: -63.5752 } },
+  { keywords: ["canada"], coords: { lat: 56.1304, lng: -106.3468 } },
 ];
 
 export const SEED_COORDINATES_BY_ID: Record<string, Coordinates> = {

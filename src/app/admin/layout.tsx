@@ -1,8 +1,9 @@
 import { AppShell } from "@/components/admin";
+import { siteConfig } from "@/config/site";
 
 export const metadata = {
-  title: "Private Office | CN Estates",
-  description: "Manage CN Estates listings, inquiries, and private office operations.",
+  title: `Private Office | ${siteConfig.name}`,
+  description: `Manage ${siteConfig.name} listings, inquiries, and private office operations.`,
 };
 
 export default function AdminLayout({

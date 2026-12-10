@@ -1,6 +1,7 @@
 "use client";
 
 import { usePastHero } from "@/hooks";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 interface WhatsAppButtonProps {
@@ -10,8 +11,8 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
-  phoneNumber = "18005550199",
-  message = "Hello CN Estates, I would like to inquire about your properties.",
+  phoneNumber = siteConfig.contact.whatsappNumber,
+  message = siteConfig.contact.whatsappMessage,
   className,
 }: WhatsAppButtonProps) {
   const isVisible = usePastHero();

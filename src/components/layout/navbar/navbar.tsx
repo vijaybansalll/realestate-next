@@ -9,7 +9,6 @@ import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { checkAuthStatus } from "@/app/(auth)/login/actions";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
-import { NavMenu } from "./nav-menu";
 import { NavigationSheet } from "./navigation-sheet";
 import { NavbarSearchModal, NavbarSearchTrigger } from "./navbar-search";
 import { cn } from "@/lib/utils";
@@ -130,9 +129,8 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           />
         </div>
 
-        {/* Desktop Navigation Menu + Search Bar After Content Menu */}
-        <div className="hidden min-w-0 items-center justify-center gap-2 md:flex lg:gap-3">
-          <NavMenu isScrolled={!isTransparent} isLoggedIn={isLoggedIn} />
+        {/* Desktop Centered Wide Search Bar */}
+        <div className="hidden min-w-0 flex-1 items-center justify-center px-4 md:flex">
           <NavbarSearchTrigger
             variant="desktop"
             isTransparent={isTransparent}
@@ -145,34 +143,30 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <Link
             href="/saved"
             aria-label={`Saved properties (${savedIds.length})`}
-            title="Saved Residences"
+            title={
+              savedIds.length > 0
+                ? `Saved Residences (${savedIds.length})`
+                : "Saved Residences"
+            }
             className={cn(
-              "inline-flex items-center gap-1.5 text-xs font-medium transition-colors",
+              "inline-flex size-9 cursor-pointer items-center justify-center rounded-[4px] border transition-colors",
               isTransparent
-                ? "text-white/90 hover:text-white"
-                : "text-muted-foreground hover:text-foreground"
+                ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/20"
+                : "border-border bg-card text-foreground hover:bg-secondary"
             )}
           >
             <Bookmark
               className={cn(
-                "size-3.5",
-                savedIds.length > 0 &&
-                  (isTransparent
+                "size-4 shrink-0",
+                savedIds.length > 0
+                  ? isTransparent
                     ? "fill-white text-white"
-                    : "fill-accent text-accent")
+                    : "fill-accent text-accent"
+                  : isTransparent
+                    ? "text-white"
+                    : "text-muted-foreground"
               )}
             />
-            <span className="hidden lg:inline">Saved</span>
-            {savedIds.length > 0 && (
-              <span
-                className={cn(
-                  "text-[11px] font-medium",
-                  isTransparent ? "text-white" : "text-accent"
-                )}
-              >
-                ({savedIds.length})
-              </span>
-            )}
           </Link>
 
           <ThemeToggle

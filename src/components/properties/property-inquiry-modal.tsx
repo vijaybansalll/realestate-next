@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   CheckCircle2,
@@ -9,8 +9,6 @@ import {
   User,
   MessageSquare,
   Loader2,
-  Calendar,
-  Clock,
 } from "lucide-react";
 import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
@@ -21,10 +19,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import {
-  getAvailableViewingSchedule,
-  type ViewingDateOption,
-} from "@/lib/viewing-slots";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
 import {
   type ContactFieldErrors,
@@ -46,31 +40,6 @@ export function PropertyInquiryModal({
   const [submitted, setSubmitted] = useState(false);
   const [confirmationCode, setConfirmationCode] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [schedule, setSchedule] = useState<ViewingDateOption[]>([]);
-  const [selectedDate, setSelectedDate] = useState<string>("");
-  const [selectedSlot, setSelectedSlot] = useState<string>("");
-
-  useEffect(() => {
-    let mounted = true;
-    const id = property?.id || "default";
-    Promise.resolve().then(() => {
-      if (mounted) {
-        setSchedule(getAvailableViewingSchedule(id));
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [property?.id]);
-
-  const effectiveDate = selectedDate || schedule[0]?.isoDate || "";
-  const activeDay =
-    schedule.find((d) => d.isoDate === effectiveDate) || schedule[0];
-  const effectiveSlot =
-    selectedSlot ||
-    activeDay?.slots.find((s) => s.available)?.label ||
-    "10:00 AM";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -147,9 +116,6 @@ export function PropertyInquiryModal({
           name: formData.name.trim(),
           email: formData.email.trim(),
           phone: formData.phone.trim(),
-          preferredDate: effectiveDate,
-          preferredTimeSlot: effectiveSlot,
-          viewingMode: "in-person",
           message: formData.notes.trim(),
           propertyId: property.id,
           propertyTitle: property.title,
@@ -169,8 +135,8 @@ export function PropertyInquiryModal({
       if (response.ok && res.success) {
         setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
         setSubmitted(true);
-        toast.success("Viewing Appointment Confirmed", {
-          description: `Scheduled ${effectiveDate} at ${effectiveSlot} for ${property.title}.`,
+        toast.success("Inquiry Sent", {
+          description: `Our private office received your inquiry for ${property.title}.`,
         });
         setTimeout(() => {
           setSubmitted(false);
@@ -211,8 +177,8 @@ export function PropertyInquiryModal({
         {submitted ? (
           <div className="space-y-4">
             <FormProgressSteps
-              steps={["Select Slot", "Your Details", "Confirmed"]}
-              currentStep={3}
+              steps={["Your Details", "Confirmed"]}
+              currentStep={2}
               isCompleted={true}
             />
             <div className="flex flex-col items-center justify-center space-y-4 py-12 text-center">
@@ -220,7 +186,7 @@ export function PropertyInquiryModal({
                 <CheckCircle2 className="size-8" />
               </div>
               <h3 className="text-xl font-medium text-foreground">
-                Viewing Confirmed
+                Inquiry Confirmed
               </h3>
               {confirmationCode && (
                 <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
@@ -228,19 +194,16 @@ export function PropertyInquiryModal({
                 </span>
               )}
               <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-                Your appointment for {property.title} is confirmed on{" "}
-                <strong>{effectiveDate}</strong> at{" "}
-                <strong>{effectiveSlot}</strong>.
+                Our private office has received your inquiry for{" "}
+                <strong>{property.title}</strong> and will follow up shortly.
               </p>
             </div>
           </div>
         ) : (
           <div className="space-y-5">
             <FormProgressSteps
-              steps={["Select Slot", "Your Details", "Confirmed"]}
-              currentStep={
-                formData.name.trim() || formData.email.trim() ? 2 : 1
-              }
+              steps={["Your Details", "Confirmed"]}
+              currentStep={1}
             />
             {/* Property Summary Card */}
             <div className="flex items-center gap-3.5 rounded-[2px] border border-border bg-secondary/40 p-3">
@@ -356,68 +319,6 @@ export function PropertyInquiryModal({
                   </p>
                 )}
               </div>
-
-              <div>
-                <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Calendar className="size-3.5 text-accent" />
-                  Available Viewing Date
-                </span>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {schedule.slice(0, 4).map((day) => (
-                    <button
-                      key={day.isoDate}
-                      type="button"
-                      onClick={() => {
-                        setSelectedDate(day.isoDate);
-                        const firstFree = day.slots.find((s) => s.available);
-                        if (firstFree) setSelectedSlot(firstFree.label);
-                      }}
-                      className={cn(
-                        "cursor-pointer rounded-[4px] border px-1.5 py-1.5 text-center transition-colors",
-                        effectiveDate === day.isoDate
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-card text-foreground hover:bg-secondary"
-                      )}
-                    >
-                      <span className="block text-[10px] uppercase opacity-75">
-                        {day.dayLabel}
-                      </span>
-                      <span className="block text-[11px] font-semibold">
-                        {day.dateLabel}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {activeDay && (
-                <div>
-                  <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
-                    <Clock className="size-3.5 text-accent" />
-                    Available Time Slot
-                  </span>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {activeDay.slots.map((slot) => (
-                      <button
-                        key={slot.id}
-                        type="button"
-                        disabled={!slot.available}
-                        onClick={() => setSelectedSlot(slot.label)}
-                        className={cn(
-                          "rounded-[4px] border px-2 py-1.5 text-xs font-medium transition-colors",
-                          !slot.available
-                            ? "cursor-not-allowed border-border/60 bg-secondary/40 text-muted-foreground/60 line-through"
-                            : effectiveSlot === slot.label
-                              ? "cursor-pointer border-primary bg-primary font-semibold text-primary-foreground"
-                              : "cursor-pointer border-border bg-card text-foreground hover:bg-secondary"
-                        )}
-                      >
-                        {slot.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-foreground">

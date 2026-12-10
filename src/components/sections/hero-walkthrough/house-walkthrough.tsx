@@ -392,8 +392,8 @@ export function HouseWalkthrough() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#171716]/60 to-transparent"
         />
 
-        {/* Title Only at Bottom Left */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 transform-gpu px-6 pb-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
+        {/* Title Only at Bottom Center */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
           <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-6xl">
             Custom Home Builders
           </h1>

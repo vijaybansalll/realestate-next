@@ -62,8 +62,8 @@ export function NavbarSearchTrigger({
       className={cn(
         "group flex cursor-pointer items-center justify-between gap-2 rounded-full border text-left transition-all",
         isMobile
-          ? "h-9 w-full max-w-[230px] px-3 text-xs"
-          : "h-9 w-36 px-3 text-xs lg:w-52 xl:w-60",
+          ? "h-9 w-full max-w-xs px-3 text-xs"
+          : "h-10 w-full max-w-md px-4 text-xs sm:text-sm lg:max-w-xl",
         isTransparent
           ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/15"
           : "border-border bg-card text-foreground hover:border-accent/60 hover:bg-secondary/60",
@@ -110,11 +110,13 @@ export function NavbarSearchTrigger({
 export interface NavbarSearchModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  bindShortcut?: boolean;
 }
 
 export function NavbarSearchModal({
   open,
   onOpenChange,
+  bindShortcut = true,
 }: NavbarSearchModalProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -128,6 +130,7 @@ export function NavbarSearchModal({
 
   // Global Cmd+K / Ctrl+K shortcut to toggle search modal
   useEffect(() => {
+    if (!bindShortcut) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -136,7 +139,7 @@ export function NavbarSearchModal({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onOpenChange, open]);
+  }, [bindShortcut, onOpenChange, open]);
 
   // Auto-focus search input when modal opens
   useEffect(() => {

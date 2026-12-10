@@ -108,12 +108,23 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
     const popupHtml = buildPopupHtml(liveProperty, coords.lat, coords.lng);
 
     if (gMarkerRef.current && gMapRef.current) {
+      const prevPos = gMarkerRef.current.getPosition();
+      const moved =
+        !prevPos ||
+        Math.abs(prevPos.lat() - coords.lat) > 0.00001 ||
+        Math.abs(prevPos.lng() - coords.lng) > 0.00001;
       gMarkerRef.current.setPosition({ lat: coords.lat, lng: coords.lng });
       gMarkerRef.current.setTitle(liveProperty.title);
       gInfoWindowRef.current?.setContent(popupHtml);
-      gMapRef.current.setCenter({ lat: coords.lat, lng: coords.lng });
+      if (moved) {
+        gMapRef.current.setCenter({ lat: coords.lat, lng: coords.lng });
+      }
     }
     if (lMarkerRef.current && lMapRef.current) {
+      const prevLatLng = lMarkerRef.current.getLatLng();
+      const moved =
+        Math.abs(prevLatLng.lat - coords.lat) > 0.00001 ||
+        Math.abs(prevLatLng.lng - coords.lng) > 0.00001;
       lMarkerRef.current.setLatLng([coords.lat, coords.lng]);
       if (lLeafletRef.current) {
         lMarkerRef.current.setIcon(
@@ -124,7 +135,9 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
         );
       }
       lMarkerRef.current.setPopupContent(popupHtml);
-      lMapRef.current.panTo([coords.lat, coords.lng], { animate: true });
+      if (moved) {
+        lMapRef.current.panTo([coords.lat, coords.lng], { animate: true });
+      }
     }
   }, [liveProperty, coords.lat, coords.lng]);
 
@@ -294,6 +307,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
           center={{ lat: coords.lat, lng: coords.lng }}
           zoom={15}
           scrollWheelZoom={false}
+          allowLayerToggle={true}
           onMapReady={handleLeafletMapReady}
           className="h-[340px] sm:h-[400px]"
         >

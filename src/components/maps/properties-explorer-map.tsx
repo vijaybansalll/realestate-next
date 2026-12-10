@@ -87,6 +87,7 @@ export function PropertiesExplorerMap({
   const lMarkerMapRef = useRef<Map<string, LeafletNamespace.Marker>>(new Map());
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const prevHighlightedIdsRef = useRef<Set<string>>(new Set());
+  const prevFilterSignatureRef = useRef<string | null>(null);
 
   const regionOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -302,7 +303,19 @@ export function PropertiesExplorerMap({
         gOverlaysRef.current.set(prop.id, overlay);
       }
 
-      fitAllProperties(visibleProperties);
+      const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : externalProperties?.map((p) => p.id).join(",") ?? ""}`;
+      const hasFilterActive =
+        activeRegion !== "all" ||
+        (showSearchAndPurpose &&
+          (purposeFilter !== "all" || searchQuery.trim() !== ""));
+      if (
+        hasFilterActive ||
+        (prevFilterSignatureRef.current !== null &&
+          prevFilterSignatureRef.current !== filterSignature)
+      ) {
+        fitAllProperties(visibleProperties);
+      }
+      prevFilterSignatureRef.current = filterSignature;
       prevHighlightedIdsRef.current = new Set(
         [hoveredId, selectedId].filter((id): id is string => Boolean(id))
       );
@@ -319,14 +332,15 @@ export function PropertiesExplorerMap({
 
     for (const prop of visibleProperties) {
       const coords = resolvePropertyCoordinates(prop);
-      const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
+      const isSelected = prop.id === selectedId;
+      const isHighlighted = prop.id === hoveredId || isSelected;
 
       const marker = L.marker([coords.lat, coords.lng], {
         icon: createPricePillMarkerIcon(L, {
           priceLabel: formatShortPrice(prop.price, prop.purpose),
           active: isHighlighted,
         }),
-        zIndexOffset: isHighlighted ? 500 : 0,
+        zIndexOffset: isSelected ? 600 : isHighlighted ? 500 : 0,
       }).addTo(layer);
 
       marker.bindTooltip(
@@ -347,7 +361,19 @@ export function PropertiesExplorerMap({
       lMarkerMapRef.current.set(prop.id, marker);
     }
 
-    fitAllProperties(visibleProperties);
+    const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : externalProperties?.map((p) => p.id).join(",") ?? ""}`;
+    const hasFilterActive =
+      activeRegion !== "all" ||
+      (showSearchAndPurpose &&
+        (purposeFilter !== "all" || searchQuery.trim() !== ""));
+    if (
+      hasFilterActive ||
+      (prevFilterSignatureRef.current !== null &&
+        prevFilterSignatureRef.current !== filterSignature)
+    ) {
+      fitAllProperties(visibleProperties);
+    }
+    prevFilterSignatureRef.current = filterSignature;
     prevHighlightedIdsRef.current = new Set(
       [hoveredId, selectedId].filter((id): id is string => Boolean(id))
     );
@@ -389,6 +415,7 @@ export function PropertiesExplorerMap({
       const marker = lMarkerMapRef.current.get(id);
       const prop = propertyByIdMap.get(id);
       if (!marker || !prop) continue;
+      const isSelected = id === selectedId;
       const isHighlighted = nextActive.has(id);
       marker.setIcon(
         createPricePillMarkerIcon(L, {
@@ -396,7 +423,7 @@ export function PropertiesExplorerMap({
           active: isHighlighted,
         })
       );
-      marker.setZIndexOffset(isHighlighted ? 500 : 0);
+      marker.setZIndexOffset(isSelected ? 600 : isHighlighted ? 500 : 0);
     }
   }, [mapReady, propertyByIdMap, hoveredId, selectedId, useGoogle]);
 
@@ -520,6 +547,44 @@ export function PropertiesExplorerMap({
                 {visibleProperties.length === 1 ? "Property" : "Properties"}{" "}
                 Pinned
               </Badge>
+
+              {visibleProperties.length > 0 && (
+                <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-background">
+                  <button
+                    type="button"
+                    onClick={() => handleStepProperty(-1)}
+                    aria-label="Previous property location"
+                    title="Previous property location"
+                    className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
+                  >
+                    <ChevronLeft className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (selectedIndex >= 0) {
+                        handleStepProperty(1);
+                      } else {
+                        focusPropertyOnMap(visibleProperties[0]);
+                      }
+                    }}
+                    className="h-full cursor-pointer border-x border-border px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-secondary"
+                  >
+                    {selectedIndex >= 0
+                      ? `${selectedIndex + 1} / ${visibleProperties.length}`
+                      : "Browse Pins"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStepProperty(1)}
+                    aria-label="Next property location"
+                    title="Next property location"
+                    className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
+                  >
+                    <ChevronRight className="size-3.5" />
+                  </button>
+                </div>
+              )}
 
               <Button
                 type="button"
@@ -661,8 +726,7 @@ export function PropertiesExplorerMap({
                         <span className="truncate">{prop.location}</span>
                       </p>
                       <p className="text-[10px] text-muted-foreground">
-                        {prop.bedrooms} Beds · {prop.bathrooms} Baths ·{" "}
-                        {prop.homeAreaSqM} m²
+                        {prop.bhk} BHK · {prop.homeAreaSqM} m²
                       </p>
                     </div>
                   </button>
@@ -695,6 +759,7 @@ export function PropertiesExplorerMap({
               center={DEFAULT_MAP_CENTER}
               zoom={4}
               scrollWheelZoom={false}
+              allowLayerToggle={true}
               onMapReady={handleLeafletMapReady}
               className="h-[clamp(26rem,58vh,38rem)] w-full rounded-none border-0"
             >

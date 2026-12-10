@@ -325,6 +325,14 @@ h2,
   }
 }
 
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
 main {
   animation: pageFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -10,14 +10,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/properties",
   },
   {
-    title: "Portfolio",
-    href: "/#properties",
-  },
-  {
-    title: "Residences",
-    href: "/#residences",
-  },
-  {
     title: "Contact",
     href: "/contact-us",
   },
@@ -36,24 +28,16 @@ export const FOOTER_SECTIONS: FooterSection[] = [
         href: "/properties",
       },
       {
-        title: "Featured Portfolio",
-        href: "/#properties",
-      },
-      {
         title: "Featured Residences",
         href: "/#residences",
       },
       {
+        title: "Locations Map",
+        href: "/#locations-map",
+      },
+      {
         title: "Virtual Walkthrough",
         href: "/#walkthrough",
-      },
-      {
-        title: "Interactive Showcase",
-        href: "/#showcase",
-      },
-      {
-        title: "Design Transformations",
-        href: "/#transformation",
       },
     ],
   },
@@ -65,12 +49,8 @@ export const FOOTER_SECTIONS: FooterSection[] = [
         href: "/contact-us",
       },
       {
-        title: "Request a Viewing",
-        href: "/#contact",
-      },
-      {
-        title: "Listing Alerts",
-        href: "/saved#alerts",
+        title: "Saved Properties",
+        href: "/saved",
       },
       {
         title: "Privacy & Preferences",

@@ -69,7 +69,7 @@ export function FeaturedProperties({
           <CarouselContent>
             {properties.map((property) => (
               <CarouselItem
-                className="basis-[90%] sm:basis-1/2"
+                className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
                 key={property.id}
               >
                 <div className="h-full p-2">

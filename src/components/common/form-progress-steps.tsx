@@ -21,15 +21,20 @@ export function FormProgressSteps({
   return (
     <div
       aria-label="Form progress"
-      className={cn("space-y-2 py-2.5", className)}
+      className={cn("py-2", className)}
     >
-      <div className="grid grid-cols-3 gap-1.5">
+      <div
+        className={cn(
+          "grid gap-2",
+          steps.length <= 2 ? "grid-cols-2" : "grid-cols-3"
+        )}
+      >
         {steps.map((label, idx) => {
           const stepNumber = idx + 1;
           const done = effectiveStep > stepNumber;
           const active = effectiveStep === stepNumber;
           return (
-            <div key={label} className="flex flex-col gap-1">
+            <div key={label} className="flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5">
                 <span
                   className={cn(
@@ -45,7 +50,7 @@ export function FormProgressSteps({
                 </span>
                 <span
                   className={cn(
-                    "truncate text-[10px] font-medium",
+                    "truncate text-[11px] font-medium",
                     done || active ? "text-foreground" : "text-muted-foreground"
                   )}
                 >
@@ -59,7 +64,7 @@ export function FormProgressSteps({
                     done
                       ? "w-full bg-accent"
                       : active
-                        ? "w-2/3 bg-foreground"
+                        ? "w-1/2 bg-foreground"
                         : "w-0 bg-transparent"
                   )}
                 />

@@ -1,4 +1,5 @@
 import { ShieldCheck } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export function PropertyVerifiedBadge({
   verified,
@@ -14,7 +15,8 @@ export function PropertyVerifiedBadge({
   return (
     <span
       title={
-        note || "Ownership and property documentation verified by Villa Lumina"
+        note ||
+        `Ownership and property documentation verified by ${siteConfig.name}`
       }
       className={
         compact

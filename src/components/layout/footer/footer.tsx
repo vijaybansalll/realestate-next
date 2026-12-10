@@ -82,8 +82,7 @@ export function Footer() {
                 </Link>
 
                 <p className="max-w-sm text-sm leading-relaxed font-normal text-muted-foreground">
-                  Architectural residences and private estates selected for
-                  material craft, light, and enduring setting.
+                  {siteConfig.tagline}
                 </p>
 
                 {/* Social links */}
@@ -192,7 +191,7 @@ export function Footer() {
           </div>
           <Separator orientation="horizontal" />
           <p className="animate-in text-center text-xs font-normal text-muted-foreground delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
-            © 2026 {siteConfig.name}. All Rights Reserved.
+            © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
           </p>
         </div>
       </div>

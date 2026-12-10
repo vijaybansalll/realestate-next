@@ -84,10 +84,6 @@ export default function ComparePropertiesPage() {
       render: (p) => `${p.bhk} BHK`,
     },
     {
-      label: "Bedrooms / Baths",
-      render: (p) => `${p.bedrooms} Beds / ${p.bathrooms} Baths`,
-    },
-    {
       label: "Garage Bays",
       render: (p) => `${p.garage} Cars`,
     },

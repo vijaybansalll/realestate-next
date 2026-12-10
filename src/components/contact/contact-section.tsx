@@ -75,7 +75,7 @@ export function ContactSection({
   className,
   title = "Contact With Us",
   description = "If you have any questions regarding our Services or need help, please fill out the form here.",
-  responseNotice = "We do our best to respond within 1 business day.",
+  responseNotice = siteConfig.contact.responseNotice,
   contactItems = defaultContactInfo,
 }: ContactSectionProps = {}) {
   return (

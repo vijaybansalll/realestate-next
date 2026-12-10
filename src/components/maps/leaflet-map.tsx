@@ -111,7 +111,7 @@ export function createPricePillMarkerIcon(
 
 export function LeafletMap({
   center,
-  zoom = 12,
+  zoom = 4,
   minZoom = 2,
   maxZoom = 19,
   scrollWheelZoom = false,
@@ -359,7 +359,8 @@ export function LeafletMap({
           onClick={() => setTouchPanUnlocked((prev) => !prev)}
           aria-pressed={touchPanUnlocked}
           className={cn(
-            "pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11px] font-medium shadow-md backdrop-blur-md transition-colors md:hidden",
+            "pointer-events-auto absolute right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-[11px] font-medium shadow-md backdrop-blur-md transition-colors md:hidden",
+            allowLayerToggle ? "top-12" : "top-3",
             touchPanUnlocked
               ? "border-accent bg-primary text-primary-foreground"
               : "border-border bg-popover/95 text-popover-foreground hover:bg-secondary"
@@ -381,7 +382,12 @@ export function LeafletMap({
 
       {/* Custom Theme-Matched Zoom Controls */}
       {isReady && (
-        <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
+        <div
+          className={cn(
+            "pointer-events-auto absolute right-3 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7",
+            allowLayerToggle && !scrollWheelZoom ? "top-22" : "top-14"
+          )}
+        >
           <button
             type="button"
             onClick={handleZoomIn}

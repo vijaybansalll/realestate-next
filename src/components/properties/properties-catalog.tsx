@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Property, PropertyFilters } from "@/types";
 import { PropertiesPagination } from "./properties-pagination";
@@ -16,7 +16,6 @@ import { PropertiesEmptyState } from "./properties-empty-state";
 import { PropertyInquiryModal } from "./property-inquiry-modal";
 import { PropertyQuickViewSheet } from "./property-quick-view-sheet";
 import { RecentlyViewedSection } from "./recently-viewed-section";
-import { ListingAlertsWidget } from "./listing-alerts-widget";
 import { PropertiesMapSection } from "@/components/sections/properties-map";
 
 function PropertiesCatalogContent({
@@ -50,23 +49,14 @@ function PropertiesCatalogContent({
   const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(
     null
   );
-  const [viewMode, setViewMode] = useState<"list" | "map">("list");
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("focus") === "search") {
-      searchInputRef.current?.focus();
-    }
-  }, []);
+  const [viewMode, setViewMode] = useState<"card" | "list" | "map">("card");
 
   return (
     <>
       <PropertiesHeader totalCount={totalCount} />
 
       <div className="w-full px-5 pt-12 sm:px-8 sm:pt-16 lg:px-14">
-        {/* Sticky Control Bar: Search + Filter Sheet + List/Map Switch + Sort */}
+        {/* Sticky Control Bar: Filter Sheet + Card/List/Map Switch + Sort */}
         <PropertiesControlBar
           filters={filters}
           onFilterChange={handleFilterChange}
@@ -79,7 +69,6 @@ function PropertiesCatalogContent({
           onFilterSheetOpenChange={setFilterSheetOpen}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
-          searchInputRef={searchInputRef}
         />
 
         {/* Active Filter Chips */}
@@ -88,14 +77,15 @@ function PropertiesCatalogContent({
           onOpenSheet={() => setFilterSheetOpen(true)}
         />
 
-        {/* List View or Primary Empty State */}
-        {viewMode === "list" ? (
+        {/* Card / List View or Primary Empty State */}
+        {viewMode !== "map" ? (
           filteredProperties.length > 0 ? (
             <div className="space-y-8">
               <PropertiesGrid
                 properties={paginatedProperties}
                 onInquire={(prop) => setSelectedProperty(prop)}
                 onQuickView={(prop) => setQuickViewProperty(prop)}
+                layout={viewMode}
               />
 
               <PropertiesPagination
@@ -132,14 +122,9 @@ function PropertiesCatalogContent({
         }
       />
 
-      {/* Recently Viewed Properties & Portfolio Alerts */}
+      {/* Recently Viewed Properties */}
       <div className="w-full px-5 sm:px-8 lg:px-14">
         <RecentlyViewedSection />
-        <ListingAlertsWidget
-          defaultPurpose={filters.purpose}
-          defaultPropertyType={filters.propertyType}
-          defaultLocation={filters.location === "all" ? "" : filters.location}
-        />
       </div>
 
       {/* Quick View Panel */}

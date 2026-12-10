@@ -6,7 +6,6 @@ import { ArrowLeft, Bookmark, GitCompareArrows, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
 import { RecentlyViewedSection } from "@/components/properties/recently-viewed-section";
-import { ListingAlertsWidget } from "@/components/properties/listing-alerts-widget";
 import { PropertyQuickViewSheet } from "@/components/properties/property-quick-view-sheet";
 import { selectPropertiesByIds, useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
@@ -102,7 +101,6 @@ export default function SavedPropertiesPage() {
         )}
 
         <RecentlyViewedSection properties={properties} />
-        <ListingAlertsWidget />
       </div>
 
       <PropertyQuickViewSheet

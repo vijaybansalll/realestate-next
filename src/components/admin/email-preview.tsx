@@ -30,6 +30,7 @@ import {
   renderEmailTemplate,
 } from "@/lib/email-templates";
 import { sendTestEmailAction } from "@/app/admin/emails/actions";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const defaultSamplePayload: ContactEmailPayload = {
@@ -158,7 +159,7 @@ export function EmailPreviewClient() {
         title="Email Templates"
         icon={<Mail className="size-4" />}
         badge="Client & Concierge System"
-        description="Preview, test, and inspect the responsive email system for CN Estates concierge communications."
+        description={`Preview, test, and inspect the responsive email system for ${siteConfig.name} concierge communications.`}
         actions={
           <form
             onSubmit={handleSendTestEmail}

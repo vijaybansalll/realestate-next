@@ -7,12 +7,10 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Contact Us | Private Concierge & Advisory | ${siteConfig.name}`,
-  description:
-    "Connect with the CN Estates private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.",
+  description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
   openGraph: {
     title: `Contact Us | ${siteConfig.name}`,
-    description:
-      "Connect with the CN Estates private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.",
+    description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
     url: `${siteConfig.url}/contact-us`,
     siteName: siteConfig.name,
     type: "website",
@@ -20,8 +18,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `Contact Us | ${siteConfig.name}`,
-    description:
-      "Connect with the CN Estates private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.",
+    description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
   },
 };
 

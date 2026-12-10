@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Home as HomeIcon } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export interface PropertiesHeaderProps {
   totalCount: number;
@@ -40,7 +41,7 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
           </nav>
 
           <p className="text-xs font-medium tracking-[0.2em] text-white uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.65)] sm:text-sm">
-            The CN Estates portfolio
+            The {siteConfig.name} portfolio
           </p>
           <h1 className="mt-3 max-w-4xl font-heading text-4xl leading-[1.08] font-normal tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
             Residences &amp; private estates

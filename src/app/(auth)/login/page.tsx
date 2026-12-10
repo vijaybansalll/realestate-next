@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Sign In | CN Estates",
-  description: "Private office sign-in for CN Estates",
+  title: `Sign In | ${siteConfig.name}`,
+  description: `Private office sign-in for ${siteConfig.name}`,
 };
 
 export default function LoginPage() {

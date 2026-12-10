@@ -1,11 +1,12 @@
 import type React from "react";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export interface LogoProps extends React.HTMLAttributes<HTMLSpanElement> {
   theme?: "light" | "dark";
 }
 
-/** A restrained, theme-aware CN Estates wordmark. */
+/** A restrained, theme-aware wordmark driven by siteConfig. */
 export function Logo({ className, ...props }: LogoProps) {
   const { theme: _theme, ...rest } = props;
   void _theme;
@@ -16,12 +17,12 @@ export function Logo({ className, ...props }: LogoProps) {
         className
       )}
       role="img"
-      aria-label="CN Estates"
+      aria-label={siteConfig.name}
       {...rest}
     >
-      CN{" "}
+      {siteConfig.brandPrefix}{" "}
       <span className="inline-flex items-center font-heading leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-inherit opacity-65">
-        Estates
+        {siteConfig.brandSuffix}
       </span>
     </span>
   );

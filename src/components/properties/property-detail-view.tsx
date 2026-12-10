@@ -114,8 +114,7 @@ export function PropertyDetailView({
               <span className="capitalize">{property.type}</span>
               <span>·</span>
               <span>
-                {property.bedrooms} Beds · {property.bathrooms} Baths ·{" "}
-                {property.homeAreaSqM} m²
+                {property.bhk} BHK · {property.homeAreaSqM} m²
               </span>
               <PropertyVerifiedBadge
                 verified={property.verified}

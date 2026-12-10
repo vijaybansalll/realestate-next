@@ -15,7 +15,6 @@ import {
   PlusIcon,
   SparklesIcon,
   BedIcon,
-  BathIcon,
   Maximize2Icon,
   CheckSquareIcon,
   DownloadIcon,
@@ -565,11 +564,7 @@ export function PropertyTable({
 
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground sm:gap-3">
                     <span className="flex items-center gap-1">
-                      <BedIcon className="size-3" /> {property.bedrooms} Beds
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <BathIcon className="size-3" /> {property.bathrooms} Baths
+                      <BedIcon className="size-3" /> {property.bhk} BHK
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">

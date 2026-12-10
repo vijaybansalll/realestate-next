@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useProperties } from "@/hooks";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import {
   Building2,
@@ -35,7 +36,7 @@ export function AdminOverview() {
       <AdminPageHeader
         title="Portfolio Overview"
         icon={<LayoutGrid className="size-4" />}
-        description="Active residences, valuations, and recent updates across CN Estates."
+        description={`Active residences, valuations, and recent updates across ${siteConfig.name}.`}
         actions={
           <Link
             href="/admin/properties/new"

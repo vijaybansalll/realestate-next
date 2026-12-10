@@ -144,7 +144,7 @@ export function createGooglePricePillOverlay(
 
 export function GoogleMap({
   center,
-  zoom = 12,
+  zoom = 4,
   scrollWheelZoom = false,
   className,
   onMapReady,

@@ -101,7 +101,7 @@ export function PropertyCard({
               {property.purpose === "buy" ? "For acquisition" : "Private lease"}
               {property.type ? ` · ${property.type}` : ""}
             </span>
-            <span className="shrink-0 tracking-normal text-foreground normal-case">
+            <span className="shrink-0 text-base font-semibold tracking-tight text-foreground normal-case sm:text-lg">
               {property.formattedPrice}
             </span>
           </div>
@@ -125,8 +125,7 @@ export function PropertyCard({
           </div>
 
           <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-border/70 pt-3 text-xs text-muted-foreground">
-            <span>{property.bedrooms} Bedrooms</span>
-            <span>{property.bathrooms} Baths</span>
+            <span>{property.bhk} BHK</span>
             <span>{property.homeAreaSqM} m²</span>
           </div>
         </div>

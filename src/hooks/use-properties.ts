@@ -29,6 +29,9 @@ function arePropertyListsEquivalent(a: Property[], b: Property[]): boolean {
       p1.updatedAt !== p2.updatedAt ||
       p1.price !== p2.price ||
       p1.title !== p2.title ||
+      p1.location !== p2.location ||
+      p1.purpose !== p2.purpose ||
+      p1.image !== p2.image ||
       p1.latitude !== p2.latitude ||
       p1.longitude !== p2.longitude ||
       p1.featured !== p2.featured

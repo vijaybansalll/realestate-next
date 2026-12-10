@@ -58,6 +58,7 @@ export function PropertyLocationPicker({
   const isExplicitPin = hasValidCoordinates(latitude, longitude);
   const initialLat = isExplicitPin ? Number(latitude) : DEFAULT_MAP_CENTER.lat;
   const initialLng = isExplicitPin ? Number(longitude) : DEFAULT_MAP_CENTER.lng;
+  const initialZoom = isExplicitPin ? 14 : 4;
 
   const [googleFailed, setGoogleFailed] = useState(false);
   const useGoogle = isGoogleMapsConfigured() && !googleFailed;
@@ -295,7 +296,11 @@ export function PropertyLocationPicker({
       } else if (results.length === 1) {
         const first = results[0];
         commitCoords(first.lat, first.lng);
-        onLocationTextSuggestRef.current?.(first.displayName);
+        if (!locationTextRef.current?.trim()) {
+          onLocationTextSuggestRef.current?.(first.displayName);
+        } else {
+          setSuggestedAddress(first.displayName);
+        }
         moveMarkerAndView(first.lat, first.lng, 15);
         setSearchResults([]);
       } else {
@@ -324,7 +329,11 @@ export function PropertyLocationPicker({
 
   const handleSelectResult = (result: GeocodeResult) => {
     commitCoords(result.lat, result.lng);
-    onLocationTextSuggestRef.current?.(result.displayName);
+    if (!locationTextRef.current?.trim()) {
+      onLocationTextSuggestRef.current?.(result.displayName);
+    } else {
+      setSuggestedAddress(result.displayName);
+    }
     moveMarkerAndView(result.lat, result.lng, 15);
     setSearchResults([]);
     setSearchQuery(result.displayName);
@@ -537,7 +546,7 @@ export function PropertyLocationPicker({
       {useGoogle ? (
         <GoogleMap
           center={{ lat: initialLat, lng: initialLng }}
-          zoom={14}
+          zoom={initialZoom}
           scrollWheelZoom={true}
           onMapReady={handleGoogleMapReady}
           onLoadError={() => setGoogleFailed(true)}
@@ -548,7 +557,7 @@ export function PropertyLocationPicker({
       ) : (
         <LeafletMap
           center={{ lat: initialLat, lng: initialLng }}
-          zoom={14}
+          zoom={initialZoom}
           scrollWheelZoom={true}
           allowLayerToggle={true}
           onMapReady={handleLeafletMapReady}
@@ -572,6 +581,12 @@ export function PropertyLocationPicker({
             type="text"
             inputMode="decimal"
             value={latEditingDraft ?? String(initialLat)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             onChange={(e) => {
               const raw = e.target.value;
               setLatEditingDraft(raw);
@@ -618,6 +633,12 @@ export function PropertyLocationPicker({
             type="text"
             inputMode="decimal"
             value={lngEditingDraft ?? String(initialLng)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             onChange={(e) => {
               const raw = e.target.value;
               setLngEditingDraft(raw);

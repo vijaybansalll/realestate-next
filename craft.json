@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 7,
   "name": "realestate-next",
   "request": "in this project when the Admin adds the property there will be a map option where the admin will precisely pin point the property location. that map is also shown on the property details page as well to show the exact location of the property.\nthere is a map element on home page and properties page as well in a section where all the listed properties are pin pointed on that map where the user can just go through the locations where he want",
   "target": {
@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796707450354,
+  "updated_ms": 1796896155523,
   "checks": [
     {
       "round": 1,
@@ -892,14 +892,122 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796707450337
+    },
+    {
+      "round": 50,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796887658012
+    },
+    {
+      "round": 50,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796887660303
+    },
+    {
+      "round": 51,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796888563037
+    },
+    {
+      "round": 51,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796888565134
+    },
+    {
+      "round": 52,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796894620324
+    },
+    {
+      "round": 52,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796894622883
+    },
+    {
+      "round": 53,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796894971365
+    },
+    {
+      "round": 53,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796894973589
+    },
+    {
+      "round": 54,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796895520628
+    },
+    {
+      "round": 54,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796895522963
+    },
+    {
+      "round": 55,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796896153061
+    },
+    {
+      "round": 55,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796896155505
     }
   ],
-  "agent_session": "cf4fbc25-91c1-42b9-aedd-dec735ce40c3",
+  "agent_session": "9c5daae9-ae90-4f82-a2bf-55713588e966",
   "agent_session_by": "antigravity",
-  "agent_session_deep": false,
-  "capture_deep": false,
+  "agent_session_deep": true,
+  "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "Formatting, tests (40 pass), ESLint, and production build checks are finishing now.\n\nI upgraded the hero walkthrough animation to draw native-resolution frames 1:1 on a GPU-promoted layer without expensive software resizing, while raising frame density to 150 frames on desktop and 90 on mobile for fluid scrolling. I also added damped kinetic frame pacing and eliminated layout recalculations during scroll and worker frame callbacks so frame drops remain negligible, with all 40 tests, linting, and production build checks passing cleanly.",
+  "last_reply": "I removed the navigation menu links from the header and widened the centered search bar, centered the hero title at the bottom of the hero section, removed the duplicate search bar from the Properties page listing controls, and updated the Properties card grid to show three cards per row on desktop. All 40 tests, the linter, and the production build passed after the changes.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

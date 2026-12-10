@@ -12,6 +12,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
+import { siteConfig } from "@/config/site";
 import { useConsentPreferences } from "@/lib/consent-preferences";
 
 export default function PrivacyPreferencesPage() {
@@ -30,7 +31,7 @@ export default function PrivacyPreferencesPage() {
             Consent &amp; Privacy Preferences
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Understand what information CN Estates collects and customize
+            Understand what information {siteConfig.name} collects and customize
             optional browsing, analytics, and alert preferences at any time.
           </p>
         </div>

@@ -74,8 +74,7 @@ export function PropertyQuickViewSheet({
               {property.formattedPrice}
             </span>
             <span className="text-xs font-medium text-muted-foreground">
-              {property.bedrooms} Beds • {property.bathrooms} Baths •{" "}
-              {property.homeAreaSqM} m²
+              {property.bhk} BHK • {property.homeAreaSqM} m²
             </span>
           </div>
 

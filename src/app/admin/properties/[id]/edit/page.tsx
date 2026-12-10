@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PropertyForm } from "@/components/admin/property-form";
+import { siteConfig } from "@/config/site";
 
 interface EditPropertyPageProps {
   params: Promise<{ id: string }>;
@@ -10,7 +11,7 @@ export async function generateMetadata({
 }: EditPropertyPageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Edit Estate (${id}) | Private Office | CN Estates`,
+    title: `Edit Estate (${id}) | Private Office | ${siteConfig.name}`,
   };
 }
 

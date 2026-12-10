@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   User,
   Mail,
@@ -8,16 +8,10 @@ import {
   MessageSquare,
   Loader2,
   CheckCircle2,
-  Calendar,
-  Clock,
 } from "lucide-react";
-import type { Property, ViewingMode } from "@/types";
+import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
-import {
-  getAvailableViewingSchedule,
-  type ViewingDateOption,
-} from "@/lib/viewing-slots";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
 import {
   type ContactFieldErrors,
@@ -34,29 +28,6 @@ interface PropertyDetailInquiryFormProps {
 export function PropertyDetailInquiryForm({
   property,
 }: PropertyDetailInquiryFormProps) {
-  const [schedule, setSchedule] = useState<ViewingDateOption[]>([]);
-  const [selectedDate, setSelectedDate] = useState("");
-  const [selectedSlot, setSelectedSlot] = useState("");
-
-  useEffect(() => {
-    let mounted = true;
-    Promise.resolve().then(() => {
-      if (mounted) {
-        setSchedule(getAvailableViewingSchedule(property.id));
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [property.id]);
-
-  const effectiveDate = selectedDate || schedule[0]?.isoDate || "";
-  const activeDay =
-    schedule.find((d) => d.isoDate === effectiveDate) || schedule[0];
-  const firstAvailableSlot =
-    activeDay?.slots.find((s) => s.available)?.label || "10:00 AM";
-  const effectiveSlot = selectedSlot || firstAvailableSlot;
-  const [viewingMode, setViewingMode] = useState<ViewingMode>("in-person");
   const [confirmationCode, setConfirmationCode] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -88,13 +59,6 @@ export function PropertyDetailInquiryForm({
     setTouched((prev) => ({ ...prev, [field]: true }));
     const nextErr = validateContactField(field, value);
     setErrors((prev) => ({ ...prev, [field]: nextErr }));
-  };
-
-  const handleDateChange = (isoDate: string) => {
-    setSelectedDate(isoDate);
-    const dayObj = schedule.find((d) => d.isoDate === isoDate);
-    const validSlot = dayObj?.slots.find((s) => s.available)?.label;
-    if (validSlot) setSelectedSlot(validSlot);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -139,9 +103,6 @@ export function PropertyDetailInquiryForm({
           propertyLocation: property.location,
           propertyPrice: property.formattedPrice,
           propertyImage: property.image || property.images?.[0],
-          preferredDate: effectiveDate,
-          preferredTimeSlot: effectiveSlot,
-          viewingMode,
           source: "property-detail-page",
         }),
       });
@@ -155,19 +116,17 @@ export function PropertyDetailInquiryForm({
       if (response.ok && res.success) {
         setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
         setSubmitted(true);
-        toast.success("Viewing Appointment Confirmed", {
-          description: `Scheduled ${effectiveDate} at ${effectiveSlot} for ${property.title}.`,
+        toast.success("Inquiry Sent", {
+          description: `Our private advisory team received your inquiry for ${property.title}.`,
         });
       } else {
         toast.error("Request Failed", {
-          description: res?.error || "Failed to submit viewing request.",
+          description: res?.error || "Failed to submit inquiry.",
         });
       }
     } catch (err: unknown) {
       const message =
-        err instanceof Error
-          ? err.message
-          : "Failed to submit viewing request.";
+        err instanceof Error ? err.message : "Failed to submit inquiry.";
       toast.error("Submission Error", {
         description: message,
       });
@@ -180,14 +139,14 @@ export function PropertyDetailInquiryForm({
     return (
       <div className="mt-5 space-y-4">
         <FormProgressSteps
-          steps={["Select Slot", "Your Details", "Confirmed"]}
-          currentStep={3}
+          steps={["Your Details", "Confirmed"]}
+          currentStep={2}
           isCompleted={true}
         />
         <div className="flex flex-col items-center justify-center rounded-[4px] border border-success/25 bg-success/5 p-6 text-center">
           <CheckCircle2 className="mb-2 size-10 text-success" />
           <h4 className="font-heading text-sm font-semibold text-foreground">
-            Viewing Confirmed
+            Inquiry Confirmed
           </h4>
           {confirmationCode && (
             <span className="mt-1 rounded-[4px] border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
@@ -195,16 +154,11 @@ export function PropertyDetailInquiryForm({
             </span>
           )}
           <p className="mt-2 text-xs text-muted-foreground">
-            {viewingMode === "in-person" ? "In-person tour" : "Virtual tour"}{" "}
-            for{" "}
+            Our private office has received your inquiry for{" "}
             <strong className="font-medium text-foreground">
               {property.title}
             </strong>{" "}
-            on{" "}
-            <strong className="font-medium text-foreground">
-              {effectiveDate} at {effectiveSlot}
-            </strong>
-            .
+            and will respond shortly.
           </p>
           <button
             type="button"
@@ -214,116 +168,19 @@ export function PropertyDetailInquiryForm({
             }}
             className="mt-4 cursor-pointer text-xs font-medium text-foreground underline-offset-4 hover:text-accent hover:underline"
           >
-            Schedule another viewing
+            Send another inquiry
           </button>
         </div>
       </div>
     );
   }
 
-  const formStep =
-    formData.name.trim() && formData.email.includes("@")
-      ? 2
-      : effectiveDate
-        ? 2
-        : 1;
-
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
       <FormProgressSteps
-        steps={["Select Slot", "Your Details", "Confirmed"]}
-        currentStep={
-          formData.name.trim() || formData.email.trim() ? 2 : formStep
-        }
+        steps={["Your Details", "Confirmed"]}
+        currentStep={1}
       />
-      {/* Viewing Mode Selector */}
-      <div>
-        <span className="mb-1.5 block text-xs font-medium text-foreground">
-          Viewing Type
-        </span>
-        <div className="grid grid-cols-2 gap-1.5 rounded-[4px] border border-border bg-secondary/40 p-1">
-          {(
-            [
-              { value: "in-person", label: "In-Person Tour" },
-              { value: "virtual", label: "Virtual Tour" },
-            ] as const
-          ).map((mode) => (
-            <button
-              key={mode.value}
-              type="button"
-              onClick={() => setViewingMode(mode.value)}
-              className={cn(
-                "cursor-pointer rounded-[3px] py-1.5 text-xs font-medium transition-colors",
-                viewingMode === mode.value
-                  ? "bg-card text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {mode.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Available Dates */}
-      <div>
-        <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
-          <Calendar className="size-3.5 text-muted-foreground" />
-          Available Dates
-        </span>
-        <div className="grid grid-cols-4 gap-1.5">
-          {schedule.slice(0, 4).map((day) => (
-            <button
-              key={day.isoDate}
-              type="button"
-              onClick={() => handleDateChange(day.isoDate)}
-              className={cn(
-                "cursor-pointer rounded-[4px] border px-1.5 py-1.5 text-center transition-colors",
-                effectiveDate === day.isoDate
-                  ? "border-accent bg-primary text-primary-foreground"
-                  : "border-border bg-background text-foreground hover:bg-secondary/60"
-              )}
-            >
-              <span className="block text-[10px] uppercase opacity-75">
-                {day.dayLabel}
-              </span>
-              <span className="block text-[11px] font-medium">
-                {day.dateLabel}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Available Time Slots */}
-      {activeDay && (
-        <div>
-          <span className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-foreground">
-            <Clock className="size-3.5 text-muted-foreground" />
-            Available Time Slots
-          </span>
-          <div className="grid grid-cols-2 gap-1.5">
-            {activeDay.slots.map((slot) => (
-              <button
-                key={slot.id}
-                type="button"
-                disabled={!slot.available}
-                onClick={() => setSelectedSlot(slot.label)}
-                className={cn(
-                  "rounded-[4px] border px-2 py-1.5 text-xs font-medium transition-colors",
-                  !slot.available
-                    ? "cursor-not-allowed border-border/50 bg-secondary/40 text-muted-foreground/50 line-through"
-                    : effectiveSlot === slot.label
-                      ? "cursor-pointer border-accent bg-primary font-medium text-primary-foreground"
-                      : "cursor-pointer border-border bg-background text-foreground hover:bg-secondary/60"
-                )}
-              >
-                {slot.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       <div>
         <label className="mb-1 block text-xs font-medium text-foreground">
@@ -453,10 +310,10 @@ export function PropertyDetailInquiryForm({
         {isSubmitting ? (
           <>
             <Loader2 className="mr-2 size-4 animate-spin" />
-            <span>Confirming Slot...</span>
+            <span>Sending Inquiry...</span>
           </>
         ) : (
-          <span>Book Viewing ({selectedSlot})</span>
+          <span>Send Inquiry</span>
         )}
       </Button>
     </form>

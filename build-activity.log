@@ -5065,3 +5065,592 @@
 05:24:10 done  Check own-tests: `npm test` passed.
 05:24:10 stage Ready: all 2 checks pass.
 05:24:10 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 07:07:03 UTC ---
+07:07:03 stage Getting the builder ready…
+07:07:03 stage Improving the build…
+07:07:06 note  Asking Antigravity…
+07:07:07 note  Stopped.
+07:07:07 note  The builder's turn ended (0 tokens in, 0 out)
+07:07:07 stage Paused.
+--- Craft Anything 0.7.0: a run started 2026-12-10 07:08:35 UTC ---
+07:08:35 stage Getting the builder ready…
+07:08:35 stage Improving the build…
+07:08:35 note  Asking Antigravity…
+07:08:42 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:08:42 out   Alternatively, try signing in with another personal Google account.
+07:08:42 out   Please verify your account in your browser to continue:
+07:08:42 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbuS3F0fiMcRHgDoJ0Ayy7dNU-OOo3mXiINFLxH9U29kpUTdA8UzcOjlGQ5fpbvhF733Odho7BI6TXbvJyfsp3oyrUJhQ0YCIXC_f4VnDjS96R2TtitF0OkbyJFmMOsJuhgSEkpZ&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:08:42 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbuS3F0fiMcRHgDoJ0Ayy7dNU-OOo3mXiINFLxH9U29kpUTdA8UzcOjlGQ5fpbvhF733Odho7BI6TXbvJyfsp3oyrUJhQ0YCIXC_f4VnDjS96R2TtitF0OkbyJFmMOsJuhgSEkpZ&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:08:42 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-070842-19156-0.log
+07:08:42 note  The builder's turn ended (0 tokens in, 0 out)
+07:08:42 stage Waiting 30 seconds before retrying the builder (retry 1 of 3).
+07:09:12 note  Asking Antigravity…
+07:09:18 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:09:18 out   Alternatively, try signing in with another personal Google account.
+07:09:18 out   Please verify your account in your browser to continue:
+07:09:18 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbsTaT1T7Sr73eChYH3v9aafg5ixq317_sbciC7bis0jqGPbz98YreHciS7QrQoTVQlEF0_uoofh4PorsEbgJbLtSYBzLtakIt9CsQ6E9GX5Ypm5rpuA_3YTI_tWo9dZa9axnF5f&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:09:18 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbsTaT1T7Sr73eChYH3v9aafg5ixq317_sbciC7bis0jqGPbz98YreHciS7QrQoTVQlEF0_uoofh4PorsEbgJbLtSYBzLtakIt9CsQ6E9GX5Ypm5rpuA_3YTI_tWo9dZa9axnF5f&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:09:18 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-070918-19156-1.log
+07:09:18 note  The builder's turn ended (0 tokens in, 0 out)
+07:09:18 stage Waiting 60 seconds before retrying the builder (retry 2 of 3).
+07:10:18 note  Asking Antigravity…
+07:10:24 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:10:24 out   Alternatively, try signing in with another personal Google account.
+07:10:24 out   Please verify your account in your browser to continue:
+07:10:24 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbvQXLuvPo3WIZNWR-z9PO-4AR7Ci5zP2zDIZM_zEjDqtvmQexl773ZB4yNfPAJ9BlLI_CUQqpCgoYN7Av8Vf8mYMcQLV-RQyS_nRtHimkyUqESLzSbqymTLath91QEXPVmHGzx2&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:10:24 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbvQXLuvPo3WIZNWR-z9PO-4AR7Ci5zP2zDIZM_zEjDqtvmQexl773ZB4yNfPAJ9BlLI_CUQqpCgoYN7Av8Vf8mYMcQLV-RQyS_nRtHimkyUqESLzSbqymTLath91QEXPVmHGzx2&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:10:25 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071025-19156-2.log
+07:10:25 note  The builder's turn ended (0 tokens in, 0 out)
+07:10:25 stage Waiting 90 seconds before retrying the builder (retry 3 of 3).
+07:11:55 note  Asking Antigravity…
+07:12:01 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:12:01 out   Alternatively, try signing in with another personal Google account.
+07:12:01 out   Please verify your account in your browser to continue:
+07:12:01 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbvoZDr9bXlHrfJ6khJ570bh5PWTJjS1F2jSXZKHAaVHHlnWQgoW0-wMk-bSz-AylPjBJQh6tc4StG6daO4LYrXUaSyJPbnR5sAh1g_kiNQRznVH0_giPCFRgoIuBvxglJinCHzq&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:12:01 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbvoZDr9bXlHrfJ6khJ570bh5PWTJjS1F2jSXZKHAaVHHlnWQgoW0-wMk-bSz-AylPjBJQh6tc4StG6daO4LYrXUaSyJPbnR5sAh1g_kiNQRznVH0_giPCFRgoIuBvxglJinCHzq&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:12:02 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071202-19156-3.log
+07:12:02 note  The builder's turn ended (0 tokens in, 0 out)
+07:12:02 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbvoZDr9bXlHrfJ6khJ570bh5PWTJjS1F2jSXZKHAaVHHlnWQgoW0-wMk-bSz-AylPjBJQh6tc4StG6daO4LYrXUaSyJPbnR5sAh1g_kiNQRznVH0_giPCFRgoIuBvxglJinCHzq&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+--- Craft Anything 0.7.0: a run started 2026-12-10 07:14:14 UTC ---
+07:14:14 stage Getting the builder ready…
+07:14:14 stage Improving the build…
+07:14:14 note  Asking Antigravity…
+07:14:20 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:14:20 out   Alternatively, try signing in with another personal Google account.
+07:14:20 out   Please verify your account in your browser to continue:
+07:14:20 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbuVoV5790NQRhmgjJ62W-0cyIM1E8Mz2obVIL_D8fqoiPBSuaQK0b3kJrS_wyfNyvsTFxbaoZPA1UvhskFBJm9tMP2domFIR-BGN_V0woiGXoWYB4rkb3aXE7ulCdiIpjKdq1mv&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:14:20 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbuVoV5790NQRhmgjJ62W-0cyIM1E8Mz2obVIL_D8fqoiPBSuaQK0b3kJrS_wyfNyvsTFxbaoZPA1UvhskFBJm9tMP2domFIR-BGN_V0woiGXoWYB4rkb3aXE7ulCdiIpjKdq1mv&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:14:20 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071420-19156-4.log
+07:14:20 note  The builder's turn ended (0 tokens in, 0 out)
+07:14:20 stage Waiting 30 seconds before retrying the builder (retry 1 of 3).
+07:14:51 note  Asking Antigravity…
+07:14:56 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:14:56 out   Alternatively, try signing in with another personal Google account.
+07:14:56 out   Please verify your account in your browser to continue:
+07:14:56 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbv12bK0UA2_uCwxQjeUNyAt8FyM9px5Ik7PzoFHt_grHqk1Akez4eHw9CEIGal8VWX0YW1LeGE0bfYtn6A8NrxYojTK_y93_2U5oEoRpKUSEhfPdrCgcyr6PPfbFt6SaQwmFofd&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:14:56 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbv12bK0UA2_uCwxQjeUNyAt8FyM9px5Ik7PzoFHt_grHqk1Akez4eHw9CEIGal8VWX0YW1LeGE0bfYtn6A8NrxYojTK_y93_2U5oEoRpKUSEhfPdrCgcyr6PPfbFt6SaQwmFofd&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:14:57 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071457-19156-5.log
+07:14:57 note  The builder's turn ended (0 tokens in, 0 out)
+07:14:57 stage Waiting 60 seconds before retrying the builder (retry 2 of 3).
+07:15:57 note  Asking Antigravity…
+07:16:03 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:16:03 out   Alternatively, try signing in with another personal Google account.
+07:16:03 out   Please verify your account in your browser to continue:
+07:16:03 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbsrKH84xCj9zTKacXIQOWQXUm2IU0gOPjexWg_0OEkYks1pLYQ_ph8jIEJf9SoxPHu0XxmKjzTvaXyc8alK8QPI2HRhlNjLxp7PELo5st4XEnjKrUf0iYRUH_LxQ7dUdgSf3YWV&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:16:03 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbsrKH84xCj9zTKacXIQOWQXUm2IU0gOPjexWg_0OEkYks1pLYQ_ph8jIEJf9SoxPHu0XxmKjzTvaXyc8alK8QPI2HRhlNjLxp7PELo5st4XEnjKrUf0iYRUH_LxQ7dUdgSf3YWV&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:16:03 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071603-19156-6.log
+07:16:03 note  The builder's turn ended (0 tokens in, 0 out)
+07:16:03 stage Waiting 90 seconds before retrying the builder (retry 3 of 3).
+07:17:33 note  Asking Antigravity…
+07:17:40 out   error: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue.
+07:17:40 out   Alternatively, try signing in with another personal Google account.
+07:17:40 out   Please verify your account in your browser to continue:
+07:17:40 out   https://accounts.google.com/v3/signin/continue?plt=AKgnsbtaoYRJl5_A9tmUNF3Otx1XG0k2e4rghDLt1r-sVDEr8lY0Iigd8-oEOz86qVXCXgY6pL5LPCTQ6Vt6GZAE1qe0E-KvxUA52N6jkLwk9Dk5UEo9YPq2sdEcGQX7Y7tZq40i_TC8&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:17:40 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbtaoYRJl5_A9tmUNF3Otx1XG0k2e4rghDLt1r-sVDEr8lY0Iigd8-oEOz86qVXCXgY6pL5LPCTQ6Vt6GZAE1qe0E-KvxUA52N6jkLwk9Dk5UEo9YPq2sdEcGQX7Y7tZq40i_TC8&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+07:17:40 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-10-071740-19156-7.log
+07:17:40 note  The builder's turn ended (0 tokens in, 0 out)
+07:17:40 ERROR Antigravity: Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue. Alternatively, try signing in with another personal Google account. Please verify your account in your browser to continue: https://accounts.google.com/v3/signin/continue?plt=AKgnsbtaoYRJl5_A9tmUNF3Otx1XG0k2e4rghDLt1r-sVDEr8lY0Iigd8-oEOz86qVXCXgY6pL5LPCTQ6Vt6GZAE1qe0E-KvxUA52N6jkLwk9Dk5UEo9YPq2sdEcGQX7Y7tZq40i_TC8&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&sarp=1&scc=1&flowName=GlifWebSignIn&authuser
+--- Craft Anything 0.7.0: a run started 2026-12-10 07:22:37 UTC ---
+07:22:37 stage Getting the builder ready…
+07:22:37 stage Improving the build…
+07:22:38 note  Asking Antigravity…
+07:22:49 start read file
+07:22:49 done  read file: 66 lines, 1715 bytes
+07:22:49 start run command
+07:22:51 done  run command (1 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/9c5daae9-ae90-4f82-a2bf-55713588e966/.system_gener
+07:22:51 start read file
+07:22:51 done  read file: 84 lines, 4995 bytes
+07:22:54 start run command
+07:22:56 done  run command (1 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/9c5daae9-ae90-4f82-a2bf-55713588e966/.system_gener
+07:22:56 start read file
+07:22:56 done  read file: 43 lines, 779 bytes
+07:22:56 start read file
+07:22:56 done  read file: 18 lines, 663 bytes
+07:23:00 start read file
+07:23:00 done  read file: 214 lines, 20851 bytes
+07:23:04 start read file
+07:23:04 done  read file: 91 lines, 2622 bytes
+07:23:04 start read file
+07:23:04 done  read file: 35 lines, 1192 bytes
+07:23:04 start read file
+07:23:04 done  read file: 186 lines, 5819 bytes
+07:23:04 start read file
+07:23:04 done  read file: 268 lines, 10578 bytes
+07:23:12 start run command
+07:23:14 done  run command (1 s): Command exited with code 0. Command output: On branch main Your branch is up to date with 'origin/main'. Changes not staged for commit: (use "git add <file>..." to update what will be committed)
+07:23:14 start read file
+07:23:14 done  read file: 723 lines, 24654 bytes
+07:23:14 start read file
+07:23:14 done  read file: 310 lines, 10909 bytes
+07:23:14 start read file
+07:23:14 done  read file: 809 lines, 29939 bytes
+07:23:18 start read file
+07:23:18 done  read file: 94 lines, 2650 bytes
+07:23:18 start read file
+07:23:18 done  read file: 411 lines, 13943 bytes
+07:23:18 start read file
+07:23:18 done  read file: 334 lines, 10543 bytes
+07:23:18 start read file
+07:23:18 done  read file: 1895 lines, 72989 bytes
+07:23:22 start run command
+07:23:23 done  run command (1 s): Command exited with code 1. Command output: rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path wa
+07:23:23 start read file
+07:23:23 done  read file: 287 lines, 8318 bytes
+07:23:23 start read file
+07:23:23 done  read file: 422 lines, 14588 bytes
+07:23:23 start run command
+07:23:27 done  run command (4 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:23:32 start run command
+07:23:33 done  run command (1 s): Command exited with code 0. Command output: src\components\admin\property-form.tsx:66:import { PropertyLocationPicker } from "@/components/maps/property-location-picker"; src\components\admin\pr
+07:23:33 start run command
+07:23:52 done  run command (18 s): Duration: 19s Command exited with code 0. Command output: $ bun eslint
+07:23:52 start run command
+07:23:55 done  run command (3 s): Duration: 12s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 44ms - Cache Components enabled - Partial Pr
+07:23:58 start read file
+07:23:58 done  read file: 1895 lines, 72989 bytes
+07:23:58 start read file
+07:23:58 done  read file: 1895 lines, 72989 bytes
+07:23:58 start read file
+07:23:58 done  read file: 589 lines, 17013 bytes
+07:23:58 start read file
+07:23:58 done  read file: 135 lines, 3632 bytes
+07:24:04 start run command
+07:24:05 done  run command: Command exited with code 0. Command output: 4d77601 smooth animation on hero section a282ba2 update quality of hero section 51147cf apply dark mode cfa2e71 code cleanup 0d5b592 code cleanup aa07679 u
+07:24:05 start run command
+07:24:06 done  run command: Command exited with code 0. Command output: commit 34dd8aad6987e0272347dedb6614cad3b7c45eec Author: vijay-webcom <vijay@webcomsystems.tech> Date: Mon Dec 7 15:31:30 2026 +0530 intigrate google
+07:24:06 start read file
+07:24:06 done  read file: 11 lines, 415 bytes
+07:24:06 start read file
+07:24:06 done  read file: 22 lines, 563 bytes
+07:24:11 start run command
+07:24:12 done  run command: Command exited with code 0. Command output: commit 51147cfdd06d5db4304725e265b082603588561f Author: vijay-webcom <vijay@webcomsystems.tech> Date: Tue Dec 8 10:25:12 2026 +0530 apply dark mode
+07:24:12 start read file
+07:24:12 done  read file: 336 lines, 8958 bytes
+07:24:12 start read file
+07:24:12 done  read file: 100 lines, 3097 bytes
+07:24:12 start read file
+07:24:12 done  read file: 54 lines, 1893 bytes
+07:24:24 start read file
+07:24:24 done  read file: 193 lines, 7212 bytes
+07:24:24 start read file
+07:24:24 done  read file: 122 lines, 3195 bytes
+07:24:24 start read file
+07:24:24 done  read file: 237 lines, 6429 bytes
+07:24:24 start read file
+07:24:24 done  read file: 333 lines, 31715 bytes
+07:24:28 start read file
+07:24:28 done  read file: 1107 lines, 31112 bytes
+07:24:28 start read file
+07:24:28 done  read file: 180 lines, 6215 bytes
+07:24:28 start read file
+07:24:28 done  read file: 117 lines, 4014 bytes
+07:24:28 start read file
+07:24:28 done  read file: 635 lines, 24907 bytes
+07:24:40 start run command
+07:24:41 done  run command: Command exited with code 0. Command output: commit 51147cfdd06d5db4304725e265b082603588561f Author: vijay-webcom <vijay@webcomsystems.tech> Date: Tue Dec 8 10:25:12 2026 +0530 apply dark mode
+07:24:41 start read file
+07:24:41 done  read file: 475 lines, 15557 bytes
+07:24:41 start read file
+07:24:41 done  read file: 111 lines, 2852 bytes
+07:24:41 start run command
+07:24:43 done  run command (1 s): Command exited with code 1. Command output: Select-String : A parameter cannot be found that matches parameter name 'Recurse'. At line:1 char:147 + ... $OutputEncoding } catch {}; Select-String -Pa
+07:24:47 start run command
+07:24:48 done  run command (1 s): Command exited with code 0. No output from the command.
+07:24:48 start read file
+07:24:48 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+07:24:48 start read file
+07:24:48 done  read file: 809 lines, 29939 bytes
+07:24:56 start read file
+07:24:56 done  read file: 1895 lines, 72989 bytes
+07:24:56 start read file
+07:24:56 done  read file: 407 lines, 14070 bytes
+07:24:56 start read file
+07:24:56 done  read file: 35 lines, 1192 bytes
+07:25:10 start read file
+07:25:11 done  read file: 1107 lines, 31112 bytes
+07:25:11 start read file
+07:25:11 done  read file: 1107 lines, 31112 bytes
+07:25:11 start read file
+07:25:11 done  read file: 1895 lines, 72989 bytes
+07:25:11 start run command
+07:25:12 done  run command: Command exited with code 0. Command output: commit 035f3221449f0277bbbd26a616c011db1ebb89b6 Author: vijay-webcom <vijay@webcomsystems.tech> Date: Mon Dec 7 12:40:15 2026 +0530 home page ui cha
+07:25:19 start run command
+07:25:21 done  run command (1 s): Command exited with code 0. Command output: FullName --------
+07:25:41 start run command
+07:25:43 done  run command (1 s): Command exited with code 0. Command output: USERID=<SET> USERPASSWORD=<SET> NEXT_PUBLIC_SUPABASE_URL=<SET> NEXT_PUBLIC_SUPABASE_ANON_KEY=<SET> NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET=<SET> CONTACT_R
+07:25:43 start run command
+07:25:44 done  run command (1 s): Command exited with code 0. Command output: src\data\properties.ts:5: id: "prop-1", src\data\properties.ts:7: location: "Beverly Hills, California", src\data\properties.ts:8: latitude: 3
+07:26:04 start read file
+07:26:04 done  read file: 148 lines, 5453 bytes
+07:26:04 start read file
+07:26:04 done  read file: 102 lines, 3139 bytes
+07:26:12 start read file
+07:26:12 done  read file: 458 lines, 12368 bytes
+07:26:22 start update steps
+07:26:22 done  update steps: OK
+07:26:22 start edit file
+07:26:22 done  edit file
+07:26:22 start edit file
+07:26:22 done  edit file
+07:26:29 start update steps
+07:26:29 done  update steps: OK
+07:26:29 start edit file
+07:26:29 done  edit file
+07:26:41 start update steps
+07:26:41 done  update steps: OK
+07:26:41 start edit file
+07:26:41 done  edit file
+07:26:41 start edit file
+07:26:41 done  edit file
+07:26:41 start edit file
+07:26:41 done  edit file
+07:26:47 start update steps
+07:26:47 done  update steps: OK
+07:26:47 start run command
+07:26:50 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:26:50 start run command
+07:27:01 done  run command (10 s): Duration: 11s Command exited with code 0. Command output: $ bun eslint
+07:27:01 start run command
+07:27:10 done  run command (9 s): Duration: 11s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 36ms - Cache Components enabled - Partial Pr
+07:27:13 start run command
+07:27:14 done  run command: Command exited with code 0. Command output: warning: in the working copy of 'build-activity.log', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'craft.json'
+07:27:18 start run command
+07:27:23 done  run command (4 s): Command exited with code 1. Command output: $ bun prettier --check . Checking formatting... [warn] craft.json [warn] eslint.config.mjs [warn] feed.json [warn] README.md [warn] src/app/(marketing)/lay
+07:27:23 start update steps
+07:27:23 done  update steps: OK
+07:27:29 said  I verified and refined the interactive maps across the admin property form, the property details page, the home page, and the properties page so every listing can be precisely pin-pointed and explored. When adding or editing a property, the admin map picker now keeps the admin's entered city or address intact when centering the pin and lets them confirm typed coordinates with Enter without submitting the form early. On the property details page, home page, and properties page, the maps now include pulsing property pins, non-overlapping mobile controls, Street and Satellite view switching, and a new location-stepping control on the portfolio map so visitors can easily jump from one pinned property to the next. Because no Google Maps API key is configured here, the maps run on the interactive OpenStreetMap and satellite layers and were verified through the automated test suite, linter, and production build rather than a live browser session. Next, you could ask to show the side-by-side property list next to the home page map as well or configure a Google Maps API key for native Google …
+07:27:30 note  The builder's turn ended (3851432 tokens in, 47994 out)
+07:27:30 stage Checking the build…
+07:27:30 stage Checking the build (1 of 2): build…
+07:27:38 stage Checking the build (2 of 2): own-tests…
+07:27:40 done  Check build: `npm run build --if-present` passed.
+07:27:40 done  Check own-tests: `npm test` passed.
+07:27:40 stage Ready: all 2 checks pass.
+07:27:40 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 07:38:21 UTC ---
+07:38:21 stage Getting the builder ready…
+07:38:22 stage Improving the build…
+07:38:22 note  Asking Antigravity…
+07:38:41 start read file
+07:38:41 done  read file: 111 lines, 3423 bytes
+07:38:41 start read file
+07:38:41 done  read file: 34 lines, 1163 bytes
+07:38:41 start read file
+07:38:41 done  read file: 63 lines, 2223 bytes
+07:38:41 start read file
+07:38:41 done  read file: 36 lines, 851 bytes
+07:38:41 start read file
+07:38:41 done  read file: 236 lines, 8755 bytes
+07:38:46 start read file
+07:38:46 done  read file: 569 lines, 21903 bytes
+07:38:46 start read file
+07:38:46 done  read file: 466 lines, 16290 bytes
+07:38:46 start read file
+07:38:46 done  read file: 479 lines, 18061 bytes
+07:38:46 start read file
+07:38:46 done  read file: 461 lines, 12924 bytes
+07:38:46 start read file
+07:38:46 done  read file: 237 lines, 6734 bytes
+07:38:51 start run command
+07:38:53 done  run command (1 s): Command exited with code 0. Command output: src\app\(marketing)\compare\page.tsx:87: label: "Bedrooms / Baths", src\app\(marketing)\compare\page.tsx:88: render: (p) => `${p.bedrooms} Bed
+07:38:53 start read file
+07:38:53 done  read file: 73 lines, 2261 bytes
+07:38:53 start read file
+07:38:53 done  read file: 89 lines, 3349 bytes
+07:38:57 start read file
+07:38:57 done  read file: 301 lines, 8674 bytes
+07:38:57 start read file
+07:38:57 done  read file: 290 lines, 9867 bytes
+07:38:57 start read file
+07:38:57 done  read file: 234 lines, 7942 bytes
+07:38:57 start read file
+07:38:57 done  read file: 214 lines, 6424 bytes
+07:39:21 start read file
+07:39:21 done  read file: 81 lines, 1508 bytes
+07:39:21 start run command
+07:39:22 done  run command (1 s): Command exited with code 0. Command output: src\app\(marketing)\saved\page.tsx:9:import { ListingAlertsWidget } from "@/components/properties/listing-alerts-widget"; src\app\(marketing)\saved\pa
+07:39:29 start read file
+07:39:29 done  read file: 120 lines, 4369 bytes
+07:39:45 start update steps
+07:39:45 done  update steps: OK
+07:39:45 start edit file
+07:39:45 done  edit file
+07:39:45 start edit file
+07:39:45 done  edit file
+07:39:45 start edit file
+07:39:45 done  edit file
+07:40:04 start update steps
+07:40:04 done  update steps: OK
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:04 start edit file
+07:40:04 done  edit file
+07:40:33 start update steps
+07:40:33 done  update steps: OK
+07:40:33 start edit file
+07:40:33 done  edit file
+07:40:33 start edit file
+07:40:33 done  edit file
+07:40:33 start edit file
+07:40:33 done  edit file
+07:40:33 start edit file
+07:40:33 done  edit file
+07:40:33 start edit file
+07:40:33 done  edit file
+07:40:49 start update steps
+07:40:49 done  update steps: OK
+07:40:49 start edit file
+07:40:49 done  edit file
+07:40:49 start edit file
+07:40:49 done  edit file
+07:40:49 start edit file
+07:40:49 done  edit file
+07:40:49 start edit file
+07:40:49 done  edit file
+07:40:49 start edit file
+07:40:49 done  edit file
+07:41:47 start update steps
+07:41:47 done  update steps: OK
+07:41:47 start edit file
+07:41:47 done  edit file
+07:41:47 start edit file
+07:41:47 done  edit file
+07:41:47 start edit file
+07:41:47 done  edit file
+07:41:47 start edit file
+07:41:47 done  edit file
+07:41:52 start update steps
+07:41:52 done  update steps: OK
+07:41:52 start run command
+07:41:55 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+07:41:55 start run command
+07:42:10 done  run command (15 s): Duration: 15s Command exited with code 0. Command output: $ bun eslint
+07:42:10 start run command
+07:42:20 done  run command (10 s): Duration: 15s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 47ms - Cache Components enabled - Partial Pr
+07:42:20 start run command
+07:42:21 done  run command: Command exited with code 0. Command output: warning: in the working copy of 'build-activity.log', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'src/app/(ma
+07:42:25 start update steps
+07:42:25 done  update steps: OK
+07:42:29 said  I removed the Architectural Track Record, Residential Categories, Transformation, and Material Studies sections from the home page, updated Featured Residences to show three properties across, and replaced bedroom and bathroom counts with BHK while enlarging the price text on property cards. On the all properties page, I replaced the simple search input with the header search experience, added Card, List, and Map view options, removed the Portfolio Alerts section, and centered and zoomed the maps on Canada first. I also removed the viewing type, available dates, and available time slots from the private inquiry forms and simplified their progress stepper to two steps, with all tests, linting, and the production build passing.
+07:42:33 note  The builder's turn ended (7986512 tokens in, 104179 out)
+07:42:33 stage Checking the build…
+07:42:33 stage Checking the build (1 of 2): build…
+07:42:43 stage Checking the build (2 of 2): own-tests…
+07:42:45 done  Check build: `npm run build --if-present` passed.
+07:42:45 done  Check own-tests: `npm test` passed.
+07:42:45 stage Ready: all 2 checks pass.
+07:42:45 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 09:22:04 UTC ---
+09:22:04 stage Getting the builder ready…
+09:22:04 stage Improving the build…
+09:22:07 note  Asking Antigravity…
+09:22:24 start read file
+09:22:24 done  read file: 43 lines, 1020 bytes
+09:22:24 start read file
+09:22:24 done  read file: 168 lines, 6049 bytes
+09:22:47 start edit file
+09:22:47 done  edit file
+09:22:47 start edit file
+09:22:47 done  edit file
+09:22:51 start run command
+09:22:55 done  run command (3 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:22:55 start run command
+09:23:08 done  run command (13 s): Duration: 13s Command exited with code 0. Command output: $ bun eslint
+09:23:08 start run command
+09:23:17 done  run command (8 s): Duration: 12s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 42ms - Cache Components enabled - Partial Pr
+09:23:20 start run command
+09:23:20 done  run command: Command exited with code 0. Command output: warning: in the working copy of 'src/components/properties/properties-grid.tsx', LF will be replaced by CRLF the next time Git touches it warning: in the w
+09:23:28 said  I updated the List view on the All Properties page to display properties in a structured table with columns for property thumbnail and title, location, type and purpose, BHK and area, price, and save, inquire, and view actions. All 40 tests, the linter, and the production build passed after this update.
+09:23:30 note  The builder's turn ended (9601343 tokens in, 111046 out)
+09:23:30 stage Checking the build…
+09:23:30 stage Checking the build (1 of 2): build…
+09:23:40 stage Checking the build (2 of 2): own-tests…
+09:23:42 done  Check build: `npm run build --if-present` passed.
+09:23:42 done  Check own-tests: `npm test` passed.
+09:23:42 stage Ready: all 2 checks pass.
+09:23:42 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 09:28:13 UTC ---
+09:28:13 stage Getting the builder ready…
+09:28:13 stage Improving the build…
+09:28:14 note  Asking Antigravity…
+09:28:29 start read file
+09:28:29 done  read file: 69 lines, 1236 bytes
+09:28:29 start read file
+09:28:29 done  read file: 51 lines, 1402 bytes
+09:28:29 start read file
+09:28:29 done  read file: 128 lines, 4327 bytes
+09:28:29 start read file
+09:28:29 done  read file: 57 lines, 1577 bytes
+09:28:40 start edit file
+09:28:40 done  edit file
+09:28:40 start edit file
+09:28:40 done  edit file
+09:28:47 start run command
+09:28:50 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:28:50 start run command
+09:29:01 done  run command (11 s): Duration: 11s Command exited with code 0. Command output: $ bun eslint
+09:29:01 start run command
+09:29:11 done  run command (9 s): Duration: 11s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 36ms - Cache Components enabled - Partial Pr
+09:29:14 start run command
+09:29:15 done  run command: Command exited with code 0. Command output: warning: in the working copy of 'src/components/layout/navbar/navbar.tsx', LF will be replaced by CRLF the next time Git touches it src/components/layout/
+09:29:20 said  I removed the Locations and Residences links from the header navigation menu and restyled the Saved button into an icon-only bordered square button matching the Theme Toggle button. All 40 tests, the linter, and the production build passed after the changes.
+09:29:23 note  The builder's turn ended (11267735 tokens in, 113670 out)
+09:29:23 stage Checking the build…
+09:29:23 stage Checking the build (1 of 2): build…
+09:29:31 stage Checking the build (2 of 2): own-tests…
+09:29:33 done  Check build: `npm run build --if-present` passed.
+09:29:33 done  Check own-tests: `npm test` passed.
+09:29:33 stage Ready: all 2 checks pass.
+09:29:33 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 09:36:23 UTC ---
+09:36:23 stage Getting the builder ready…
+09:36:23 stage Improving the build…
+09:36:24 note  Asking Antigravity…
+09:36:38 start read file
+09:36:38 done  read file: 17 lines, 570 bytes
+09:36:38 start run command
+09:36:41 done  run command (3 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/9c5daae9-ae90-4f82-a2bf-55713588e966/.system_gener
+09:36:47 start run command
+09:36:48 done  run command (1 s): Command exited with code 0. Command output: src\app\(marketing)\contact-us\page.tsx:20: twitter: { src\app\(marketing)\properties\[id]\page.tsx:70: twitter: { src\app\(marketing)\properties\p
+09:36:53 start read file
+09:36:53 done  read file: 59 lines, 3039 bytes
+09:36:53 start read file
+09:36:53 done  read file: 445 lines, 13950 bytes
+09:36:53 start read file
+09:36:53 done  read file: 203 lines, 8816 bytes
+09:36:53 start read file
+09:36:53 done  read file: 28 lines, 842 bytes
+09:36:53 start read file
+09:36:53 done  read file: 61 lines, 2259 bytes
+09:36:58 start read file
+09:36:58 done  read file: 84 lines, 2095 bytes
+09:36:58 start read file
+09:36:58 done  read file: 76 lines, 3372 bytes
+09:36:58 start read file
+09:36:58 done  read file: 324 lines, 12352 bytes
+09:36:58 start read file
+09:36:58 done  read file: 12 lines, 403 bytes
+09:37:04 start run command
+09:37:05 done  run command (1 s): Command exited with code 0. Command output: src\app\(auth)\login\page.tsx:6: title: "Sign In | CN Estates", src\app\(auth)\login\page.tsx:7: description: "Private office sign-in for CN Estates",
+09:37:11 start read file
+09:37:11 done  read file: 18 lines, 502 bytes
+09:37:11 start read file
+09:37:11 done  read file: 11 lines, 347 bytes
+09:37:11 start read file
+09:37:11 done  read file: 22 lines, 617 bytes
+09:37:11 start read file
+09:37:11 done  read file: 66 lines, 2642 bytes
+09:37:17 start read file
+09:37:17 done  read file: 223 lines, 9120 bytes
+09:37:17 start read file
+09:37:17 done  read file: 29 lines, 829 bytes
+09:37:17 start read file
+09:37:17 done  read file: 289 lines, 12627 bytes
+09:37:17 start read file
+09:37:17 done  read file: 579 lines, 20815 bytes
+09:37:33 start edit file
+09:37:33 done  edit file
+09:37:33 start edit file
+09:37:33 done  edit file
+09:37:33 start edit file
+09:37:33 done  edit file
+09:37:33 start edit file
+09:37:33 done  edit file
+09:37:33 start edit file
+09:37:33 done  edit file
+09:37:33 start edit file
+09:37:34 done  edit file
+09:37:34 start edit file
+09:37:34 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 done  edit file
+09:37:46 start edit file
+09:37:46 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 1: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+09:37:51 start read file
+09:37:51 done  read file: 579 lines, 20815 bytes
+09:37:56 start edit file
+09:37:56 done  edit file
+09:37:56 start run command
+09:37:59 done  run command (3 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:37:59 start run command
+09:38:14 done  run command (14 s): Duration: 15s Command exited with code 0. Command output: $ bun eslint
+09:38:14 start run command
+09:38:22 done  run command (8 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 44ms - Cache Components enabled - Partial Pr
+09:38:24 start run command
+09:38:25 done  run command (1 s): Command exited with code 0. Command output: src/config/site.ts | 19 +++++++++++++++---- 1 file changed, 15 insertions(+), 4 deletions(-)
+09:38:29 said  I consolidated the email address, phone number, office address, WhatsApp number and greeting, brand name, tagline, copyright details, response notice, and social links into one central site configuration and updated every page, footer, logo, badge, email template, and contact component to read from it. All 40 tests, the linter, and the production build passed after these updates.
+09:38:32 note  The builder's turn ended (15924264 tokens in, 123986 out)
+09:38:32 stage Checking the build…
+09:38:32 stage Checking the build (1 of 2): build…
+09:38:40 stage Checking the build (2 of 2): own-tests…
+09:38:42 done  Check build: `npm run build --if-present` passed.
+09:38:43 done  Check own-tests: `npm test` passed.
+09:38:43 stage Ready: all 2 checks pass.
+09:38:43 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 09:47:33 UTC ---
+09:47:33 stage Getting the builder ready…
+09:47:33 stage Improving the build…
+09:47:33 note  Asking Antigravity…
+09:47:51 start read file
+09:47:51 done  read file: 406 lines, 12594 bytes
+09:47:51 start read file
+09:47:51 done  read file: 230 lines, 7930 bytes
+09:47:51 start read file
+09:47:51 done  read file: 228 lines, 8030 bytes
+09:48:13 start edit file
+09:48:13 done  edit file
+09:48:13 start edit file
+09:48:13 done  edit file
+09:48:13 start edit file
+09:48:14 done  edit file
+09:48:14 start edit file
+09:48:14 done  edit file
+09:48:14 start edit file
+09:48:14 done  edit file
+09:48:14 start edit file
+09:48:14 done  edit file
+09:48:18 start read file
+09:48:18 done  read file: 230 lines, 7930 bytes
+09:48:23 start edit file
+09:48:23 done  edit file
+09:48:27 start run command
+09:48:30 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:48:30 start run command
+09:48:41 done  run command (11 s): Duration: 11s Command exited with code 0. Command output: $ bun eslint
+09:48:41 start run command
+09:48:53 done  run command (11 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 37ms - Cache Components enabled - Partial Pr
+09:48:55 start run command
+09:48:56 done  run command: Command exited with code 0. Command output: warning: in the working copy of 'src/components/layout/navbar/navbar-search.tsx', LF will be replaced by CRLF the next time Git touches it warning: in the
+09:49:03 said  I removed the navigation menu links from the header and widened the centered search bar, centered the hero title at the bottom of the hero section, removed the duplicate search bar from the Properties page listing controls, and updated the Properties card grid to show three cards per row on desktop. All 40 tests, the linter, and the production build passed after the changes.
+09:49:05 note  The builder's turn ended (18642136 tokens in, 133116 out)
+09:49:05 stage Checking the build…
+09:49:05 stage Checking the build (1 of 2): build…
+09:49:13 stage Checking the build (2 of 2): own-tests…
+09:49:15 done  Check build: `npm run build --if-present` passed.
+09:49:15 done  Check own-tests: `npm test` passed.
+09:49:15 stage Ready: all 2 checks pass.
+09:49:15 stage Ready: all 2 checks pass.
