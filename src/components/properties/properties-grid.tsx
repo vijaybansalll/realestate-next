@@ -195,12 +195,13 @@ export function PropertiesGrid({
       aria-label="Available architectural residences"
       className="grid scroll-mt-24 grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16"
     >
-      {properties.map((property) => (
+      {properties.map((property, index) => (
         <PropertyCard
           key={property.id}
           property={property}
           onInquire={onInquire}
           onQuickView={onQuickView}
+          priority={index < 3}
         />
       ))}
     </div>

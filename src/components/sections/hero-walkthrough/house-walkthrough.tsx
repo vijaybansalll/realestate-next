@@ -5,8 +5,8 @@ import { useLenis } from "lenis/react";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
-const MAX_BITMAP_CACHE_DESKTOP = 156;
-const MAX_BITMAP_CACHE_MOBILE = 90;
+const MAX_BITMAP_CACHE_DESKTOP = 120;
+const MAX_BITMAP_CACHE_MOBILE = 72;
 const SCROLL_SMOOTHING = 0.28;
 
 function clamp(val: number, min: number, max: number): number {
@@ -46,7 +46,7 @@ export function HouseWalkthrough() {
     const maxCacheSize = isMobileViewport
       ? MAX_BITMAP_CACHE_MOBILE
       : MAX_BITMAP_CACHE_DESKTOP;
-    const maxSlots = isMobileViewport ? 90 : 150;
+    const maxSlots = isMobileViewport ? 72 : 120;
 
     const ctx = canvas.getContext("2d", { alpha: false });
     const abortController = new AbortController();
@@ -375,7 +375,7 @@ export function HouseWalkthrough() {
           src={WALKTHROUGH_VIDEO}
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
         />

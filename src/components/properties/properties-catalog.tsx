@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Property, PropertyFilters } from "@/types";
 import { PropertiesPagination } from "./properties-pagination";
@@ -13,10 +14,24 @@ import { PropertiesControlBar } from "./properties-control-bar";
 import { PropertiesActiveChips } from "./properties-active-chips";
 import { PropertiesGrid } from "./properties-grid";
 import { PropertiesEmptyState } from "./properties-empty-state";
-import { PropertyInquiryModal } from "./property-inquiry-modal";
-import { PropertyQuickViewSheet } from "./property-quick-view-sheet";
 import { RecentlyViewedSection } from "./recently-viewed-section";
 import { PropertiesMapSection } from "@/components/sections/properties-map";
+
+const LazyPropertyQuickViewSheet = dynamic(
+  () =>
+    import("./property-quick-view-sheet").then(
+      (mod) => mod.PropertyQuickViewSheet
+    ),
+  { ssr: false }
+);
+
+const LazyPropertyInquiryModal = dynamic(
+  () =>
+    import("./property-inquiry-modal").then(
+      (mod) => mod.PropertyInquiryModal
+    ),
+  { ssr: false }
+);
 
 function PropertiesCatalogContent({
   initialFilters,
@@ -128,17 +143,21 @@ function PropertiesCatalogContent({
       </div>
 
       {/* Quick View Panel */}
-      <PropertyQuickViewSheet
-        property={quickViewProperty}
-        onClose={() => setQuickViewProperty(null)}
-        onInquire={(prop) => setSelectedProperty(prop)}
-      />
+      {quickViewProperty && (
+        <LazyPropertyQuickViewSheet
+          property={quickViewProperty}
+          onClose={() => setQuickViewProperty(null)}
+          onInquire={(prop) => setSelectedProperty(prop)}
+        />
+      )}
 
       {/* Inquiry Sheet Modal */}
-      <PropertyInquiryModal
-        property={selectedProperty}
-        onClose={() => setSelectedProperty(null)}
-      />
+      {selectedProperty && (
+        <LazyPropertyInquiryModal
+          property={selectedProperty}
+          onClose={() => setSelectedProperty(null)}
+        />
+      )}
     </>
   );
 }

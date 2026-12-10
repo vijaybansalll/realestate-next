@@ -5654,3 +5654,86 @@
 09:49:15 done  Check own-tests: `npm test` passed.
 09:49:15 stage Ready: all 2 checks pass.
 09:49:15 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-10 10:02:52 UTC ---
+10:02:52 stage Getting the builder ready…
+10:02:52 stage Improving the build…
+10:02:53 note  Asking Antigravity…
+10:03:19 start read file
+10:03:19 done  read file: 190 lines, 8440 bytes
+10:03:19 start read file
+10:03:19 done  read file: 31 lines, 940 bytes
+10:03:19 start read file
+10:03:19 done  read file: 151 lines, 4336 bytes
+10:03:19 start read file
+10:03:19 done  read file: 28 lines, 540 bytes
+10:03:19 start read file
+10:03:19 done  read file: 323 lines, 9762 bytes
+10:03:28 start read file
+10:03:28 done  read file: 300 lines, 11282 bytes
+10:03:28 start read file
+10:03:29 done  read file: 78 lines, 3105 bytes
+10:03:29 start run command
+10:03:30 done  run command (1 s): Command exited with code 0. Command output: FullName KB --------
+10:03:45 start read file
+10:03:45 done  read file: 69 lines, 2231 bytes
+10:03:45 start run command
+10:03:47 done  run command (1 s): Command exited with code 0. Command output: src\app\(marketing)\contact-us\page.tsx:29: <Image src\app\(marketing)\page.tsx:10: <main className="relative min-h-screen bg-background font-
+10:04:00 start update steps
+10:04:00 done  update steps: OK
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:00 start edit file
+10:04:00 done  edit file
+10:04:13 start run command
+10:04:14 done  run command (1 s): Command exited with code 0. Command output: src\app\layout.tsx:4:import { PageLoader } from "@/components/layout/page-loader"; src\app\layout.tsx:73: <PageLoader /> src\app\loading.tsx
+10:04:14 start update steps
+10:04:14 done  update steps: OK
+10:04:14 start edit file
+10:04:14 done  edit file
+10:04:14 start edit file
+10:04:14 done  edit file
+10:04:30 start update steps
+10:04:30 done  update steps: OK
+10:04:30 start write file
+10:04:30 done  write file
+10:04:30 start edit file
+10:04:30 done  edit file
+10:04:30 start edit file
+10:04:30 done  edit file
+10:04:30 start edit file
+10:04:30 done  edit file
+10:04:30 start edit file
+10:04:31 done  edit file
+10:04:31 start edit file
+10:04:31 done  edit file
+10:04:31 start edit file
+10:04:31 done  edit file
+10:04:37 start update steps
+10:04:37 done  update steps: OK
+10:04:37 start run command
+10:04:40 done  run command (3 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+10:04:40 start run command
+10:04:51 done  run command (11 s): Duration: 11s Command exited with code 0. Command output: $ bun eslint
+10:04:51 start run command
+10:05:03 done  run command (11 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 37ms - Cache Components enabled - Partial Pr
+10:05:09 start run command
+10:05:10 done  run command (1 s): Command exited with code 0. Command output: warning: in the working copy of 'next.config.ts', LF will be replaced by CRLF the next time Git touches it warning: in the working copy of 'src/app/globals
+10:05:15 start update steps
+10:05:15 done  update steps: OK
+10:05:20 said  I enabled automatic AVIF and WebP image optimization, removed the unused extra font download, and replaced the initial full-screen loading overlay with a non-blocking navigation progress bar so pages appear immediately. I also trimmed duplicate hero video preloading and bitmap memory, lazily loaded the search dialog, quick-view and inquiry modals, and the property details map, and memoized property cards while prioritizing above-the-fold images. All 40 tests, the linter, and the production build passed after these optimizations.
+10:05:25 note  The builder's turn ended (22831751 tokens in, 151586 out)
+10:05:25 stage Checking the build…
+10:05:25 stage Checking the build (1 of 2): build…
+10:05:33 stage Checking the build (2 of 2): own-tests…
+10:05:35 done  Check build: `npm run build --if-present` passed.
+10:05:35 done  Check own-tests: `npm test` passed.
+10:05:35 stage Ready: all 2 checks pass.
+10:05:35 stage Ready: all 2 checks pass.

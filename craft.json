@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1796896155523,
+  "updated_ms": 1796897135762,
   "checks": [
     {
       "round": 1,
@@ -1000,6 +1000,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796896155505
+    },
+    {
+      "round": 56,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1796897133496
+    },
+    {
+      "round": 56,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1796897135739
     }
   ],
   "agent_session": "9c5daae9-ae90-4f82-a2bf-55713588e966",
@@ -1007,7 +1025,7 @@
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "I removed the navigation menu links from the header and widened the centered search bar, centered the hero title at the bottom of the hero section, removed the duplicate search bar from the Properties page listing controls, and updated the Properties card grid to show three cards per row on desktop. All 40 tests, the linter, and the production build passed after the changes.",
+  "last_reply": "I enabled automatic AVIF and WebP image optimization, removed the unused extra font download, and replaced the initial full-screen loading overlay with a non-blocking navigation progress bar so pages appear immediately. I also trimmed duplicate hero video preloading and bitmap memory, lazily loaded the search dialog, quick-view and inquiry modals, and the property details map, and memoized property cards while prioritizing above-the-fold images. All 40 tests, the linter, and the production build passed after these optimizations.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

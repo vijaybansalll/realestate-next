@@ -27,18 +27,6 @@ export const FOOTER_SECTIONS: FooterSection[] = [
         title: "All Properties",
         href: "/properties",
       },
-      {
-        title: "Featured Residences",
-        href: "/#residences",
-      },
-      {
-        title: "Locations Map",
-        href: "/#locations-map",
-      },
-      {
-        title: "Virtual Walkthrough",
-        href: "/#walkthrough",
-      },
     ],
   },
   {
@@ -51,10 +39,6 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       {
         title: "Saved Properties",
         href: "/saved",
-      },
-      {
-        title: "Privacy & Preferences",
-        href: "/privacy",
       },
     ],
   },

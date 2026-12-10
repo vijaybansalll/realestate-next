@@ -10,7 +10,7 @@ import { PropertyNearbyPois } from "@/components/properties/property-nearby-pois
 import { PropertyVerifiedBadge } from "@/components/properties/listing-freshness-badge";
 import { PropertyDetailActions } from "@/components/properties/property-detail-actions";
 import { RecentlyViewedSection } from "@/components/properties/recently-viewed-section";
-import { PropertyDetailMap } from "@/components/maps/property-detail-map";
+import { LazyPropertyDetailMap } from "@/components/maps/lazy-property-detail-map";
 import { getRecommendedProperties } from "@/lib/recommendations";
 import { resolvePropertyCoordinates } from "@/lib/geo";
 
@@ -180,7 +180,7 @@ export function PropertyDetailView({
               id="property-location-map"
               className="scroll-mt-28 border-t border-border/70 pt-10"
             >
-              <PropertyDetailMap property={property} />
+              <LazyPropertyDetailMap property={property} />
             </section>
 
             {/* Collapsible Secondary Information */}

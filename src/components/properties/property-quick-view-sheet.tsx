@@ -63,6 +63,9 @@ export function PropertyQuickViewSheet({
               src={coverImage}
               alt={property.title}
               fill
+              unoptimized={
+                coverImage.startsWith("data:") || coverImage.startsWith("blob:")
+              }
               sizes="(max-width: 640px) 100vw, 420px"
               className="object-cover"
             />

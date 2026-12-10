@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Carousel,
@@ -11,8 +12,16 @@ import {
 } from "@/components/ui/carousel";
 import { useProperties } from "@/hooks";
 import type { Property } from "@/types";
-import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
+import { PropertyCard } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
+
+const LazyPropertyInquiryModal = dynamic(
+  () =>
+    import("@/components/properties/property-inquiry-modal").then(
+      (mod) => mod.PropertyInquiryModal
+    ),
+  { ssr: false }
+);
 
 interface FeaturedPropertiesProps {
   properties?: Property[];
@@ -67,7 +76,7 @@ export function FeaturedProperties({
           opts={{ loop: properties.length > 1, align: "start" }}
         >
           <CarouselContent>
-            {properties.map((property) => (
+            {properties.map((property, index) => (
               <CarouselItem
                 className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
                 key={property.id}
@@ -77,6 +86,7 @@ export function FeaturedProperties({
                     property={property}
                     onInquire={(prop) => setSelectedProperty(prop)}
                     enableImageDrag={false}
+                    priority={index < 3}
                     className="h-full"
                   />
                 </div>
@@ -100,10 +110,12 @@ export function FeaturedProperties({
       )}
 
       {/* Property Inquiry Sheet Modal */}
-      <PropertyInquiryModal
-        property={selectedProperty}
-        onClose={() => setSelectedProperty(null)}
-      />
+      {selectedProperty && (
+        <LazyPropertyInquiryModal
+          property={selectedProperty}
+          onClose={() => setSelectedProperty(null)}
+        />
+      )}
     </section>
   );
 }

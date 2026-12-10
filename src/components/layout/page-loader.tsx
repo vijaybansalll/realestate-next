@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function SimpleLoaderSpinner({ className }: { className?: string }) {
@@ -18,43 +17,13 @@ export function SimpleLoaderSpinner({ className }: { className?: string }) {
 }
 
 /**
- * Simple, fast page loader for initial load and client-side route transitions.
+ * Lightweight top progress indicator for client-side route transitions without blocking initial LCP.
  */
 export function PageLoader() {
   const pathname = usePathname();
-  const [visible, setVisible] = useState(true);
-  const [fading, setFading] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
   const prevPathnameRef = useRef(pathname);
   const navTimeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    let fadeTimer = 0;
-    let hideTimer = 0;
-
-    // Reveal right after initial hydration paint so LCP is never stalled by media downloads
-    const rafId = window.requestAnimationFrame(() => {
-      fadeTimer = window.setTimeout(
-        () => {
-          setFading(true);
-          hideTimer = window.setTimeout(
-            () => setVisible(false),
-            reduced ? 0 : 220
-          );
-        },
-        reduced ? 0 : 120
-      );
-    });
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(hideTimer);
-    };
-  }, []);
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -117,34 +86,15 @@ export function PageLoader() {
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
-  return (
-    <>
-      {isNavigating && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[2px] overflow-hidden bg-border/40"
-        >
-          <div className="h-full w-full animate-pulse bg-accent" />
-        </div>
-      )}
+  if (!isNavigating) return null;
 
-      {visible && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={cn(
-            "fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-background text-foreground transition-opacity duration-300",
-            fading ? "pointer-events-none opacity-0" : "opacity-100"
-          )}
-        >
-          <SimpleLoaderSpinner />
-          <p className="font-heading text-2xl font-normal tracking-[-0.02em] text-foreground">
-            {siteConfig.name}
-          </p>
-          <span className="sr-only">Loading {siteConfig.name}</span>
-        </div>
-      )}
-    </>
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[2px] overflow-hidden bg-border/40"
+    >
+      <div className="h-full w-full animate-pulse bg-accent" />
+    </div>
   );
 }
 

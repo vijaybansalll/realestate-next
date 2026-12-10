@@ -212,6 +212,11 @@ export function PropertyInquiryModal({
                   src={property.image}
                   alt={property.title}
                   fill
+                  sizes="64px"
+                  unoptimized={
+                    property.image.startsWith("data:") ||
+                    property.image.startsWith("blob:")
+                  }
                   className="object-cover"
                 />
               </div>

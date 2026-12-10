@@ -97,6 +97,10 @@ export function PropertyGridGallery({
             alt={`${title} - Photo ${activeIdx + 1}`}
             fill
             priority
+            unoptimized={
+              (displayImages[activeIdx] || mosaicImages[0]).startsWith("data:") ||
+              (displayImages[activeIdx] || mosaicImages[0]).startsWith("blob:")
+            }
             sizes="(max-width: 768px) 100vw, 66vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             draggable={false}
@@ -117,6 +121,9 @@ export function PropertyGridGallery({
                     src={imgUrl}
                     alt={`${title} - View ${actualIndex + 1}`}
                     fill
+                    unoptimized={
+                      imgUrl.startsWith("data:") || imgUrl.startsWith("blob:")
+                    }
                     sizes="33vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     draggable={false}
@@ -159,6 +166,7 @@ export function PropertyGridGallery({
                   src={src}
                   alt={`${title} thumbnail ${i + 1}`}
                   fill
+                  unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
                   sizes="64px"
                   className="object-cover"
                   draggable={false}
@@ -246,6 +254,10 @@ export function PropertyGridGallery({
                 alt={`${title} - Photo ${activeIdx + 1}`}
                 fill
                 priority
+                unoptimized={
+                  displayImages[activeIdx]?.startsWith("data:") ||
+                  displayImages[activeIdx]?.startsWith("blob:")
+                }
                 sizes="100vw"
                 className="object-contain"
                 draggable={false}
@@ -283,6 +295,9 @@ export function PropertyGridGallery({
                     src={src}
                     alt={`Thumbnail ${i + 1}`}
                     fill
+                    unoptimized={
+                      src.startsWith("data:") || src.startsWith("blob:")
+                    }
                     sizes="80px"
                     className="object-cover"
                     draggable={false}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import Link from "next/link";
 import { MapPin, Bookmark, ShieldCheck, ArrowUpRight } from "lucide-react";
 import type { Property } from "@/types";
@@ -15,13 +15,15 @@ interface PropertyCardProps {
   onQuickView?: (property: Property) => void;
   className?: string;
   enableImageDrag?: boolean;
+  priority?: boolean;
   matchReasons?: string[];
 }
 
-export function PropertyCard({
+export const PropertyCard = memo(function PropertyCard({
   property,
   className,
   enableImageDrag = true,
+  priority = false,
   matchReasons,
 }: PropertyCardProps) {
   const { savedIds, toggleSaved } = useVisitorPreferences();
@@ -63,6 +65,7 @@ export function PropertyCard({
             showDots={false}
             showCounter={false}
             enableDrag={enableImageDrag}
+            priority={priority}
           >
             {property.verified && (
               <div className="pointer-events-none absolute top-3 left-3 z-10">
@@ -142,6 +145,6 @@ export function PropertyCard({
       </div>
     </article>
   );
-}
+});
 
 export default PropertyCard;

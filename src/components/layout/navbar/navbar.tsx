@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { Bookmark } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,8 +11,13 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { checkAuthStatus } from "@/app/(auth)/login/actions";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavigationSheet } from "./navigation-sheet";
-import { NavbarSearchModal, NavbarSearchTrigger } from "./navbar-search";
+import { NavbarSearchTrigger } from "./navbar-search";
 import { cn } from "@/lib/utils";
+
+const LazyNavbarSearchModal = dynamic(
+  () => import("./navbar-search").then((mod) => mod.NavbarSearchModal),
+  { ssr: false }
+);
 
 interface NavbarProps {
   initialAuthenticated?: boolean;
@@ -25,8 +31,26 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [hasLoadedSearch, setHasLoadedSearch] = useState(false);
   const { savedIds } = useVisitorPreferences();
   const isHome = pathname === "/";
+
+  const openSearchModal = useCallback(() => {
+    setHasLoadedSearch(true);
+    setSearchOpen(true);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setHasLoadedSearch(true);
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const updateScrollState = useCallback(() => {
     if (!isHome) {
@@ -125,7 +149,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavbarSearchTrigger
             variant="mobile"
             isTransparent={isTransparent}
-            onClick={() => setSearchOpen(true)}
+            onClick={openSearchModal}
           />
         </div>
 
@@ -134,7 +158,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavbarSearchTrigger
             variant="desktop"
             isTransparent={isTransparent}
-            onClick={() => setSearchOpen(true)}
+            onClick={openSearchModal}
           />
         </div>
 
@@ -196,7 +220,13 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
         </div>
       </div>
 
-      <NavbarSearchModal open={searchOpen} onOpenChange={setSearchOpen} />
+      {hasLoadedSearch && (
+        <LazyNavbarSearchModal
+          open={searchOpen}
+          onOpenChange={setSearchOpen}
+          bindShortcut={false}
+        />
+      )}
     </header>
   );
 }

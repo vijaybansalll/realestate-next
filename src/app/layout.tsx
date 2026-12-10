@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Cormorant_Garamond, Instrument_Sans, Inter } from "next/font/google";
+import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
 import { PageLoader } from "@/components/layout/page-loader";
 import {
   ThemeProvider,
@@ -10,8 +10,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -60,8 +58,7 @@ export default function RootLayout({
         "antialiased",
         instrumentSans.variable,
         cormorant.variable,
-        "font-sans",
-        inter.variable
+        "font-sans"
       )}
     >
       <head>
