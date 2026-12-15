@@ -32,8 +32,8 @@ function PageTransitionInner({ children }: PageTransitionProps) {
           : { opacity: 1, y: 0 }
       }
       transition={{
-        duration: waitingBehindCover ? 0.1 : 0.42,
-        delay: ladderPhase === "revealing" ? 0.06 : 0,
+        duration: waitingBehindCover ? 0.12 : 0.6,
+        delay: ladderPhase === "revealing" ? 0.14 : 0,
         ease: PAGE_OPEN_EASE,
       }}
     >

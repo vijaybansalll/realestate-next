@@ -14,9 +14,10 @@ const MAX_BITMAP_CACHE_DESKTOP = 240;
 const MAX_BITMAP_CACHE_MOBILE = 72;
 const SCROLL_SMOOTHING_RATE = 45; // Time-based exponential rate (1/s) used when native scroll runs without Lenis
 const PRELOADER_RUNGS = 5;
-const PRELOADER_RUNG_DELAY = 0.08;
-const PRELOADER_RUNG_STAGGER = 0.03;
-const PRELOADER_RUNG_DURATION = 0.36;
+const PRELOADER_RUNG_DELAY = 0.1;
+const PRELOADER_RUNG_STAGGER = 0.055;
+const PRELOADER_RUNG_DURATION = 0.64;
+const PRELOADER_LADDER_EASE = [0.76, 0, 0.24, 1] as const;
 const HERO_OPEN_EASE = [0.22, 1, 0.36, 1] as const;
 
 let hasCompletedInitialHeroEntry = false;
@@ -124,7 +125,7 @@ export function HouseWalkthrough() {
         if (!abortController.signal.aborted) {
           setPreloaderDismissed(true);
         }
-      }, 650);
+      }, 1050);
     };
 
     const safetyTimer = window.setTimeout(markHeroReady, 5500);
@@ -575,7 +576,7 @@ export function HouseWalkthrough() {
                       isHeroReady && !prefersReducedMotion
                         ? PRELOADER_RUNG_DELAY + index * PRELOADER_RUNG_STAGGER
                         : 0,
-                    ease: EASE_OUT,
+                    ease: PRELOADER_LADDER_EASE,
                   }}
                   onAnimationComplete={() => {
                     if (isHeroReady && isLastRung) {
@@ -641,8 +642,8 @@ export function HouseWalkthrough() {
                 }
           }
           transition={{
-            duration: 0.65,
-            delay: PRELOADER_RUNG_DELAY + 0.04,
+            duration: 0.85,
+            delay: PRELOADER_RUNG_DELAY + 0.08,
             ease: HERO_OPEN_EASE,
           }}
           className="pointer-events-none absolute inset-0 h-full w-full transform-gpu will-change-transform"
@@ -688,8 +689,8 @@ export function HouseWalkthrough() {
                 }
           }
           transition={{
-            duration: 0.52,
-            delay: PRELOADER_RUNG_DELAY + 0.14,
+            duration: 0.72,
+            delay: PRELOADER_RUNG_DELAY + 0.22,
             ease: HERO_OPEN_EASE,
           }}
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"

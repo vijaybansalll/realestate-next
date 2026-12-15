@@ -6,11 +6,10 @@ import { motion, useReducedMotion } from "motion/react";
 import { publishLadderPhase, setChromeHidden } from "@/lib/transition-chrome";
 
 const LADDER_RUNGS = 5;
-const RUNG_STAGGER = 0.028;
-const COVER_DURATION = 0.16;
-const REVEAL_DURATION = 0.36;
-const COVER_EASE = [0.32, 0, 0.2, 1] as const;
-const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
+const RUNG_STAGGER = 0.055;
+const COVER_DURATION = 0.42;
+const REVEAL_DURATION = 0.62;
+const LADDER_EASE = [0.76, 0, 0.24, 1] as const;
 
 type LadderPhase = "idle" | "covering" | "revealing";
 
@@ -129,7 +128,7 @@ export function PageLadderTransition() {
             setRouteArrived(true);
             setCoverFinished(true);
             setPhase((curr) => (curr === "covering" ? "revealing" : curr));
-          }, 1500);
+          }, 1900);
         }
       } catch {
         // Ignore malformed URLs
@@ -183,7 +182,7 @@ export function PageLadderTransition() {
             transition={{
               duration: isRevealing ? REVEAL_DURATION : COVER_DURATION,
               delay,
-              ease: isRevealing ? REVEAL_EASE : COVER_EASE,
+              ease: LADDER_EASE,
             }}
             onAnimationComplete={(definition) => {
               if (!isLastRung) return;
