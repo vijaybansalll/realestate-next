@@ -65,7 +65,7 @@ export function NavbarSearchTrigger({
           ? "h-9 w-full max-w-xs px-3 text-xs"
           : "h-10 w-full max-w-md px-4 text-xs sm:text-sm lg:max-w-xl",
         isTransparent
-          ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/15"
+          ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/55"
           : "border-border bg-card text-foreground hover:border-accent/60 hover:bg-secondary/60",
         className
       )}

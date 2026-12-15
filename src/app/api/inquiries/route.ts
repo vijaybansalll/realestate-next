@@ -214,14 +214,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await sendInquiryEmail(parsed.data);
+    const result = await sendInquiryEmail(parsed.data, {
+      sendClientConfirmation: false,
+    });
 
     return NextResponse.json({
       success: true,
       inquiryId: stored.data.id,
       confirmationCode,
       emailSent: true,
-      message: "Inquiry delivered successfully.",
+      message: "Inquiry delivered to admin mailbox.",
       messageId: result.messageId,
     });
   } catch (error: unknown) {

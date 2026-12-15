@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Bookmark, GitCompareArrows, Trash2 } from "lucide-react";
+import { ArrowLeft, Bookmark, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
 import { RecentlyViewedSection } from "@/components/properties/recently-viewed-section";
@@ -48,18 +48,8 @@ export default function SavedPropertiesPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              render={<Link href="/compare" />}
-              className="gap-1.5 text-xs"
-            >
-              <GitCompareArrows className="size-3.5 text-muted-foreground" />
-              Compare Properties
-            </Button>
-
-            {savedProperties.length > 0 && (
+          {savedProperties.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 size="sm"
                 variant="outline"
@@ -69,8 +59,8 @@ export default function SavedPropertiesPage() {
                 <Trash2 className="size-3.5" />
                 Clear Saved
               </Button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {savedProperties.length === 0 ? (

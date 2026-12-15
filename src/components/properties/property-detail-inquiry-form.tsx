@@ -89,6 +89,15 @@ export function PropertyDetailInquiryForm({
     setErrors({});
     setIsSubmitting(true);
 
+    const rawImage = property.image || property.images?.[0] || "";
+    const safePropertyImage =
+      (rawImage.startsWith("https://") ||
+        rawImage.startsWith("http://") ||
+        rawImage.startsWith("/")) &&
+      rawImage.length <= 1000
+        ? rawImage
+        : undefined;
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
@@ -102,7 +111,7 @@ export function PropertyDetailInquiryForm({
           propertyTitle: property.title,
           propertyLocation: property.location,
           propertyPrice: property.formattedPrice,
-          propertyImage: property.image || property.images?.[0],
+          ...(safePropertyImage ? { propertyImage: safePropertyImage } : {}),
           source: "property-detail-page",
         }),
       });
@@ -117,7 +126,7 @@ export function PropertyDetailInquiryForm({
         setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
         setSubmitted(true);
         toast.success("Inquiry Sent", {
-          description: `Our private advisory team received your inquiry for ${property.title}.`,
+          description: `Your inquiry for ${property.title} was emailed directly to our team. We will reply to you via email.`,
         });
       } else {
         toast.error("Request Failed", {
@@ -146,7 +155,7 @@ export function PropertyDetailInquiryForm({
         <div className="flex flex-col items-center justify-center rounded-[4px] border border-success/25 bg-success/5 p-6 text-center">
           <CheckCircle2 className="mb-2 size-10 text-success" />
           <h4 className="font-heading text-sm font-semibold text-foreground">
-            Inquiry Confirmed
+            Inquiry Sent
           </h4>
           {confirmationCode && (
             <span className="mt-1 rounded-[4px] border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
@@ -154,11 +163,12 @@ export function PropertyDetailInquiryForm({
             </span>
           )}
           <p className="mt-2 text-xs text-muted-foreground">
-            Our private office has received your inquiry for{" "}
+            Your message for{" "}
             <strong className="font-medium text-foreground">
               {property.title}
             </strong>{" "}
-            and will respond shortly.
+            has been sent to our admin inbox. Our team will follow up directly
+            by email.
           </p>
           <button
             type="button"

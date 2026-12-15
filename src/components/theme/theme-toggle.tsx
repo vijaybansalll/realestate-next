@@ -36,7 +36,7 @@ export function ThemeToggle({
         "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border text-xs font-medium transition-colors",
         showLabel ? "h-9 px-3" : "size-9",
         isTransparent
-          ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/20"
+          ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/60"
           : "border-border bg-card text-foreground hover:bg-secondary",
         className
       )}

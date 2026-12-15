@@ -80,40 +80,106 @@ export function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-async function readCompactFallbackDataUrl(file: File): Promise<string> {
-  const raw = await readFileAsDataUrl(file);
+async function compressImageInBrowser(
+  file: File,
+  options: { maxDim: number; quality: number; minBytesToProcess: number }
+): Promise<{ blob: Blob; mimeType: string } | null> {
   if (
     typeof document === "undefined" ||
-    file.size <= 350_000 ||
+    typeof URL === "undefined" ||
     !file.type.startsWith("image/")
   ) {
-    return raw;
+    return null;
   }
 
   return new Promise((resolve) => {
+    const objectUrl = URL.createObjectURL(file);
     const img = new Image();
+
     img.onload = () => {
       try {
-        const maxDim = 1600;
-        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const needsResize = Math.max(img.width, img.height) > options.maxDim;
+        if (!needsResize && file.size <= options.minBytesToProcess) {
+          resolve(null);
+          return;
+        }
+
+        const scale = Math.min(
+          1,
+          options.maxDim / Math.max(img.width, img.height)
+        );
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.round(img.width * scale));
         canvas.height = Math.max(1, Math.round(img.height * scale));
         const ctx = canvas.getContext("2d");
         if (!ctx) {
-          resolve(raw);
+          resolve(null);
           return;
         }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressed = canvas.toDataURL("image/jpeg", 0.82);
-        resolve(compressed.length < raw.length ? compressed : raw);
+
+        const toBlobAsync = (mime: string) =>
+          new Promise<Blob | null>((res) =>
+            canvas.toBlob((blob) => res(blob), mime, options.quality)
+          );
+
+        void (async () => {
+          let blob = await toBlobAsync("image/webp");
+          let mimeType = "image/webp";
+          if (!blob || blob.type !== "image/webp") {
+            blob = await toBlobAsync("image/jpeg");
+            mimeType = "image/jpeg";
+          }
+          if (!blob || (!needsResize && blob.size >= file.size)) {
+            resolve(null);
+            return;
+          }
+          resolve({ blob, mimeType });
+        })();
       } catch {
-        resolve(raw);
+        resolve(null);
+      } finally {
+        URL.revokeObjectURL(objectUrl);
       }
     };
-    img.onerror = () => resolve(raw);
-    img.src = raw;
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(null);
+    };
+    img.src = objectUrl;
   });
+}
+
+async function prepareImageFileForUpload(file: File): Promise<File> {
+  const compressed = await compressImageInBrowser(file, {
+    maxDim: 1920,
+    quality: 0.85,
+    minBytesToProcess: 1_500_000,
+  });
+  if (!compressed) return file;
+
+  const baseName = file.name.replace(/\.[^.]+$/, "") || "property-image";
+  const ext = compressed.mimeType === "image/webp" ? "webp" : "jpg";
+  return new File([compressed.blob], `${baseName}.${ext}`, {
+    type: compressed.mimeType,
+  });
+}
+
+async function readCompactFallbackDataUrl(file: File): Promise<string> {
+  const compressed = await compressImageInBrowser(file, {
+    maxDim: 1600,
+    quality: 0.82,
+    minBytesToProcess: 120_000,
+  });
+  if (compressed) {
+    const ext = compressed.mimeType === "image/webp" ? "webp" : "jpg";
+    const compactFile = new File([compressed.blob], `fallback.${ext}`, {
+      type: compressed.mimeType,
+    });
+    return readFileAsDataUrl(compactFile);
+  }
+  return readFileAsDataUrl(file);
 }
 
 export function dataUrlToImageFile(dataUrl: string, index = 0): File | null {
@@ -205,17 +271,23 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
   savedLocallyOnly: boolean;
   failureReason?: PersistenceFailureReason;
   error?: string;
+  totalOriginalBytes?: number;
+  totalOptimizedBytes?: number;
 }> {
   if (typeof window !== "undefined") {
     const urls: string[] = [];
     let allUploadedLive = true;
     let firstFailureReason: PersistenceFailureReason | undefined;
     let firstError: string | undefined;
+    let totalOriginalBytes = 0;
+    let totalOptimizedBytes = 0;
 
     for (const file of files) {
+      totalOriginalBytes += file.size;
       try {
+        const preparedFile = await prepareImageFileForUpload(file);
         const formData = new FormData();
-        formData.append("files", file);
+        formData.append("files", preparedFile);
 
         const response = await fetch("/api/admin/upload", {
           method: "POST",
@@ -228,6 +300,7 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
           isLiveSupabase?: boolean;
           failureReason?: PersistenceFailureReason;
           error?: string;
+          totalOptimizedBytes?: number;
         } | null;
 
         if (response.status === 401) {
@@ -247,6 +320,10 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
           payload.urls[0]
         ) {
           urls.push(payload.urls[0]);
+          totalOptimizedBytes +=
+            typeof payload.totalOptimizedBytes === "number"
+              ? payload.totalOptimizedBytes
+              : preparedFile.size;
           continue;
         }
 
@@ -255,12 +332,16 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
         firstError ||=
           payload?.error ||
           `Storage upload failed (HTTP ${response.status}). Using local preview only.`;
-        urls.push(await readCompactFallbackDataUrl(file));
+        const fallbackUrl = await readCompactFallbackDataUrl(file);
+        urls.push(fallbackUrl);
+        totalOptimizedBytes += Math.round((fallbackUrl.length * 3) / 4);
       } catch (err: unknown) {
         allUploadedLive = false;
         firstFailureReason ||= "network_error";
         firstError ||= err instanceof Error ? err.message : String(err);
-        urls.push(await readCompactFallbackDataUrl(file));
+        const fallbackUrl = await readCompactFallbackDataUrl(file);
+        urls.push(fallbackUrl);
+        totalOptimizedBytes += Math.round((fallbackUrl.length * 3) / 4);
       }
     }
 
@@ -269,6 +350,8 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
         urls,
         isLiveSupabase: true,
         savedLocallyOnly: false,
+        totalOriginalBytes,
+        totalOptimizedBytes,
       };
     }
 
@@ -278,6 +361,8 @@ export async function uploadPropertyImagesToSupabase(files: File[]): Promise<{
       savedLocallyOnly: true,
       failureReason: firstFailureReason,
       error: firstError,
+      totalOriginalBytes,
+      totalOptimizedBytes,
     };
   }
 
@@ -783,9 +868,10 @@ export async function updateProperty(
           image: updates.image || p.image,
           images: updates.images || p.images || [updates.image || p.image],
           formattedPrice:
-            updates.price !== undefined
-              ? `$${Number(updates.price).toLocaleString()}`
-              : updates.formattedPrice || p.formattedPrice,
+            updates.formattedPrice ||
+            (updates.price !== undefined
+              ? `$${Number(updates.price).toLocaleString()}${(updates.purpose ?? p.purpose) === "rent" ? "/mo" : ""}`
+              : p.formattedPrice),
         };
       }
       return p;

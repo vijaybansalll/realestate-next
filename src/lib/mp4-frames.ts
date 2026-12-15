@@ -399,7 +399,7 @@ self.onmessage = async (e) => {
     const bytes = new Uint8Array(buffer);
     for (let i = 0; i < totalSamples; i++) {
       if (err) break;
-      while ((decoder.decodeQueueSize > 6 || inFlight >= 4) && !err) {
+      while ((decoder.decodeQueueSize > 16 || inFlight >= 6) && !err) {
         await new Promise((r) => setTimeout(r, 2));
       }
       if (err) break;

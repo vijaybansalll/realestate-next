@@ -48,8 +48,8 @@ export default function PrivacyPreferencesPage() {
               </p>
               <p className="mt-1">
                 Signed security cookies protect administrative sessions, while
-                local browser storage keeps your bookmarked properties and
-                side-by-side comparison list available across visits.
+                local browser storage keeps your bookmarked properties available
+                across visits.
               </p>
             </div>
             <div className="rounded-[2px] border border-border bg-secondary/40 p-4">

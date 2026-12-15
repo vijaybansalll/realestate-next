@@ -61,7 +61,11 @@ export function RecentlyViewedSection({
             <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={prop.image}
+                src={
+                  prop.image ||
+                  prop.images?.[0] ||
+                  "/images/estates/canyon-ridge-estate.jpg"
+                }
                 alt={prop.title}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"

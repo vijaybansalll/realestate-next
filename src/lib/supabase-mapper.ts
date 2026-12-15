@@ -140,7 +140,7 @@ export function mapPropertyToRow(
   if (property.formattedPrice !== undefined) {
     row.formatted_price = property.formattedPrice;
   } else if (numPrice !== undefined) {
-    row.formatted_price = `$${numPrice.toLocaleString()}`;
+    row.formatted_price = `$${numPrice.toLocaleString()}${property.purpose === "rent" ? "/mo" : ""}`;
   }
   if (property.isLuxury !== undefined)
     row.is_luxury = Boolean(property.isLuxury);

@@ -50,7 +50,7 @@ export function NavigationSheet({
               "rounded-[4px] border transition-colors",
               isScrolled
                 ? "border-border bg-card text-foreground hover:bg-secondary"
-                : "border-white/35 bg-transparent text-white hover:bg-white/15"
+                : "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-[#171716]/60"
             )}
           />
         }
@@ -90,14 +90,6 @@ export function NavigationSheet({
               className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <span>Saved Properties</span>
-              <ArrowUpRight className="size-4 text-muted-foreground" />
-            </Link>
-            <Link
-              href="/compare"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              <span>Compare Estates</span>
               <ArrowUpRight className="size-4 text-muted-foreground" />
             </Link>
           </nav>

@@ -1,5 +1,7 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/auth";
 import { sendTestEmail, type EmailTemplateType } from "@/lib/email";
 
 export interface SendTestEmailResult {
@@ -13,6 +15,16 @@ export async function sendTestEmailAction(
   templateType: EmailTemplateType = "inquiry-notification"
 ): Promise<SendTestEmailResult> {
   try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+    const session = await verifyAdminSessionToken(token);
+    if (!session) {
+      return {
+        success: false,
+        message: "Unauthorized: Please sign in as admin to send test emails.",
+      };
+    }
+
     if (!recipientEmail || !recipientEmail.trim() || !recipientEmail.includes("@")) {
       return {
         success: false,

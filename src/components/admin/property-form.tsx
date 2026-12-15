@@ -436,12 +436,21 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         toast.warning("Images Loaded Locally Only", {
           description:
             res.error ||
-            "Images are stored in browser preview only and not uploaded to Supabase Storage.",
+            "Images are optimized for browser preview only and not uploaded to Supabase Storage.",
           duration: 6000,
         });
       } else {
-        toast.success("Images Uploaded to Storage", {
-          description: `Uploaded ${res.urls.length} image${res.urls.length > 1 ? "s" : ""} to Supabase Storage.`,
+        const orig = res.totalOriginalBytes ?? 0;
+        const opt = res.totalOptimizedBytes ?? 0;
+        const savedPct =
+          orig > 0 && opt > 0 && opt < orig
+            ? Math.round(((orig - opt) / orig) * 100)
+            : 0;
+        toast.success("Images Optimized & Uploaded", {
+          description:
+            savedPct > 0
+              ? `Uploaded ${res.urls.length} WebP image${res.urls.length > 1 ? "s" : ""} (${savedPct}% smaller).`
+              : `Uploaded ${res.urls.length} optimized WebP image${res.urls.length > 1 ? "s" : ""} to Supabase Storage.`,
         });
       }
     } finally {
@@ -1179,7 +1188,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   <div className="flex flex-col items-center gap-2 py-3 text-accent">
                     <Loader2Icon className="size-8 animate-spin" />
                     <p className="text-xs font-medium">
-                      Uploading images to storage...
+                      Optimizing &amp; uploading images to storage...
                     </p>
                   </div>
                 ) : (
@@ -1196,7 +1205,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       </span>
                     </div>
                     <p className="max-w-sm text-xs text-muted-foreground">
-                      Supports high-resolution JPG, PNG, WEBP images.
+                      Supports JPG, PNG, WEBP, AVIF — automatically resized and
+                      converted to WebP on upload.
                     </p>
                   </div>
                 )}

@@ -123,7 +123,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color] duration-300 sm:h-20",
         isTransparent
-          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_8px_rgb(0_0_0_/_0.3)]"
+          ? "border-b border-white/15 bg-gradient-to-b from-[#171716]/75 via-[#171716]/45 to-[#171716]/15 backdrop-blur-[6px] [text-shadow:0_1px_10px_rgb(0_0_0_/_0.45)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
@@ -175,7 +175,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "inline-flex size-9 cursor-pointer items-center justify-center rounded-[4px] border transition-colors",
               isTransparent
-                ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/20"
+                ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/60"
                 : "border-border bg-card text-foreground hover:bg-secondary"
             )}
           >
@@ -203,7 +203,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-[4px] px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/75 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
+                ? "border border-white/80 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >

@@ -70,8 +70,8 @@ function getEmailAttachments(customBannerUrl?: string) {
 
 export interface SendInquiryOptions {
   /**
-   * Whether to send an automatic luxury confirmation email to the client's email address.
-   * Defaults to true.
+   * Whether to send an automatic confirmation email to the client's email address.
+   * Defaults to false so client inquiries go directly to the admin mailbox.
    */
   sendClientConfirmation?: boolean;
   /**
@@ -81,12 +81,12 @@ export interface SendInquiryOptions {
 }
 
 /**
- * Sends a client inquiry email to the estate concierge/admin, and optionally
- * sends a confirmation auto-response to the prospective client.
+ * Sends a client inquiry email to the admin mailbox (with replyTo set to the client),
+ * and optionally sends a confirmation auto-response if explicitly enabled.
  */
 export async function sendInquiryEmail(
   payload: ContactEmailPayload,
-  options: SendInquiryOptions = { sendClientConfirmation: true }
+  options: SendInquiryOptions = { sendClientConfirmation: false }
 ) {
   const { email } = payload;
   const transporter = getTransporter();

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/auth";
+import { optimizePropertyImageBuffer } from "@/lib/image-optimization";
 import {
   SUPABASE_STORAGE_BUCKET,
   getSupabaseAdminClient,
@@ -90,21 +91,43 @@ export async function POST(request: Request) {
   }
 
   const uploadedUrls: string[] = [];
-  for (const file of files) {
-    const ext =
-      file.name
-        .split(".")
-        .pop()
-        ?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
-    const cleanName = file.name.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 48);
-    const filePath = `properties/${Date.now()}_${Math.random().toString(36).substring(2, 7)}_${cleanName}.${ext}`;
+  const optimizations: Array<{
+    fileName: string;
+    originalBytes: number;
+    optimizedBytes: number;
+    savedPercent: number;
+    width?: number;
+    height?: number;
+    contentType: string;
+  }> = [];
 
-    const buffer = await file.arrayBuffer();
+  for (const file of files) {
+    const rawBuffer = await file.arrayBuffer();
+    let optimized;
+    try {
+      optimized = await optimizePropertyImageBuffer(rawBuffer, {
+        mimeType: file.type,
+      });
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Could not process image "${file.name}". Please upload a valid JPG, PNG, WEBP, or AVIF image.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    const cleanName =
+      baseName.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 48) || "property";
+    const filePath = `properties/${Date.now()}_${Math.random().toString(36).substring(2, 7)}_${cleanName}.${optimized.extension}`;
+
     const { error } = await supabase.storage
       .from(SUPABASE_STORAGE_BUCKET)
-      .upload(filePath, buffer, {
-        contentType: file.type,
-        cacheControl: "3600",
+      .upload(filePath, optimized.buffer, {
+        contentType: optimized.contentType,
+        cacheControl: "31536000",
         upsert: false,
       });
 
@@ -121,7 +144,7 @@ export async function POST(request: Request) {
           isLiveSupabase: false,
           failureReason: needsServiceRole ? "unconfigured" : "database_error",
           error: needsServiceRole
-            ? "Storage upload requires SUPABASE_SERVICE_ROLE_KEY in server environment."
+            ? "Storage upload requires SUPABASE_SERVICE_ROLE_KEY in the server environment."
             : error.message,
         },
         { status: needsServiceRole ? 503 : 500 }
@@ -132,11 +155,32 @@ export async function POST(request: Request) {
       .from(SUPABASE_STORAGE_BUCKET)
       .getPublicUrl(filePath);
     uploadedUrls.push(publicUrlData.publicUrl);
+    optimizations.push({
+      fileName: file.name,
+      originalBytes: optimized.originalBytes,
+      optimizedBytes: optimized.optimizedBytes,
+      savedPercent: optimized.savedPercent,
+      width: optimized.width,
+      height: optimized.height,
+      contentType: optimized.contentType,
+    });
   }
+
+  const totalOriginalBytes = optimizations.reduce(
+    (sum, item) => sum + item.originalBytes,
+    0
+  );
+  const totalOptimizedBytes = optimizations.reduce(
+    (sum, item) => sum + item.optimizedBytes,
+    0
+  );
 
   return NextResponse.json({
     success: true,
     isLiveSupabase: true,
     urls: uploadedUrls,
+    optimizations,
+    totalOriginalBytes,
+    totalOptimizedBytes,
   });
 }

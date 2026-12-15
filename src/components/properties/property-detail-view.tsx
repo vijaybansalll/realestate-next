@@ -101,7 +101,7 @@ export function PropertyDetailView({
           </div>
         </div>
 
-        {/* Primary Listing Header: Title, Location, Price, Save/Compare */}
+        {/* Primary Listing Header: Title, Location, Price, Save Action */}
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 md:flex-row md:items-end">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
@@ -185,7 +185,7 @@ export function PropertyDetailView({
 
             {/* Collapsible Secondary Information */}
             <div className="divide-y divide-border/70 border-y border-border/70">
-              <details className="group py-6">
+              <details open className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-foreground">
                   <span>Specifications &amp; Amenities</span>
                   <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -195,7 +195,7 @@ export function PropertyDetailView({
                 </div>
               </details>
 
-              <details className="group py-6">
+              <details open className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-foreground">
                   <span>Nearby Points of Interest</span>
                   <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />

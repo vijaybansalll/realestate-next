@@ -4,14 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import { readStoredConsentPreferences } from "@/lib/consent-preferences";
 
 const SAVED_KEY = "realestate_saved_ids";
-const COMPARE_KEY = "realestate_compare_ids";
 const RECENT_KEY = "realestate_recently_viewed";
-export const MAX_COMPARE_ITEMS = 4;
 export const MAX_RECENT_ITEMS = 6;
 
 export interface VisitorPreferencesSnapshot {
   savedIds: string[];
-  compareIds: string[];
   recentIds: string[];
 }
 
@@ -43,11 +40,10 @@ function writeIdList(
 
 export function getVisitorSnapshot(): VisitorPreferencesSnapshot {
   if (typeof window === "undefined") {
-    return { savedIds: [], compareIds: [], recentIds: [] };
+    return { savedIds: [], recentIds: [] };
   }
   return {
     savedIds: readIdList(window.localStorage, SAVED_KEY),
-    compareIds: readIdList(window.localStorage, COMPARE_KEY),
     recentIds: readIdList(window.sessionStorage, RECENT_KEY),
   };
 }
@@ -88,47 +84,6 @@ export function clearSavedPropertyIds(): void {
   emitPreferencesChanged();
 }
 
-export function toggleComparePropertyId(id: string): {
-  added: boolean;
-  limitReached: boolean;
-  compareIds: string[];
-} {
-  if (typeof window === "undefined") {
-    return { added: false, limitReached: false, compareIds: [] };
-  }
-  const current = readIdList(window.localStorage, COMPARE_KEY);
-  if (current.includes(id)) {
-    const next = current.filter((x) => x !== id);
-    writeIdList(window.localStorage, COMPARE_KEY, next);
-    emitPreferencesChanged();
-    return { added: false, limitReached: false, compareIds: next };
-  }
-  if (current.length >= MAX_COMPARE_ITEMS) {
-    return { added: false, limitReached: true, compareIds: current };
-  }
-  const next = [...current, id];
-  writeIdList(window.localStorage, COMPARE_KEY, next);
-  emitPreferencesChanged();
-  return { added: true, limitReached: false, compareIds: next };
-}
-
-export function removeComparePropertyId(id: string): void {
-  if (typeof window === "undefined") return;
-  const current = readIdList(window.localStorage, COMPARE_KEY);
-  writeIdList(
-    window.localStorage,
-    COMPARE_KEY,
-    current.filter((x) => x !== id)
-  );
-  emitPreferencesChanged();
-}
-
-export function clearComparePropertyIds(): void {
-  if (typeof window === "undefined") return;
-  writeIdList(window.localStorage, COMPARE_KEY, []);
-  emitPreferencesChanged();
-}
-
 export function recordRecentlyViewedId(id: string): string[] {
   if (typeof window === "undefined" || !id) return [];
   const consent = readStoredConsentPreferences();
@@ -148,7 +103,6 @@ export function recordRecentlyViewedId(id: string): string[] {
 export function useVisitorPreferences() {
   const [snapshot, setSnapshot] = useState<VisitorPreferencesSnapshot>({
     savedIds: [],
-    compareIds: [],
     recentIds: [],
   });
 
@@ -168,18 +122,6 @@ export function useVisitorPreferences() {
     return toggleSavedPropertyId(id);
   }, []);
 
-  const toggleCompare = useCallback((id: string) => {
-    return toggleComparePropertyId(id);
-  }, []);
-
-  const removeCompare = useCallback((id: string) => {
-    removeComparePropertyId(id);
-  }, []);
-
-  const clearCompare = useCallback(() => {
-    clearComparePropertyIds();
-  }, []);
-
   const clearSaved = useCallback(() => {
     clearSavedPropertyIds();
   }, []);
@@ -191,9 +133,6 @@ export function useVisitorPreferences() {
   return {
     ...snapshot,
     toggleSaved,
-    toggleCompare,
-    removeCompare,
-    clearCompare,
     clearSaved,
     recordViewed,
   };

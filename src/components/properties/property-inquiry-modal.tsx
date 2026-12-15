@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   CheckCircle2,
@@ -40,6 +40,15 @@ export function PropertyInquiryModal({
   const [submitted, setSubmitted] = useState(false);
   const [confirmationCode, setConfirmationCode] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -108,6 +117,15 @@ export function PropertyInquiryModal({
     setErrors({});
     setIsSubmitting(true);
 
+    const rawImage = property.image || property.images?.[0] || "";
+    const safePropertyImage =
+      (rawImage.startsWith("https://") ||
+        rawImage.startsWith("http://") ||
+        rawImage.startsWith("/")) &&
+      rawImage.length <= 1000
+        ? rawImage
+        : undefined;
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
@@ -121,7 +139,7 @@ export function PropertyInquiryModal({
           propertyTitle: property.title,
           propertyLocation: property.location,
           propertyPrice: property.formattedPrice,
-          propertyImage: property.image || property.images?.[0],
+          ...(safePropertyImage ? { propertyImage: safePropertyImage } : {}),
           source: "property-inquiry-modal",
         }),
       });
@@ -135,10 +153,13 @@ export function PropertyInquiryModal({
       if (response.ok && res.success) {
         setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
         setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", notes: "" });
+        setTouched({ name: false, email: false, phone: false, message: false });
         toast.success("Inquiry Sent", {
-          description: `Our private office received your inquiry for ${property.title}.`,
+          description: `Your inquiry for ${property.title} was emailed directly to our team.`,
         });
-        setTimeout(() => {
+        if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => {
           setSubmitted(false);
           onClose();
         }, 2000);
@@ -161,6 +182,11 @@ export function PropertyInquiryModal({
   };
 
   if (!property) return null;
+
+  const previewImage =
+    property.image ||
+    property.images?.[0] ||
+    "/images/estates/canyon-ridge-estate.jpg";
 
   return (
     <Sheet open={!!property} onOpenChange={(open) => !open && onClose()}>
@@ -186,7 +212,7 @@ export function PropertyInquiryModal({
                 <CheckCircle2 className="size-8" />
               </div>
               <h3 className="text-xl font-medium text-foreground">
-                Inquiry Confirmed
+                Inquiry Sent
               </h3>
               {confirmationCode && (
                 <span className="rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
@@ -194,8 +220,8 @@ export function PropertyInquiryModal({
                 </span>
               )}
               <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-                Our private office has received your inquiry for{" "}
-                <strong>{property.title}</strong> and will follow up shortly.
+                Your inquiry for <strong>{property.title}</strong> has been sent
+                to our admin inbox. We will reply to you via email.
               </p>
             </div>
           </div>
@@ -209,13 +235,13 @@ export function PropertyInquiryModal({
             <div className="flex items-center gap-3.5 rounded-[2px] border border-border bg-secondary/40 p-3">
               <div className="relative size-16 shrink-0 overflow-hidden rounded-[2px] bg-secondary">
                 <Image
-                  src={property.image}
+                  src={previewImage}
                   alt={property.title}
                   fill
                   sizes="64px"
                   unoptimized={
-                    property.image.startsWith("data:") ||
-                    property.image.startsWith("blob:")
+                    previewImage.startsWith("data:") ||
+                    previewImage.startsWith("blob:")
                   }
                   className="object-cover"
                 />

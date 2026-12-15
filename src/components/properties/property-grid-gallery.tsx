@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef, type TouchEvent } from "react";
 import Image from "next/image";
-import { Grid3x3, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Grid3x3, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface PropertyGridGalleryProps {
@@ -18,8 +18,11 @@ export function PropertyGridGallery({
 }: PropertyGridGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const didSwipeRef = useRef(false);
 
-  // Deliberate 3-photo architectural composition on the page; full filmstrip inside lightbox
+  // Deliberate 3-photo architectural composition on the page; full filmstrip below & inside lightbox
   const displayImages =
     images.length > 0 ? images : ["/images/canadian-wooden-house.jpg"];
   const mosaicImages = displayImages.slice(0, 3);
@@ -42,6 +45,50 @@ export function PropertyGridGallery({
       (prev) => (prev - 1 + displayImages.length) % displayImages.length
     );
   }, [displayImages.length]);
+
+  const handleTouchStart = useCallback((e: TouchEvent<HTMLElement>) => {
+    if (e.touches.length !== 1) return;
+    didSwipeRef.current = false;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: TouchEvent<HTMLElement>) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start || displayImages.length <= 1 || e.changedTouches.length === 0) {
+        return;
+      }
+
+      const deltaX = e.changedTouches[0].clientX - start.x;
+      const deltaY = e.changedTouches[0].clientY - start.y;
+
+      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        didSwipeRef.current = true;
+        if (deltaX < 0) {
+          nextImage();
+        } else {
+          prevImage();
+        }
+      }
+    },
+    [displayImages.length, nextImage, prevImage]
+  );
+
+  // Keep active thumbnail visible in horizontal mobile filmstrip
+  useEffect(() => {
+    const activeThumb = thumbnailRefs.current[activeIdx];
+    if (activeThumb) {
+      activeThumb.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+  }, [activeIdx]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -83,12 +130,20 @@ export function PropertyGridGallery({
         className
       )}
     >
-      {/* Deliberate 3-Photo Editorial Gallery Grid (near-square corners, zero overlays) */}
+      {/* Editorial Gallery Stage — swipeable mobile carousel, 3-photo mosaic on desktop */}
       <div className="grid grid-cols-1 md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px">
         <div
-          onClick={() => openLightbox(activeIdx)}
+          onClick={() => {
+            if (didSwipeRef.current) {
+              didSwipeRef.current = false;
+              return;
+            }
+            openLightbox(activeIdx);
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className={cn(
-            "group relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-muted md:aspect-auto md:h-full",
+            "group relative aspect-[4/3] w-full touch-pan-y cursor-pointer overflow-hidden bg-muted md:aspect-auto md:h-full",
             mosaicImages.length > 1 ? "md:col-span-2" : "md:col-span-3"
           )}
         >
@@ -105,6 +160,75 @@ export function PropertyGridGallery({
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             draggable={false}
           />
+
+          {/* Mobile Carousel Controls & Counter Pill */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-3 md:hidden">
+            <div className="flex items-center justify-between gap-2">
+              <span className="pointer-events-auto rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                {activeIdx + 1} / {displayImages.length}
+              </span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openLightbox(activeIdx);
+                }}
+                aria-label="Expand fullscreen gallery"
+                className="pointer-events-auto flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition-colors active:scale-95"
+              >
+                <Expand className="size-3.5" />
+              </button>
+            </div>
+
+            {displayImages.length > 1 && (
+              <>
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevImage();
+                    }}
+                    aria-label="Previous gallery photo"
+                    className="pointer-events-auto flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
+                  >
+                    <ChevronLeft className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextImage();
+                    }}
+                    aria-label="Next gallery photo"
+                    className="pointer-events-auto flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
+                  >
+                    <ChevronRight className="size-4" />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-center gap-1.5 pb-0.5">
+                  {displayImages.map((_, i) => (
+                    <button
+                      key={`dot-${i}`}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveIdx(i);
+                      }}
+                      aria-label={`Go to photo ${i + 1}`}
+                      className={cn(
+                        "pointer-events-auto h-1.5 rounded-full transition-all",
+                        activeIdx === i
+                          ? "w-5 bg-white"
+                          : "w-1.5 bg-white/55"
+                      )}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
         {mosaicImages.length > 1 && (
@@ -135,62 +259,67 @@ export function PropertyGridGallery({
         )}
       </div>
 
-      {/* Quiet Navigation Strip Below Photography */}
-      <div className="flex w-full flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-14">
+      {/* Scrollable Thumbnail Filmstrip Below Photography */}
+      <div className="flex w-full flex-col gap-3 px-4 py-3.5 sm:px-8 md:flex-row md:items-center md:justify-between md:py-4 lg:px-14">
         {displayImages.length > 1 ? (
-          <div className="flex items-center gap-2 overflow-x-auto py-0.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={prevImage}
               aria-label="Previous gallery photo"
-              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70"
+              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
             >
               <ChevronLeft className="size-4" />
             </button>
 
-            {displayImages.slice(0, 6).map((src, i) => (
-              <button
-                key={`${src}-inline-${i}`}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
-                aria-current={activeIdx === i ? "true" : undefined}
-                className={cn(
-                  "relative h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[2px] border transition-opacity",
-                  activeIdx === i
-                    ? "border-accent opacity-100"
-                    : "border-border opacity-65 hover:opacity-100"
-                )}
-              >
-                <Image
-                  src={src}
-                  alt={`${title} thumbnail ${i + 1}`}
-                  fill
-                  unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
-                  sizes="64px"
-                  className="object-cover"
-                  draggable={false}
-                />
-              </button>
-            ))}
+            <div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto py-1">
+              {displayImages.map((src, i) => (
+                <button
+                  key={`${src}-inline-${i}`}
+                  ref={(el) => {
+                    thumbnailRefs.current[i] = el;
+                  }}
+                  type="button"
+                  onClick={() => setActiveIdx(i)}
+                  aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
+                  aria-current={activeIdx === i ? "true" : undefined}
+                  className={cn(
+                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-all sm:h-12 sm:w-16",
+                    activeIdx === i
+                      ? "border-accent opacity-100 ring-2 ring-accent/70 ring-offset-1 ring-offset-background"
+                      : "border-border opacity-65 hover:opacity-100"
+                  )}
+                >
+                  <Image
+                    src={src}
+                    alt={`${title} thumbnail ${i + 1}`}
+                    fill
+                    unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
+                    sizes="80px"
+                    className="object-cover"
+                    draggable={false}
+                  />
+                </button>
+              ))}
+            </div>
 
             <button
               type="button"
               onClick={nextImage}
               aria-label="Next gallery photo"
-              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70"
+              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
             >
               <ChevronRight className="size-4" />
             </button>
           </div>
         ) : (
-          <div />
+          <div className="hidden md:block" />
         )}
 
         <button
           type="button"
           onClick={() => openLightbox(activeIdx)}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-secondary/70 md:w-auto md:border-0 md:bg-transparent md:px-0 md:py-0 md:text-muted-foreground md:hover:bg-transparent md:hover:text-foreground"
         >
           <Grid3x3 className="size-3.5 text-accent" />
           <span>
@@ -236,7 +365,11 @@ export function PropertyGridGallery({
           </div>
 
           {/* Lightbox Main Stage */}
-          <div className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-3 sm:px-12">
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex flex-1 touch-pan-y items-center justify-center overflow-hidden px-4 py-3 sm:px-12"
+          >
             {/* Previous Button */}
             <button
               type="button"

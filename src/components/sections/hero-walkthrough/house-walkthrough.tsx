@@ -5,9 +5,9 @@ import { useLenis } from "lenis/react";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
-const MAX_BITMAP_CACHE_DESKTOP = 120;
+const MAX_BITMAP_CACHE_DESKTOP = 240;
 const MAX_BITMAP_CACHE_MOBILE = 72;
-const SCROLL_SMOOTHING = 0.28;
+const SCROLL_SMOOTHING_RATE = 45; // Time-based exponential rate (1/s) used when native scroll runs without Lenis
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
@@ -24,10 +24,10 @@ export function HouseWalkthrough() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const wakeLoopRef = useRef<(() => void) | null>(null);
+  const wakeLoopRef = useRef<((scrollY?: number) => void) | null>(null);
 
-  useLenis(() => {
-    wakeLoopRef.current?.();
+  useLenis((lenis) => {
+    wakeLoopRef.current?.(lenis.scroll);
   });
 
   useEffect(() => {
@@ -46,7 +46,9 @@ export function HouseWalkthrough() {
     const maxCacheSize = isMobileViewport
       ? MAX_BITMAP_CACHE_MOBILE
       : MAX_BITMAP_CACHE_DESKTOP;
-    const maxSlots = isMobileViewport ? 72 : 120;
+    const maxSlots = isMobileViewport
+      ? MAX_BITMAP_CACHE_MOBILE
+      : MAX_BITMAP_CACHE_DESKTOP;
 
     const ctx = canvas.getContext("2d", { alpha: false });
     const abortController = new AbortController();
@@ -59,15 +61,22 @@ export function HouseWalkthrough() {
 
     let hasCanvasPainted = false;
     let rafId = 0;
+    let lastTickTime = 0;
+    let lastLenisAt = 0;
     let targetProgress = 0;
     let displayProgress = 0;
     let lastDrawnIdx = -1;
     let lastVideoSeekTarget = -1;
+    let cachedSectionTop = section.getBoundingClientRect().top + window.scrollY;
     let cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
 
-    const measureTargetProgress = () => {
-      const top = section.getBoundingClientRect().top;
-      targetProgress = clamp(-top / cachedTravel, 0, 1);
+    const updateLayoutMetrics = () => {
+      cachedSectionTop = section.getBoundingClientRect().top + window.scrollY;
+      cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+    };
+
+    const measureTargetProgress = (scrollY = window.scrollY) => {
+      targetProgress = clamp((scrollY - cachedSectionTop) / cachedTravel, 0, 1);
     };
 
     const syncCanvasToBitmap = (bitmap: ImageBitmap) => {
@@ -141,6 +150,22 @@ export function HouseWalkthrough() {
       video.pause();
     };
 
+    const setLastFallback = (bmp: ImageBitmap) => {
+      if (lastFallbackBitmap && lastFallbackBitmap !== bmp) {
+        let inCache = false;
+        for (const cached of bitmapCache.values()) {
+          if (cached === lastFallbackBitmap) {
+            inCache = true;
+            break;
+          }
+        }
+        if (!inCache) {
+          lastFallbackBitmap.close();
+        }
+      }
+      lastFallbackBitmap = bmp;
+    };
+
     const drawCanvasAtProgress = (progress: number, force = false) => {
       if (!ctx || !hasCanvasPainted || totalSlots <= 0) return;
 
@@ -156,12 +181,12 @@ export function HouseWalkthrough() {
       if (exactBmp) {
         drawBitmap1To1(exactBmp);
         lastDrawnIdx = targetIdx;
-        lastFallbackBitmap = exactBmp;
+        setLastFallback(exactBmp);
         return;
       }
 
       const fallback = findNearestCachedBitmap(targetIdx);
-      if (fallback) {
+      if (fallback && (fallback.idx !== lastDrawnIdx || force)) {
         drawBitmap1To1(fallback.bmp);
         lastDrawnIdx = fallback.idx;
       }
@@ -181,54 +206,83 @@ export function HouseWalkthrough() {
       const maxTime = Math.max(0, video.duration - 0.05);
       const targetTime = clamp(progress * maxTime, 0, maxTime);
       if (
-        Math.abs(targetTime - video.currentTime) > 0.03 &&
-        Math.abs(targetTime - lastVideoSeekTarget) > 0.015
+        Math.abs(targetTime - video.currentTime) > 0.06 &&
+        Math.abs(targetTime - lastVideoSeekTarget) > 0.03
       ) {
         lastVideoSeekTarget = targetTime;
         video.currentTime = targetTime;
       }
     };
 
-    const tick = () => {
+    const renderAtProgress = (progress: number) => {
+      if (hasCanvasPainted) {
+        drawCanvasAtProgress(progress);
+      } else {
+        flushVideoSeek(progress);
+      }
+    };
+
+    const tick = (now: number) => {
       rafId = 0;
-      measureTargetProgress();
+      measureTargetProgress(window.scrollY);
+
+      const dt =
+        lastTickTime > 0 ? clamp((now - lastTickTime) / 1000, 0.001, 0.05) : 1 / 60;
+      lastTickTime = now;
 
       const diff = targetProgress - displayProgress;
-      const isSettled = Math.abs(diff) <= 0.0004;
-      displayProgress = isSettled
-        ? targetProgress
-        : displayProgress + diff * SCROLL_SMOOTHING;
-
-      if (hasCanvasPainted) {
-        drawCanvasAtProgress(displayProgress);
+      const isSettled = Math.abs(diff) <= 0.0002;
+      if (isSettled) {
+        displayProgress = targetProgress;
+        lastTickTime = 0;
       } else {
-        flushVideoSeek(displayProgress);
+        const alpha = 1 - Math.exp(-SCROLL_SMOOTHING_RATE * dt);
+        displayProgress += diff * alpha;
       }
+
+      renderAtProgress(displayProgress);
 
       if (!isSettled && !reducedMotion && !abortController.signal.aborted) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    const scheduleTick = () => {
-      if (reducedMotion || rafId) return;
+    const scheduleNativeTick = () => {
+      if (reducedMotion || abortController.signal.aborted || rafId) return;
       rafId = window.requestAnimationFrame(tick);
     };
 
-    wakeLoopRef.current = scheduleTick;
+    const handleLenisScroll = (scrollY?: number) => {
+      if (reducedMotion || abortController.signal.aborted) return;
+      lastLenisAt = performance.now();
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+        lastTickTime = 0;
+      }
+      measureTargetProgress(scrollY);
+      displayProgress = targetProgress;
+      renderAtProgress(displayProgress);
+    };
+
+    wakeLoopRef.current = handleLenisScroll;
 
     const resizeObserver = new ResizeObserver(() => {
-      cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+      updateLayoutMetrics();
       measureTargetProgress();
       displayProgress = targetProgress;
+      lastTickTime = 0;
       if (hasCanvasPainted) {
         drawCanvasAtProgress(displayProgress, true);
       }
     });
+    resizeObserver.observe(section);
     resizeObserver.observe(sticky);
 
     const handleNativeScroll = () => {
-      scheduleTick();
+      // Skip scheduling a separate RAF when Lenis is actively driving this frame
+      if (performance.now() - lastLenisAt < 50) return;
+      scheduleNativeTick();
     };
     const handleVideoReady = () => {
       measureTargetProgress();
@@ -308,8 +362,11 @@ export function HouseWalkthrough() {
                   0,
                   totalSlots - 1
                 );
-                if (slot === activeSlot) {
-                  scheduleTick();
+                if (
+                  slot === activeSlot ||
+                  Math.abs(slot - activeSlot) < Math.abs(lastDrawnIdx - activeSlot)
+                ) {
+                  drawCanvasAtProgress(displayProgress, true);
                 }
               }
             },
@@ -384,6 +441,12 @@ export function HouseWalkthrough() {
           ref={canvasRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
+        />
+
+        {/* Subtle Top Contrast Scrim Behind Navbar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#171716]/55 to-transparent"
         />
 
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}

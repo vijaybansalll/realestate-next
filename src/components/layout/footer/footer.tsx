@@ -1,44 +1,24 @@
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { FOOTER_SECTIONS } from "@/data";
 import { siteConfig } from "@/config/site";
 
-const TwitterIcon = () => (
+const WhatsAppIcon = () => (
   <svg
     width="20"
     height="20"
-    viewBox="0 0 16 16"
+    viewBox="0 0 24 24"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
   >
     <path
-      d="M11.791 2.188 8.46 5.996 5.58 2.188H1.408l4.984 6.518-4.723 5.399H3.69l3.646-4.166 3.187 4.166h4.068l-5.196-6.87 4.417-5.047zm-.71 10.707L3.77 3.335h1.2l7.23 9.56z"
+      d="M12.03 2C6.506 2 2.025 6.477 2.022 11.998a9.92 9.92 0 0 0 1.43 5.14L2 22l5.018-1.412A9.97 9.97 0 0 0 12.027 22h.004C17.552 22 22.03 17.523 22.033 12c.002-2.671-1.038-5.182-2.928-7.072A9.93 9.93 0 0 0 12.03 2m5.847 14.2c-.246.69-1.43 1.32-1.99 1.404-.508.076-1.152.108-1.858-.116a17.2 17.2 0 0 1-1.682-.622c-2.96-1.278-4.892-4.254-5.04-4.45-.148-.198-1.203-1.6-1.203-3.052s.761-2.164 1.032-2.46c.27-.295.59-.37.787-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.838 2.043.912 2.19.074.148.123.32.025.518-.098.198-.147.32-.295.493-.148.172-.31.385-.443.517-.148.148-.302.309-.13.605.172.295.766 1.264 1.646 2.049 1.13 1.008 2.083 1.32 2.378 1.468.296.148.468.123.64-.074.173-.197.739-.862.936-1.158.197-.295.394-.246.665-.148.271.099 1.723.813 2.018.96.296.149.493.223.567.346.073.123.073.715-.173 1.404"
       fill="currentColor"
     />
-  </svg>
-);
-
-const LinkedinIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 16 16"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <g clipPath="url(#footer01-linkedin-clip)">
-      <path
-        d="M13.633 13.633h-2.37V9.92c0-.885-.017-2.025-1.234-2.025-1.235 0-1.424.965-1.424 1.96v3.778h-2.37V5.998H8.51v1.043h.031a2.5 2.5 0 0 1 2.246-1.233c2.403 0 2.846 1.58 2.846 3.637zM3.56 4.954a1.376 1.376 0 1 1 0-2.751 1.376 1.376 0 0 1 0 2.751m1.185 8.679H2.372V5.998h2.373zM14.815.001H1.18A1.17 1.17 0 0 0 0 1.154v13.691A1.17 1.17 0 0 0 1.18 16h13.635A1.17 1.17 0 0 0 16 14.845V1.153A1.17 1.17 0 0 0 14.815 0"
-        fill="currentColor"
-      />
-    </g>
-    <defs>
-      <clipPath id="footer01-linkedin-clip">
-        <path d="M0 0h16v16H0z" />
-      </clipPath>
-    </defs>
   </svg>
 );
 
@@ -93,29 +73,14 @@ export function Footer() {
                     className="rounded-[4px]"
                     render={
                       <a
-                        href={siteConfig.social.twitter}
+                        href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(siteConfig.contact.whatsappMessage)}`}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label="Twitter"
+                        aria-label="WhatsApp"
                       />
                     }
                   >
-                    <TwitterIcon />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    className="rounded-[4px]"
-                    render={
-                      <a
-                        href={siteConfig.social.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="LinkedIn"
-                      />
-                    }
-                  >
-                    <LinkedinIcon />
+                    <WhatsAppIcon />
                   </Button>
                   <Button
                     variant="outline"
@@ -131,6 +96,19 @@ export function Footer() {
                     }
                   >
                     <InstagramIcon />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    className="rounded-[4px]"
+                    render={
+                      <a
+                        href={`mailto:${siteConfig.contact.email}`}
+                        aria-label="Email"
+                      />
+                    }
+                  >
+                    <Mail className="size-4" />
                   </Button>
                 </div>
               </div>

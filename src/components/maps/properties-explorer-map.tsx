@@ -88,6 +88,7 @@ export function PropertiesExplorerMap({
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const prevHighlightedIdsRef = useRef<Set<string>>(new Set());
   const prevFilterSignatureRef = useRef<string | null>(null);
+  const prevIdsSignatureRef = useRef<string | null>(null);
 
   const regionOptions = useMemo(() => {
     const counts = new Map<string, number>();
@@ -276,7 +277,13 @@ export function PropertiesExplorerMap({
 
   // Rebuild pins when visibleProperties change and fit map bounds
   useEffect(() => {
-    if (!mapReady) return;
+    if (!mapReady) {
+      prevFilterSignatureRef.current = null;
+      prevIdsSignatureRef.current = null;
+      return;
+    }
+
+    let rendered = false;
 
     if (useGoogle && gMapRef.current && gMapsNsRef.current) {
       const map = gMapRef.current;
@@ -302,78 +309,70 @@ export function PropertiesExplorerMap({
 
         gOverlaysRef.current.set(prop.id, overlay);
       }
+      rendered = true;
+    } else {
+      const L = lLeafletRef.current;
+      const map = lMapRef.current;
+      const layer = lMarkersLayerRef.current;
+      if (!L || !map || !layer) return;
 
-      const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : externalProperties?.map((p) => p.id).join(",") ?? ""}`;
-      const hasFilterActive =
-        activeRegion !== "all" ||
-        (showSearchAndPurpose &&
-          (purposeFilter !== "all" || searchQuery.trim() !== ""));
-      if (
-        hasFilterActive ||
-        (prevFilterSignatureRef.current !== null &&
-          prevFilterSignatureRef.current !== filterSignature)
-      ) {
-        fitAllProperties(visibleProperties);
+      layer.clearLayers();
+      lMarkerMapRef.current.clear();
+
+      for (const prop of visibleProperties) {
+        const coords = resolvePropertyCoordinates(prop);
+        const isSelected = prop.id === selectedId;
+        const isHighlighted = prop.id === hoveredId || isSelected;
+
+        const marker = L.marker([coords.lat, coords.lng], {
+          icon: createPricePillMarkerIcon(L, {
+            priceLabel: formatShortPrice(prop.price, prop.purpose),
+            active: isHighlighted,
+          }),
+          zIndexOffset: isSelected ? 600 : isHighlighted ? 500 : 0,
+        }).addTo(layer);
+
+        marker.bindTooltip(
+          `<div style="font-size:11px;font-weight:600;">${escapeHtml(prop.title)}</div><div style="font-size:10px;opacity:0.75;">${escapeHtml(prop.location)}</div>`,
+          {
+            direction: "top",
+            offset: [0, -34],
+            opacity: 0.95,
+          }
+        );
+
+        marker.on("mouseover", () => setHoveredId(prop.id));
+        marker.on("mouseout", () =>
+          setHoveredId((prev) => (prev === prop.id ? null : prev))
+        );
+        marker.on("click", () => focusPropertyOnMap(prop));
+
+        lMarkerMapRef.current.set(prop.id, marker);
       }
-      prevFilterSignatureRef.current = filterSignature;
-      prevHighlightedIdsRef.current = new Set(
-        [hoveredId, selectedId].filter((id): id is string => Boolean(id))
-      );
-      return;
+      rendered = true;
     }
 
-    const L = lLeafletRef.current;
-    const map = lMapRef.current;
-    const layer = lMarkersLayerRef.current;
-    if (!L || !map || !layer) return;
+    if (!rendered) return;
 
-    layer.clearLayers();
-    lMarkerMapRef.current.clear();
+    const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : ""}`;
+    const idsSignature = visibleProperties.map((p) => p.id).join(",");
+    const isInitialFit = prevFilterSignatureRef.current === null;
+    const filterChanged = prevFilterSignatureRef.current !== filterSignature;
+    const idsChanged = prevIdsSignatureRef.current !== idsSignature;
+    const hasSelectedInView =
+      Boolean(selectedId) &&
+      visibleProperties.some((prop) => prop.id === selectedId);
 
-    for (const prop of visibleProperties) {
-      const coords = resolvePropertyCoordinates(prop);
-      const isSelected = prop.id === selectedId;
-      const isHighlighted = prop.id === hoveredId || isSelected;
-
-      const marker = L.marker([coords.lat, coords.lng], {
-        icon: createPricePillMarkerIcon(L, {
-          priceLabel: formatShortPrice(prop.price, prop.purpose),
-          active: isHighlighted,
-        }),
-        zIndexOffset: isSelected ? 600 : isHighlighted ? 500 : 0,
-      }).addTo(layer);
-
-      marker.bindTooltip(
-        `<div style="font-size:11px;font-weight:600;">${escapeHtml(prop.title)}</div><div style="font-size:10px;opacity:0.75;">${escapeHtml(prop.location)}</div>`,
-        {
-          direction: "top",
-          offset: [0, -34],
-          opacity: 0.95,
-        }
-      );
-
-      marker.on("mouseover", () => setHoveredId(prop.id));
-      marker.on("mouseout", () =>
-        setHoveredId((prev) => (prev === prop.id ? null : prev))
-      );
-      marker.on("click", () => focusPropertyOnMap(prop));
-
-      lMarkerMapRef.current.set(prop.id, marker);
-    }
-
-    const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : externalProperties?.map((p) => p.id).join(",") ?? ""}`;
-    const hasFilterActive =
-      activeRegion !== "all" ||
-      (showSearchAndPurpose &&
-        (purposeFilter !== "all" || searchQuery.trim() !== ""));
     if (
-      hasFilterActive ||
-      (prevFilterSignatureRef.current !== null &&
-        prevFilterSignatureRef.current !== filterSignature)
+      isInitialFit ||
+      filterChanged ||
+      (idsChanged && !hasSelectedInView)
     ) {
       fitAllProperties(visibleProperties);
     }
+
     prevFilterSignatureRef.current = filterSignature;
+    prevIdsSignatureRef.current = idsSignature;
     prevHighlightedIdsRef.current = new Set(
       [hoveredId, selectedId].filter((id): id is string => Boolean(id))
     );

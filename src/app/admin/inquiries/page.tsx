@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Calendar,
   Clock,
@@ -70,6 +71,7 @@ function formatInquiryDate(iso: string): string {
 }
 
 export default function AdminInquiriesPage() {
+  const router = useRouter();
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLiveDb, setIsLiveDb] = useState(false);
@@ -83,10 +85,18 @@ export default function AdminInquiriesPage() {
     setIsLoading(true);
     try {
       const res = await fetch("/api/admin/inquiries");
+      if (res.status === 401) {
+        toast.error("Admin Session Expired", {
+          description: "Please sign in again to view inquiries.",
+        });
+        router.push("/login");
+        return;
+      }
       const json = (await res.json()) as {
         success?: boolean;
         data?: InquiryRecord[];
         isLiveSupabase?: boolean;
+        error?: string;
       };
       if (res.ok && json.success && Array.isArray(json.data)) {
         setInquiries(json.data);
@@ -96,17 +106,29 @@ export default function AdminInquiriesPage() {
             description: `Loaded ${json.data.length} inquiry record${json.data.length === 1 ? "" : "s"}.`,
           });
         }
+      } else if (showToast) {
+        toast.error("Refresh Failed", {
+          description: json.error || "Could not load inquiries.",
+        });
+      }
+    } catch {
+      if (showToast) {
+        toast.error("Network error while loading inquiries.");
       }
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     let mounted = true;
     async function initLoad() {
       try {
         const res = await fetch("/api/admin/inquiries");
+        if (mounted && res.status === 401) {
+          router.push("/login");
+          return;
+        }
         const json = (await res.json()) as {
           success?: boolean;
           data?: InquiryRecord[];
@@ -116,6 +138,8 @@ export default function AdminInquiriesPage() {
           setInquiries(json.data);
           setIsLiveDb(Boolean(json.isLiveSupabase));
         }
+      } catch {
+        // Keep initial empty state if offline
       } finally {
         if (mounted) setIsLoading(false);
       }
@@ -124,7 +148,7 @@ export default function AdminInquiriesPage() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [router]);
 
   const handleUpdate = async (
     id: string,
@@ -142,6 +166,13 @@ export default function AdminInquiriesPage() {
           body: JSON.stringify(patch),
         }
       );
+      if (res.status === 401) {
+        toast.error("Admin Session Expired", {
+          description: "Please sign in again to update inquiries.",
+        });
+        router.push("/login");
+        return;
+      }
       const json = (await res.json()) as {
         success?: boolean;
         data?: InquiryRecord;
@@ -157,6 +188,8 @@ export default function AdminInquiriesPage() {
           description: json.error || "Could not update inquiry.",
         });
       }
+    } catch {
+      toast.error("Network error while updating inquiry.");
     } finally {
       setSavingId(null);
     }
@@ -171,12 +204,21 @@ export default function AdminInquiriesPage() {
           method: "DELETE",
         }
       );
+      if (res.status === 401) {
+        toast.error("Admin Session Expired", {
+          description: "Please sign in again to delete inquiries.",
+        });
+        router.push("/login");
+        return;
+      }
       if (res.ok) {
         setInquiries((prev) => prev.filter((item) => item.id !== id));
         toast.success("Inquiry Deleted");
       } else {
         toast.error("Failed to delete inquiry");
       }
+    } catch {
+      toast.error("Network error while deleting inquiry.");
     } finally {
       setSavingId(null);
     }

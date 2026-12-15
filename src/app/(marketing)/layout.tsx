@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Navbar, Footer, SmoothScroll, WhatsAppButton } from "@/components/layout";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
-import { CompareTrayBar } from "@/components/properties/compare-tray-bar";
 import { ConsentBanner } from "@/components/privacy/consent-banner";
 
 export default function MarketingLayout({
@@ -16,7 +15,6 @@ export default function MarketingLayout({
           <Navbar />
         </Suspense>
         {children}
-        <CompareTrayBar />
         <ConsentBanner />
         <Footer />
         <Suspense fallback={null}>

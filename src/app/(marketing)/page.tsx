@@ -1,6 +1,8 @@
 import {
   HouseWalkthrough,
+  Stats,
   FeaturedProperties,
+  FeaturesBento,
   PropertiesMapSection,
   CTA,
 } from "@/components/sections";
@@ -10,9 +12,13 @@ export default function Home() {
     <main className="relative min-h-screen bg-background font-sans text-foreground transition-colors duration-200">
       <HouseWalkthrough />
 
+      <Stats />
+
       <div className="bg-background">
         <FeaturedProperties />
       </div>
+
+      <FeaturesBento />
 
       <PropertiesMapSection
         id="locations-map"

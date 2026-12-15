@@ -1,4 +1,5 @@
 export { HouseWalkthrough } from "./hero-walkthrough";
+export { FeaturesBento } from "./features-bento";
 export { AccordionGallery } from "./portfolio-gallery";
 export {
   SpatialTransformation,

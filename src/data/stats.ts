@@ -2,15 +2,15 @@ import type { StatItem } from "@/types";
 
 export const ESTATE_STATS: StatItem[] = [
   {
-    value: "$1.8B+",
-    label: "Represented Residential Volume",
-  },
-  {
     value: "45+",
-    label: "Built & Restored Commissions",
+    label: "Total Projects Delivered",
   },
   {
-    value: "14",
-    label: "Architectural Enclaves Served",
+    value: "120+",
+    label: "Customers Satisfied",
+  },
+  {
+    value: "15+",
+    label: "Years of Architectural Craft",
   },
 ];
