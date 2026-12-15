@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Globe,
   MapPin,
   Search,
@@ -19,7 +18,6 @@ import { useProperties } from "@/hooks";
 import {
   DEFAULT_MAP_CENTER,
   extractRegionLabel,
-  formatCoordinates,
   formatShortPrice,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
@@ -48,6 +46,7 @@ export interface PropertiesExplorerMapProps {
   onResetFilters?: () => void;
   showSearchAndPurpose?: boolean;
   showPropertyList?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
@@ -56,6 +55,7 @@ export function PropertiesExplorerMap({
   onResetFilters,
   showSearchAndPurpose = true,
   showPropertyList = true,
+  compact = false,
   className,
 }: PropertiesExplorerMapProps) {
   const { properties: sourceProperties } = useProperties({
@@ -474,173 +474,174 @@ export function PropertiesExplorerMap({
   return (
     <div
       className={cn(
-        "relative isolate z-0 w-full overflow-hidden border-y border-border bg-card",
+        "relative isolate z-0 w-full overflow-hidden bg-card",
+        compact
+          ? "rounded-[4px] border border-border/80"
+          : "border-y border-border",
         className
       )}
     >
-      {/* Top Location Explorer Toolbar */}
-      <div className="border-b border-border">
-        <div className="w-full space-y-3 px-5 py-4 sm:px-8 lg:px-14">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            {showSearchAndPurpose ? (
-              <div className="flex flex-1 flex-wrap items-center gap-2.5">
-                <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Jump to city, state, or estate..."
-                    className="h-9 w-full rounded-[4px] border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery("")}
-                      aria-label="Clear location search"
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  )}
+      {/* Top Location Explorer Toolbar (skipped in compact homepage mode) */}
+      {!compact && (
+        <div className="border-b border-border">
+          <div className="w-full space-y-3 px-5 py-4 sm:px-8 lg:px-14">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              {showSearchAndPurpose ? (
+                <div className="flex flex-1 flex-wrap items-center gap-2.5">
+                  <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Jump to city, state, or estate..."
+                      className="h-9 w-full rounded-[4px] border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery("")}
+                        aria-label="Clear location search"
+                        className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
+                      >
+                        <X className="size-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="inline-flex rounded-[4px] border border-border bg-background p-1">
+                    {(["all", "buy", "rent"] as const).map((purpose) => (
+                      <button
+                        key={purpose}
+                        type="button"
+                        onClick={() => setPurposeFilter(purpose)}
+                        className={cn(
+                          "cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                          purposeFilter === purpose
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        {purpose === "all"
+                          ? "All"
+                          : purpose === "buy"
+                            ? "For Sale"
+                            : "For Lease"}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="inline-flex rounded-[4px] border border-border bg-background p-1">
-                  {(["all", "buy", "rent"] as const).map((purpose) => (
-                    <button
-                      key={purpose}
-                      type="button"
-                      onClick={() => setPurposeFilter(purpose)}
-                      className={cn(
-                        "cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
-                        purposeFilter === purpose
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      {purpose === "all"
-                        ? "All"
-                        : purpose === "buy"
-                          ? "For Sale"
-                          : "For Lease"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Compass className="size-4 text-accent" />
-                <span>
-                  Click any location or map pin to preview the residence and
-                  jump to its site
-                </span>
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
-              <Badge
-                variant="outline"
-                className="border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-foreground"
-              >
-                {visibleProperties.length}{" "}
-                {visibleProperties.length === 1 ? "Property" : "Properties"}{" "}
-                Pinned
-              </Badge>
-
-              {visibleProperties.length > 0 && (
-                <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-background">
-                  <button
-                    type="button"
-                    onClick={() => handleStepProperty(-1)}
-                    aria-label="Previous property location"
-                    title="Previous property location"
-                    className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
-                  >
-                    <ChevronLeft className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (selectedIndex >= 0) {
-                        handleStepProperty(1);
-                      } else {
-                        focusPropertyOnMap(visibleProperties[0]);
-                      }
-                    }}
-                    className="h-full cursor-pointer border-x border-border px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-secondary"
-                  >
-                    {selectedIndex >= 0
-                      ? `${selectedIndex + 1} / ${visibleProperties.length}`
-                      : "Browse Pins"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStepProperty(1)}
-                    aria-label="Next property location"
-                    title="Next property location"
-                    className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
-                  >
-                    <ChevronRight className="size-3.5" />
-                  </button>
+              ) : (
+                <div className="text-xs text-muted-foreground">
+                  Select a pinned property to preview details.
                 </div>
               )}
 
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setSelectedId(null);
-                  fitAllProperties(visibleProperties);
-                }}
-                className="h-8 cursor-pointer text-xs"
-              >
-                <Globe className="mr-1.5 size-3.5 text-muted-foreground" />
-                Fit All Pins
-              </Button>
-            </div>
-          </div>
+              <div className="flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
+                <Badge
+                  variant="outline"
+                  className="border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-foreground"
+                >
+                  {visibleProperties.length}{" "}
+                  {visibleProperties.length === 1 ? "Property" : "Properties"}{" "}
+                  Pinned
+                </Badge>
 
-          {regionOptions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRegion("all");
-                  setSelectedId(null);
-                }}
-                className={cn(
-                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                  activeRegion === "all"
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
+                {visibleProperties.length > 0 && (
+                  <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-background">
+                    <button
+                      type="button"
+                      onClick={() => handleStepProperty(-1)}
+                      aria-label="Previous property location"
+                      title="Previous property location"
+                      className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
+                    >
+                      <ChevronLeft className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (selectedIndex >= 0) {
+                          handleStepProperty(1);
+                        } else {
+                          focusPropertyOnMap(visibleProperties[0]);
+                        }
+                      }}
+                      className="h-full cursor-pointer border-x border-border px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-secondary"
+                    >
+                      {selectedIndex >= 0
+                        ? `${selectedIndex + 1} / ${visibleProperties.length}`
+                        : "Browse Pins"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleStepProperty(1)}
+                      aria-label="Next property location"
+                      title="Next property location"
+                      className="flex h-full cursor-pointer items-center justify-center px-2 text-foreground transition-colors hover:bg-secondary"
+                    >
+                      <ChevronRight className="size-3.5" />
+                    </button>
+                  </div>
                 )}
-              >
-                All Locations ({sourceProperties.length})
-              </button>
 
-              {regionOptions.map(([region, count]) => (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedId(null);
+                    fitAllProperties(visibleProperties);
+                  }}
+                  className="h-8 cursor-pointer text-xs"
+                >
+                  <Globe className="mr-1.5 size-3.5 text-muted-foreground" />
+                  Fit All Pins
+                </Button>
+              </div>
+            </div>
+
+            {regionOptions.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <button
-                  key={region}
                   type="button"
                   onClick={() => {
-                    setSelectedRegion(region);
+                    setSelectedRegion("all");
                     setSelectedId(null);
                   }}
                   className={cn(
                     "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                    activeRegion === region
+                    activeRegion === "all"
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
                   )}
                 >
-                  {region} ({count})
+                  All Locations ({sourceProperties.length})
                 </button>
-              ))}
-            </div>
-          )}
+
+                {regionOptions.map(([region, count]) => (
+                  <button
+                    key={region}
+                    type="button"
+                    onClick={() => {
+                      setSelectedRegion(region);
+                      setSelectedId(null);
+                    }}
+                    className={cn(
+                      "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      activeRegion === region
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    )}
+                  >
+                    {region} ({count})
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Location Rail + Interactive Map Canvas */}
       <div
@@ -766,11 +767,64 @@ export function PropertiesExplorerMap({
             </LeafletMap>
           )}
 
+          {/* Clean Floating Pin Navigator in Compact Mode */}
+          {compact && visibleProperties.length > 0 && (
+            <div className="pointer-events-auto absolute top-3 left-3 z-[460] flex items-center gap-1.5">
+              <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-popover/90 text-popover-foreground shadow-sm backdrop-blur-md">
+                <button
+                  type="button"
+                  onClick={() => handleStepProperty(-1)}
+                  aria-label="Previous property location"
+                  className="flex h-full cursor-pointer items-center justify-center px-2 transition-colors hover:bg-secondary"
+                >
+                  <ChevronLeft className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (selectedIndex >= 0) {
+                      handleStepProperty(1);
+                    } else {
+                      focusPropertyOnMap(visibleProperties[0]);
+                    }
+                  }}
+                  className="h-full cursor-pointer border-x border-border px-2.5 text-[11px] font-medium transition-colors hover:bg-secondary"
+                >
+                  {selectedIndex >= 0
+                    ? `${selectedIndex + 1} / ${visibleProperties.length}`
+                    : `${visibleProperties.length} Locations`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepProperty(1)}
+                  aria-label="Next property location"
+                  className="flex h-full cursor-pointer items-center justify-center px-2 transition-colors hover:bg-secondary"
+                >
+                  <ChevronRight className="size-3.5" />
+                </button>
+              </div>
+
+              {selectedProperty && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(null);
+                    fitAllProperties(visibleProperties);
+                  }}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[4px] border border-border bg-popover/90 px-2.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md transition-colors hover:bg-secondary"
+                >
+                  <Globe className="size-3.5 text-muted-foreground" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Selected Residence Floating Card */}
           {selectedProperty && selectedCoords && (
             <div className="pointer-events-auto absolute right-3 bottom-3 left-3 z-[460] mx-auto max-w-md overflow-hidden rounded-[4px] border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
               <div className="flex items-stretch gap-3 p-3">
-                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
                   {selectedProperty.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -790,8 +844,8 @@ export function PropertiesExplorerMap({
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-[10px] font-medium tracking-[0.14em] text-accent uppercase">
                         {selectedProperty.purpose === "buy"
-                          ? "For Acquisition"
-                          : "Private Lease"}
+                          ? "For Sale"
+                          : "For Lease"}
                       </span>
                       <button
                         type="button"
@@ -815,50 +869,17 @@ export function PropertiesExplorerMap({
                   </div>
 
                   <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/70 pt-2">
-                    <div>
-                      <span className="block text-xs font-semibold text-foreground">
-                        {selectedProperty.formattedPrice}
-                      </span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
-                        {formatCoordinates(
-                          selectedCoords.lat,
-                          selectedCoords.lng
-                        )}
-                      </span>
-                    </div>
+                    <span className="text-xs font-semibold text-foreground">
+                      {selectedProperty.formattedPrice}
+                    </span>
 
-                    <div className="flex items-center gap-1">
-                      {visibleProperties.length > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => handleStepProperty(-1)}
-                            aria-label="Previous location"
-                            title="Previous location"
-                            className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary"
-                          >
-                            <ChevronLeft className="size-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleStepProperty(1)}
-                            aria-label="Next location"
-                            title="Next location"
-                            className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary"
-                          >
-                            <ChevronRight className="size-3.5" />
-                          </button>
-                        </>
-                      )}
-
-                      <Link
-                        href={`/properties/${selectedProperty.id}`}
-                        className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
-                      >
-                        <span>View</span>
-                        <ArrowUpRight className="size-3" />
-                      </Link>
-                    </div>
+                    <Link
+                      href={`/properties/${selectedProperty.id}`}
+                      className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                    >
+                      <span>View</span>
+                      <ArrowUpRight className="size-3" />
+                    </Link>
                   </div>
                 </div>
               </div>

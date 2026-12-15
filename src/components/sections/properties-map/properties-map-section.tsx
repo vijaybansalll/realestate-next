@@ -19,12 +19,21 @@ const LazyPropertiesExplorerMap = dynamic(
   }
 );
 
-function MapSectionSkeleton() {
+function MapSectionSkeleton({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="w-full overflow-hidden border-y border-border bg-card">
-      <div className="w-full border-b border-border px-5 py-5 sm:px-8 lg:px-14">
-        <div className="h-9 w-64 animate-pulse rounded-[4px] bg-secondary" />
-      </div>
+    <div
+      className={cn(
+        "w-full overflow-hidden bg-card",
+        compact
+          ? "rounded-[4px] border border-border/80"
+          : "border-y border-border"
+      )}
+    >
+      {!compact && (
+        <div className="w-full border-b border-border px-5 py-5 sm:px-8 lg:px-14">
+          <div className="h-9 w-64 animate-pulse rounded-[4px] bg-secondary" />
+        </div>
+      )}
       <div className="flex h-[clamp(26rem,58vh,38rem)] w-full animate-pulse items-center justify-center bg-secondary">
         <span className="text-xs text-muted-foreground">
           Loading interactive map...
@@ -41,6 +50,7 @@ export interface PropertiesMapSectionProps {
   showSearchAndPurpose?: boolean;
   showViewAllButton?: boolean;
   showPropertyList?: boolean;
+  compact?: boolean;
   eager?: boolean;
   className?: string;
 }
@@ -52,6 +62,7 @@ export function PropertiesMapSection({
   showSearchAndPurpose = true,
   showViewAllButton = true,
   showPropertyList = true,
+  compact = false,
   eager = false,
   className,
 }: PropertiesMapSectionProps) {
@@ -97,36 +108,55 @@ export function PropertiesMapSection({
       )}
     >
       <div className="w-full px-5 sm:px-8 lg:px-14">
-        <SectionHeader
-          align="between"
-          badge="Locations"
-          badgeIcon={<MapPin className="size-3.5" />}
-          title="Explore by Setting &amp; Site"
-          description="Select a pinned site on the map to open the residence dossier."
-          action={
-            showViewAllButton ? (
+        {compact ? (
+          <div className="mb-8 flex items-baseline justify-between gap-4">
+            <h2 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+              Locations
+            </h2>
+            {showViewAllButton && (
               <Link
                 href="/properties"
-                className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
+                className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent"
               >
-                View Full Catalog
+                Explore all
               </Link>
-            ) : undefined
-          }
-          className="mb-10"
-        />
+            )}
+          </div>
+        ) : (
+          <SectionHeader
+            align="between"
+            badge="Locations"
+            badgeIcon={<MapPin className="size-3.5" />}
+            title="Explore by Setting &amp; Site"
+            description="Select a pinned site on the map to open the residence dossier."
+            action={
+              showViewAllButton ? (
+                <Link
+                  href="/properties"
+                  className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
+                >
+                  View Full Catalog
+                </Link>
+              ) : undefined
+            }
+            className="mb-10"
+          />
+        )}
       </div>
 
-      {eager || shouldLoadMap ? (
-        <LazyPropertiesExplorerMap
-          properties={properties}
-          onResetFilters={onResetFilters}
-          showSearchAndPurpose={showSearchAndPurpose}
-          showPropertyList={showPropertyList}
-        />
-      ) : (
-        <MapSectionSkeleton />
-      )}
+      <div className={compact ? "w-full px-5 sm:px-8 lg:px-14" : "w-full"}>
+        {eager || shouldLoadMap ? (
+          <LazyPropertiesExplorerMap
+            properties={properties}
+            onResetFilters={onResetFilters}
+            showSearchAndPurpose={showSearchAndPurpose}
+            showPropertyList={showPropertyList}
+            compact={compact}
+          />
+        ) : (
+          <MapSectionSkeleton compact={compact} />
+        )}
+      </div>
     </section>
   );
 }
