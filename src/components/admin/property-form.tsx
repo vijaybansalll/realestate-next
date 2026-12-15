@@ -47,6 +47,7 @@ import {
   Wine,
   ShieldCheck,
   MapPin,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   GripVertical,
@@ -1434,7 +1435,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
           {/* COLLAPSIBLE SECTION: ARCHITECTURAL DIMENSIONS & SPECS */}
           <details
-            open={mode === "edit"}
+            open
             className="group rounded-[2px] border border-border bg-card"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
@@ -1442,9 +1443,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 <LayersIcon className="size-4 text-accent" />
                 Dimensions &amp; Specifications
               </span>
-              <span className="text-xs font-normal text-muted-foreground">
-                Click to expand/collapse
-              </span>
+              <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
             </summary>
 
             <div className="grid grid-cols-2 gap-4 border-t border-border p-6 sm:grid-cols-4">
@@ -1568,20 +1567,23 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
           {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
           <details
-            open={
-              Boolean(formData.nearbyPointsOfInterest?.length) ||
-              isAutoFillingPois
-            }
+            open
             className="group rounded-[2px] border border-border bg-card"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
-              <span>Nearby Highlights</span>
-              <span className="text-xs font-normal text-muted-foreground">
-                {isAutoFillingPois
-                  ? "Finding nearby places..."
-                  : formData.nearbyPointsOfInterest?.length
-                    ? `${formData.nearbyPointsOfInterest.length} highlights from map`
-                    : "Auto-filled from map pin"}
+              <span className="flex items-center gap-2">
+                <MapPin className="size-4 text-accent" />
+                Nearby Highlights
+              </span>
+              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                <span>
+                  {isAutoFillingPois
+                    ? "Finding nearby places..."
+                    : formData.nearbyPointsOfInterest?.length
+                      ? `${formData.nearbyPointsOfInterest.length} highlights from map`
+                      : "Auto-filled from map pin"}
+                </span>
+                <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
               </span>
             </summary>
             <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3">
@@ -1736,94 +1738,21 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           </details>
         </div>
 
-        {/* RIGHT COLUMN: Visibility, Verification & Amenities */}
+        {/* RIGHT COLUMN: Amenities */}
         <div className="space-y-6">
-          {/* VISIBILITY & BADGES */}
-          <Card className="border-border bg-card shadow-none">
-            <CardHeader className="border-b border-border pb-3">
-              <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
-                <SparklesIcon className="size-4 text-accent" />
-                Showcase &amp; Verification
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent className="gap-0 divide-y divide-border">
-              <div className="flex items-center justify-between py-4">
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Signature Tier
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Marks this estate as part of the signature portfolio.
-                  </p>
-                </div>
-
-                <Switch
-                  checked={Boolean(formData.isLuxury)}
-                  onCheckedChange={(checked) =>
-                    handleChange("isLuxury", checked)
-                  }
-                />
-              </div>
-
-              <div className="flex items-center justify-between py-4">
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Featured Showcase
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Includes this estate in the homepage featured showcase.
-                  </p>
-                </div>
-                <Switch
-                  checked={Boolean(formData.featured)}
-                  onCheckedChange={(checked) =>
-                    handleChange("featured", checked)
-                  }
-                />
-              </div>
-
-              <div className="space-y-3 py-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-foreground">
-                      Ownership &amp; Detail Verification
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      Confirms title deed, survey, and listing specifics have
-                      been reviewed.
-                    </p>
-                  </div>
-                  <Switch
-                    checked={Boolean(formData.verified)}
-                    onCheckedChange={(checked) =>
-                      handleChange("verified", checked)
-                    }
-                  />
-                </div>
-                {formData.verified && (
-                  <Input
-                    value={formData.verifiedNote || ""}
-                    onChange={(e) =>
-                      handleChange("verifiedNote", e.target.value)
-                    }
-                    placeholder="Verification label (e.g. Deed & Survey Verified)"
-                    className="text-xs"
-                  />
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
           {/* COLLAPSIBLE AMENITIES CHECKLIST */}
-          <details className="group rounded-[2px] border border-border bg-card">
+          <details
+            open
+            className="group rounded-[2px] border border-border bg-card"
+          >
             <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
               <span className="flex items-center gap-2">
                 <SparklesIcon className="size-4 text-accent" />
                 Amenities Checklist
               </span>
-              <span className="text-xs font-normal text-muted-foreground">
-                6 toggles
+              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                <span>6 toggles</span>
+                <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
               </span>
             </summary>
 

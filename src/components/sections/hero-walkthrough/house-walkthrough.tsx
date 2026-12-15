@@ -665,10 +665,10 @@ export function HouseWalkthrough() {
           />
         </motion.div>
 
-        {/* Subtle Top Contrast Scrim Behind Navbar */}
+        {/* Top Black Overlay Gradient Behind Transparent Header */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#171716]/55 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
 
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}

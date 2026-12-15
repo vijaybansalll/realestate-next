@@ -16,7 +16,7 @@ import { useProperties } from "@/hooks";
 import { LOCATION_OPTIONS } from "@/components/properties/constants";
 import { buildPropertiesSearchHref } from "@/components/properties/use-property-filters";
 import { formatShortPrice } from "@/lib/geo";
-import type { Property, PropertyType } from "@/types";
+import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
 
 const PURPOSE_OPTIONS = [
@@ -24,15 +24,6 @@ const PURPOSE_OPTIONS = [
   { value: "buy", label: "Buy" },
   { value: "rent", label: "Rent" },
 ] as const;
-
-const TYPE_OPTIONS: Array<{ value: "all" | PropertyType; label: string }> = [
-  { value: "all", label: "All Types" },
-  { value: "estate", label: "Estate" },
-  { value: "villa", label: "Villa" },
-  { value: "penthouse", label: "Penthouse" },
-  { value: "townhouse", label: "Townhouse" },
-  { value: "apartment", label: "Apartment" },
-];
 
 type ModalActionItem =
   | { kind: "apply-search"; id: string }
@@ -123,7 +114,6 @@ export function NavbarSearchModal({
 
   const [query, setQuery] = useState("");
   const [purpose, setPurpose] = useState<"all" | "buy" | "rent">("all");
-  const [propertyType, setPropertyType] = useState<"all" | PropertyType>("all");
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { properties } = useProperties({ enabled: open });
@@ -154,7 +144,6 @@ export function NavbarSearchModal({
     const q = query.trim().toLowerCase();
     return properties.filter((p) => {
       if (purpose !== "all" && p.purpose !== purpose) return false;
-      if (propertyType !== "all" && p.type !== propertyType) return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -165,7 +154,7 @@ export function NavbarSearchModal({
         Boolean(p.features?.some((f) => f.toLowerCase().includes(q)))
       );
     });
-  }, [properties, purpose, propertyType, query]);
+  }, [properties, purpose, query]);
 
   const matchingAreas = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -211,10 +200,9 @@ export function NavbarSearchModal({
     const href = buildPropertiesSearchHref({
       purpose,
       search: query,
-      propertyType,
     });
     navigateAndClose(href);
-  }, [navigateAndClose, propertyType, purpose, query]);
+  }, [navigateAndClose, purpose, query]);
 
   const activateItem = useCallback(
     (item: ModalActionItem) => {
@@ -227,14 +215,13 @@ export function NavbarSearchModal({
           buildPropertiesSearchHref({
             purpose,
             location: item.value,
-            propertyType,
           })
         );
         return;
       }
       navigateAndClose(`/properties/${item.property.id}`);
     },
-    [navigateAndClose, propertyType, purpose, submitCatalogSearch]
+    [navigateAndClose, purpose, submitCatalogSearch]
   );
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -314,7 +301,7 @@ export function NavbarSearchModal({
             </DialogPrimitive.Close>
           </div>
 
-          {/* Purpose & Type Quick Filters */}
+          {/* Purpose Quick Filters */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-secondary/35 px-4 py-2.5">
             <div
               role="group"
@@ -335,28 +322,6 @@ export function NavbarSearchModal({
                     purpose === opt.value
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1">
-              {TYPE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={propertyType === opt.value}
-                  onClick={() => {
-                    setPropertyType(opt.value);
-                    setActiveIndex(0);
-                  }}
-                  className={cn(
-                    "cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors",
-                    propertyType === opt.value
-                      ? "border-accent bg-accent/15 text-foreground"
-                      : "border-border bg-background text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {opt.label}
@@ -403,7 +368,6 @@ export function NavbarSearchModal({
                         : purpose === "rent"
                           ? "for rent"
                           : "available"}
-                      {propertyType !== "all" ? ` · ${propertyType}` : ""}
                     </p>
                   </div>
                 </div>
@@ -499,7 +463,6 @@ export function NavbarSearchModal({
                             buildPropertiesSearchHref({
                               purpose,
                               location: area.value,
-                              propertyType,
                             })
                           )
                         }

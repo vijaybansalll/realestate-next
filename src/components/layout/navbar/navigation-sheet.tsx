@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Bookmark, Menu, Shield } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
 interface NavigationSheetProps {
   isScrolled?: boolean;
   isLoggedIn?: boolean;
+  savedCount?: number;
+  plainTrigger?: boolean;
   items?: NavItem[];
   onOpen?: () => void;
 }
@@ -27,6 +29,8 @@ interface NavigationSheetProps {
 export function NavigationSheet({
   isScrolled = false,
   isLoggedIn = false,
+  savedCount = 0,
+  plainTrigger = true,
   items = NAV_ITEMS,
   onOpen,
 }: NavigationSheetProps) {
@@ -51,15 +55,24 @@ export function NavigationSheet({
 
       <SheetTrigger
         render={
-          <Button
-            size="icon"
-            variant="secondary"
-            aria-label="Open menu"
+          <button
+            type="button"
+            aria-label="Open navigation menu"
             className={cn(
-              "rounded-[4px] border transition-colors",
-              isScrolled
-                ? "border-border bg-card text-foreground hover:bg-secondary"
-                : "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-[#171716]/60"
+              "inline-flex cursor-pointer items-center justify-center transition-colors",
+              plainTrigger
+                ? cn(
+                    "size-8 border-0 bg-transparent p-1 shadow-none",
+                    isScrolled
+                      ? "text-foreground hover:text-accent"
+                      : "text-white hover:text-white/75"
+                  )
+                : cn(
+                    "size-9 rounded-[4px] border",
+                    isScrolled
+                      ? "border-border bg-card text-foreground hover:bg-secondary"
+                      : "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-[#171716]/60"
+                  )
             )}
           />
         }
@@ -80,7 +93,7 @@ export function NavigationSheet({
 
           <nav
             className="mt-6 flex flex-col gap-1"
-            aria-label="Mobile Navigation"
+            aria-label="Site Navigation"
           >
             {displayItems.map((item) => (
               <Link
@@ -89,7 +102,12 @@ export function NavigationSheet({
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
-                <span>{item.title}</span>
+                <span className="flex items-center gap-2">
+                  {item.href === "/admin" && (
+                    <Shield className="size-3.5 text-accent" />
+                  )}
+                  <span>{item.title}</span>
+                </span>
                 <ArrowUpRight className="size-4 text-muted-foreground" />
               </Link>
             ))}
@@ -98,7 +116,15 @@ export function NavigationSheet({
               onClick={() => setOpen(false)}
               className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
-              <span>Saved Properties</span>
+              <span className="flex items-center gap-2">
+                <Bookmark
+                  className={cn(
+                    "size-3.5",
+                    savedCount > 0 ? "fill-accent text-accent" : ""
+                  )}
+                />
+                <span>Saved Items{savedCount > 0 ? ` (${savedCount})` : ""}</span>
+              </span>
               <ArrowUpRight className="size-4 text-muted-foreground" />
             </Link>
           </nav>

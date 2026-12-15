@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ALL_PROPERTIES } from "@/data/properties";
 import {
   fetchProperties,
   getInitialProperties,
@@ -51,8 +50,7 @@ export function useProperties({
   enabled = true,
   refreshOnFocus = false,
 }: UsePropertiesOptions = {}) {
-  const [internalProperties, setInternalProperties] =
-    useState<Property[]>(ALL_PROPERTIES);
+  const [internalProperties, setInternalProperties] = useState<Property[]>([]);
   const [isLoaded, setIsLoaded] = useState(Boolean(externalProperties));
 
   useEffect(() => {

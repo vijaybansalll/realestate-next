@@ -1,7 +1,6 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ALL_PROPERTIES } from "@/data/properties";
 import { fetchPropertyById, fetchProperties } from "@/lib/supabase";
 import { siteConfig } from "@/config/site";
 import { PropertyDetailView } from "@/components/properties/property-detail-view";
@@ -19,7 +18,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const propRes = await getCachedPropertyById(id);
-  const property = propRes.data || ALL_PROPERTIES.find((p) => p.id === id);
+  const property = propRes.data;
 
   if (!property) {
     return {
@@ -86,12 +85,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
     getCachedPropertyById(id),
     getCachedProperties(),
   ]);
-  const allProps =
-    allPropsRes.data.length > 0 ? allPropsRes.data : ALL_PROPERTIES;
-  const property =
-    propRes.data ||
-    allProps.find((p) => p.id === id) ||
-    ALL_PROPERTIES.find((p) => p.id === id);
+  const allProps = allPropsRes.data;
+  const property = propRes.data || allProps.find((p) => p.id === id);
 
   if (!property) {
     if (id.startsWith("prop-")) {

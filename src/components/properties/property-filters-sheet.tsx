@@ -170,14 +170,14 @@ export function PropertyFiltersSheet({
         className="flex h-dvh max-h-screen w-full! max-w-full! flex-col overflow-hidden border-l border-border bg-card p-0 text-foreground sm:max-w-xl! data-[side=right]:sm:max-w-xl!"
       >
         {/* Header */}
-        <SheetHeader className="shrink-0 border-b border-border px-7 py-7 sm:px-9 sm:py-8">
-          <div className="flex items-center gap-3 pr-8">
+        <SheetHeader className="shrink-0 border-b border-border px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-2.5 pr-8">
             <SlidersHorizontal className="size-4 text-muted-foreground" />
             <div>
-              <SheetTitle className="font-heading text-xl font-normal tracking-tight text-foreground">
+              <SheetTitle className="font-heading text-lg font-normal tracking-tight text-foreground sm:text-xl">
                 Filter Residences
               </SheetTitle>
-              <SheetDescription className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <SheetDescription className="mt-0.5 text-xs text-muted-foreground">
                 Refine residences by setting, scale, and offering range
               </SheetDescription>
             </div>
@@ -188,10 +188,10 @@ export function PropertyFiltersSheet({
         <div
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
-          className="custom-scrollbar min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain px-7 py-7 pr-6 sm:px-9 sm:py-8 sm:pr-8"
+          className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
         >
           {/* 1. Transaction Type (Liquid Component) */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-medium text-foreground">
                 Acquisition Purpose
@@ -211,7 +211,7 @@ export function PropertyFiltersSheet({
           </div>
 
           {/* 2. Keyword Search */}
-          <div className="space-y-3">
+          <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground">
               Search Keyword
             </label>
@@ -222,7 +222,7 @@ export function PropertyFiltersSheet({
                 value={filters.search}
                 onChange={(e) => onFilterChange("search", e.target.value)}
                 placeholder="Search title, location, architectural features..."
-                className="min-h-12 w-full rounded-[3px] border border-border/80 bg-background py-3 pr-10 pl-10 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                className="h-10 w-full rounded-[3px] border border-border/80 bg-background py-2 pr-9 pl-9 text-xs text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus:outline-none sm:text-sm"
               />
               {filters.search && (
                 <Button
@@ -230,7 +230,7 @@ export function PropertyFiltersSheet({
                   variant="secondary"
                   size="icon-xs"
                   onClick={() => onFilterChange("search", "")}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-[4px]"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-[4px]"
                   aria-label="Clear search"
                 >
                   <X className="size-3.5" />
@@ -240,9 +240,9 @@ export function PropertyFiltersSheet({
           </div>
 
           {/* 3. Classification & Region */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {/* Property Type Select */}
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                 <Building2 className="size-3.5 text-muted-foreground" />
                 <span>Property Type</span>
@@ -256,7 +256,7 @@ export function PropertyFiltersSheet({
                   )
                 }
               >
-                <SelectTrigger className="min-h-11 w-full rounded-[4px] border-border bg-background py-2.5 text-xs text-foreground">
+                <SelectTrigger className="h-10 w-full rounded-[4px] border-border bg-background py-2 text-xs text-foreground">
                   <SelectValue placeholder="All Property Types" />
                 </SelectTrigger>
                 <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground shadow-lg">
@@ -270,7 +270,7 @@ export function PropertyFiltersSheet({
             </div>
 
             {/* Region Select */}
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               <label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                 <MapPin className="size-3.5 text-muted-foreground" />
                 <span>Region / Location</span>
@@ -279,7 +279,7 @@ export function PropertyFiltersSheet({
                 value={filters.location}
                 onValueChange={(val) => onFilterChange("location", val)}
               >
-                <SelectTrigger className="min-h-11 w-full rounded-[4px] border-border bg-background py-2.5 text-xs text-foreground">
+                <SelectTrigger className="h-10 w-full rounded-[4px] border-border bg-background py-2 text-xs text-foreground">
                   <SelectValue placeholder="All Locations" />
                 </SelectTrigger>
                 <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground shadow-lg">
@@ -294,7 +294,7 @@ export function PropertyFiltersSheet({
           </div>
 
           {/* 4. Budget Range Slider */}
-          <div className="space-y-5 border-t border-border/70 pt-6">
+          <div className="space-y-3 border-t border-border/70 pt-4">
             <div className="flex items-center justify-between">
               <label className="text-xs font-medium text-foreground">
                 Budget Range
@@ -304,17 +304,15 @@ export function PropertyFiltersSheet({
               </span>
             </div>
 
-            <div className="pt-1 pb-1">
-              <Slider
-                min={budgetMin}
-                max={budgetMax}
-                step={budgetStep}
-                value={currentBudgetRange}
-                onValueChange={handleBudgetChange}
-              />
-            </div>
+            <Slider
+              min={budgetMin}
+              max={budgetMax}
+              step={budgetStep}
+              value={currentBudgetRange}
+              onValueChange={handleBudgetChange}
+            />
 
-            <div className="flex flex-wrap gap-2.5 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               {(isRent ? RENT_BUDGET_PRESETS : BUY_BUDGET_PRESETS).map((p) => {
                 const isSelected =
                   filters.minBudget === p.min && filters.maxBudget === p.max;
@@ -330,7 +328,7 @@ export function PropertyFiltersSheet({
                       onFilterChange("maxBudget", p.max);
                     }}
                     className={cn(
-                      "min-h-10 cursor-pointer rounded-[4px] px-3 text-xs font-medium transition-colors",
+                      "h-8 cursor-pointer rounded-[4px] px-2.5 text-xs font-medium transition-colors",
                       isSelected &&
                         "border-primary bg-primary text-primary-foreground"
                     )}
@@ -343,12 +341,12 @@ export function PropertyFiltersSheet({
           </div>
 
           {/* Progressively Reveal Advanced Filters */}
-          <div className="border-t border-border/70 pt-5">
+          <div className="border-t border-border/70 pt-3">
             <button
               type="button"
               onClick={() => setShowMoreFilters((prev) => !prev)}
               aria-expanded={showMoreFilters}
-              className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-[4px] px-1 text-left text-xs font-semibold text-foreground hover:text-accent"
+              className="flex h-9 w-full cursor-pointer items-center justify-between rounded-[4px] px-1 text-left text-xs font-semibold text-foreground hover:text-accent"
             >
               <span>More filters</span>
               <ChevronDown
@@ -361,9 +359,9 @@ export function PropertyFiltersSheet({
           </div>
 
           {showMoreFilters && (
-            <div className="space-y-7 border-t border-border/70 pt-6">
+            <div className="space-y-4 border-t border-border/70 pt-4">
               {/* Bedrooms & Bathrooms */}
-              <div className="space-y-5">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <BedDouble className="size-4 text-muted-foreground" />
@@ -395,7 +393,7 @@ export function PropertyFiltersSheet({
                   </AdaptiveStepper>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-5">
+                <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-3">
                   <div className="flex items-center gap-2.5">
                     <Bath className="size-4 text-muted-foreground" />
                     <div>
@@ -426,8 +424,8 @@ export function PropertyFiltersSheet({
               </div>
 
               {/* Area Specifications */}
-              <div className="space-y-6 border-t border-border/70 pt-5">
-                <div className="space-y-2.5">
+              <div className="space-y-3.5 border-t border-border/70 pt-3.5">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-medium text-foreground">
                       Home Living Area
@@ -445,7 +443,7 @@ export function PropertyFiltersSheet({
                   />
                 </div>
 
-                <div className="space-y-2.5 pt-2">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-medium text-foreground">
                       Land Parcel Area
@@ -465,8 +463,8 @@ export function PropertyFiltersSheet({
               </div>
 
               {/* Featured & Luxury Toggles */}
-              <div className="space-y-5 border-t border-border/70 pt-5">
-                <div className="flex min-h-11 items-center justify-between">
+              <div className="space-y-2.5 border-t border-border/70 pt-3.5">
+                <div className="flex items-center justify-between py-1">
                   <span className="text-xs font-medium text-foreground">
                     Featured Properties Only
                   </span>
@@ -478,7 +476,7 @@ export function PropertyFiltersSheet({
                   />
                 </div>
 
-                <div className="flex min-h-11 items-center justify-between">
+                <div className="flex items-center justify-between py-1">
                   <span className="text-xs font-medium text-foreground">
                     Signature Portfolio Only
                   </span>
@@ -495,16 +493,16 @@ export function PropertyFiltersSheet({
         </div>
 
         {/* Sticky Touch-Friendly Footer Actions */}
-        <SheetFooter className="shrink-0 border-t border-border bg-card px-7 py-5 sm:px-9 sm:py-6">
-          <div className="flex w-full items-center gap-3">
+        <SheetFooter className="shrink-0 border-t border-border bg-card px-5 py-3.5 sm:px-6">
+          <div className="flex w-full items-center gap-2.5">
             <Button
               type="button"
               variant="secondary"
               size="lg"
               onClick={onReset}
-              className="min-h-11 flex-1 cursor-pointer gap-1.5 text-xs font-semibold transition-transform active:scale-[0.98]"
+              className="h-10 flex-1 cursor-pointer gap-1.5 text-xs font-semibold transition-transform active:scale-[0.98]"
             >
-              <RotateCcw className="size-4" />
+              <RotateCcw className="size-3.5" />
               <span>Reset All</span>
             </Button>
             <Button
@@ -512,7 +510,7 @@ export function PropertyFiltersSheet({
               variant="primary"
               size="lg"
               onClick={() => onOpenChange?.(false)}
-              className="min-h-11 flex-[1.4] cursor-pointer text-xs font-semibold shadow-md transition-transform active:scale-[0.98]"
+              className="h-10 flex-[1.4] cursor-pointer text-xs font-semibold shadow-md transition-transform active:scale-[0.98]"
             >
               Apply Filters ({filteredCount}{" "}
               {filteredCount === 1 ? "Match" : "Matches"})

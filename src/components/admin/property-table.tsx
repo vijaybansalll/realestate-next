@@ -46,7 +46,7 @@ export function PropertyTable({
 }: PropertyTableProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [purposeFilter, setPurposeFilter] = useState<string>("all");
-  const [typeFilter, setTypeFilter] = useState<string>("all");
+  const [showStaleOnly, setShowStaleOnly] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkBusy, setIsBulkBusy] = useState(false);
@@ -85,18 +85,9 @@ export function PropertyTable({
     const isStale =
       referenceNowMs !== null &&
       evaluateListingFreshness(p, referenceNowMs).isStale;
-    const matchesType =
-      typeFilter === "all"
-        ? true
-        : typeFilter === "featured"
-          ? Boolean(p.featured)
-          : typeFilter === "verified"
-            ? Boolean(p.verified)
-            : typeFilter === "stale"
-              ? isStale
-              : p.type === typeFilter;
+    const matchesFreshness = !showStaleOnly || isStale;
 
-    return matchesSearch && matchesPurpose && matchesType;
+    return matchesSearch && matchesPurpose && matchesFreshness;
   });
 
   const visibleSelectedIds = filteredProperties
@@ -234,35 +225,11 @@ export function PropertyTable({
               </button>
             ))}
           </div>
-
-          {/* Type & Status Filter */}
-          <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
-            {["all", "featured", "verified", "stale", "estate", "villa"].map(
-              (t) => (
-                <button
-                  type="button"
-                  key={t}
-                  onClick={() => setTypeFilter(t)}
-                  className={`cursor-pointer rounded-[3px] px-2 py-1 text-xs font-medium capitalize transition-colors sm:px-2.5 ${
-                    typeFilter === t
-                      ? "border border-border bg-card text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {t === "all"
-                    ? "All Types"
-                    : t === "stale"
-                      ? `Stale (${staleCount})`
-                      : t}
-                </button>
-              )
-            )}
-          </div>
         </div>
       </div>
 
       {/* Stale Listing Freshness Review Callout */}
-      {staleCount > 0 && typeFilter !== "stale" && (
+      {staleCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-accent/35 bg-card px-4 py-2.5 text-xs text-foreground">
           <div className="flex items-center gap-2">
             <AlertTriangle className="size-4 shrink-0 text-accent" />
@@ -276,10 +243,10 @@ export function PropertyTable({
             type="button"
             size="sm"
             variant="outline"
-            onClick={() => setTypeFilter("stale")}
+            onClick={() => setShowStaleOnly((prev) => !prev)}
             className="h-7 cursor-pointer px-2.5 text-[11px]"
           >
-            Review Stale Listings
+            {showStaleOnly ? "Show All Listings" : "Review Stale Listings"}
           </Button>
         </div>
       )}

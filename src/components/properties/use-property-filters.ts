@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { ALL_PROPERTIES } from "@/data";
 import { useProperties } from "@/hooks";
 import type { PropertyFilters, PropertyType } from "@/types";
 import { INITIAL_FILTERS } from "./constants";
@@ -106,7 +105,7 @@ export function usePropertyFilters(
   initial = INITIAL_FILTERS,
   onAfterReset?: () => void
 ) {
-  const { properties: propertiesList, isLoaded } = useProperties({
+  const { properties: propertiesList } = useProperties({
     refreshOnFocus: true,
   });
   const [filters, setFilters] = useState<PropertyFilters>(initial);
@@ -151,8 +150,7 @@ export function usePropertyFilters(
 
   // Filtered & Sorted properties
   const filteredProperties = useMemo(() => {
-    const dataSource =
-      isLoaded || propertiesList.length > 0 ? propertiesList : ALL_PROPERTIES;
+    const dataSource = propertiesList;
     return dataSource
       .filter((property) => {
         // 1. Purpose filter (Buy vs Rent)
@@ -272,7 +270,7 @@ export function usePropertyFilters(
         if (!a.featured && b.featured) return 1;
         return b.price - a.price;
       });
-  }, [filters, propertiesList, isLoaded]);
+  }, [filters, propertiesList]);
 
   // Active filter count
   const activeFiltersCount = useMemo(() => {
@@ -450,10 +448,7 @@ export function usePropertyFilters(
     totalPages,
     setPage: handlePageChange,
     setPageSize: handlePageSizeChange,
-    totalCount: (isLoaded || propertiesList.length > 0
-      ? propertiesList
-      : ALL_PROPERTIES
-    ).length,
+    totalCount: propertiesList.length,
     filteredCount: filteredProperties.length,
     activeChips,
     activeFiltersCount,

@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata = {
   title: `Private Office | ${siteConfig.name}`,
-  description: `Manage ${siteConfig.name} listings, inquiries, and private office operations.`,
+  description: `Manage ${siteConfig.name} listings and private office operations.`,
 };
 
 export default function AdminLayout({

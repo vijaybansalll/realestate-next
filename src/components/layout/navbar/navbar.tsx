@@ -2,13 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState, Suspense } from "react";
 import dynamic from "next/dynamic";
-import { Bookmark } from "lucide-react";
+import { Bookmark, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { checkAuthStatus } from "@/app/(auth)/login/actions";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavigationSheet } from "./navigation-sheet";
 import { NavbarSearchTrigger } from "./navbar-search";
@@ -26,8 +25,6 @@ interface NavbarProps {
 function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
-  const lastAuthCheckAtRef = useRef<number>(0);
-  const prevPathRef = useRef<string>(pathname);
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -84,41 +81,50 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     };
   }, [updateScrollState]);
 
-  // Verify authentication status lazily only when crossing auth boundaries or opening mobile sheet
-  const syncAuthStatus = useCallback(() => {
-    const now = Date.now();
-    if (
-      lastAuthCheckAtRef.current > 0 &&
-      now - lastAuthCheckAtRef.current < 60_000
-    ) {
-      return;
+  const syncAuthStatus = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/session", {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as { authenticated?: boolean };
+      setIsLoggedIn(Boolean(json.authenticated));
+    } catch {
+      // Ignore transient network errors
     }
-    lastAuthCheckAtRef.current = now;
-    checkAuthStatus().then((authed) => {
-      setIsLoggedIn(authed);
-    });
   }, []);
 
   useEffect(() => {
-    const prevPath = prevPathRef.current;
-    prevPathRef.current = pathname;
-    const crossedAuthBoundary =
-      prevPath.startsWith("/login") ||
-      prevPath.startsWith("/admin") ||
-      pathname.startsWith("/login") ||
-      pathname.startsWith("/admin");
-
-    if (!crossedAuthBoundary) return;
-
     let isMounted = true;
-    lastAuthCheckAtRef.current = Date.now();
-    checkAuthStatus().then((authed) => {
-      if (isMounted) {
-        setIsLoggedIn(authed);
+
+    const refresh = () => {
+      fetch("/api/auth/session", {
+        cache: "no-store",
+        credentials: "same-origin",
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((json: { authenticated?: boolean } | null) => {
+          if (isMounted && json) {
+            setIsLoggedIn(Boolean(json.authenticated));
+          }
+        })
+        .catch(() => {});
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        refresh();
       }
-    });
+    };
+
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       isMounted = false;
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [pathname]);
 
@@ -130,7 +136,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
         isTransparent
-          ? "border-b border-white/15 bg-gradient-to-b from-[#171716]/75 via-[#171716]/45 to-[#171716]/15 backdrop-blur-[6px] [text-shadow:0_1px_10px_rgb(0_0_0_/_0.45)]"
+          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
@@ -169,8 +175,24 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           />
         </div>
 
-        {/* Right Quiet Actions / Mobile Trigger */}
+        {/* Right Quiet Actions & Hamburger Navigation Trigger */}
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          {isLoggedIn && (
+            <Link
+              href="/admin"
+              aria-label="Admin Portal"
+              title="Admin Portal"
+              className={cn(
+                "hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex",
+                isTransparent
+                  ? "text-white hover:text-white/75"
+                  : "text-foreground hover:text-accent"
+              )}
+            >
+              <User className="size-4 shrink-0" />
+            </Link>
+          )}
+
           <Link
             href="/saved"
             aria-label={`Saved properties (${savedIds.length})`}
@@ -179,29 +201,25 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                 ? `Saved Residences (${savedIds.length})`
                 : "Saved Residences"
             }
-            className={cn(
-              "inline-flex size-9 cursor-pointer items-center justify-center rounded-[4px] border transition-colors",
-              isTransparent
-                ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/60"
-                : "border-border bg-card text-foreground hover:bg-secondary"
-            )}
+            className="hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex"
           >
             <Bookmark
               className={cn(
-                "size-4 shrink-0",
+                "size-4 shrink-0 transition-colors",
                 savedIds.length > 0
                   ? isTransparent
                     ? "fill-white text-white"
                     : "fill-accent text-accent"
                   : isTransparent
-                    ? "text-white"
-                    : "text-muted-foreground"
+                    ? "text-white hover:text-white/75"
+                    : "text-foreground hover:text-accent"
               )}
             />
           </Link>
 
           <ThemeToggle
             isTransparent={isTransparent}
+            plain={true}
             className="hidden sm:inline-flex"
           />
 
@@ -210,21 +228,21 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-[4px] px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/80 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
+                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >
             Private Inquiry
           </Link>
 
-          {/* Mobile Navigation Sheet */}
-          <div className="md:hidden">
-            <NavigationSheet
-              isScrolled={!isTransparent}
-              isLoggedIn={isLoggedIn}
-              onOpen={syncAuthStatus}
-            />
-          </div>
+          {/* Hamburger Menu at the End of the Navbar */}
+          <NavigationSheet
+            isScrolled={!isTransparent}
+            isLoggedIn={isLoggedIn}
+            savedCount={savedIds.length}
+            plainTrigger={true}
+            onOpen={syncAuthStatus}
+          />
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/auth";
-import { ALL_PROPERTIES } from "@/data/properties";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { fetchProperties } from "@/lib/supabase";
 import {
   createListingAlert,
   listListingAlerts,
@@ -63,8 +63,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const saved = await createListingAlert(parsed.data);
-  const matchingCount = ALL_PROPERTIES.filter((prop) =>
+  const [saved, propsRes] = await Promise.all([
+    createListingAlert(parsed.data),
+    fetchProperties(),
+  ]);
+  const matchingCount = propsRes.data.filter((prop) =>
     matchesListingAlert(prop, saved.data)
   ).length;
 

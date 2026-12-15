@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {
   ADMIN_SESSION_COOKIE,
   DEFAULT_SESSION_TTL_SECONDS,
@@ -28,10 +28,17 @@ export async function loginAction(credentials: {
       inputUserId,
       DEFAULT_SESSION_TTL_SECONDS
     );
+    const hdrs = await headers();
+    const forwardedProto = hdrs.get("x-forwarded-proto") || "";
+    const originOrReferer = hdrs.get("origin") || hdrs.get("referer") || "";
+    const isHttps =
+      forwardedProto.split(",")[0]?.trim() === "https" ||
+      originOrReferer.startsWith("https://");
+
     const cookieStore = await cookies();
     cookieStore.set(ADMIN_SESSION_COOKIE, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       sameSite: "lax",
       path: "/",
       maxAge: DEFAULT_SESSION_TTL_SECONDS,

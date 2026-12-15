@@ -1,68 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { InquiryRecord, Property } from "@/types";
-import {
-  ArrowUpRight,
-  Building2,
-  DollarSign,
-  KeyRound,
-  Mail,
-} from "lucide-react";
+import type { Property } from "@/types";
+import { ArrowUpRight, Building2, DollarSign, KeyRound } from "lucide-react";
 
 interface DashboardStatsProps {
   properties?: Property[];
-  inquiries?: InquiryRecord[];
 }
 
-export function DashboardStats({
-  properties = [],
-  inquiries: externalInquiries,
-}: DashboardStatsProps) {
-  const [fetchedInquiries, setFetchedInquiries] = useState<InquiryRecord[]>([]);
-  const [inquiriesLoaded, setInquiriesLoaded] = useState(
-    Boolean(externalInquiries)
-  );
-
-  useEffect(() => {
-    if (externalInquiries) return;
-
-    let isMounted = true;
-
-    const loadInquiries = () => {
-      fetch("/api/admin/inquiries")
-        .then(async (res) => {
-          if (!res.ok) return null;
-          return (await res.json()) as {
-            success?: boolean;
-            data?: InquiryRecord[];
-          };
-        })
-        .then((json) => {
-          if (!isMounted) return;
-          if (json?.success && Array.isArray(json.data)) {
-            setFetchedInquiries(json.data);
-          }
-          setInquiriesLoaded(true);
-        })
-        .catch(() => {
-          if (isMounted) setInquiriesLoaded(true);
-        });
-    };
-
-    loadInquiries();
-    window.addEventListener("focus", loadInquiries);
-
-    return () => {
-      isMounted = false;
-      window.removeEventListener("focus", loadInquiries);
-    };
-  }, [externalInquiries]);
-
-  const inquiries = externalInquiries ?? fetchedInquiries;
-
+export function DashboardStats({ properties = [] }: DashboardStatsProps) {
   const stats = useMemo(() => {
     const count = properties.length;
     const totalValue = properties.reduce(
@@ -71,8 +19,6 @@ export function DashboardStats({
     );
     const forSaleCount = properties.filter((p) => p.purpose === "buy").length;
     const forRentCount = properties.filter((p) => p.purpose === "rent").length;
-    const totalEmailsSent = inquiries.length;
-    const newEmailsCount = inquiries.filter((i) => i.status === "new").length;
 
     const formatCurrency = (val: number) => {
       if (val >= 1_000_000) {
@@ -105,14 +51,6 @@ export function DashboardStats({
         icon: <KeyRound className="size-4 text-muted-foreground" />,
       },
       {
-        label: "Emails Sent by Users",
-        value: inquiriesLoaded ? `${totalEmailsSent}` : "—",
-        hint: "Contact & tour inquiries",
-        meta: inquiriesLoaded ? `${newEmailsCount} new` : "Loading",
-        href: "/admin/inquiries",
-        icon: <Mail className="size-4 text-accent" />,
-      },
-      {
         label: "Portfolio Valuation",
         value: count > 0 ? formatCurrency(totalValue) : "$0",
         hint: `${count} total ${count === 1 ? "residence" : "residences"}`,
@@ -121,10 +59,10 @@ export function DashboardStats({
         icon: <DollarSign className="size-4 text-muted-foreground" />,
       },
     ];
-  }, [properties, inquiries, inquiriesLoaded]);
+  }, [properties]);
 
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
       {stats.map((s) => (
         <Link
           key={s.label}
@@ -139,20 +77,19 @@ export function DashboardStats({
               <CardTitle className="font-sans text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
                 {s.label}
               </CardTitle>
-              <div className="flex size-7 items-center justify-center rounded-[4px] border border-border bg-secondary/60 transition-colors group-hover:border-accent/40">
+              <div className="flex items-center gap-1.5">
                 {s.icon}
+                <ArrowUpRight className="size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               </div>
             </CardHeader>
-            <CardContent className="space-y-1">
-              <div className="text-xl font-semibold tracking-tight text-foreground tabular-nums sm:text-2xl">
+
+            <CardContent className="pt-0">
+              <div className="text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
                 {s.value}
               </div>
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                 <span>{s.hint}</span>
-                <span className="inline-flex items-center gap-1 font-medium text-foreground/80 transition-colors group-hover:text-accent">
-                  <span>{s.meta}</span>
-                  <ArrowUpRight className="size-3 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                </span>
+                <span className="font-medium text-foreground/80">{s.meta}</span>
               </div>
             </CardContent>
           </Card>

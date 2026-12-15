@@ -36,8 +36,13 @@ export function FeaturedProperties({
   });
 
   const properties = useMemo(() => {
-    const featured = sourceProperties.filter((p) => Boolean(p.featured));
-    return featured.length > 0 ? featured : sourceProperties;
+    return [...sourceProperties]
+      .sort((a, b) => {
+        const ta = new Date(a.createdAt || a.updatedAt || 0).getTime() || 0;
+        const tb = new Date(b.createdAt || b.updatedAt || 0).getTime() || 0;
+        return tb - ta;
+      })
+      .slice(0, 6);
   }, [sourceProperties]);
 
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(

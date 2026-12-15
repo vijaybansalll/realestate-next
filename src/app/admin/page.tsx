@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Overview | Private Office | ${siteConfig.name}`,
-  description: `Private office overview for ${siteConfig.name} portfolio and inquiries.`,
+  description: `Private office overview for ${siteConfig.name} portfolio management.`,
 };
 
 export default function AdminPage() {

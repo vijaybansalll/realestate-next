@@ -1,5 +1,4 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { ALL_PROPERTIES } from "@/data/properties";
 import {
   isMissingCoordinateColumnError,
   mapPropertyToRow,
@@ -207,7 +206,7 @@ export function dataUrlToImageFile(dataUrl: string, index = 0): File | null {
 // Track IDs that have local-only unsynced modifications
 const CACHE_KEY = "realestate_properties_cache";
 const LOCAL_ONLY_IDS_KEY = "realestate_local_only_ids";
-let inMemoryProperties: Property[] = [...ALL_PROPERTIES];
+let inMemoryProperties: Property[] = [];
 let inMemoryLocalOnlyIds = new Set<string>();
 
 export function getLocalOnlyPropertyIds(): Set<string> {
@@ -256,7 +255,7 @@ export function clearAllLocalOnlyMarkers() {
 }
 
 export function resetSupabaseCacheForTests() {
-  inMemoryProperties = [...ALL_PROPERTIES];
+  inMemoryProperties = [];
   inMemoryLocalOnlyIds = new Set();
   cachedClient = null;
   inFlightFetchProperties = null;

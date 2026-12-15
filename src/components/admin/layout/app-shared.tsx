@@ -6,7 +6,6 @@ import {
   LayersIcon,
   HomeIcon,
   MailIcon,
-  InboxIcon,
 } from "lucide-react";
 
 export type SidebarNavItem = {
@@ -46,11 +45,6 @@ export const navGroups: SidebarNavGroup[] = [
             icon: <PlusCircleIcon className="size-3.5" />,
           },
         ],
-      },
-      {
-        title: "Inquiries",
-        path: "/admin/inquiries",
-        icon: <InboxIcon className="size-4" />,
       },
       {
         title: "Email Templates",
