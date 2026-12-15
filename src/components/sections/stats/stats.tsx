@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import { ESTATE_STATS } from "@/data";
 import type { StatItem } from "@/types";
 
@@ -58,87 +65,72 @@ export function formatAnimatedStat(
   return `${parsed.prefix}${formattedNumber}${parsed.suffix}`;
 }
 
+const COUNT_UP_EASE = [0.22, 1, 0.36, 1] as const;
+
 function AnimatedStatNumber({
   value,
   active,
   reducedMotion,
+  delay = 0,
 }: {
   value: string;
   active: boolean;
   reducedMotion: boolean;
+  delay?: number;
 }) {
-  const parsed = parseStatValue(value);
   const [display, setDisplay] = useState(value);
-  const hasAnimatedRef = useRef(false);
+  const progress = useMotionValue(0);
+  const hasCompletedRef = useRef(false);
 
   useEffect(() => {
-    if (!parsed || !active || reducedMotion || hasAnimatedRef.current) {
+    const parsed = parseStatValue(value);
+    if (!parsed || !active || reducedMotion || hasCompletedRef.current) {
       return;
     }
 
-    hasAnimatedRef.current = true;
-    const durationMs = 1200;
-    let startTime = 0;
-    let rafId = 0;
+    progress.set(0);
+    const controls = animate(progress, 1, {
+      duration: 2.2,
+      delay,
+      ease: COUNT_UP_EASE,
+      onUpdate: (latest) => {
+        setDisplay(latest >= 0.999 ? value : formatAnimatedStat(parsed, latest));
+      },
+      onComplete: () => {
+        hasCompletedRef.current = true;
+        setDisplay(value);
+      },
+    });
 
-    const step = (now: number) => {
-      if (!startTime) startTime = now;
-      const elapsed = now - startTime;
-      const linear = Math.min(1, elapsed / durationMs);
-      const eased = 1 - Math.pow(1 - linear, 3);
-      setDisplay(linear >= 1 ? value : formatAnimatedStat(parsed, eased));
-
-      if (linear < 1) {
-        rafId = window.requestAnimationFrame(step);
-      }
-    };
-
-    rafId = window.requestAnimationFrame(step);
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      controls.stop();
     };
-  }, [active, parsed, reducedMotion, value]);
+  }, [active, delay, progress, reducedMotion, value]);
+
+  if (reducedMotion) {
+    return (
+      <span className="font-heading text-4xl font-normal tracking-tight text-foreground tabular-nums sm:text-5xl">
+        {value}
+      </span>
+    );
+  }
 
   return (
-    <span className="font-heading text-4xl font-normal tracking-tight text-foreground tabular-nums sm:text-5xl">
+    <motion.span
+      initial={{ opacity: 0.65, y: 8 }}
+      animate={active ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 8 }}
+      transition={{ duration: 0.65, delay, ease: COUNT_UP_EASE }}
+      className="inline-block font-heading text-4xl font-normal tracking-tight text-foreground tabular-nums sm:text-5xl"
+    >
       {display}
-    </span>
+    </motion.span>
   );
 }
 
 export function Stats({ stats = ESTATE_STATS }: StatsProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [hasEntered, setHasEntered] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) {
-      queueMicrotask(() => setReducedMotion(true));
-      return;
-    }
-
-    const node = sectionRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      queueMicrotask(() => setHasEntered(true));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setHasEntered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
     <section
@@ -146,12 +138,13 @@ export function Stats({ stats = ESTATE_STATS }: StatsProps) {
       className="w-full border-y border-border/70 bg-card/70 px-5 py-12 sm:px-8 sm:py-16 lg:px-14"
     >
       <div className="grid w-full grid-cols-1 divide-y divide-border/70 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {stats.map((item) => (
+        {stats.map((item, index) => (
           <div key={item.label} className="py-6 text-center md:px-8 md:py-2">
             <AnimatedStatNumber
               value={item.value}
-              active={hasEntered}
+              active={isInView}
               reducedMotion={reducedMotion}
+              delay={index * 0.12}
             />
             <p className="mt-3 text-sm text-muted-foreground">{item.label}</p>
           </div>
