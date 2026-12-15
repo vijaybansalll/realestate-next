@@ -5,7 +5,6 @@ import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { PageTransition } from "@/components/layout/page-transition";
-import { ConsentBanner } from "@/components/privacy/consent-banner";
 
 export default function MarketingLayout({
   children,
@@ -19,7 +18,6 @@ export default function MarketingLayout({
           <Navbar />
         </Suspense>
         <PageTransition>{children}</PageTransition>
-        <ConsentBanner />
         <Footer />
         <Suspense fallback={null}>
           <WhatsAppButton />

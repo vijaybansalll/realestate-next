@@ -3,18 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { EASE_OUT } from "@/lib/ease";
+import { publishLadderPhase, setChromeHidden } from "@/lib/transition-chrome";
 
 const LADDER_RUNGS = 5;
-const RUNG_STAGGER = 0.024;
-const COVER_DURATION = 0.17;
-const REVEAL_DURATION = 0.28;
+const RUNG_STAGGER = 0.028;
+const COVER_DURATION = 0.16;
+const REVEAL_DURATION = 0.36;
 const COVER_EASE = [0.32, 0, 0.2, 1] as const;
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 type LadderPhase = "idle" | "covering" | "revealing";
 
 /**
- * Multi-column architectural ladder page transition rendered across all routes
+ * Multi-column architectural ladder page transition rendered once per route change
  * via motion/react without disturbing persistent navbars or scroll wrappers.
  */
 export function PageLadderTransition() {
@@ -28,8 +29,11 @@ export function PageLadderTransition() {
   );
   const [routeArrived, setRouteArrived] = useState(true);
   const [coverFinished, setCoverFinished] = useState(false);
+  const [safetyTriggered, setSafetyTriggered] = useState(false);
   const [cycleId, setCycleId] = useState(0);
+
   const safetyTimerRef = useRef<number | null>(null);
+  const phaseRef = useRef<LadderPhase>("idle");
   const routeArrivedRef = useRef(true);
 
   if (pathname !== trackedPath) {
@@ -38,11 +42,19 @@ export function PageLadderTransition() {
       setPhase("idle");
       setRouteArrived(true);
       setCoverFinished(false);
+      setSafetyTriggered(false);
     } else if (phase === "covering") {
       setRouteArrived(true);
       if (coverFinished) {
         setPhase("revealing");
       }
+    } else if (phase === "revealing") {
+      // Reveal is already in flight (e.g. from safety timer); do not start a second cycle.
+      setRouteArrived(true);
+    } else if (safetyTriggered) {
+      // Late route completion right after safety unlock already revealed; skip duplicate animation.
+      setSafetyTriggered(false);
+      setRouteArrived(true);
     } else {
       setEntryMode("from-cover");
       setRouteArrived(true);
@@ -51,6 +63,10 @@ export function PageLadderTransition() {
       setCycleId((id) => id + 1);
     }
   }
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   useEffect(() => {
     routeArrivedRef.current = routeArrived;
@@ -68,6 +84,7 @@ export function PageLadderTransition() {
 
     const handleClick = (event: MouseEvent) => {
       if (
+        phaseRef.current !== "idle" ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
@@ -100,18 +117,19 @@ export function PageLadderTransition() {
           nextUrl.pathname !== window.location.pathname
         ) {
           clearSafetyTimer();
+          setSafetyTriggered(false);
           setEntryMode("from-bottom");
           setRouteArrived(false);
           setCoverFinished(false);
           setPhase("covering");
           setCycleId((id) => id + 1);
 
-          // Safety unlock if navigation cancels or fails
           safetyTimerRef.current = window.setTimeout(() => {
-            setPhase("revealing");
+            setSafetyTriggered(true);
             setRouteArrived(true);
             setCoverFinished(true);
-          }, 900);
+            setPhase((curr) => (curr === "covering" ? "revealing" : curr));
+          }, 1500);
         }
       } catch {
         // Ignore malformed URLs
@@ -126,11 +144,20 @@ export function PageLadderTransition() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (phase === "idle" && safetyTimerRef.current !== null) {
-      window.clearTimeout(safetyTimerRef.current);
-      safetyTimerRef.current = null;
+    const activePhase = reducedMotion ? "idle" : phase;
+    publishLadderPhase(activePhase);
+    setChromeHidden("ladder-transition", activePhase !== "idle");
+    if (phase === "revealing" || phase === "idle") {
+      if (safetyTimerRef.current !== null) {
+        window.clearTimeout(safetyTimerRef.current);
+        safetyTimerRef.current = null;
+      }
     }
-  }, [phase]);
+    return () => {
+      publishLadderPhase("idle");
+      setChromeHidden("ladder-transition", false);
+    };
+  }, [phase, reducedMotion]);
 
   if (phase === "idle" || reducedMotion) {
     return null;
@@ -142,7 +169,7 @@ export function PageLadderTransition() {
     <div
       key={cycleId}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[115] grid grid-cols-5 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[200] grid grid-cols-5 overflow-hidden"
     >
       {Array.from({ length: LADDER_RUNGS }, (_, index) => {
         const isLastRung = index === LADDER_RUNGS - 1;
@@ -156,27 +183,34 @@ export function PageLadderTransition() {
             transition={{
               duration: isRevealing ? REVEAL_DURATION : COVER_DURATION,
               delay,
-              ease: isRevealing ? EASE_OUT : COVER_EASE,
+              ease: isRevealing ? REVEAL_EASE : COVER_EASE,
             }}
-            onAnimationComplete={() => {
+            onAnimationComplete={(definition) => {
               if (!isLastRung) return;
+              const targetY =
+                typeof definition === "object" &&
+                definition !== null &&
+                "y" in definition
+                  ? (definition as { y?: string }).y
+                  : undefined;
 
-              if (phase === "covering") {
+              if (targetY === "0%" && phaseRef.current === "covering") {
                 setCoverFinished(true);
                 if (routeArrivedRef.current) {
                   setPhase("revealing");
-                } else {
-                  window.setTimeout(() => setPhase("revealing"), 40);
                 }
-              } else if (phase === "revealing") {
+              } else if (
+                targetY === "-100%" &&
+                phaseRef.current === "revealing"
+              ) {
                 setPhase("idle");
                 setCoverFinished(false);
               }
             }}
-            className="relative h-full w-full transform-gpu border-r border-[#F1EEE8]/10 bg-[#171716] will-change-transform last:border-r-0"
+            className="relative h-full w-full transform-gpu border-r border-border bg-card will-change-transform last:border-r-0"
           >
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-[#C8A26A]/75" />
-            <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#C8A26A]/45" />
+            <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
+            <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
           </motion.div>
         );
       })}

@@ -1,15 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
+import { EASE_OUT } from "@/lib/ease";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
+import { setChromeHidden } from "@/lib/transition-chrome";
 import { cn } from "@/lib/utils";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
 const MAX_BITMAP_CACHE_DESKTOP = 240;
 const MAX_BITMAP_CACHE_MOBILE = 72;
 const SCROLL_SMOOTHING_RATE = 45; // Time-based exponential rate (1/s) used when native scroll runs without Lenis
+const PRELOADER_RUNGS = 5;
+const PRELOADER_RUNG_DELAY = 0.08;
+const PRELOADER_RUNG_STAGGER = 0.03;
+const PRELOADER_RUNG_DURATION = 0.36;
+const HERO_OPEN_EASE = [0.22, 1, 0.36, 1] as const;
+
+let hasCompletedInitialHeroEntry = false;
 
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
@@ -27,13 +37,27 @@ export function HouseWalkthrough() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const wakeLoopRef = useRef<((scrollY?: number) => void) | null>(null);
-  const [loadProgress, setLoadProgress] = useState(10);
-  const [isHeroReady, setIsHeroReady] = useState(false);
-  const [preloaderDismissed, setPreloaderDismissed] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const [loadProgress, setLoadProgress] = useState(() =>
+    hasCompletedInitialHeroEntry ? 100 : 10
+  );
+  const [isHeroReady, setIsHeroReady] = useState(
+    () => hasCompletedInitialHeroEntry
+  );
+  const [preloaderDismissed, setPreloaderDismissed] = useState(
+    () => hasCompletedInitialHeroEntry
+  );
 
   const lenis = useLenis((instance) => {
     wakeLoopRef.current?.(instance.scroll);
   });
+
+  useEffect(() => {
+    setChromeHidden("hero-preloader", !preloaderDismissed);
+    return () => {
+      setChromeHidden("hero-preloader", false);
+    };
+  }, [preloaderDismissed]);
 
   useEffect(() => {
     if (!lenis) return;
@@ -92,6 +116,7 @@ export function HouseWalkthrough() {
     const markHeroReady = () => {
       if (readyReported || abortController.signal.aborted) return;
       readyReported = true;
+      hasCompletedInitialHeroEntry = true;
       setLoadProgress(100);
       setIsHeroReady(true);
       window.clearTimeout(safetyTimer);
@@ -99,7 +124,7 @@ export function HouseWalkthrough() {
         if (!abortController.signal.aborted) {
           setPreloaderDismissed(true);
         }
-      }, 520);
+      }, 650);
     };
 
     const safetyTimer = window.setTimeout(markHeroReady, 5500);
@@ -527,24 +552,71 @@ export function HouseWalkthrough() {
         <div
           role="status"
           aria-live="polite"
-          aria-label="Loading architectural walkthrough"
+          aria-label="Loading"
           className={cn(
-            "fixed inset-0 z-[120] flex touch-none overscroll-none flex-col items-center justify-center bg-[#171716] px-6 text-[#F1EEE8] transition-opacity duration-500 ease-out",
-            isHeroReady ? "pointer-events-none opacity-0" : "opacity-100"
+            "fixed inset-0 z-[210] touch-none overscroll-none",
+            isHeroReady ? "pointer-events-none" : "pointer-events-auto"
           )}
         >
-          <Logo className="h-auto text-[2rem] text-[#F1EEE8] sm:text-[2.5rem]" />
-
-          <div className="mt-8 w-44 overflow-hidden bg-[#F1EEE8]/15 sm:w-56">
-            <div
-              className="h-[2px] w-full origin-left bg-[#C8A26A] transition-transform duration-200 ease-out"
-              style={{ transform: `scaleX(${Math.max(0.08, loadProgress / 100)})` }}
-            />
+          {/* 5 architectural ladder columns that open upward sequentially when loaded */}
+          <div className="grid h-full w-full grid-cols-5 overflow-hidden">
+            {Array.from({ length: PRELOADER_RUNGS }, (_, index) => {
+              const isLastRung = index === PRELOADER_RUNGS - 1;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ y: "0%" }}
+                  animate={{ y: isHeroReady ? "-100%" : "0%" }}
+                  transition={{
+                    duration: prefersReducedMotion
+                      ? 0.14
+                      : PRELOADER_RUNG_DURATION,
+                    delay:
+                      isHeroReady && !prefersReducedMotion
+                        ? PRELOADER_RUNG_DELAY + index * PRELOADER_RUNG_STAGGER
+                        : 0,
+                    ease: EASE_OUT,
+                  }}
+                  onAnimationComplete={() => {
+                    if (isHeroReady && isLastRung) {
+                      setPreloaderDismissed(true);
+                    }
+                  }}
+                  className={cn(
+                    "relative h-full w-full transform-gpu bg-card will-change-transform",
+                    isHeroReady && "border-r border-border last:border-r-0"
+                  )}
+                >
+                  {isHeroReady && (
+                    <>
+                      <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
+                      <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
+                    </>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
 
-          <p className="mt-4 text-[11px] font-medium tracking-[0.2em] text-[#F1EEE8]/65 uppercase tabular-nums">
-            Preparing Walkthrough · {Math.round(loadProgress)}%
-          </p>
+          {/* Minimal Initial Preloader: Website Logo + Progress Bar Only */}
+          <motion.div
+            aria-hidden={isHeroReady}
+            initial={false}
+            animate={{ opacity: isHeroReady ? 0 : 1 }}
+            transition={{ duration: 0.14, ease: EASE_OUT }}
+            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6"
+          >
+            <Logo className="h-auto text-[2rem] text-foreground sm:text-[2.5rem]" />
+
+            <div className="mt-8 h-[2px] w-44 overflow-hidden bg-border sm:w-56">
+              <div
+                className="h-full w-full origin-left bg-accent transition-transform duration-200 ease-out"
+                style={{
+                  transform: `scaleX(${Math.max(0.08, loadProgress / 100)})`,
+                }}
+              />
+            </div>
+          </motion.div>
         </div>
       )}
 
@@ -558,21 +630,39 @@ export function HouseWalkthrough() {
         className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-[#171716]"
       >
         {/* Walkthrough Animation Background Only */}
-        <video
-          ref={videoRef}
-          src={WALKTHROUGH_VIDEO}
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
-        />
+        <motion.div
+          initial={false}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: isHeroReady ? 1 : 0.65,
+                  scale: isHeroReady ? 1 : 1.03,
+                }
+          }
+          transition={{
+            duration: 0.65,
+            delay: PRELOADER_RUNG_DELAY + 0.04,
+            ease: HERO_OPEN_EASE,
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu will-change-transform"
+        >
+          <video
+            ref={videoRef}
+            src={WALKTHROUGH_VIDEO}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
+          />
 
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
-        />
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
+          />
+        </motion.div>
 
         {/* Subtle Top Contrast Scrim Behind Navbar */}
         <div
@@ -587,11 +677,27 @@ export function HouseWalkthrough() {
         />
 
         {/* Title Only at Bottom Center */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16">
+        <motion.div
+          initial={false}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: isHeroReady ? 1 : 0,
+                  y: isHeroReady ? 0 : 18,
+                }
+          }
+          transition={{
+            duration: 0.52,
+            delay: PRELOADER_RUNG_DELAY + 0.14,
+            ease: HERO_OPEN_EASE,
+          }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
+        >
           <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-6xl">
             Custom Home Builders
           </h1>
-        </div>
+        </motion.div>
       </div>
     </section>
     </>

@@ -128,7 +128,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     <header
       ref={headerRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color] duration-300 sm:h-20",
+        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
         isTransparent
           ? "border-b border-white/15 bg-gradient-to-b from-[#171716]/75 via-[#171716]/45 to-[#171716]/15 backdrop-blur-[6px] [text-shadow:0_1px_10px_rgb(0_0_0_/_0.45)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
