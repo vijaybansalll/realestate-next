@@ -623,6 +623,7 @@ export function HouseWalkthrough() {
 
       <section
         id="walkthrough"
+        data-page-hero="true"
         ref={sectionRef}
         className="relative h-[240svh] w-full bg-[#171716] text-[#F1EEE8]"
       >
@@ -665,10 +666,10 @@ export function HouseWalkthrough() {
           />
         </motion.div>
 
-        {/* Top Black Overlay Gradient Behind Transparent Header */}
+        {/* Top Overlay Gradient Behind Transparent Header (Light in light mode, Dark in dark mode) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-[#f5f3ef]/95 via-[#f5f3ef]/65 to-transparent sm:h-48 dark:h-32 dark:from-black/70 dark:via-black/35 dark:to-transparent dark:sm:h-40"
         />
 
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}

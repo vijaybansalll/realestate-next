@@ -9,7 +9,10 @@ export interface PropertiesHeaderProps {
 
 export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
   return (
-    <section className="relative isolate flex min-h-[56svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[62svh]">
+    <section
+      data-page-hero="true"
+      className="relative isolate flex min-h-[56svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[62svh]"
+    >
       <Image
         src="/images/estates/limestone-living-gallery.jpg"
         alt="A sunlit limestone estate interior"
@@ -20,7 +23,11 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-black/15"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
       />
 
       <div className="relative z-20 flex w-full items-end justify-between gap-8 px-5 pt-36 pb-12 text-white sm:px-8 sm:pb-16 lg:px-14 lg:pb-20">

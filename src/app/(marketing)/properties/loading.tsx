@@ -2,27 +2,23 @@ import { PropertyCardSkeletonGrid } from "@/components/properties/property-skele
 
 export default function PropertiesLoading() {
   return (
-    <main className="min-h-screen bg-background pt-24 pb-20 text-foreground transition-colors duration-200">
-      <div className="w-full px-5 sm:px-8 lg:px-14">
-        {/* Breadcrumb Skeleton */}
-        <div className="mb-6 flex items-center gap-2">
-          <div className="h-3.5 w-12 animate-pulse rounded-[4px] bg-secondary" />
-          <span className="text-muted-foreground">/</span>
-          <div className="h-3.5 w-24 animate-pulse rounded-[4px] bg-secondary" />
+    <main className="min-h-screen bg-background pb-20 text-foreground transition-colors duration-200">
+      <section
+        data-page-hero="true"
+        className="relative mb-10 flex min-h-[56svh] items-end bg-[#171716] px-5 pt-36 pb-12 sm:min-h-[62svh] sm:px-8 sm:pb-16 lg:px-14 lg:pb-20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+        />
+        <div className="w-full max-w-3xl space-y-3">
+          <div className="h-3.5 w-36 animate-pulse rounded-[2px] bg-white/15" />
+          <div className="h-10 w-80 animate-pulse rounded-[2px] bg-white/20 sm:w-96" />
+          <div className="h-4 max-w-xl animate-pulse rounded-[2px] bg-white/10" />
         </div>
+      </section>
 
-        {/* Header Skeleton */}
-        <div className="mb-8 flex flex-col gap-4 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="h-4 w-28 animate-pulse rounded-[4px] bg-secondary" />
-              <div className="h-4 w-32 animate-pulse rounded-full bg-secondary" />
-            </div>
-            <div className="h-10 w-80 animate-pulse rounded-[2px] bg-secondary sm:w-96" />
-            <div className="h-4 max-w-xl animate-pulse rounded-[2px] bg-secondary/70" />
-          </div>
-          <div className="hidden h-8 w-36 animate-pulse rounded-[4px] bg-secondary sm:block" />
-        </div>
+      <div className="w-full px-5 sm:px-8 lg:px-14">
 
         {/* Control Bar Skeleton */}
         <div className="mb-6 flex flex-col gap-4 border-y border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">

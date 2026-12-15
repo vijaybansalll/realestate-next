@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -20,21 +21,43 @@ export default function PrivacyPreferencesPage() {
     useConsentPreferences();
 
   return (
-    <main className="min-h-screen bg-background pt-24 pb-24 text-foreground">
-      <div className="w-full px-5 sm:px-8 lg:px-14">
-        <div className="mb-8 border-b border-border pb-6">
-          <div className="mb-2 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-            <ShieldCheck className="size-3.5 text-accent" />
+    <main className="min-h-screen bg-background pb-24 text-foreground">
+      <section
+        data-page-hero="true"
+        className="relative isolate flex min-h-[36svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[42svh]"
+      >
+        <Image
+          src="/images/canadian-wooden-house.jpg"
+          alt="Modern architectural residence exterior"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+        />
+        <div className="relative z-20 w-full px-5 pt-32 pb-10 sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
+          <div className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">
+            <ShieldCheck className="size-3.5 text-white" />
             Privacy &amp; Consent Center
           </div>
-          <h1 className="text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-heading text-3xl font-normal tracking-tight text-white sm:text-5xl">
             Consent &amp; Privacy Preferences
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          <p className="mt-2 max-w-2xl text-sm text-white/80">
             Understand what information {siteConfig.name} collects and customize
             optional browsing, analytics, and alert preferences at any time.
           </p>
         </div>
+      </section>
+
+      <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
 
         {/* Plain-English Data Collection Overview */}
         <section className="mb-8 rounded-[2px] border border-border bg-card p-6">

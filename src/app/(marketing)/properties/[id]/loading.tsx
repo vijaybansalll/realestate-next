@@ -2,51 +2,33 @@ import { PropertyGallerySkeleton } from "@/components/properties/property-skelet
 
 export default function PropertyDetailLoading() {
   return (
-    <main className="min-h-screen bg-background pt-24 pb-20 text-foreground transition-colors duration-200">
-      <div className="w-full px-5 sm:px-8 lg:px-14">
-        {/* Navigation & Breadcrumb Skeleton */}
+    <main className="min-h-screen bg-background pb-20 text-foreground transition-colors duration-200">
+      {/* Gallery Skeleton First */}
+      <div data-page-hero="true" className="relative bg-[#171716]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+        />
+        <PropertyGallerySkeleton />
+      </div>
+
+      <div className="w-full px-5 pt-6 sm:px-8 sm:pt-8 lg:px-14">
+        {/* Breadcrumb & Title Header Skeleton Below Gallery */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="h-8 w-32 animate-pulse rounded-[4px] border border-border bg-card" />
-
-          <div className="flex items-center gap-2">
-            <div className="h-3.5 w-10 animate-pulse rounded-[2px] bg-secondary" />
-            <span className="text-muted-foreground">/</span>
-            <div className="h-3.5 w-14 animate-pulse rounded-[2px] bg-secondary" />
-            <span className="text-muted-foreground">/</span>
-            <div className="h-3.5 w-28 animate-pulse rounded-[2px] bg-secondary" />
-          </div>
+          <div className="h-3.5 w-48 animate-pulse rounded-[2px] bg-secondary" />
         </div>
 
-        {/* Title Header Bar Skeleton */}
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-border pb-8 md:flex-row md:items-end">
           <div className="space-y-3">
-            {/* Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="h-6 w-24 animate-pulse rounded-full bg-secondary" />
-              <div className="h-6 w-32 animate-pulse rounded-full bg-secondary" />
-              <div className="h-6 w-20 animate-pulse rounded-full bg-secondary" />
-            </div>
-
-            {/* Title */}
-            <div className="h-9 w-72 animate-pulse rounded-[2px] bg-secondary sm:w-96 md:h-10" />
-
-            {/* Location */}
+            <div className="h-4 w-44 animate-pulse rounded-[2px] bg-secondary" />
+            <div className="h-10 w-72 animate-pulse rounded-[2px] bg-secondary sm:w-96" />
             <div className="h-4 w-48 animate-pulse rounded-[2px] bg-secondary/80" />
           </div>
-
-          {/* Pricing & Area */}
-          <div className="flex flex-row items-baseline justify-between gap-4 border-t border-border pt-4 md:flex-col md:items-end md:border-t-0 md:pt-0">
-            <div className="space-y-1 md:text-right">
-              <div className="h-3.5 w-20 animate-pulse rounded-[2px] bg-secondary md:ml-auto" />
-              <div className="h-8 w-36 animate-pulse rounded-[2px] bg-secondary sm:h-9 md:ml-auto" />
-            </div>
-            <div className="h-6 w-28 animate-pulse rounded-[4px] bg-secondary" />
+          <div className="space-y-2 md:text-right">
+            <div className="h-3.5 w-20 animate-pulse rounded-[2px] bg-secondary md:ml-auto" />
+            <div className="h-9 w-36 animate-pulse rounded-[2px] bg-secondary md:ml-auto" />
           </div>
-        </div>
-
-        {/* Gallery & Thumbnail Skeleton */}
-        <div className="mb-12">
-          <PropertyGallerySkeleton />
         </div>
 
         {/* Main Two-Column Layout */}

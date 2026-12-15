@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Bookmark, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,22 +28,42 @@ export default function SavedPropertiesPage() {
   );
 
   return (
-    <main className="min-h-screen bg-background pt-24 pb-24 text-foreground transition-colors duration-200">
-      <div className="w-full px-5 sm:px-8 lg:px-14">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+    <main className="min-h-screen bg-background pb-24 text-foreground transition-colors duration-200">
+      <section
+        data-page-hero="true"
+        className="relative isolate flex min-h-[38svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[44svh]"
+      >
+        <Image
+          src="/images/estates/alpine-timber-retreat.jpg"
+          alt="Saved residences portfolio backdrop"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+        />
+
+        <div className="relative z-20 flex w-full flex-col justify-between gap-4 px-5 pt-32 pb-10 sm:flex-row sm:items-end sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
           <div>
             <Link
               href="/properties"
-              className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors hover:text-white"
             >
               <ArrowLeft className="size-3.5" />
               Back to Estates Catalog
             </Link>
-            <h1 className="flex items-center gap-2.5 text-3xl font-normal tracking-tight sm:text-4xl">
-              <Bookmark className="size-6 text-accent" />
+            <h1 className="flex items-center gap-2.5 font-heading text-3xl font-normal tracking-tight text-white sm:text-5xl">
+              <Bookmark className="size-6 text-white/90 sm:size-7" />
               Saved Properties ({savedProperties.length})
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
+            <p className="mt-2 max-w-2xl text-sm text-white/80">
               Your bookmarked estates and residences saved across visits in this
               browser.
             </p>
@@ -54,7 +75,7 @@ export default function SavedPropertiesPage() {
                 size="sm"
                 variant="outline"
                 onClick={clearSaved}
-                className="gap-1.5 text-xs text-destructive hover:text-destructive"
+                className="gap-1.5 border-white/30 bg-black/40 text-xs text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
               >
                 <Trash2 className="size-3.5" />
                 Clear Saved
@@ -62,6 +83,9 @@ export default function SavedPropertiesPage() {
             </div>
           )}
         </div>
+      </section>
+
+      <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
 
         {savedProperties.length === 0 ? (
           <div className="border-y border-border py-14 text-center">

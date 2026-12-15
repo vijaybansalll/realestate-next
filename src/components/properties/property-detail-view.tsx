@@ -65,14 +65,22 @@ export function PropertyDetailView({
   const recommendations = getRecommendedProperties(property, allProps, 3);
 
   return (
-    <main className="min-h-screen bg-background pt-24 pb-24 text-foreground transition-colors duration-200 sm:pt-28">
+    <main className="min-h-screen bg-background pb-24 text-foreground transition-colors duration-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="w-full px-5 sm:px-8 lg:px-14">
+
+      {/* Property Images Gallery First (serves as top hero stage behind transparent navbar) */}
+      <PropertyGridGallery
+        images={allImages}
+        title={property.title}
+        asHero
+      />
+
+      <div className="w-full px-5 pt-6 sm:px-8 sm:pt-8 lg:px-14">
         {/* Navigation & Breadcrumb */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -154,14 +162,6 @@ export function PropertyDetailView({
           </div>
         </div>
 
-        {/* Photography First */}
-      </div>
-
-      <div className="mb-16">
-        <PropertyGridGallery images={allImages} title={property.title} />
-      </div>
-
-      <div className="w-full px-5 sm:px-8 lg:px-14">
         {/* Deliberate Rhythm: Overview & Inquiry Up Front; Secondary Specs Below */}
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-3">
           <div className="space-y-12 lg:col-span-2">

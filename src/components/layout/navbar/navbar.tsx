@@ -26,11 +26,11 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuthenticated);
+  const [hasHero, setHasHero] = useState(true);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [hasLoadedSearch, setHasLoadedSearch] = useState(false);
   const { savedIds } = useVisitorPreferences();
-  const isHome = pathname === "/";
 
   const openSearchModal = useCallback(() => {
     setHasLoadedSearch(true);
@@ -50,22 +50,18 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   }, []);
 
   const updateScrollState = useCallback(() => {
-    if (!isHome) {
-      setHasScrolledPastHero((prev) => (prev ? false : prev));
-      return;
-    }
-
-    const hero = document.getElementById("walkthrough");
+    const hero = document.querySelector<HTMLElement>("[data-page-hero]");
     if (!hero) {
-      const next = window.scrollY > 20;
-      setHasScrolledPastHero((prev) => (prev === next ? prev : next));
+      setHasHero(false);
+      setHasScrolledPastHero(true);
       return;
     }
 
+    setHasHero(true);
     const headerHeight = headerRef.current?.offsetHeight ?? 80;
     const next = hero.getBoundingClientRect().bottom <= headerHeight;
     setHasScrolledPastHero((prev) => (prev === next ? prev : next));
-  }, [isHome]);
+  }, []);
 
   // Hook into Lenis for real-time 60fps scroll detection
   useLenis(updateScrollState);
@@ -79,7 +75,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", sync);
     };
-  }, [updateScrollState]);
+  }, [pathname, updateScrollState]);
 
   const syncAuthStatus = useCallback(async () => {
     try {
@@ -128,7 +124,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     };
   }, [pathname]);
 
-  const isTransparent = isHome && !hasScrolledPastHero;
+  const isTransparent = hasHero && !hasScrolledPastHero;
 
   return (
     <header
@@ -136,7 +132,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
         isTransparent
-          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
+          ? "border-b border-transparent bg-transparent dark:[text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
@@ -151,7 +147,9 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             <Logo
               className={cn(
                 "h-8 w-auto text-[1.35rem] transition-colors sm:h-9 sm:text-[1.65rem]",
-                isTransparent ? "text-white" : "text-foreground"
+                isTransparent
+                  ? "text-foreground dark:text-white"
+                  : "text-foreground"
               )}
             />
           </Link>
@@ -185,7 +183,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
               className={cn(
                 "hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex",
                 isTransparent
-                  ? "text-white hover:text-white/75"
+                  ? "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
                   : "text-foreground hover:text-accent"
               )}
             >
@@ -208,10 +206,10 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                 "size-4 shrink-0 transition-colors",
                 savedIds.length > 0
                   ? isTransparent
-                    ? "fill-white text-white"
+                    ? "fill-foreground text-foreground dark:fill-white dark:text-white"
                     : "fill-accent text-accent"
                   : isTransparent
-                    ? "text-white hover:text-white/75"
+                    ? "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
                     : "text-foreground hover:text-accent"
               )}
             />
@@ -228,7 +226,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-[4px] px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
+                ? "border border-[#242321]/55 bg-transparent text-foreground hover:bg-[#242321] hover:text-[#fbfaf7] dark:border-white/80 dark:text-white dark:hover:bg-white dark:hover:text-[#171716] dark:hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >

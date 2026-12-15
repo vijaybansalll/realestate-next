@@ -57,7 +57,7 @@ export function NavbarSearchTrigger({
           ? "h-9 w-full max-w-xs px-3 text-xs"
           : "h-10 w-full max-w-md px-4 text-xs sm:text-sm lg:max-w-xl",
         isTransparent
-          ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/55"
+          ? "border-[#242321]/25 bg-[#f5f3ef]/60 text-foreground backdrop-blur-md hover:border-[#242321]/50 hover:bg-[#f5f3ef]/80 dark:border-white/40 dark:bg-[#171716]/40 dark:text-white dark:hover:border-white/70 dark:hover:bg-[#171716]/55"
           : "border-border bg-card text-foreground hover:border-accent/60 hover:bg-secondary/60",
         className
       )}
@@ -66,14 +66,14 @@ export function NavbarSearchTrigger({
         <Search
           className={cn(
             "size-3.5 shrink-0",
-            isTransparent ? "text-white/90" : "text-accent"
+            isTransparent ? "text-foreground/80 dark:text-white/90" : "text-accent"
           )}
         />
         <span
           className={cn(
             "truncate",
             isTransparent
-              ? "text-white/85 group-hover:text-white"
+              ? "text-foreground/80 group-hover:text-foreground dark:text-white/85 dark:group-hover:text-white"
               : "text-muted-foreground group-hover:text-foreground"
           )}
         >
@@ -87,7 +87,7 @@ export function NavbarSearchTrigger({
             className={cn(
               "border px-1 text-[10px]",
               isTransparent
-                ? "border-white/25 bg-white/10 text-white/90"
+                ? "border-[#242321]/20 bg-[#242321]/10 text-foreground dark:border-white/25 dark:bg-white/10 dark:text-white/90"
                 : "border-border bg-secondary/80 text-muted-foreground"
             )}
           >

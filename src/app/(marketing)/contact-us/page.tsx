@@ -25,7 +25,10 @@ export const metadata: Metadata = {
 export default function ContactUsPage() {
   return (
     <main className="min-h-screen bg-background pb-16 text-foreground transition-colors duration-200 sm:pb-24">
-      <section className="relative isolate flex min-h-[42svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[48svh]">
+      <section
+        data-page-hero="true"
+        className="relative isolate flex min-h-[42svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[48svh]"
+      >
         <Image
           src="/images/estates/canyon-ridge-estate.jpg"
           alt="A private residence set into a natural landscape"
@@ -33,6 +36,10 @@ export default function ContactUsPage() {
           priority
           sizes="100vw"
           className="-z-10 object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
         />
         <div
           aria-hidden="true"

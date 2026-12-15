@@ -65,7 +65,7 @@ export function NavigationSheet({
                     "size-8 border-0 bg-transparent p-1 shadow-none",
                     isScrolled
                       ? "text-foreground hover:text-accent"
-                      : "text-white hover:text-white/75"
+                      : "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
                   )
                 : cn(
                     "size-9 rounded-[4px] border",

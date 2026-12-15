@@ -9,11 +9,13 @@ import { cn } from "@/lib/utils";
 export interface PropertyDetailActionsProps {
   propertyId: string;
   propertyTitle: string;
+  onHero?: boolean;
 }
 
 export function PropertyDetailActions({
   propertyId,
   propertyTitle,
+  onHero = false,
 }: PropertyDetailActionsProps) {
   const { savedIds, toggleSaved, recordViewed } = useVisitorPreferences();
 
@@ -39,7 +41,13 @@ export function PropertyDetailActions({
         onClick={handleSave}
         className={cn(
           "inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors",
-          isSaved ? "text-accent" : "text-muted-foreground hover:text-foreground"
+          onHero
+            ? isSaved
+              ? "text-white"
+              : "text-white/85 hover:text-white"
+            : isSaved
+              ? "text-accent"
+              : "text-muted-foreground hover:text-foreground"
         )}
       >
         <Bookmark className={cn("size-3.5", isSaved && "fill-current")} />

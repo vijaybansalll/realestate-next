@@ -8,12 +8,14 @@ import { cn } from "@/lib/utils";
 export interface PropertyGridGalleryProps {
   images: string[];
   title: string;
+  asHero?: boolean;
   className?: string;
 }
 
 export function PropertyGridGallery({
   images = [],
   title,
+  asHero = false,
   className,
 }: PropertyGridGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -131,7 +133,16 @@ export function PropertyGridGallery({
       )}
     >
       {/* Editorial Gallery Stage — swipeable mobile carousel, 3-photo mosaic on desktop */}
-      <div className="grid grid-cols-1 md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px">
+      <div
+        data-page-hero={asHero ? "true" : undefined}
+        className="relative grid grid-cols-1 bg-[#171716] md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
+      >
+        {asHero && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+          />
+        )}
         <div
           onClick={() => {
             if (didSwipeRef.current) {
@@ -144,6 +155,7 @@ export function PropertyGridGallery({
           onTouchEnd={handleTouchEnd}
           className={cn(
             "group relative aspect-[4/3] w-full touch-pan-y cursor-pointer overflow-hidden bg-muted md:aspect-auto md:h-full",
+            asHero && "min-h-[21rem]",
             mosaicImages.length > 1 ? "md:col-span-2" : "md:col-span-3"
           )}
         >
@@ -162,7 +174,12 @@ export function PropertyGridGallery({
           />
 
           {/* Mobile Carousel Controls & Counter Pill */}
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-3 md:hidden">
+          <div
+            className={cn(
+              "pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-3 md:hidden",
+              asHero && "pt-20"
+            )}
+          >
             <div className="flex items-center justify-between gap-2">
               <span className="pointer-events-auto rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                 {activeIdx + 1} / {displayImages.length}
