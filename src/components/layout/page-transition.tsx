@@ -20,19 +20,13 @@ function PageTransitionInner({ children }: PageTransitionProps) {
     return <div key={pathname}>{children}</div>;
   }
 
-  const waitingBehindCover = ladderPhase === "covering";
-
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0, y: 14 }}
-      animate={
-        waitingBehindCover
-          ? { opacity: 0, y: 14 }
-          : { opacity: 1, y: 0 }
-      }
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: waitingBehindCover ? 0.12 : 0.6,
+        duration: 0.55,
         delay: ladderPhase === "revealing" ? 0.14 : 0,
         ease: PAGE_OPEN_EASE,
       }}

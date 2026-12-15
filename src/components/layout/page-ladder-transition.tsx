@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import { publishLadderPhase, setChromeHidden } from "@/lib/transition-chrome";
+import {
+  publishLadderPhase,
+  registerLadderNavigationHandler,
+} from "@/lib/transition-chrome";
 
 const LADDER_RUNGS = 5;
 const RUNG_STAGGER = 0.055;
@@ -19,6 +22,7 @@ type LadderPhase = "idle" | "covering" | "revealing";
  */
 export function PageLadderTransition() {
   const pathname = usePathname();
+  const router = useRouter();
   const reducedMotion = useReducedMotion();
 
   const [trackedPath, setTrackedPath] = useState(pathname);
@@ -32,6 +36,9 @@ export function PageLadderTransition() {
   const [cycleId, setCycleId] = useState(0);
 
   const safetyTimerRef = useRef<number | null>(null);
+  const postPushTimerRef = useRef<number | null>(null);
+  const pendingHrefRef = useRef<string | null>(null);
+  const hasPushedPendingRef = useRef(false);
   const phaseRef = useRef<LadderPhase>("idle");
   const routeArrivedRef = useRef(true);
 
@@ -61,7 +68,53 @@ export function PageLadderTransition() {
       setPhase("revealing");
       setCycleId((id) => id + 1);
     }
+  } else if (phase === "covering" && coverFinished && routeArrived) {
+    setPhase("revealing");
   }
+
+  const clearTimers = useCallback(() => {
+    if (safetyTimerRef.current !== null) {
+      window.clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = null;
+    }
+    if (postPushTimerRef.current !== null) {
+      window.clearTimeout(postPushTimerRef.current);
+      postPushTimerRef.current = null;
+    }
+  }, []);
+
+  const startCoveringNavigation = useCallback(
+    (targetHref: string) => {
+      if (reducedMotion || phaseRef.current !== "idle") return false;
+
+      clearTimers();
+      pendingHrefRef.current = targetHref;
+      hasPushedPendingRef.current = false;
+      router.prefetch(targetHref);
+
+      setSafetyTriggered(false);
+      setEntryMode("from-bottom");
+      setRouteArrived(false);
+      setCoverFinished(false);
+      setPhase("covering");
+      setCycleId((id) => id + 1);
+
+      safetyTimerRef.current = window.setTimeout(() => {
+        if (pendingHrefRef.current && !hasPushedPendingRef.current) {
+          const fallbackHref = pendingHrefRef.current;
+          hasPushedPendingRef.current = true;
+          router.push(fallbackHref);
+        }
+        setSafetyTriggered(true);
+        setRouteArrived(true);
+        setCoverFinished(true);
+        setPhase((curr) => (curr === "covering" ? "revealing" : curr));
+      }, 2200);
+
+      return true;
+    },
+    [clearTimers, reducedMotion, router]
+  );
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -72,18 +125,30 @@ export function PageLadderTransition() {
   }, [routeArrived]);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      registerLadderNavigationHandler(null);
+      return;
+    }
 
-    const clearSafetyTimer = () => {
-      if (safetyTimerRef.current !== null) {
-        window.clearTimeout(safetyTimerRef.current);
-        safetyTimerRef.current = null;
+    registerLadderNavigationHandler((href: string) => {
+      try {
+        const nextUrl = new URL(href, window.location.href);
+        if (
+          nextUrl.origin === window.location.origin &&
+          nextUrl.pathname !== window.location.pathname
+        ) {
+          return startCoveringNavigation(
+            nextUrl.pathname + nextUrl.search + nextUrl.hash
+          );
+        }
+      } catch {
+        // Ignore malformed URLs
       }
-    };
+      return false;
+    });
 
     const handleClick = (event: MouseEvent) => {
       if (
-        phaseRef.current !== "idle" ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||
@@ -115,20 +180,14 @@ export function PageLadderTransition() {
           nextUrl.origin === window.location.origin &&
           nextUrl.pathname !== window.location.pathname
         ) {
-          clearSafetyTimer();
-          setSafetyTriggered(false);
-          setEntryMode("from-bottom");
-          setRouteArrived(false);
-          setCoverFinished(false);
-          setPhase("covering");
-          setCycleId((id) => id + 1);
-
-          safetyTimerRef.current = window.setTimeout(() => {
-            setSafetyTriggered(true);
-            setRouteArrived(true);
-            setCoverFinished(true);
-            setPhase((curr) => (curr === "covering" ? "revealing" : curr));
-          }, 1900);
+          // Prevent immediate Next.js <Link> route swap so the upcoming page
+          // does not appear until the ladder curtain has completely covered the screen.
+          event.preventDefault();
+          if (phaseRef.current === "idle") {
+            startCoveringNavigation(
+              nextUrl.pathname + nextUrl.search + nextUrl.hash
+            );
+          }
         }
       } catch {
         // Ignore malformed URLs
@@ -138,25 +197,23 @@ export function PageLadderTransition() {
     document.addEventListener("click", handleClick, true);
     return () => {
       document.removeEventListener("click", handleClick, true);
-      clearSafetyTimer();
+      registerLadderNavigationHandler(null);
+      clearTimers();
     };
-  }, [reducedMotion]);
+  }, [clearTimers, reducedMotion, startCoveringNavigation]);
 
   useEffect(() => {
     const activePhase = reducedMotion ? "idle" : phase;
     publishLadderPhase(activePhase);
-    setChromeHidden("ladder-transition", activePhase !== "idle");
     if (phase === "revealing" || phase === "idle") {
-      if (safetyTimerRef.current !== null) {
-        window.clearTimeout(safetyTimerRef.current);
-        safetyTimerRef.current = null;
-      }
+      clearTimers();
+      pendingHrefRef.current = null;
+      hasPushedPendingRef.current = false;
     }
     return () => {
       publishLadderPhase("idle");
-      setChromeHidden("ladder-transition", false);
     };
-  }, [phase, reducedMotion]);
+  }, [clearTimers, phase, reducedMotion]);
 
   if (phase === "idle" || reducedMotion) {
     return null;
@@ -195,13 +252,27 @@ export function PageLadderTransition() {
 
               if (targetY === "0%" && phaseRef.current === "covering") {
                 setCoverFinished(true);
-                if (routeArrivedRef.current) {
+                if (pendingHrefRef.current && !hasPushedPendingRef.current) {
+                  const targetHref = pendingHrefRef.current;
+                  hasPushedPendingRef.current = true;
+                  router.push(targetHref);
+
+                  // Safety reveal if route redirects back onto the same pathname.
+                  postPushTimerRef.current = window.setTimeout(() => {
+                    setRouteArrived(true);
+                    setPhase((curr) =>
+                      curr === "covering" ? "revealing" : curr
+                    );
+                  }, 700);
+                } else if (routeArrivedRef.current) {
                   setPhase("revealing");
                 }
               } else if (
                 targetY === "-100%" &&
                 phaseRef.current === "revealing"
               ) {
+                pendingHrefRef.current = null;
+                hasPushedPendingRef.current = false;
                 setPhase("idle");
                 setCoverFinished(false);
               }

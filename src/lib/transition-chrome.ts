@@ -7,6 +7,27 @@ export type LadderPhaseState = "idle" | "covering" | "revealing";
 const activeChromeLocks = new Set<string>();
 let currentLadderPhase: LadderPhaseState = "idle";
 const phaseListeners = new Set<(phase: LadderPhaseState) => void>();
+let ladderNavigationHandler: ((href: string) => boolean) | null = null;
+
+export function registerLadderNavigationHandler(
+  handler: ((href: string) => boolean) | null
+) {
+  ladderNavigationHandler = handler;
+}
+
+/**
+ * Triggers a ladder-covered navigation when navigating across pages, or falls
+ * back immediately to the caller's router navigation when unnecessary.
+ */
+export function triggerLadderNavigation(
+  href: string,
+  fallbackNavigate: () => void
+) {
+  if (ladderNavigationHandler && ladderNavigationHandler(href)) {
+    return;
+  }
+  fallbackNavigate();
+}
 
 /**
  * Coordinates hiding fixed site chrome (header and floating controls) while

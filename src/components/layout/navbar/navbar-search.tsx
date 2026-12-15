@@ -16,6 +16,7 @@ import { useProperties } from "@/hooks";
 import { LOCATION_OPTIONS } from "@/components/properties/constants";
 import { buildPropertiesSearchHref } from "@/components/properties/use-property-filters";
 import { formatShortPrice } from "@/lib/geo";
+import { triggerLadderNavigation } from "@/lib/transition-chrome";
 import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -191,7 +192,7 @@ export function NavbarSearchModal({
   const navigateAndClose = useCallback(
     (href: string) => {
       onOpenChange(false);
-      router.push(href);
+      triggerLadderNavigation(href, () => router.push(href));
     },
     [onOpenChange, router]
   );
