@@ -21,12 +21,14 @@ interface NavigationSheetProps {
   isScrolled?: boolean;
   isLoggedIn?: boolean;
   items?: NavItem[];
+  onOpen?: () => void;
 }
 
 export function NavigationSheet({
   isScrolled = false,
   isLoggedIn = false,
   items = NAV_ITEMS,
+  onOpen,
 }: NavigationSheetProps) {
   const [open, setOpen] = useState(false);
 
@@ -34,8 +36,15 @@ export function NavigationSheet({
     ? [...items, { title: "Admin", href: "/admin" }]
     : items;
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) {
+      onOpen?.();
+    }
+  };
+
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={handleOpenChange}>
       <VisuallyHidden>
         <SheetTitle>Navigation Menu</SheetTitle>
       </VisuallyHidden>

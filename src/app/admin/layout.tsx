@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/admin";
+import { PageTransition } from "@/components/layout/page-transition";
 import { siteConfig } from "@/config/site";
 
 export const metadata = {
@@ -13,7 +14,9 @@ export default function AdminLayout({
 }) {
   return (
     <div className="bg-background font-sans text-foreground [&_h1]:font-sans [&_h1]:tracking-tight [&_h2]:font-sans [&_h2]:tracking-tight">
-      <AppShell>{children}</AppShell>
+      <AppShell>
+        <PageTransition>{children}</PageTransition>
+      </AppShell>
     </div>
   );
 }

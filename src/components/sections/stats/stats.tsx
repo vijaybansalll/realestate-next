@@ -13,21 +13,28 @@ export interface ParsedStatValue {
   target: number;
   decimals: number;
   suffix: string;
+  useGrouping?: boolean;
 }
 
 export function parseStatValue(raw: string): ParsedStatValue | null {
-  const match = raw.trim().match(/^([^0-9.-]*)(\d+(?:\.\d+)?)(.*)$/);
+  const match = raw.trim().match(/^([^0-9.-]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
   if (!match) return null;
-  const [, prefix, numStr, suffix] = match;
+  const [, prefix, rawNumStr, suffix] = match;
+  const hasCommas = rawNumStr.includes(",");
+  const numStr = rawNumStr.replaceAll(",", "");
   const target = Number(numStr);
   if (!Number.isFinite(target)) return null;
   const decimalPart = numStr.split(".")[1];
-  return {
+  const parsed: ParsedStatValue = {
     prefix,
     target,
     decimals: decimalPart ? decimalPart.length : 0,
     suffix,
   };
+  if (hasCommas) {
+    parsed.useGrouping = true;
+  }
+  return parsed;
 }
 
 export function formatAnimatedStat(
@@ -36,10 +43,18 @@ export function formatAnimatedStat(
 ): string {
   const clamped = Math.max(0, Math.min(1, progress));
   const current = parsed.target * clamped;
-  const formattedNumber =
+  const rounded =
     parsed.decimals > 0
+      ? Number(current.toFixed(parsed.decimals))
+      : Math.round(current);
+  const formattedNumber = parsed.useGrouping
+    ? rounded.toLocaleString("en-US", {
+        minimumFractionDigits: parsed.decimals,
+        maximumFractionDigits: parsed.decimals,
+      })
+    : parsed.decimals > 0
       ? current.toFixed(parsed.decimals)
-      : String(Math.round(current));
+      : String(rounded);
   return `${parsed.prefix}${formattedNumber}${parsed.suffix}`;
 }
 

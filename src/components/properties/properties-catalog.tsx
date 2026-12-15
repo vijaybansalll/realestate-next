@@ -130,6 +130,7 @@ function PropertiesCatalogContent({
         onResetFilters={handleReset}
         showSearchAndPurpose={false}
         showViewAllButton={false}
+        eager={viewMode === "map"}
         className={
           viewMode === "map"
             ? "pt-2 pb-6"

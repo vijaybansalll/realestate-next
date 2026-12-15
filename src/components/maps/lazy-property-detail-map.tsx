@@ -1,7 +1,17 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { Property } from "@/types";
+
+function MapDetailSkeleton() {
+  return (
+    <div className="space-y-4">
+      <div className="h-14 w-full animate-pulse rounded-[4px] bg-secondary/70" />
+      <div className="h-[340px] w-full animate-pulse rounded-[2px] border border-border bg-secondary sm:h-[400px]" />
+    </div>
+  );
+}
 
 const DynamicPropertyDetailMap = dynamic(
   () =>
@@ -10,15 +20,45 @@ const DynamicPropertyDetailMap = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div className="space-y-4">
-        <div className="h-14 w-full animate-pulse rounded-[4px] bg-secondary/70" />
-        <div className="h-[340px] w-full animate-pulse rounded-[2px] border border-border bg-secondary sm:h-[400px]" />
-      </div>
-    ),
+    loading: () => <MapDetailSkeleton />,
   }
 );
 
 export function LazyPropertyDetailMap({ property }: { property: Property }) {
-  return <DynamicPropertyDetailMap property={property} />;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    if (shouldLoad) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const idRaf = window.requestAnimationFrame(() => setShouldLoad(true));
+      return () => window.cancelAnimationFrame(idRaf);
+    }
+
+    const node = containerRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "450px 0px" }
+    );
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  return (
+    <div ref={containerRef}>
+      {shouldLoad ? (
+        <DynamicPropertyDetailMap property={property} />
+      ) : (
+        <MapDetailSkeleton />
+      )}
+    </div>
+  );
 }

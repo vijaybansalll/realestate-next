@@ -2,15 +2,15 @@ import type { StatItem } from "@/types";
 
 export const ESTATE_STATS: StatItem[] = [
   {
-    value: "45+",
+    value: "250+",
     label: "Total Projects Delivered",
   },
   {
-    value: "120+",
+    value: "1,200+",
     label: "Customers Satisfied",
   },
   {
-    value: "15+",
+    value: "25+",
     label: "Years of Architectural Craft",
   },
 ];

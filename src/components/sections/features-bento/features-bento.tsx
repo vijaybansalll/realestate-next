@@ -65,7 +65,7 @@ export function FeaturesBento() {
   return (
     <section
       aria-labelledby="bento-features-heading"
-      className="w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
+      className="cv-auto w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
     >
       <h2
         id="bento-features-heading"

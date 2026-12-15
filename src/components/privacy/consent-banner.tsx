@@ -27,9 +27,9 @@ export function ConsentBanner() {
               Your Privacy &amp; Browsing Preferences
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              We use essential storage for security, saved homes, and
-              comparisons. You can also opt in to optional session history,
-              analytics, and alert preferences.
+              We use essential storage for security and saved homes. You can
+              also opt in to optional session history, analytics, and alert
+              preferences.
             </p>
           </div>
 

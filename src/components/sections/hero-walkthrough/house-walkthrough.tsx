@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
+import { Logo } from "@/components/layout/logo";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
+import { cn } from "@/lib/utils";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
 const MAX_BITMAP_CACHE_DESKTOP = 240;
@@ -25,10 +27,25 @@ export function HouseWalkthrough() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const wakeLoopRef = useRef<((scrollY?: number) => void) | null>(null);
+  const [loadProgress, setLoadProgress] = useState(10);
+  const [isHeroReady, setIsHeroReady] = useState(false);
+  const [preloaderDismissed, setPreloaderDismissed] = useState(false);
 
-  useLenis((lenis) => {
-    wakeLoopRef.current?.(lenis.scroll);
+  const lenis = useLenis((instance) => {
+    wakeLoopRef.current?.(instance.scroll);
   });
+
+  useEffect(() => {
+    if (!lenis) return;
+    if (!isHeroReady) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+    return () => {
+      lenis.start();
+    };
+  }, [lenis, isHeroReady]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -60,6 +77,8 @@ export function HouseWalkthrough() {
     let lastFallbackBitmap: ImageBitmap | null = null;
 
     let hasCanvasPainted = false;
+    let readyReported = false;
+    let dismissTimer = 0;
     let rafId = 0;
     let lastTickTime = 0;
     let lastLenisAt = 0;
@@ -69,6 +88,21 @@ export function HouseWalkthrough() {
     let lastVideoSeekTarget = -1;
     let cachedSectionTop = section.getBoundingClientRect().top + window.scrollY;
     let cachedTravel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+
+    const markHeroReady = () => {
+      if (readyReported || abortController.signal.aborted) return;
+      readyReported = true;
+      setLoadProgress(100);
+      setIsHeroReady(true);
+      window.clearTimeout(safetyTimer);
+      dismissTimer = window.setTimeout(() => {
+        if (!abortController.signal.aborted) {
+          setPreloaderDismissed(true);
+        }
+      }, 520);
+    };
+
+    const safetyTimer = window.setTimeout(markHeroReady, 5500);
 
     const updateLayoutMetrics = () => {
       cachedSectionTop = section.getBoundingClientRect().top + window.scrollY;
@@ -279,6 +313,10 @@ export function HouseWalkthrough() {
     resizeObserver.observe(section);
     resizeObserver.observe(sticky);
 
+    const supportsWebCodecs =
+      typeof VideoDecoder !== "undefined" &&
+      typeof EncodedVideoChunk !== "undefined";
+
     const handleNativeScroll = () => {
       // Skip scheduling a separate RAF when Lenis is actively driving this frame
       if (performance.now() - lastLenisAt < 50) return;
@@ -288,6 +326,9 @@ export function HouseWalkthrough() {
       measureTargetProgress();
       displayProgress = targetProgress;
       flushVideoSeek(displayProgress);
+      if (reducedMotion || !supportsWebCodecs) {
+        markHeroReady();
+      }
     };
     const handleVideoSeeked = () => {
       flushVideoSeek(displayProgress);
@@ -300,6 +341,9 @@ export function HouseWalkthrough() {
     displayProgress = targetProgress;
     if (video.readyState >= 2) {
       flushVideoSeek(displayProgress);
+      if (reducedMotion || !supportsWebCodecs) {
+        queueMicrotask(markHeroReady);
+      }
     }
 
     const tryActivateCanvasAtCurrentScroll = (slot: number) => {
@@ -331,17 +375,51 @@ export function HouseWalkthrough() {
       revealCanvasNow();
     };
 
-    if (!reducedMotion) {
+    const readResponseWithProgress = async (res: Response): Promise<ArrayBuffer> => {
+      const totalBytes = Number(res.headers.get("content-length") || "0");
+      if (!res.body || totalBytes <= 0) {
+        setLoadProgress((prev) => Math.max(prev, 55));
+        return res.arrayBuffer();
+      }
+
+      const reader = res.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let received = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          received += value.byteLength;
+          const pct = Math.min(72, 10 + Math.round((received / totalBytes) * 62));
+          setLoadProgress(pct);
+        }
+      }
+
+      const merged = new Uint8Array(received);
+      let offset = 0;
+      for (const chunk of chunks) {
+        merged.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      return merged.buffer;
+    };
+
+    if (reducedMotion) {
+      window.setTimeout(markHeroReady, 180);
+    } else if (supportsWebCodecs) {
       fetch(WALKTHROUGH_VIDEO, {
         cache: "force-cache",
         signal: abortController.signal,
       })
         .then((res) => {
           if (!res.ok) throw new Error("Failed to load walkthrough video");
-          return res.arrayBuffer();
+          return readResponseWithProgress(res);
         })
         .then(async (buffer) => {
           if (abortController.signal.aborted) return;
+          setLoadProgress((prev) => Math.max(prev, 75));
 
           await streamMp4BitmapsInWorker(buffer, {
             maxFrames: maxSlots,
@@ -353,6 +431,17 @@ export function HouseWalkthrough() {
               }
               totalSlots = slotsTotal;
               touchBitmapCache(slot, bitmap);
+
+              const minFramesToStart = Math.min(6, Math.max(1, slotsTotal));
+              if (!readyReported) {
+                const decodePct =
+                  75 +
+                  Math.min(
+                    24,
+                    Math.round((bitmapCache.size / minFramesToStart) * 24)
+                  );
+                setLoadProgress(decodePct);
+              }
 
               if (!hasCanvasPainted) {
                 tryActivateCanvasAtCurrentScroll(slot);
@@ -369,6 +458,13 @@ export function HouseWalkthrough() {
                   drawCanvasAtProgress(displayProgress, true);
                 }
               }
+
+              if (
+                hasCanvasPainted &&
+                bitmapCache.size >= minFramesToStart
+              ) {
+                markHeroReady();
+              }
             },
             onFallback: () => {
               if (abortController.signal.aborted || !videoRef.current) return;
@@ -377,6 +473,7 @@ export function HouseWalkthrough() {
                 new Blob([buffer], { type: "video/mp4" })
               );
               v.src = objectVideoUrl;
+              v.addEventListener("loadeddata", markHeroReady, { once: true });
             },
           });
 
@@ -385,16 +482,24 @@ export function HouseWalkthrough() {
             if (!hasCanvasPainted && totalSlots > 0) {
               tryActivateCanvasAtCurrentScroll(totalSlots - 1);
             }
+            markHeroReady();
           }
         })
         .catch(() => {
           // Native <video> fallback remains active cleanly
+          if (video.readyState >= 2) {
+            markHeroReady();
+          } else {
+            video.addEventListener("loadeddata", markHeroReady, { once: true });
+          }
         });
     }
 
     return () => {
       wakeLoopRef.current = null;
       abortController.abort();
+      window.clearTimeout(safetyTimer);
+      window.clearTimeout(dismissTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       window.removeEventListener("scroll", handleNativeScroll);
@@ -417,11 +522,37 @@ export function HouseWalkthrough() {
   }, []);
 
   return (
-    <section
-      id="walkthrough"
-      ref={sectionRef}
-      className="relative h-[240svh] w-full bg-[#171716] text-[#F1EEE8]"
-    >
+    <>
+      {!preloaderDismissed && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Loading architectural walkthrough"
+          className={cn(
+            "fixed inset-0 z-[120] flex touch-none overscroll-none flex-col items-center justify-center bg-[#171716] px-6 text-[#F1EEE8] transition-opacity duration-500 ease-out",
+            isHeroReady ? "pointer-events-none opacity-0" : "opacity-100"
+          )}
+        >
+          <Logo className="h-auto text-[2rem] text-[#F1EEE8] sm:text-[2.5rem]" />
+
+          <div className="mt-8 w-44 overflow-hidden bg-[#F1EEE8]/15 sm:w-56">
+            <div
+              className="h-[2px] w-full origin-left bg-[#C8A26A] transition-transform duration-200 ease-out"
+              style={{ transform: `scaleX(${Math.max(0.08, loadProgress / 100)})` }}
+            />
+          </div>
+
+          <p className="mt-4 text-[11px] font-medium tracking-[0.2em] text-[#F1EEE8]/65 uppercase tabular-nums">
+            Preparing Walkthrough · {Math.round(loadProgress)}%
+          </p>
+        </div>
+      )}
+
+      <section
+        id="walkthrough"
+        ref={sectionRef}
+        className="relative h-[240svh] w-full bg-[#171716] text-[#F1EEE8]"
+      >
       <div
         ref={stickyRef}
         className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-[#171716]"
@@ -463,6 +594,7 @@ export function HouseWalkthrough() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

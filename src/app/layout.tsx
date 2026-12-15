@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
 import { PageLoader } from "@/components/layout/page-loader";
+import { PageLadderTransition } from "@/components/layout/page-ladder-transition";
 import {
   ThemeProvider,
   THEME_INIT_SCRIPT,
@@ -71,6 +72,7 @@ export default function RootLayout({
         <ThemeProvider>
           <Suspense fallback={null}>
             <PageLoader />
+            <PageLadderTransition />
           </Suspense>
           {children}
           <Toaster />

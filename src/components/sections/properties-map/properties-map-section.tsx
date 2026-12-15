@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -40,6 +41,7 @@ export interface PropertiesMapSectionProps {
   showSearchAndPurpose?: boolean;
   showViewAllButton?: boolean;
   showPropertyList?: boolean;
+  eager?: boolean;
   className?: string;
 }
 
@@ -50,10 +52,44 @@ export function PropertiesMapSection({
   showSearchAndPurpose = true,
   showViewAllButton = true,
   showPropertyList = true,
+  eager = false,
   className,
 }: PropertiesMapSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(eager);
+
+  useEffect(() => {
+    if (eager || shouldLoadMap) return;
+
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hash === `#${id}` ||
+        typeof IntersectionObserver === "undefined")
+    ) {
+      const idRaf = window.requestAnimationFrame(() => setShouldLoadMap(true));
+      return () => window.cancelAnimationFrame(idRaf);
+    }
+
+    const node = sectionRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px" }
+    );
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, [eager, id, shouldLoadMap]);
+
   return (
     <section
+      ref={sectionRef}
       id={id}
       className={cn(
         "relative isolate z-0 w-full scroll-mt-24 py-20 sm:py-28",
@@ -81,12 +117,16 @@ export function PropertiesMapSection({
         />
       </div>
 
-      <LazyPropertiesExplorerMap
-        properties={properties}
-        onResetFilters={onResetFilters}
-        showSearchAndPurpose={showSearchAndPurpose}
-        showPropertyList={showPropertyList}
-      />
+      {eager || shouldLoadMap ? (
+        <LazyPropertiesExplorerMap
+          properties={properties}
+          onResetFilters={onResetFilters}
+          showSearchAndPurpose={showSearchAndPurpose}
+          showPropertyList={showPropertyList}
+        />
+      ) : (
+        <MapSectionSkeleton />
+      )}
     </section>
   );
 }

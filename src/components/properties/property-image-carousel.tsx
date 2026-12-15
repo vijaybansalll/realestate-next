@@ -95,10 +95,15 @@ export function PropertyImageCarousel({
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [hasInteracted, setHasInteracted] = useState(autoPlay);
 
   const onSelect = useCallback((api: CarouselApi) => {
     if (!api) return;
-    setSelectedIndex(api.selectedScrollSnap());
+    const snap = api.selectedScrollSnap();
+    setSelectedIndex(snap);
+    if (snap > 0) {
+      setHasInteracted(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -204,7 +209,11 @@ export function PropertyImageCarousel({
   return (
     <div
       tabIndex={0}
+      onMouseEnter={() => setHasInteracted(true)}
+      onPointerDown={() => setHasInteracted(true)}
+      onFocus={() => setHasInteracted(true)}
       onKeyDown={(e) => {
+        setHasInteracted(true);
         if (e.key === "ArrowLeft") {
           e.preventDefault();
           scrollPrev();
@@ -225,30 +234,37 @@ export function PropertyImageCarousel({
       {/* Embla Track Viewport */}
       <div ref={emblaRef} className="h-full w-full overflow-hidden">
         <div className="flex h-full touch-pan-y">
-          {validImages.map((src, index) => (
-            <div
-              key={`${src}-${index}`}
-              className="relative h-full w-full min-w-0 flex-[0_0_100%]"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`Photo ${index + 1} of ${validImages.length}`}
-            >
-              <Image
-                src={src}
-                alt={`${alt} - View ${index + 1}`}
-                fill
-                sizes={sizes}
-                priority={priority && index === 0}
-                loading={priority && index === 0 ? "eager" : "lazy"}
-                unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
-                className={cn(
-                  "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
-                  imageClassName
+          {validImages.map((src, index) => {
+            const shouldRenderSlide =
+              hasInteracted || index === selectedIndex;
+
+            return (
+              <div
+                key={`${src}-${index}`}
+                className="relative h-full w-full min-w-0 flex-[0_0_100%]"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Photo ${index + 1} of ${validImages.length}`}
+              >
+                {shouldRenderSlide && (
+                  <Image
+                    src={src}
+                    alt={`${alt} - View ${index + 1}`}
+                    fill
+                    sizes={sizes}
+                    priority={priority && index === 0}
+                    loading={priority && index === 0 ? "eager" : "lazy"}
+                    unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
+                    className={cn(
+                      "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
+                      imageClassName
+                    )}
+                    draggable={false}
+                  />
                 )}
-                draggable={false}
-              />
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
 

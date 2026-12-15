@@ -46,7 +46,7 @@ const InstagramIcon = () => (
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card py-8 sm:py-10">
+    <footer className="cv-auto border-t border-border bg-card py-8 sm:py-10">
       <div className="w-full px-5 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-6 sm:gap-10">
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-12">

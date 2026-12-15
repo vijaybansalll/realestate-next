@@ -76,7 +76,7 @@ export function FeaturedProperties({
           opts={{ loop: properties.length > 1, align: "start" }}
         >
           <CarouselContent>
-            {properties.map((property, index) => (
+            {properties.map((property) => (
               <CarouselItem
                 className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
                 key={property.id}
@@ -86,7 +86,7 @@ export function FeaturedProperties({
                     property={property}
                     onInquire={(prop) => setSelectedProperty(prop)}
                     enableImageDrag={false}
-                    priority={index < 3}
+                    priority={false}
                     className="h-full"
                   />
                 </div>

@@ -9,7 +9,7 @@ import {
 
 export function CTA() {
   return (
-    <section id="contact" className="w-full py-16 sm:py-24">
+    <section id="contact" className="cv-auto w-full py-16 sm:py-24">
       <div className="grid w-full overflow-hidden bg-card md:grid-cols-[0.95fr_1.05fr]">
         <div className="relative order-1 min-h-[260px] md:order-2 md:min-h-[460px]">
           <Image

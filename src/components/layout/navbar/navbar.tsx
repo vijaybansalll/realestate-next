@@ -84,27 +84,34 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     };
   }, [updateScrollState]);
 
-  // Verify authentication status on mount and when crossing auth/admin routes
+  // Verify authentication status lazily only when crossing auth boundaries or opening mobile sheet
+  const syncAuthStatus = useCallback(() => {
+    const now = Date.now();
+    if (
+      lastAuthCheckAtRef.current > 0 &&
+      now - lastAuthCheckAtRef.current < 60_000
+    ) {
+      return;
+    }
+    lastAuthCheckAtRef.current = now;
+    checkAuthStatus().then((authed) => {
+      setIsLoggedIn(authed);
+    });
+  }, []);
+
   useEffect(() => {
     const prevPath = prevPathRef.current;
     prevPathRef.current = pathname;
-    const now = Date.now();
     const crossedAuthBoundary =
       prevPath.startsWith("/login") ||
       prevPath.startsWith("/admin") ||
       pathname.startsWith("/login") ||
       pathname.startsWith("/admin");
 
-    if (
-      lastAuthCheckAtRef.current > 0 &&
-      !crossedAuthBoundary &&
-      now - lastAuthCheckAtRef.current < 60_000
-    ) {
-      return;
-    }
+    if (!crossedAuthBoundary) return;
 
     let isMounted = true;
-    lastAuthCheckAtRef.current = now;
+    lastAuthCheckAtRef.current = Date.now();
     checkAuthStatus().then((authed) => {
       if (isMounted) {
         setIsLoggedIn(authed);
@@ -215,6 +222,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             <NavigationSheet
               isScrolled={!isTransparent}
               isLoggedIn={isLoggedIn}
+              onOpen={syncAuthStatus}
             />
           </div>
         </div>

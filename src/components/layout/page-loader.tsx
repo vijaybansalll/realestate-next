@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE_OUT } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 
 export function SimpleLoaderSpinner({ className }: { className?: string }) {
@@ -86,15 +88,27 @@ export function PageLoader() {
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);
 
-  if (!isNavigating) return null;
-
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[2px] overflow-hidden bg-border/40"
-    >
-      <div className="h-full w-full animate-pulse bg-accent" />
-    </div>
+    <AnimatePresence>
+      {isNavigating && (
+        <motion.div
+          key="route-progress-bar"
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: EASE_OUT }}
+          className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[2px] overflow-hidden bg-border/40"
+        >
+          <motion.div
+            className="h-full w-full origin-left bg-accent"
+            initial={{ scaleX: 0.08 }}
+            animate={{ scaleX: 0.92 }}
+            transition={{ duration: 1.4, ease: EASE_OUT }}
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

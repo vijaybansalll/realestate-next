@@ -1,11 +1,9 @@
-import {
-  HouseWalkthrough,
-  Stats,
-  FeaturedProperties,
-  FeaturesBento,
-  PropertiesMapSection,
-  CTA,
-} from "@/components/sections";
+import { HouseWalkthrough } from "@/components/sections/hero-walkthrough/house-walkthrough";
+import { Stats } from "@/components/sections/stats/stats";
+import { FeaturedProperties } from "@/components/sections/featured-properties/featured-properties";
+import { FeaturesBento } from "@/components/sections/features-bento/features-bento";
+import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
+import { CTA } from "@/components/sections/cta/cta";
 
 export default function Home() {
   return (
