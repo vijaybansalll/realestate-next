@@ -1,28 +1,58 @@
-import { beforeEach, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "@/lib/auth";
 import { resetAlertsStoreForTests } from "@/lib/alerts-store";
-import { ALL_PROPERTIES } from "@/data/properties";
 import {
   evaluateListingFreshness,
   getEffectiveNearbyPois,
   STALE_LISTING_THRESHOLD_DAYS,
 } from "@/lib/freshness";
 import { resetRateLimiter } from "@/lib/rate-limit";
+import { createProperty, resetSupabaseCacheForTests } from "@/lib/supabase";
 import { mapPropertyToRow, mapRowToProperty } from "@/lib/supabase-mapper";
 import {
   GET as listAlerts,
   POST as subscribeAlert,
 } from "@/app/api/alerts/route";
+import type { Property } from "@/types";
+
+const FIXTURE_PROPERTY: Property = {
+  id: "test-alert-prop-1",
+  title: "Canyon Ridge Estate",
+  location: "Beverly Hills, California",
+  latitude: 34.0901,
+  longitude: -118.4065,
+  purpose: "buy",
+  type: "estate",
+  bhk: 5,
+  bedrooms: 5,
+  bathrooms: 6,
+  garage: 4,
+  price: 14500000,
+  formattedPrice: "$14,500,000",
+  isLuxury: true,
+  homeAreaSqM: 650,
+  landAreaSqM: 2200,
+  size: "650 m²",
+  image: "/images/estates/canyon-ridge-estate.jpg",
+  images: ["/images/estates/canyon-ridge-estate.jpg"],
+  description: "Architectural hillside residence.",
+  features: ["Infinity Pool"],
+  featured: true,
+};
+
+const originalSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const originalAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const originalServiceRole = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 describe("POIs and listing freshness", () => {
   it("provides nearby points of interest for properties", () => {
-    const pois = getEffectiveNearbyPois(ALL_PROPERTIES[0]);
+    const pois = getEffectiveNearbyPois(FIXTURE_PROPERTY);
     expect(pois.length).toBeGreaterThanOrEqual(5);
   });
 
   it("evaluates listing freshness and flags stale listings", () => {
     const staleProp = {
-      ...ALL_PROPERTIES[0],
+      ...FIXTURE_PROPERTY,
       createdAt: "2026-01-01T00:00:00Z",
       updatedAt: "2026-01-15T00:00:00Z",
     };
@@ -35,7 +65,7 @@ describe("POIs and listing freshness", () => {
     expect(staleSummary.status).toBe("stale");
 
     const freshProp = {
-      ...ALL_PROPERTIES[0],
+      ...FIXTURE_PROPERTY,
       updatedAt: "2026-03-28T00:00:00Z",
     };
     const freshSummary = evaluateListingFreshness(freshProp, nowMs);
@@ -65,9 +95,44 @@ describe("POIs and listing freshness", () => {
 });
 
 describe("Listing alert subscription API", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     resetRateLimiter();
     resetAlertsStoreForTests();
+    resetSupabaseCacheForTests();
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "";
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "";
+    const payload: Omit<Property, "id"> = {
+      title: FIXTURE_PROPERTY.title,
+      location: FIXTURE_PROPERTY.location,
+      latitude: FIXTURE_PROPERTY.latitude,
+      longitude: FIXTURE_PROPERTY.longitude,
+      purpose: FIXTURE_PROPERTY.purpose,
+      type: FIXTURE_PROPERTY.type,
+      bhk: FIXTURE_PROPERTY.bhk,
+      bedrooms: FIXTURE_PROPERTY.bedrooms,
+      bathrooms: FIXTURE_PROPERTY.bathrooms,
+      garage: FIXTURE_PROPERTY.garage,
+      price: FIXTURE_PROPERTY.price,
+      formattedPrice: FIXTURE_PROPERTY.formattedPrice,
+      isLuxury: FIXTURE_PROPERTY.isLuxury,
+      homeAreaSqM: FIXTURE_PROPERTY.homeAreaSqM,
+      landAreaSqM: FIXTURE_PROPERTY.landAreaSqM,
+      size: FIXTURE_PROPERTY.size,
+      image: FIXTURE_PROPERTY.image,
+      images: FIXTURE_PROPERTY.images,
+      description: FIXTURE_PROPERTY.description,
+      features: FIXTURE_PROPERTY.features,
+      featured: FIXTURE_PROPERTY.featured,
+    };
+    await createProperty(payload);
+  });
+
+  afterEach(() => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = originalSupabaseUrl;
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = originalAnonKey;
+    process.env.SUPABASE_SERVICE_ROLE_KEY = originalServiceRole;
+    resetSupabaseCacheForTests();
   });
 
   it("validates, stores, counts matching listings, and enforces admin access on alert listing", async () => {
@@ -156,6 +221,6 @@ describe("Listing alert subscription API", () => {
     };
     expect(json.success).toBe(true);
     expect(json.alert.location).toBe("");
-    expect(json.matchingCount).toBe(ALL_PROPERTIES.length);
+    expect(json.matchingCount).toBe(1);
   });
 });

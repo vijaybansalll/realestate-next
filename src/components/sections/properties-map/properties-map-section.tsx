@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/common";
+import { MotionReveal } from "@/components/motion/reveal";
 import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -107,7 +108,7 @@ export function PropertiesMapSection({
         className
       )}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-14">
+      <MotionReveal className="w-full px-5 sm:px-8 lg:px-14">
         {compact ? (
           <div className="mb-8 flex items-baseline justify-between gap-4">
             <h2 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
@@ -142,9 +143,12 @@ export function PropertiesMapSection({
             className="mb-10"
           />
         )}
-      </div>
+      </MotionReveal>
 
-      <div className={compact ? "w-full px-5 sm:px-8 lg:px-14" : "w-full"}>
+      <MotionReveal
+        delay={0.08}
+        className={compact ? "w-full px-5 sm:px-8 lg:px-14" : "w-full"}
+      >
         {eager || shouldLoadMap ? (
           <LazyPropertiesExplorerMap
             properties={properties}
@@ -156,7 +160,7 @@ export function PropertiesMapSection({
         ) : (
           <MapSectionSkeleton compact={compact} />
         )}
-      </div>
+      </MotionReveal>
     </section>
   );
 }

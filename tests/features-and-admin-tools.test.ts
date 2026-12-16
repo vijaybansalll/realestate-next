@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, mock } from "bun:test";
-import { ALL_PROPERTIES } from "@/data/properties";
 import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "@/lib/auth";
 import {
   exportPropertiesToCsv,
@@ -14,6 +13,82 @@ import {
   generateViewingConfirmationCode,
   getAvailableViewingSchedule,
 } from "@/lib/viewing-slots";
+import type { Property } from "@/types";
+
+const FIXTURE_PROPERTIES: Property[] = [
+  {
+    id: "test-prop-1",
+    title: "Canyon Ridge Estate",
+    location: "Beverly Hills, California",
+    latitude: 34.0901,
+    longitude: -118.4065,
+    purpose: "buy",
+    type: "estate",
+    bhk: 5,
+    bedrooms: 5,
+    bathrooms: 6,
+    garage: 4,
+    price: 14500000,
+    formattedPrice: "$14,500,000",
+    isLuxury: true,
+    homeAreaSqM: 650,
+    landAreaSqM: 2200,
+    size: "650 m²",
+    image: "/images/estates/canyon-ridge-estate.jpg",
+    images: ["/images/estates/canyon-ridge-estate.jpg"],
+    description: "Architectural hillside residence with pool.",
+    features: ["Infinity Pool", "Wine Cellar"],
+    featured: true,
+  },
+  {
+    id: "test-prop-2",
+    title: "Limestone Living Gallery",
+    location: "Malibu, California",
+    latitude: 34.0259,
+    longitude: -118.7798,
+    purpose: "buy",
+    type: "villa",
+    bhk: 4,
+    bedrooms: 4,
+    bathrooms: 5,
+    garage: 3,
+    price: 12800000,
+    formattedPrice: "$12,800,000",
+    isLuxury: true,
+    homeAreaSqM: 540,
+    landAreaSqM: 1800,
+    size: "540 m²",
+    image: "/images/estates/limestone-living-gallery.jpg",
+    images: ["/images/estates/limestone-living-gallery.jpg"],
+    description: "Coastal limestone residence.",
+    features: ["Private Beach Access", "Infinity Pool"],
+    featured: true,
+  },
+  {
+    id: "test-prop-3",
+    title: "Alpine Timber Retreat",
+    location: "Aspen, Colorado",
+    latitude: 39.1911,
+    longitude: -106.8175,
+    purpose: "rent",
+    type: "estate",
+    bhk: 5,
+    bedrooms: 5,
+    bathrooms: 6,
+    garage: 4,
+    price: 42000,
+    formattedPrice: "$42,000/mo",
+    isLuxury: true,
+    homeAreaSqM: 710,
+    landAreaSqM: 4200,
+    size: "710 m²",
+    image: "/images/estates/alpine-timber-retreat.jpg",
+    images: ["/images/estates/alpine-timber-retreat.jpg"],
+    description: "Mountain timber retreat.",
+    features: ["Ski-in/Ski-out"],
+    featured: true,
+  },
+];
 
 mock.module("nodemailer", () => ({
   default: {
@@ -33,10 +108,10 @@ const { PATCH: updateAdminInquiry, DELETE: deleteAdminInquiry } = await import(
 
 describe("Visitor recommendations, viewing slots, duplicates, and bulk listings", () => {
   it("recommends similar homes excluding the target property and provides match reasons", () => {
-    const target = ALL_PROPERTIES[0];
+    const target = FIXTURE_PROPERTIES[0];
     const recommendations = getRecommendedProperties(
       target,
-      ALL_PROPERTIES,
+      FIXTURE_PROPERTIES,
       3
     );
 
@@ -49,7 +124,7 @@ describe("Visitor recommendations, viewing slots, duplicates, and bulk listings"
   });
 
   it("detects duplicate listings by title, location, coordinates, or shared image while excluding self", () => {
-    const existing = ALL_PROPERTIES.slice(0, 3);
+    const existing = FIXTURE_PROPERTIES.slice(0, 3);
     const reference = existing[0];
 
     const matches = findPotentialDuplicates(
@@ -102,7 +177,7 @@ describe("Visitor recommendations, viewing slots, duplicates, and bulk listings"
   });
 
   it("exports properties to CSV/JSON and re-imports them accurately", () => {
-    const subset = ALL_PROPERTIES.slice(0, 2);
+    const subset = FIXTURE_PROPERTIES.slice(0, 2);
 
     const csv = exportPropertiesToCsv(subset);
     const csvParsed = parseImportedProperties(csv, "csv");
@@ -144,9 +219,9 @@ describe("Admin inquiry management CRUD and authorization", () => {
           name: "Clara Sterling",
           email: "clara@example.com",
           phone: "+1 555 812 9001",
-          propertyId: ALL_PROPERTIES[0].id,
-          propertyTitle: ALL_PROPERTIES[0].title,
-          propertyLocation: ALL_PROPERTIES[0].location,
+          propertyId: FIXTURE_PROPERTIES[0].id,
+          propertyTitle: FIXTURE_PROPERTIES[0].title,
+          propertyLocation: FIXTURE_PROPERTIES[0].location,
           preferredDate: "2026-08-15",
           preferredTimeSlot: "10:00 AM",
           viewingMode: "in-person",

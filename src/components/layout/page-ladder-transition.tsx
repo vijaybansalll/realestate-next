@@ -41,6 +41,15 @@ export function PageLadderTransition() {
   const hasPushedPendingRef = useRef(false);
   const phaseRef = useRef<LadderPhase>("idle");
   const routeArrivedRef = useRef(true);
+  const lastScrolledPathRef = useRef(pathname);
+
+  useEffect(() => {
+    if (lastScrolledPathRef.current === pathname) return;
+    lastScrolledPathRef.current = pathname;
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname]);
 
   if (pathname !== trackedPath) {
     setTrackedPath(pathname);
@@ -277,8 +286,14 @@ export function PageLadderTransition() {
                 setCoverFinished(false);
               }
             }}
-            className="relative h-full w-full transform-gpu border-r border-border bg-card will-change-transform last:border-r-0"
+            className="relative h-full w-full transform-gpu bg-card will-change-transform"
           >
+            {index > 0 && (
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-px bg-border" />
+            )}
+            {index < LADDER_RUNGS - 1 && (
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-border" />
+            )}
             <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
             <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
           </motion.div>

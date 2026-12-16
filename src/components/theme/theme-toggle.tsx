@@ -40,14 +40,14 @@ export function ThemeToggle({
           ? cn(
               "size-8 border-0 bg-transparent p-1 shadow-none",
               isTransparent
-                ? "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
+                ? "text-white hover:text-white/75"
                 : "text-foreground hover:text-accent"
             )
           : cn(
               "rounded-[4px] border",
               showLabel ? "h-9 px-3" : "size-9",
               isTransparent
-                ? "border-[#242321]/25 bg-[#f5f3ef]/60 text-foreground backdrop-blur-md hover:border-[#242321]/50 hover:bg-[#f5f3ef]/80 dark:border-white/40 dark:bg-[#171716]/40 dark:text-white dark:hover:border-white/70 dark:hover:bg-[#171716]/60"
+                ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/60"
                 : "border-border bg-card text-foreground hover:bg-secondary"
             ),
         className
@@ -59,7 +59,7 @@ export function ThemeToggle({
             "size-4 shrink-0",
             plain
               ? isTransparent
-                ? "text-foreground dark:text-white"
+                ? "text-white"
                 : "text-foreground"
               : "text-accent"
           )}
@@ -69,7 +69,7 @@ export function ThemeToggle({
           className={cn(
             "size-4 shrink-0",
             isTransparent
-              ? "text-foreground dark:text-white"
+              ? "text-white"
               : plain
                 ? "text-foreground"
                 : "text-muted-foreground"

@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import { ArrowLeft, Bookmark, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PropertyCard, PropertyInquiryModal } from "@/components/properties";
@@ -43,11 +45,11 @@ export default function SavedPropertiesPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/15"
         />
 
         <div className="relative z-20 flex w-full flex-col justify-between gap-4 px-5 pt-32 pb-10 sm:flex-row sm:items-end sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
@@ -103,14 +105,29 @@ export default function SavedPropertiesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {savedProperties.map((prop) => (
-              <PropertyCard
-                key={prop.id}
-                property={prop}
-                onInquire={(p) => setSelectedProperty(p)}
-                onQuickView={(p) => setQuickViewProperty(p)}
-              />
-            ))}
+            <AnimatePresence mode="popLayout">
+              {savedProperties.map((prop, index) => (
+                <motion.div
+                  key={prop.id}
+                  layout="position"
+                  initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min(index, 6) * 0.05,
+                    ease: MOTION_EASE,
+                    layout: MOTION_SPRING,
+                  }}
+                >
+                  <PropertyCard
+                    property={prop}
+                    onInquire={(p) => setSelectedProperty(p)}
+                    onQuickView={(p) => setQuickViewProperty(p)}
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         )}
 

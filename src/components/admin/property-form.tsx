@@ -47,11 +47,11 @@ import {
   Wine,
   ShieldCheck,
   MapPin,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   GripVertical,
 } from "lucide-react";
+import { MotionAccordion } from "@/components/motion/reveal";
 import { toast } from "@/components/ui/sonner";
 import {
   createProperty,
@@ -1434,19 +1434,18 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           </Card>
 
           {/* COLLAPSIBLE SECTION: ARCHITECTURAL DIMENSIONS & SPECS */}
-          <details
-            open
-            className="group rounded-[2px] border border-border bg-card"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+          <MotionAccordion
+            defaultOpen
+            className="rounded-[2px] border border-border bg-card"
+            triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
+            title={
               <span className="flex items-center gap-2">
                 <LayersIcon className="size-4 text-accent" />
                 Dimensions &amp; Specifications
               </span>
-              <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
-            </summary>
-
-            <div className="grid grid-cols-2 gap-4 border-t border-border p-6 sm:grid-cols-4">
+            }
+            bodyClassName="grid grid-cols-2 gap-4 border-t border-border p-6 sm:grid-cols-4"
+          >
               <div className="space-y-1.5">
                 <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                   <Bed className="size-4 text-muted-foreground" />
@@ -1562,31 +1561,30 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   placeholder="e.g. 650 m² (7,000 sq ft)"
                 />
               </div>
-            </div>
-          </details>
+          </MotionAccordion>
 
           {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
-          <details
-            open
-            className="group rounded-[2px] border border-border bg-card"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+          <MotionAccordion
+            defaultOpen
+            className="rounded-[2px] border border-border bg-card"
+            triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
+            title={
               <span className="flex items-center gap-2">
                 <MapPin className="size-4 text-accent" />
                 Nearby Highlights
               </span>
-              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-                <span>
-                  {isAutoFillingPois
-                    ? "Finding nearby places..."
-                    : formData.nearbyPointsOfInterest?.length
-                      ? `${formData.nearbyPointsOfInterest.length} highlights from map`
-                      : "Auto-filled from map pin"}
-                </span>
-                <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+            }
+            meta={
+              <span className="text-xs font-normal text-muted-foreground">
+                {isAutoFillingPois
+                  ? "Finding nearby places..."
+                  : formData.nearbyPointsOfInterest?.length
+                    ? `${formData.nearbyPointsOfInterest.length} highlights from map`
+                    : "Auto-filled from map pin"}
               </span>
-            </summary>
-            <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3">
+            }
+            bodyClassName="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3"
+          >
               <div className="space-y-3 sm:col-span-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Label className="text-xs font-medium text-foreground">
@@ -1734,29 +1732,29 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     </div>
                   )}
               </div>
-            </div>
-          </details>
+          </MotionAccordion>
         </div>
 
         {/* RIGHT COLUMN: Amenities */}
         <div className="space-y-6">
           {/* COLLAPSIBLE AMENITIES CHECKLIST */}
-          <details
-            open
-            className="group rounded-[2px] border border-border bg-card"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-foreground">
+          <MotionAccordion
+            defaultOpen
+            className="rounded-[2px] border border-border bg-card"
+            triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
+            title={
               <span className="flex items-center gap-2">
                 <SparklesIcon className="size-4 text-accent" />
                 Amenities Checklist
               </span>
-              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
-                <span>6 toggles</span>
-                <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+            }
+            meta={
+              <span className="text-xs font-normal text-muted-foreground">
+                6 toggles
               </span>
-            </summary>
-
-            <div className="divide-y divide-border border-t border-border px-6">
+            }
+            bodyClassName="divide-y divide-border border-t border-border px-6"
+          >
               {AMENITY_CONFIGS.map((item) => {
                 const Icon = item.icon;
                 const rawVal = formData.specs?.[item.key];
@@ -1797,8 +1795,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   </div>
                 );
               })}
-            </div>
-          </details>
+          </MotionAccordion>
         </div>
       </div>
 

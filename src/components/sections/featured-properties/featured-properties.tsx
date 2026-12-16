@@ -14,6 +14,7 @@ import { useProperties } from "@/hooks";
 import type { Property } from "@/types";
 import { PropertyCard } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
+import { MotionReveal } from "@/components/motion/reveal";
 
 const LazyPropertyInquiryModal = dynamic(
   () =>
@@ -54,64 +55,70 @@ export function FeaturedProperties({
       id="residences"
       className="w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
     >
-      <SectionHeader
-        align="between"
-        badge="Selected Works"
-        title="Featured Residences"
-        description="Private homes available for acquisition and seasonal lease, selected for material honesty and natural light."
-        action={
-          <Link
-            href="/properties"
-            className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
-          >
-            View all residences
-          </Link>
-        }
-      />
-
-      {properties.length === 0 ? (
-        <div className="mt-8 border-y border-border/70 py-12 text-center">
-          <p className="text-sm text-muted-foreground">
-            No residences are currently published.
-          </p>
-        </div>
-      ) : (
-        <Carousel
-          className="mt-10 w-full"
-          opts={{ loop: properties.length > 1, align: "start" }}
-        >
-          <CarouselContent>
-            {properties.map((property) => (
-              <CarouselItem
-                className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
-                key={property.id}
-              >
-                <div className="h-full p-2">
-                  <PropertyCard
-                    property={property}
-                    onInquire={(prop) => setSelectedProperty(prop)}
-                    enableImageDrag={false}
-                    priority={false}
-                    className="h-full"
-                  />
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="mt-6 flex items-center justify-between sm:justify-end">
-            <div className="flex items-center justify-end gap-2">
-              <CarouselPrevious className="static translate-y-0" />
-              <CarouselNext className="static translate-y-0" />
-            </div>
-
+      <MotionReveal>
+        <SectionHeader
+          align="between"
+          badge="Selected Works"
+          title="Featured Residences"
+          description="Private homes available for acquisition and seasonal lease, selected for material honesty and natural light."
+          action={
             <Link
               href="/properties"
-              className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:hidden"
+              className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
             >
               View all residences
             </Link>
+          }
+        />
+      </MotionReveal>
+
+      {properties.length === 0 ? (
+        <MotionReveal delay={0.08}>
+          <div className="mt-8 border-y border-border/70 py-12 text-center">
+            <p className="text-sm text-muted-foreground">
+              No residences are currently published.
+            </p>
           </div>
-        </Carousel>
+        </MotionReveal>
+      ) : (
+        <MotionReveal delay={0.08}>
+          <Carousel
+            className="mt-10 w-full"
+            opts={{ loop: properties.length > 1, align: "start" }}
+          >
+            <CarouselContent>
+              {properties.map((property) => (
+                <CarouselItem
+                  className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
+                  key={property.id}
+                >
+                  <div className="h-full p-2">
+                    <PropertyCard
+                      property={property}
+                      onInquire={(prop) => setSelectedProperty(prop)}
+                      enableImageDrag={false}
+                      priority={false}
+                      className="h-full"
+                    />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="mt-6 flex items-center justify-between sm:justify-end">
+              <div className="flex items-center justify-end gap-2">
+                <CarouselPrevious className="static translate-y-0" />
+                <CarouselNext className="static translate-y-0" />
+              </div>
+
+              <Link
+                href="/properties"
+                className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:hidden"
+              >
+                View all residences
+              </Link>
+            </div>
+          </Carousel>
+        </MotionReveal>
       )}
 
       {/* Property Inquiry Sheet Modal */}

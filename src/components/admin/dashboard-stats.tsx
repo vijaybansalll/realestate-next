@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MotionStagger, MotionStaggerItem } from "@/components/motion/reveal";
 import type { Property } from "@/types";
 import { ArrowUpRight, Building2, DollarSign, KeyRound } from "lucide-react";
 
@@ -62,39 +63,44 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
   }, [properties]);
 
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+    <MotionStagger
+      trigger="mount"
+      stagger={0.07}
+      className="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
+    >
       {stats.map((s) => (
-        <Link
-          key={s.label}
-          href={s.href}
-          className="group block rounded-[2px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <Card
-            size="sm"
-            className="h-full border-border bg-card shadow-none transition-colors group-hover:border-accent/60 group-hover:bg-surface-raised"
+        <MotionStaggerItem key={s.label} hoverLift>
+          <Link
+            href={s.href}
+            className="group block h-full rounded-[2px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
-            <CardHeader className="flex flex-row items-center justify-between pb-1.5">
-              <CardTitle className="font-sans text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-                {s.label}
-              </CardTitle>
-              <div className="flex items-center gap-1.5">
-                {s.icon}
-                <ArrowUpRight className="size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              </div>
-            </CardHeader>
+            <Card
+              size="sm"
+              className="h-full border-border bg-card shadow-none transition-colors group-hover:border-accent/60 group-hover:bg-surface-raised"
+            >
+              <CardHeader className="flex flex-row items-center justify-between pb-1.5">
+                <CardTitle className="font-sans text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                  {s.label}
+                </CardTitle>
+                <div className="flex items-center gap-1.5">
+                  {s.icon}
+                  <ArrowUpRight className="size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+                </div>
+              </CardHeader>
 
-            <CardContent className="pt-0">
-              <div className="text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
-                {s.value}
-              </div>
-              <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
-                <span>{s.hint}</span>
-                <span className="font-medium text-foreground/80">{s.meta}</span>
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
+              <CardContent className="pt-0">
+                <div className="text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
+                  {s.value}
+                </div>
+                <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
+                  <span>{s.hint}</span>
+                  <span className="font-medium text-foreground/80">{s.meta}</span>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </MotionStaggerItem>
       ))}
-    </div>
+    </MotionStagger>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MapPin, ArrowLeft, ChevronDown } from "lucide-react";
+import { MapPin, ArrowLeft } from "lucide-react";
 import type { Property } from "@/types";
 import { siteConfig } from "@/config/site";
+import { MotionAccordion } from "@/components/motion/reveal";
 import { PropertyGridGallery } from "@/components/properties/property-grid-gallery";
 import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
 import { PropertyCard } from "@/components/properties/property-card";
@@ -185,25 +186,25 @@ export function PropertyDetailView({
 
             {/* Collapsible Secondary Information */}
             <div className="divide-y divide-border/70 border-y border-border/70">
-              <details open className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-foreground">
-                  <span>Specifications &amp; Amenities</span>
-                  <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <div className="pt-6">
-                  <PropertySpecsGrid property={property} />
-                </div>
-              </details>
+              <MotionAccordion
+                defaultOpen
+                className="py-6"
+                triggerClassName="text-sm font-medium text-foreground"
+                title={<span>Specifications &amp; Amenities</span>}
+                bodyClassName="pt-6"
+              >
+                <PropertySpecsGrid property={property} />
+              </MotionAccordion>
 
-              <details open className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-foreground">
-                  <span>Nearby Points of Interest</span>
-                  <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <div className="pt-6">
-                  <PropertyNearbyPois property={property} />
-                </div>
-              </details>
+              <MotionAccordion
+                defaultOpen
+                className="py-6"
+                triggerClassName="text-sm font-medium text-foreground"
+                title={<span>Nearby Points of Interest</span>}
+                bodyClassName="pt-6"
+              >
+                <PropertyNearbyPois property={property} />
+              </MotionAccordion>
             </div>
           </div>
 

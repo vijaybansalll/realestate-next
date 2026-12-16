@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useCallback, useRef, type TouchEvent } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { Grid3x3, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export interface PropertyGridGalleryProps {
@@ -20,7 +22,9 @@ export function PropertyGridGallery({
 }: PropertyGridGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  const filmstripRef = useRef<HTMLDivElement | null>(null);
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hasMountedThumbSyncRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const didSwipeRef = useRef(false);
 
@@ -80,14 +84,22 @@ export function PropertyGridGallery({
     [displayImages.length, nextImage, prevImage]
   );
 
-  // Keep active thumbnail visible in horizontal mobile filmstrip
+  // Keep active thumbnail centered horizontally inside the filmstrip without scrolling the page vertically
   useEffect(() => {
+    if (!hasMountedThumbSyncRef.current) {
+      hasMountedThumbSyncRef.current = true;
+      return;
+    }
+    const container = filmstripRef.current;
     const activeThumb = thumbnailRefs.current[activeIdx];
-    if (activeThumb) {
-      activeThumb.scrollIntoView({
+    if (container && activeThumb) {
+      const targetLeft =
+        activeThumb.offsetLeft -
+        container.clientWidth / 2 +
+        activeThumb.clientWidth / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: "smooth",
-        block: "nearest",
-        inline: "center",
       });
     }
   }, [activeIdx]);
@@ -140,7 +152,7 @@ export function PropertyGridGallery({
         {asHero && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
           />
         )}
         <div
@@ -289,7 +301,10 @@ export function PropertyGridGallery({
               <ChevronLeft className="size-4" />
             </button>
 
-            <div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto py-1">
+            <div
+              ref={filmstripRef}
+              className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto py-1"
+            >
               {displayImages.map((src, i) => (
                 <button
                   key={`${src}-inline-${i}`}
@@ -301,9 +316,9 @@ export function PropertyGridGallery({
                   aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
                   aria-current={activeIdx === i ? "true" : undefined}
                   className={cn(
-                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-all sm:h-12 sm:w-16",
+                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-opacity sm:h-12 sm:w-16",
                     activeIdx === i
-                      ? "border-accent opacity-100 ring-2 ring-accent/70 ring-offset-1 ring-offset-background"
+                      ? "border-transparent opacity-100"
                       : "border-border opacity-65 hover:opacity-100"
                   )}
                 >
@@ -316,6 +331,14 @@ export function PropertyGridGallery({
                     className="object-cover"
                     draggable={false}
                   />
+                  {activeIdx === i && (
+                    <motion.span
+                      layoutId="gallery-thumb-active-ring"
+                      transition={MOTION_SPRING}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-[4px] ring-2 ring-accent ring-inset"
+                    />
+                  )}
                 </button>
               ))}
             </div>
@@ -346,13 +369,18 @@ export function PropertyGridGallery({
       </div>
 
       {/* Fullscreen Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Estate Photo Gallery"
-          className="fixed inset-0 z-50 flex animate-in flex-col bg-background/98 text-foreground backdrop-blur-xl duration-200 fade-in"
-        >
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Estate Photo Gallery"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: MOTION_EASE }}
+            className="fixed inset-0 z-50 flex flex-col bg-background/98 text-foreground backdrop-blur-xl"
+          >
           {/* Lightbox Top Header Bar */}
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4 sm:px-6">
             <div className="flex items-center gap-3">
@@ -398,21 +426,30 @@ export function PropertyGridGallery({
             </button>
 
             {/* Current Active Image */}
-            <div className="relative h-full w-full max-w-5xl">
-              <Image
-                src={displayImages[activeIdx]}
-                alt={`${title} - Photo ${activeIdx + 1}`}
-                fill
-                priority
-                unoptimized={
-                  displayImages[activeIdx]?.startsWith("data:") ||
-                  displayImages[activeIdx]?.startsWith("blob:")
-                }
-                sizes="100vw"
-                className="object-contain"
-                draggable={false}
-              />
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`lightbox-img-${activeIdx}`}
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.22, ease: MOTION_EASE }}
+                className="relative h-full w-full max-w-5xl"
+              >
+                <Image
+                  src={displayImages[activeIdx]}
+                  alt={`${title} - Photo ${activeIdx + 1}`}
+                  fill
+                  priority
+                  unoptimized={
+                    displayImages[activeIdx]?.startsWith("data:") ||
+                    displayImages[activeIdx]?.startsWith("blob:")
+                  }
+                  sizes="100vw"
+                  className="object-contain"
+                  draggable={false}
+                />
+              </motion.div>
+            </AnimatePresence>
 
             {/* Next Button */}
             <button
@@ -456,8 +493,9 @@ export function PropertyGridGallery({
               ))}
             </div>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -330,12 +330,23 @@ self.onmessage = async (e) => {
       return;
     }
 
-    const support = await VideoDecoder.isConfigSupported({
+    let decoderConfig = {
       codec: track.codec,
       description: track.description,
       codedWidth: track.width,
       codedHeight: track.height,
-    });
+      hardwareAcceleration: "prefer-hardware",
+      optimizeForLatency: false,
+    };
+
+    let support = await VideoDecoder.isConfigSupported(decoderConfig);
+    if (!support.supported) {
+      decoderConfig = {
+        ...decoderConfig,
+        hardwareAcceleration: "no-preference",
+      };
+      support = await VideoDecoder.isConfigSupported(decoderConfig);
+    }
     if (!support.supported) {
       self.postMessage({ type: "unsupported" });
       return;
@@ -388,19 +399,13 @@ self.onmessage = async (e) => {
       },
     });
 
-    decoder.configure({
-      codec: track.codec,
-      description: track.description,
-      codedWidth: track.width,
-      codedHeight: track.height,
-      optimizeForLatency: false,
-    });
+    decoder.configure(decoderConfig);
 
     const bytes = new Uint8Array(buffer);
     for (let i = 0; i < totalSamples; i++) {
       if (err) break;
-      while ((decoder.decodeQueueSize > 16 || inFlight >= 6) && !err) {
-        await new Promise((r) => setTimeout(r, 2));
+      while ((decoder.decodeQueueSize > 28 || inFlight >= 12) && !err) {
+        await new Promise((r) => setTimeout(r, 0));
       }
       if (err) break;
       const s = track.samples[i];

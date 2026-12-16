@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
 import { PageLoader } from "@/components/layout/page-loader";
 import { PageLadderTransition } from "@/components/layout/page-ladder-transition";
+import { MotionRoot } from "@/components/motion/reveal";
 import {
   ThemeProvider,
   THEME_INIT_SCRIPT,
@@ -70,12 +71,14 @@ export default function RootLayout({
         className="min-h-screen overflow-x-clip bg-background font-sans text-foreground transition-colors duration-200"
       >
         <ThemeProvider>
-          <Suspense fallback={null}>
-            <PageLoader />
-            <PageLadderTransition />
-          </Suspense>
-          {children}
-          <Toaster />
+          <MotionRoot>
+            <Suspense fallback={null}>
+              <PageLoader />
+              <PageLadderTransition />
+            </Suspense>
+            {children}
+            <Toaster />
+          </MotionRoot>
         </ThemeProvider>
       </body>
     </html>

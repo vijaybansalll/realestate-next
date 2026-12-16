@@ -17,6 +17,7 @@ import {
   LucideIcon,
 } from "lucide-react";
 import type { Property, PropertySpecs } from "@/types";
+import { MotionStagger, MotionStaggerItem } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export interface PropertySpecsGridProps {
@@ -240,13 +241,18 @@ export function PropertySpecsGrid({
       </div>
 
       {/* Grid of Specification Tiles */}
-      <div className="grid grid-cols-1 gap-x-8 divide-y divide-solid divide-neutral-200 sm:grid-cols-2 dark:divide-neutral-700">
+      <MotionStagger
+        stagger={0.04}
+        className="grid grid-cols-1 gap-x-8 divide-y divide-solid divide-neutral-200 sm:grid-cols-2 dark:divide-neutral-700"
+      >
         {specItems.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div
+            <MotionStaggerItem
               key={item.key}
+              y={10}
+              scale={1}
               className="group relative flex flex-col justify-between py-3"
             >
               {/* Header: Icon + Title */}
@@ -281,10 +287,10 @@ export function PropertySpecsGrid({
                   </div>
                 )}
               </div>
-            </div>
+            </MotionStaggerItem>
           );
         })}
-      </div>
+      </MotionStagger>
     </div>
   );
 }

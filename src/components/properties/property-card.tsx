@@ -2,7 +2,9 @@
 
 import { memo, useMemo } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { MapPin, Bookmark, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { MOTION_SPRING } from "@/components/motion/reveal";
 import type { Property } from "@/types";
 import { toast } from "@/components/ui/sonner";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
@@ -44,7 +46,9 @@ export const PropertyCard = memo(function PropertyCard({
   }, [property.images, property.image]);
 
   return (
-    <article
+    <motion.article
+      whileHover={{ y: -3 }}
+      transition={MOTION_SPRING}
       className={cn(
         "group flex h-full flex-col transition-colors duration-200",
         className
@@ -78,8 +82,10 @@ export const PropertyCard = memo(function PropertyCard({
           </PropertyImageCarousel>
         </Link>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.86 }}
+          transition={MOTION_SPRING}
           onClick={handleToggleSave}
           aria-label={
             isSaved
@@ -93,7 +99,7 @@ export const PropertyCard = memo(function PropertyCard({
           )}
         >
           <Bookmark className={cn("size-4", isSaved && "fill-current")} />
-        </button>
+        </motion.button>
       </div>
 
       {/* Editorial details stay open on the page, without a raised card. */}
@@ -143,7 +149,7 @@ export const PropertyCard = memo(function PropertyCard({
           </Link>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 });
 

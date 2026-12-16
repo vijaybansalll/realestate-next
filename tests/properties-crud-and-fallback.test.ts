@@ -116,7 +116,7 @@ describe("Property CRUD routes & Supabase unavailable fallback", () => {
     const initialFetch = await fetchProperties();
     expect(initialFetch.isLiveSupabase).toBe(false);
     expect(initialFetch.isUsingFallback).toBe(true);
-    expect(initialFetch.data.length).toBeGreaterThan(0);
+    expect(initialFetch.data).toHaveLength(0);
 
     // Create locally when Supabase is unconfigured
     const created = await createProperty({

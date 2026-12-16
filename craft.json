@@ -6,10 +6,10 @@
     "kind": "none"
   },
   "stack": "Next.js + TypeScript",
-  "status": "ready",
-  "note": "Ready: all 2 checks pass.",
+  "status": "building",
+  "note": "Improving the build…",
   "created_ms": 1796194022109,
-  "updated_ms": 1796897135762,
+  "updated_ms": 1797414661764,
   "checks": [
     {
       "round": 1,
@@ -1018,14 +1018,716 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1796897135739
+    },
+    {
+      "round": 57,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797245624354
+    },
+    {
+      "round": 57,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797245627011
+    },
+    {
+      "round": 58,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797309948487
+    },
+    {
+      "round": 58,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797309951087
+    },
+    {
+      "round": 59,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797310494421
+    },
+    {
+      "round": 59,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797310497266
+    },
+    {
+      "round": 60,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797311485303
+    },
+    {
+      "round": 60,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797311488526
+    },
+    {
+      "round": 61,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797312095963
+    },
+    {
+      "round": 61,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797312098357
+    },
+    {
+      "round": 62,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797312431806
+    },
+    {
+      "round": 62,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797312434831
+    },
+    {
+      "round": 63,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797313010705
+    },
+    {
+      "round": 63,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797313013761
+    },
+    {
+      "round": 64,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797315380141
+    },
+    {
+      "round": 64,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797315382964
+    },
+    {
+      "round": 65,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797316058809
+    },
+    {
+      "round": 65,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797316061990
+    },
+    {
+      "round": 66,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797316203603
+    },
+    {
+      "round": 66,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797316207125
+    },
+    {
+      "round": 67,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797316417002
+    },
+    {
+      "round": 67,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797316419345
+    },
+    {
+      "round": 68,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797316594056
+    },
+    {
+      "round": 68,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797316596664
+    },
+    {
+      "round": 69,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797316992346
+    },
+    {
+      "round": 69,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797316995950
+    },
+    {
+      "round": 70,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797317161959
+    },
+    {
+      "round": 70,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797317164873
+    },
+    {
+      "round": 71,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797317396090
+    },
+    {
+      "round": 71,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797317398706
+    },
+    {
+      "round": 72,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797317515003
+    },
+    {
+      "round": 72,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797317517346
+    },
+    {
+      "round": 73,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797317718174
+    },
+    {
+      "round": 73,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797317720687
+    },
+    {
+      "round": 74,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797317831516
+    },
+    {
+      "round": 74,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797317834749
+    },
+    {
+      "round": 75,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797318106130
+    },
+    {
+      "round": 75,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797318108864
+    },
+    {
+      "round": 76,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797318402901
+    },
+    {
+      "round": 76,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797318405464
+    },
+    {
+      "round": 77,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797318525246
+    },
+    {
+      "round": 77,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797318528456
+    },
+    {
+      "round": 78,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797318642577
+    },
+    {
+      "round": 78,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797318644956
+    },
+    {
+      "round": 79,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797318798839
+    },
+    {
+      "round": 79,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797318803781
+    },
+    {
+      "round": 80,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797319202886
+    },
+    {
+      "round": 80,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797319205787
+    },
+    {
+      "round": 81,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797328052995
+    },
+    {
+      "round": 81,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797328057133
+    },
+    {
+      "round": 82,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797328263320
+    },
+    {
+      "round": 82,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797328268084
+    },
+    {
+      "round": 83,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797328432771
+    },
+    {
+      "round": 83,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797328436132
+    },
+    {
+      "round": 84,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797332787744
+    },
+    {
+      "round": 84,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797332791150
+    },
+    {
+      "round": 85,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797336399800
+    },
+    {
+      "round": 85,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797336401740
+    },
+    {
+      "round": 86,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797336869928
+    },
+    {
+      "round": 86,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797336872125
+    },
+    {
+      "round": 87,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797337144632
+    },
+    {
+      "round": 87,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797337146806
+    },
+    {
+      "round": 88,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797337545018
+    },
+    {
+      "round": 88,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797337547062
+    },
+    {
+      "round": 89,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797337655877
+    },
+    {
+      "round": 89,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797337657954
+    },
+    {
+      "round": 90,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797337785670
+    },
+    {
+      "round": 90,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797337787687
+    },
+    {
+      "round": 91,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797338579558
+    },
+    {
+      "round": 91,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797338581544
+    },
+    {
+      "round": 92,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797413814829
+    },
+    {
+      "round": 92,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797413817403
+    },
+    {
+      "round": 93,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797414053639
+    },
+    {
+      "round": 93,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797414055914
+    },
+    {
+      "round": 94,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797414155763
+    },
+    {
+      "round": 94,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797414157968
+    },
+    {
+      "round": 95,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797414624395
+    },
+    {
+      "round": 95,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797414626566
     }
   ],
-  "agent_session": "9c5daae9-ae90-4f82-a2bf-55713588e966",
+  "agent_session": "1f8bfc4c-f100-4888-b3b6-1438eee660aa",
   "agent_session_by": "antigravity",
-  "agent_session_deep": true,
-  "capture_deep": true,
+  "agent_session_deep": false,
+  "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "I enabled automatic AVIF and WebP image optimization, removed the unused extra font download, and replaced the initial full-screen loading overlay with a non-blocking navigation progress bar so pages appear immediately. I also trimmed duplicate hero video preloading and bitmap memory, lazily loaded the search dialog, quick-view and inquiry modals, and the property details map, and memoized property cards while prioritizing above-the-fold images. All 40 tests, the linter, and the production build passed after these optimizations.",
+  "last_reply": "Added shared motion.dev reveal transitions, `layoutId` spring indicators, `AnimatePresence` reflow animations, and staggered list entrances across the home sections, navigation controls, property directory, gallery lightbox, detail specs, saved list, contact page, footer, and admin dashboard. Running the test suite (40 passed), ESLint, and the production build now.\nWrapped the property directory cards in `AnimatePresence` with smooth exit and layout reflow transitions so filtering and layout changes animate cleanly. Running the test suite (40 passed), ESLint, and the production build now.\n\nI added global reduced-motion-aware `motion.dev` transitions, shared `layoutId` spring tabs, `AnimatePresence` exit and layout reflow animations, and staggered entrances across the home sections, navigation controls, property directory, gallery lightbox, property detail specs, saved page, footer, and admin dashboard. All filter chips, cards, table rows, and gallery thumbnails now glide smoothly into position when items update or tabs switch. All 40 tests, ESLint checks with zero warnings, and the production Next.js build completed cleanly with zero errors.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

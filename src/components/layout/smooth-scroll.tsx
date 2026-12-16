@@ -1,11 +1,39 @@
 "use client";
 
-import React from "react";
-import { ReactLenis } from "lenis/react";
+import React, { Suspense, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { ReactLenis, useLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 
 interface SmoothScrollProps {
   children: React.ReactNode;
+}
+
+function LenisRouteScrollReset() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+  const prevPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    if (prevPathnameRef.current === pathname) return;
+    prevPathnameRef.current = pathname;
+
+    if (window.location.hash) return;
+
+    const resetToTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
+    };
+
+    resetToTop();
+    const rafId = window.requestAnimationFrame(resetToTop);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname, lenis]);
+
+  return null;
 }
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
@@ -20,6 +48,9 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         touchMultiplier: 1.5,
       }}
     >
+      <Suspense fallback={null}>
+        <LenisRouteScrollReset />
+      </Suspense>
       {children}
     </ReactLenis>
   );

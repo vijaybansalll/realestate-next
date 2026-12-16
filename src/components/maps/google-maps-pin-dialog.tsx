@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import {
   CheckCircle2,
   ClipboardPaste,
@@ -206,23 +208,32 @@ export function GoogleMapsPinDialog({
     }
   };
 
-  if (!open) return null;
-
   const launchUrl = buildGoogleMapsLaunchUrl(pendingPin, locationText);
   const useInteractiveMap = hasInteractiveApiKey && !modalGoogleFailed;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pin location using Google Maps"
-      onClick={onClose}
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl overflow-hidden rounded-[4px] border border-border bg-card text-foreground shadow-2xl"
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pin location using Google Maps"
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: MOTION_EASE }}
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm"
+        >
+          <motion.div
+            layout
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={MOTION_SPRING}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl overflow-hidden rounded-[4px] border border-border bg-card text-foreground shadow-2xl"
+          >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2.5">
@@ -416,7 +427,9 @@ export function GoogleMapsPinDialog({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

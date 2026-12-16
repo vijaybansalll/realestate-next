@@ -36,11 +36,11 @@ export default function PrivacyPreferencesPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#f5f3ef]/80 via-[#f5f3ef]/40 to-transparent sm:h-40 dark:from-black/70 dark:via-black/35 dark:to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/20"
         />
         <div className="relative z-20 w-full px-5 pt-32 pb-10 sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
           <div className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">

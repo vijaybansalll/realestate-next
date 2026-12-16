@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, Suspense } from "react";
-import dynamic from "next/dynamic";
 import { Bookmark, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,13 +9,8 @@ import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavigationSheet } from "./navigation-sheet";
-import { NavbarSearchTrigger } from "./navbar-search";
+import { NavbarSearchModal, NavbarSearchTrigger } from "./navbar-search";
 import { cn } from "@/lib/utils";
-
-const LazyNavbarSearchModal = dynamic(
-  () => import("./navbar-search").then((mod) => mod.NavbarSearchModal),
-  { ssr: false }
-);
 
 interface NavbarProps {
   initialAuthenticated?: boolean;
@@ -29,11 +23,13 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const [hasHero, setHasHero] = useState(true);
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [hasLoadedSearch, setHasLoadedSearch] = useState(false);
+  const [searchVariant, setSearchVariant] = useState<"desktop" | "mobile">(
+    "desktop"
+  );
   const { savedIds } = useVisitorPreferences();
 
-  const openSearchModal = useCallback(() => {
-    setHasLoadedSearch(true);
+  const openSearchModal = useCallback((variant: "desktop" | "mobile") => {
+    setSearchVariant(variant);
     setSearchOpen(true);
   }, []);
 
@@ -41,7 +37,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setHasLoadedSearch(true);
+        setSearchVariant(window.innerWidth < 768 ? "mobile" : "desktop");
         setSearchOpen((prev) => !prev);
       }
     };
@@ -132,7 +128,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
         isTransparent
-          ? "border-b border-transparent bg-transparent dark:[text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
+          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
@@ -147,9 +143,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             <Logo
               className={cn(
                 "h-8 w-auto text-[1.35rem] transition-colors sm:h-9 sm:text-[1.65rem]",
-                isTransparent
-                  ? "text-foreground dark:text-white"
-                  : "text-foreground"
+                isTransparent ? "text-white" : "text-foreground"
               )}
             />
           </Link>
@@ -160,7 +154,8 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavbarSearchTrigger
             variant="mobile"
             isTransparent={isTransparent}
-            onClick={openSearchModal}
+            hiddenForModal={searchOpen && searchVariant === "mobile"}
+            onClick={() => openSearchModal("mobile")}
           />
         </div>
 
@@ -169,7 +164,8 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <NavbarSearchTrigger
             variant="desktop"
             isTransparent={isTransparent}
-            onClick={openSearchModal}
+            hiddenForModal={searchOpen && searchVariant === "desktop"}
+            onClick={() => openSearchModal("desktop")}
           />
         </div>
 
@@ -183,7 +179,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
               className={cn(
                 "hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex",
                 isTransparent
-                  ? "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
+                  ? "text-white hover:text-white/75"
                   : "text-foreground hover:text-accent"
               )}
             >
@@ -206,10 +202,10 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                 "size-4 shrink-0 transition-colors",
                 savedIds.length > 0
                   ? isTransparent
-                    ? "fill-foreground text-foreground dark:fill-white dark:text-white"
+                    ? "fill-white text-white"
                     : "fill-accent text-accent"
                   : isTransparent
-                    ? "text-foreground hover:text-accent dark:text-white dark:hover:text-white/75"
+                    ? "text-white hover:text-white/75"
                     : "text-foreground hover:text-accent"
               )}
             />
@@ -226,7 +222,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-[4px] px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-[#242321]/55 bg-transparent text-foreground hover:bg-[#242321] hover:text-[#fbfaf7] dark:border-white/80 dark:text-white dark:hover:bg-white dark:hover:text-[#171716] dark:hover:[text-shadow:none]"
+                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >
@@ -244,13 +240,12 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
         </div>
       </div>
 
-      {hasLoadedSearch && (
-        <LazyNavbarSearchModal
-          open={searchOpen}
-          onOpenChange={setSearchOpen}
-          bindShortcut={false}
-        />
-      )}
+      <NavbarSearchModal
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        bindShortcut={false}
+        sourceVariant={searchVariant}
+      />
     </header>
   );
 }

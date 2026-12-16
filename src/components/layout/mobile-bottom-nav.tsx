@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { Home, Building2, Bookmark, MessageSquare } from "lucide-react";
+import { MOTION_SPRING } from "@/components/motion/reveal";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { cn } from "@/lib/utils";
 
@@ -104,14 +106,15 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav
+    <motion.nav
       aria-label="Mobile quick navigation"
       aria-hidden={!isVisible}
+      initial={false}
+      animate={{ y: isVisible ? "0%" : "110%" }}
+      transition={MOTION_SPRING}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-45 border-t border-border/70 bg-background/95 px-2 py-1.5 backdrop-blur-md transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:hidden",
-        isVisible
-          ? "translate-y-0"
-          : "pointer-events-none translate-y-[110%]"
+        "fixed inset-x-0 bottom-0 z-45 border-t border-border/70 bg-background/95 px-2 py-1.5 backdrop-blur-md will-change-transform md:hidden",
+        !isVisible && "pointer-events-none"
       )}
     >
       <div className="grid w-full grid-cols-4 gap-1">
@@ -128,7 +131,15 @@ export function MobileBottomNav() {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <span className="relative">
+              {item.active && (
+                <motion.span
+                  layoutId="mobile-bottom-nav-pill"
+                  transition={MOTION_SPRING}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-lg bg-secondary/80"
+                />
+              )}
+              <span className="relative z-10">
                 <Icon className={cn("size-4", item.active && "text-accent")} />
                 {item.badge > 0 && (
                   <span className="absolute -top-1 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[8px] font-semibold text-primary-foreground">
@@ -136,11 +147,11 @@ export function MobileBottomNav() {
                   </span>
                 )}
               </span>
-              <span>{item.label}</span>
+              <span className="relative z-10">{item.label}</span>
             </Link>
           );
         })}
       </div>
-    </nav>
+    </motion.nav>
   );
 }

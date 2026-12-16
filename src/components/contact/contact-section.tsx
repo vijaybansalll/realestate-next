@@ -30,6 +30,11 @@ import {
 } from "@/components/common";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
 import {
+  MotionReveal,
+  MotionStagger,
+  MotionStaggerItem,
+} from "@/components/motion/reveal";
+import {
   type ContactFieldErrors,
   type ContactFormValues,
   validateContactField,
@@ -85,7 +90,7 @@ export function ContactSection({
         className
       )}
     >
-      <div className="col-span-1 flex flex-col justify-between space-y-6 py-8 md:pr-10 lg:py-12 lg:pr-16">
+      <MotionReveal className="col-span-1 flex flex-col justify-between space-y-6 py-8 md:pr-10 lg:py-12 lg:pr-16">
         <div className="space-y-4">
           <SectionBadge variant="pill">Direct Concierge</SectionBadge>
           <SectionHeading size="default">{title}</SectionHeading>
@@ -97,16 +102,21 @@ export function ContactSection({
           </SectionDescription>
         </div>
 
-        <div className="grid gap-3 pt-2">
+        <MotionStagger stagger={0.07} className="grid gap-3 pt-2">
           {contactItems?.map((info) => (
-            <ContactInfo key={info.label} {...info} />
+            <MotionStaggerItem key={info.label} y={10} scale={1}>
+              <ContactInfo {...info} />
+            </MotionStaggerItem>
           ))}
-        </div>
-      </div>
+        </MotionStagger>
+      </MotionReveal>
 
-      <div className="col-span-1 flex items-center border-t border-border/70 py-8 md:border-t-0 md:border-l md:pl-10 lg:py-12 lg:pl-16">
+      <MotionReveal
+        delay={0.1}
+        className="col-span-1 flex items-center border-t border-border/70 py-8 md:border-t-0 md:border-l md:pl-10 lg:py-12 lg:pl-16"
+      >
         <ContactForm />
-      </div>
+      </MotionReveal>
     </div>
   );
 }

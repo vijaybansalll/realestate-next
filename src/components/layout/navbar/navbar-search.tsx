@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   Building2,
@@ -12,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { MOTION_EASE, MOTION_SPRING, MotionLayoutPill } from "@/components/motion/reveal";
 import { useProperties } from "@/hooks";
 import { LOCATION_OPTIONS } from "@/components/properties/constants";
 import { buildPropertiesSearchHref } from "@/components/properties/use-property-filters";
@@ -34,6 +36,7 @@ type ModalActionItem =
 export interface NavbarSearchTriggerProps {
   variant: "desktop" | "mobile";
   isTransparent: boolean;
+  hiddenForModal?: boolean;
   onClick: () => void;
   className?: string;
 }
@@ -41,23 +44,40 @@ export interface NavbarSearchTriggerProps {
 export function NavbarSearchTrigger({
   variant,
   isTransparent,
+  hiddenForModal = false,
   onClick,
   className,
 }: NavbarSearchTriggerProps) {
   const isMobile = variant === "mobile";
+  const sizeClassName = isMobile
+    ? "h-9 w-full max-w-xs px-3 text-xs"
+    : "h-10 w-full max-w-md px-4 text-xs sm:text-sm lg:max-w-xl";
+
+  const isDesktopMorph = variant === "desktop";
+
+  if (hiddenForModal && isDesktopMorph) {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn("pointer-events-none opacity-0", sizeClassName, className)}
+      />
+    );
+  }
 
   return (
-    <button
+    <motion.button
       type="button"
+      layoutId={isDesktopMorph ? "header-search-morph-desktop" : undefined}
+      transition={MOTION_SPRING}
+      style={isDesktopMorph ? { borderRadius: 20 } : undefined}
       onClick={onClick}
       aria-label="Open property search"
       className={cn(
-        "group flex cursor-pointer items-center justify-between gap-2 rounded-full border text-left transition-all",
-        isMobile
-          ? "h-9 w-full max-w-xs px-3 text-xs"
-          : "h-10 w-full max-w-md px-4 text-xs sm:text-sm lg:max-w-xl",
+        "group flex cursor-pointer items-center justify-between gap-2 rounded-full border text-left transition-colors",
+        sizeClassName,
+        hiddenForModal && "pointer-events-none opacity-0",
         isTransparent
-          ? "border-[#242321]/25 bg-[#f5f3ef]/60 text-foreground backdrop-blur-md hover:border-[#242321]/50 hover:bg-[#f5f3ef]/80 dark:border-white/40 dark:bg-[#171716]/40 dark:text-white dark:hover:border-white/70 dark:hover:bg-[#171716]/55"
+          ? "border-white/40 bg-[#171716]/45 text-white hover:border-white/70 hover:bg-[#171716]/60 md:backdrop-blur-md"
           : "border-border bg-card text-foreground hover:border-accent/60 hover:bg-secondary/60",
         className
       )}
@@ -66,14 +86,14 @@ export function NavbarSearchTrigger({
         <Search
           className={cn(
             "size-3.5 shrink-0",
-            isTransparent ? "text-foreground/80 dark:text-white/90" : "text-accent"
+            isTransparent ? "text-white/90" : "text-accent"
           )}
         />
         <span
           className={cn(
             "truncate",
             isTransparent
-              ? "text-foreground/80 group-hover:text-foreground dark:text-white/85 dark:group-hover:text-white"
+              ? "text-white/85 group-hover:text-white"
               : "text-muted-foreground group-hover:text-foreground"
           )}
         >
@@ -87,7 +107,7 @@ export function NavbarSearchTrigger({
             className={cn(
               "border px-1 text-[10px]",
               isTransparent
-                ? "border-[#242321]/20 bg-[#242321]/10 text-foreground dark:border-white/25 dark:bg-white/10 dark:text-white/90"
+                ? "border-white/25 bg-white/10 text-white/90"
                 : "border-border bg-secondary/80 text-muted-foreground"
             )}
           >
@@ -95,7 +115,7 @@ export function NavbarSearchTrigger({
           </Kbd>
         </KbdGroup>
       )}
-    </button>
+    </motion.button>
   );
 }
 
@@ -103,12 +123,14 @@ export interface NavbarSearchModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   bindShortcut?: boolean;
+  sourceVariant?: "desktop" | "mobile";
 }
 
 export function NavbarSearchModal({
   open,
   onOpenChange,
   bindShortcut = true,
+  sourceVariant = "desktop",
 }: NavbarSearchModalProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -132,14 +154,15 @@ export function NavbarSearchModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [bindShortcut, onOpenChange, open]);
 
-  // Auto-focus search input when modal opens
+  // Auto-focus search input after initial mobile open settles so keyboard resize does not stutter animation
   useEffect(() => {
     if (!open) return;
-    const id = window.requestAnimationFrame(() => {
+    const delayMs = sourceVariant === "mobile" ? 240 : 30;
+    const id = window.setTimeout(() => {
       inputRef.current?.focus();
-    });
-    return () => window.cancelAnimationFrame(id);
-  }, [open]);
+    }, delayMs);
+    return () => window.clearTimeout(id);
+  }, [open, sourceVariant]);
 
   const matchingProperties = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -255,15 +278,60 @@ export function NavbarSearchModal({
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/60 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs dark:bg-black/75" />
-        <DialogPrimitive.Popup
-          data-lenis-prevent
-          aria-label="Search real estate"
-          className="fixed top-[12vh] left-1/2 z-50 flex max-h-[78vh] w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-2xl transition-all duration-150 outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
-        >
-          {/* Modal Header: Search Input */}
-          <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
+      <AnimatePresence>
+        {open && (
+          <DialogPrimitive.Portal keepMounted>
+            <DialogPrimitive.Backdrop
+              render={
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18, ease: MOTION_EASE }}
+                />
+              }
+              className="fixed inset-0 z-50 bg-black/65 dark:bg-black/80"
+            />
+            <DialogPrimitive.Popup
+              data-lenis-prevent
+              aria-label="Search real estate"
+              className="pointer-events-none fixed inset-0 z-50 flex items-start justify-center px-3 pt-4 outline-none sm:pt-[12vh]"
+            >
+              <motion.div
+                layoutId={
+                  sourceVariant === "desktop"
+                    ? "header-search-morph-desktop"
+                    : undefined
+                }
+                initial={
+                  sourceVariant === "mobile"
+                    ? { opacity: 0, y: -22, scale: 0.94 }
+                    : false
+                }
+                animate={
+                  sourceVariant === "mobile"
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : undefined
+                }
+                exit={
+                  sourceVariant === "mobile"
+                    ? { opacity: 0, y: -16, scale: 0.96 }
+                    : undefined
+                }
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 34,
+                  mass: 0.8,
+                }}
+                style={{
+                  borderRadius: 10,
+                  transformOrigin: "top center",
+                }}
+                className="pointer-events-auto flex max-h-[min(34rem,calc(100dvh-2rem))] w-full max-w-xl transform-gpu flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-xl will-change-transform"
+              >
+                {/* Modal Header: Search Input */}
+                <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
             <Search className="size-4 shrink-0 text-accent" />
             <input
               ref={inputRef}
@@ -302,6 +370,14 @@ export function NavbarSearchModal({
             </DialogPrimitive.Close>
           </div>
 
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.14, ease: MOTION_EASE }}
+            className="flex min-h-0 flex-1 flex-col overflow-hidden"
+          >
+
           {/* Purpose Quick Filters */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-secondary/35 px-4 py-2.5">
             <div
@@ -309,25 +385,34 @@ export function NavbarSearchModal({
               aria-label="Listing purpose"
               className="inline-flex rounded-[4px] border border-border bg-background p-0.5"
             >
-              {PURPOSE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={purpose === opt.value}
-                  onClick={() => {
-                    setPurpose(opt.value);
-                    setActiveIndex(0);
-                  }}
-                  className={cn(
-                    "cursor-pointer rounded-[3px] px-3 py-1 text-xs font-medium transition-colors",
-                    purpose === opt.value
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {opt.label}
-                </button>
-              ))}
+              {PURPOSE_OPTIONS.map((opt) => {
+                const isSelected = purpose === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setPurpose(opt.value);
+                      setActiveIndex(0);
+                    }}
+                    className={cn(
+                      "relative cursor-pointer rounded-[3px] px-3 py-1 text-xs font-medium transition-colors",
+                      isSelected
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {isSelected && (
+                      <MotionLayoutPill
+                        layoutId="navbar-search-purpose-pill"
+                        className="bg-primary"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -411,6 +496,8 @@ export function NavbarSearchModal({
                               <img
                                 src={prop.image}
                                 alt={prop.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover"
                               />
                             ) : (
@@ -529,8 +616,12 @@ export function NavbarSearchModal({
               <ArrowRight className="size-3.5" />
             </button>
           </div>
-        </DialogPrimitive.Popup>
-      </DialogPrimitive.Portal>
+          </motion.div>
+              </motion.div>
+            </DialogPrimitive.Popup>
+          </DialogPrimitive.Portal>
+        )}
+      </AnimatePresence>
     </DialogPrimitive.Root>
   );
 }

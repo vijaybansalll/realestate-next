@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { FOOTER_SECTIONS } from "@/data";
 import { siteConfig } from "@/config/site";
+import {
+  MotionReveal,
+  MotionStagger,
+  MotionStaggerItem,
+} from "@/components/motion/reveal";
 
 const WhatsAppIcon = () => (
   <svg
@@ -49,8 +54,11 @@ export function Footer() {
     <footer className="cv-auto border-t border-border bg-card py-8 sm:py-10">
       <div className="w-full px-5 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-6 sm:gap-10">
-          <div className="grid grid-cols-1 gap-x-10 gap-y-10 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-12">
-            <div className="sm:col-span-2 lg:col-span-5">
+          <MotionStagger
+            stagger={0.07}
+            className="grid grid-cols-1 gap-x-10 gap-y-10 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-12"
+          >
+            <MotionStaggerItem y={14} scale={1} className="sm:col-span-2 lg:col-span-5">
               <div className="flex flex-col gap-6">
                 {/* Brand Logo */}
                 <Link
@@ -112,11 +120,16 @@ export function Footer() {
                   </Button>
                 </div>
               </div>
-            </div>
+            </MotionStaggerItem>
 
             {FOOTER_SECTIONS.map(({ title, links }) => (
-              <div key={title} className="sm:col-span-1 lg:col-span-2">
-                <div className="flex animate-in flex-col gap-4 delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
+              <MotionStaggerItem
+                key={title}
+                y={14}
+                scale={1}
+                className="sm:col-span-1 lg:col-span-2"
+              >
+                <div className="flex flex-col gap-4">
                   <p className="text-sm font-semibold tracking-wider text-foreground uppercase">
                     {title}
                   </p>
@@ -133,11 +146,11 @@ export function Footer() {
                     ))}
                   </ul>
                 </div>
-              </div>
+              </MotionStaggerItem>
             ))}
 
-            <div className="sm:col-span-2 lg:col-span-3">
-              <div className="flex animate-in flex-col gap-4 delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
+            <MotionStaggerItem y={14} scale={1} className="sm:col-span-2 lg:col-span-3">
+              <div className="flex flex-col gap-4">
                 <p className="text-sm font-semibold tracking-wider text-foreground uppercase">
                   Private Advisory
                 </p>
@@ -165,12 +178,14 @@ export function Footer() {
                   </li>
                 </ul>
               </div>
-            </div>
-          </div>
+            </MotionStaggerItem>
+          </MotionStagger>
           <Separator orientation="horizontal" />
-          <p className="animate-in text-center text-xs font-normal text-muted-foreground delay-100 duration-1000 ease-in-out fill-mode-both slide-in-from-bottom-10 fade-in">
-            © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
-          </p>
+          <MotionReveal delay={0.12}>
+            <p className="text-center text-xs font-normal text-muted-foreground">
+              © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
+            </p>
+          </MotionReveal>
         </div>
       </div>
     </footer>

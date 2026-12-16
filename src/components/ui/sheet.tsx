@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
+import { motion, type HTMLMotionProps } from "motion/react";
+import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
@@ -27,13 +29,36 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
   return (
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
+      render={(backdropProps, state) => (
+        <motion.div
+          {...(backdropProps as HTMLMotionProps<"div">)}
+          initial={{ opacity: 0 }}
+          animate={{
+            opacity: state.open && state.transitionStatus !== "ending" ? 1 : 0,
+          }}
+          transition={{ duration: 0.2, ease: MOTION_EASE }}
+        />
+      )}
       className={cn(
-        "fixed inset-0 z-50 bg-black/45 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-[2px] dark:bg-black/65",
+        "fixed inset-0 z-50 bg-black/45 transition-opacity duration-200 supports-backdrop-filter:backdrop-blur-[2px] dark:bg-black/65",
         className
       )}
       {...props}
     />
   );
+}
+
+function getSheetClosedOffset(side: "top" | "right" | "bottom" | "left") {
+  switch (side) {
+    case "right":
+      return { x: 48, y: 0 };
+    case "left":
+      return { x: -48, y: 0 };
+    case "top":
+      return { x: 0, y: -48 };
+    case "bottom":
+      return { x: 0, y: 48 };
+  }
 }
 
 function SheetContent({
@@ -46,6 +71,8 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left";
   showCloseButton?: boolean;
 }) {
+  const closedOffset = getSheetClosedOffset(side);
+
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -53,8 +80,21 @@ function SheetContent({
         data-slot="sheet-content"
         data-lenis-prevent
         data-side={side}
+        render={(popupProps, state) => (
+          <motion.div
+            {...(popupProps as HTMLMotionProps<"div">)}
+            layout
+            initial={{ opacity: 0, ...closedOffset }}
+            animate={
+              state.open && state.transitionStatus !== "ending"
+                ? { opacity: 1, x: 0, y: 0 }
+                : { opacity: 0, ...closedOffset }
+            }
+            transition={MOTION_SPRING}
+          />
+        )}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 border-border bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-[6px] data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-[6px] data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
+          "fixed z-50 flex flex-col gap-4 border-border bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-opacity duration-200 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-[6px] data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-[6px] data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
           className
         )}
         {...props}

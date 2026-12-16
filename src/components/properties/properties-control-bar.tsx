@@ -2,6 +2,7 @@
 
 import { ArrowUpDown, MapPin, LayoutGrid, List } from "lucide-react";
 import type { PropertyFilters } from "@/types";
+import { MotionLayoutPill } from "@/components/motion/reveal";
 import {
   Select,
   SelectTrigger,
@@ -70,48 +71,38 @@ export function PropertiesControlBar({
             aria-label="Catalog view mode"
             className="inline-flex rounded-[4px] border border-border bg-secondary/40 p-0.5"
           >
-            <button
-              type="button"
-              onClick={() => onViewModeChange("card")}
-              aria-pressed={viewMode === "card"}
-              className={cn(
-                "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
-                viewMode === "card"
-                  ? "bg-card text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <LayoutGrid className="size-3.5" />
-              Card
-            </button>
-            <button
-              type="button"
-              onClick={() => onViewModeChange("list")}
-              aria-pressed={viewMode === "list"}
-              className={cn(
-                "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
-                viewMode === "list"
-                  ? "bg-card text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <List className="size-3.5" />
-              List
-            </button>
-            <button
-              type="button"
-              onClick={() => onViewModeChange("map")}
-              aria-pressed={viewMode === "map"}
-              className={cn(
-                "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
-                viewMode === "map"
-                  ? "bg-card text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <MapPin className="size-3.5" />
-              Map
-            </button>
+            {(
+              [
+                { id: "card", label: "Card", icon: LayoutGrid },
+                { id: "list", label: "List", icon: List },
+                { id: "map", label: "Map", icon: MapPin },
+              ] as const
+            ).map(({ id, label, icon: Icon }) => {
+              const isSelected = viewMode === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onViewModeChange(id)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    "relative inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                    isSelected
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {isSelected && (
+                    <MotionLayoutPill
+                      layoutId="catalog-view-mode-pill"
+                      className="bg-card shadow-xs"
+                    />
+                  )}
+                  <Icon className="relative z-10 size-3.5" />
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-1.5">

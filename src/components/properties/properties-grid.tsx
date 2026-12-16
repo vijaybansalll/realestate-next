@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Bookmark, MapPin, ShieldCheck } from "lucide-react";
+import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import type { Property } from "@/types";
 import { toast } from "@/components/ui/sonner";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
@@ -43,7 +45,7 @@ function PropertiesTable({
           </tr>
         </thead>
         <tbody className="divide-y divide-border/70">
-          {properties.map((property) => {
+          {properties.map((property, index) => {
             const isSaved = savedIds.includes(property.id);
             const coverImage =
               property.images && property.images.length > 0
@@ -51,8 +53,16 @@ function PropertiesTable({
                 : property.image;
 
             return (
-              <tr
+              <motion.tr
                 key={property.id}
+                layout="position"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.35,
+                  delay: Math.min(index, 8) * 0.04,
+                  ease: MOTION_EASE,
+                }}
                 className="group transition-colors hover:bg-secondary/30"
               >
                 <td className="px-4 py-3.5">
@@ -169,7 +179,7 @@ function PropertiesTable({
                     </Link>
                   </div>
                 </td>
-              </tr>
+              </motion.tr>
             );
           })}
         </tbody>
@@ -195,15 +205,42 @@ export function PropertiesGrid({
       aria-label="Available architectural residences"
       className="grid scroll-mt-24 grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16"
     >
-      {properties.map((property, index) => (
-        <PropertyCard
-          key={property.id}
-          property={property}
-          onInquire={onInquire}
-          onQuickView={onQuickView}
-          priority={index < 3}
-        />
-      ))}
+      <AnimatePresence mode="popLayout">
+        {properties.map((property, index) => (
+          <motion.div
+            key={property.id}
+            layout="position"
+            initial={{ opacity: 0, y: 18, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{
+              opacity: {
+                duration: 0.44,
+                delay: Math.min(index, 8) * 0.055,
+                ease: MOTION_EASE,
+              },
+              y: {
+                duration: 0.44,
+                delay: Math.min(index, 8) * 0.055,
+                ease: MOTION_EASE,
+              },
+              scale: {
+                duration: 0.44,
+                delay: Math.min(index, 8) * 0.055,
+                ease: MOTION_EASE,
+              },
+              layout: MOTION_SPRING,
+            }}
+          >
+            <PropertyCard
+              property={property}
+              onInquire={onInquire}
+              onQuickView={onQuickView}
+              priority={index < 3}
+            />
+          </motion.div>
+        ))}
+      </AnimatePresence>
     </div>
   );
 }

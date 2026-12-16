@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  MOTION_EASE,
+  MOTION_SPRING,
+  MotionLayoutPill,
+} from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -206,24 +212,36 @@ export function PropertyTable({
         <div className="flex max-w-full flex-wrap items-center gap-2 overflow-x-auto pb-1">
           {/* Purpose Filter Pills */}
           <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
-            {["all", "buy", "rent"].map((purpose) => (
-              <button
-                type="button"
-                key={purpose}
-                onClick={() => setPurposeFilter(purpose)}
-                className={`cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3 ${
-                  purposeFilter === purpose
-                    ? "border border-border bg-card text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {purpose === "all"
-                  ? "All Purposes"
-                  : purpose === "buy"
-                    ? "For Sale"
-                    : "For Lease"}
-              </button>
-            ))}
+            {["all", "buy", "rent"].map((purpose) => {
+              const isSelected = purposeFilter === purpose;
+              return (
+                <button
+                  type="button"
+                  key={purpose}
+                  onClick={() => setPurposeFilter(purpose)}
+                  className={cn(
+                    "relative cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3",
+                    isSelected
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {isSelected && (
+                    <MotionLayoutPill
+                      layoutId="admin-purpose-filter-pill"
+                      className="border border-border bg-card shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {purpose === "all"
+                      ? "All Purposes"
+                      : purpose === "buy"
+                        ? "For Sale"
+                        : "For Lease"}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -417,11 +435,22 @@ export function PropertyTable({
               <span className="hidden sm:inline">Price &amp; Actions</span>
             </div>
           )}
-          {filteredProperties.map((property) => (
-            <div
-              key={property.id}
-              className="flex flex-col gap-3 p-3.5 transition-colors hover:bg-secondary/35 sm:flex-row sm:items-center sm:justify-between sm:p-4"
-            >
+          <AnimatePresence mode="popLayout">
+            {filteredProperties.map((property, index) => (
+              <motion.div
+                key={property.id}
+                layout="position"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{
+                  duration: 0.35,
+                  delay: Math.min(index, 8) * 0.04,
+                  ease: MOTION_EASE,
+                  layout: MOTION_SPRING,
+                }}
+                className="flex flex-col gap-3 p-3.5 transition-colors hover:bg-secondary/35 sm:flex-row sm:items-center sm:justify-between sm:p-4"
+              >
               {/* Left: Checkbox, Thumbnail & Details */}
               <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
                 {(onBulkUpdate || onBulkDelete || onExportProperties) && (
@@ -586,8 +615,9 @@ export function PropertyTable({
                   </Link>
                 </div>
               </div>
-            </div>
-          ))}
+            </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       )}
     </>

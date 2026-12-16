@@ -432,7 +432,15 @@ export function HouseWalkthrough() {
       return merged.buffer;
     };
 
+    const attachNativeVideoSrc = () => {
+      if (!video.getAttribute("src")) {
+        video.setAttribute("src", WALKTHROUGH_VIDEO);
+        video.load();
+      }
+    };
+
     if (reducedMotion) {
+      attachNativeVideoSrc();
       window.setTimeout(markHeroReady, 180);
     } else if (supportsWebCodecs) {
       fetch(WALKTHROUGH_VIDEO, {
@@ -458,7 +466,7 @@ export function HouseWalkthrough() {
               totalSlots = slotsTotal;
               touchBitmapCache(slot, bitmap);
 
-              const minFramesToStart = Math.min(6, Math.max(1, slotsTotal));
+              const minFramesToStart = Math.min(2, Math.max(1, slotsTotal));
               if (!readyReported) {
                 const decodePct =
                   75 +
@@ -513,12 +521,15 @@ export function HouseWalkthrough() {
         })
         .catch(() => {
           // Native <video> fallback remains active cleanly
+          attachNativeVideoSrc();
           if (video.readyState >= 2) {
             markHeroReady();
           } else {
             video.addEventListener("loadeddata", markHeroReady, { once: true });
           }
         });
+    } else {
+      attachNativeVideoSrc();
     }
 
     return () => {
@@ -583,13 +594,16 @@ export function HouseWalkthrough() {
                       setPreloaderDismissed(true);
                     }
                   }}
-                  className={cn(
-                    "relative h-full w-full transform-gpu bg-card will-change-transform",
-                    isHeroReady && "border-r border-border last:border-r-0"
-                  )}
+                  className="relative h-full w-full transform-gpu bg-card will-change-transform"
                 >
                   {isHeroReady && (
                     <>
+                      {index > 0 && (
+                        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-px bg-border" />
+                      )}
+                      {index < PRELOADER_RUNGS - 1 && (
+                        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-border" />
+                      )}
                       <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
                       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
                     </>
@@ -651,7 +665,6 @@ export function HouseWalkthrough() {
         >
           <video
             ref={videoRef}
-            src={WALKTHROUGH_VIDEO}
             muted
             playsInline
             preload="metadata"
@@ -666,10 +679,10 @@ export function HouseWalkthrough() {
           />
         </motion.div>
 
-        {/* Top Overlay Gradient Behind Transparent Header (Light in light mode, Dark in dark mode) */}
+        {/* Top Black Overlay Gradient Behind Transparent Header */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-36 bg-gradient-to-b from-[#f5f3ef]/95 via-[#f5f3ef]/65 to-transparent sm:h-48 dark:h-32 dark:from-black/70 dark:via-black/35 dark:to-transparent dark:sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
 
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useLenis } from "lenis/react";
 import { Bookmark } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
@@ -17,11 +18,26 @@ export function PropertyDetailActions({
   propertyTitle,
   onHero = false,
 }: PropertyDetailActionsProps) {
+  const lenis = useLenis();
   const { savedIds, toggleSaved, recordViewed } = useVisitorPreferences();
 
   useEffect(() => {
     recordViewed(propertyId);
   }, [propertyId, recordViewed]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash) return;
+    const scrollTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
+    };
+    scrollTop();
+    const rafId = window.requestAnimationFrame(scrollTop);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [propertyId, lenis]);
 
   const isSaved = savedIds.includes(propertyId);
 

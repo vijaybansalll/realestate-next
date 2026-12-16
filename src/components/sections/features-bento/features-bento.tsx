@@ -4,6 +4,11 @@ import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useProperties } from "@/hooks";
+import {
+  MotionReveal,
+  MotionStagger,
+  MotionStaggerItem,
+} from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 const BENTO_SLOT_STYLES = [
@@ -61,14 +66,20 @@ export function FeaturesBento() {
       aria-labelledby="bento-features-heading"
       className="cv-auto w-full px-5 py-16 sm:px-8 sm:py-24 lg:px-14"
     >
-      <h2
-        id="bento-features-heading"
-        className="mb-8 font-heading text-3xl font-normal tracking-tight text-foreground sm:mb-10 sm:text-4xl"
-      >
-        Signature Spaces
-      </h2>
+      <MotionReveal>
+        <h2
+          id="bento-features-heading"
+          className="mb-8 font-heading text-3xl font-normal tracking-tight text-foreground sm:mb-10 sm:text-4xl"
+        >
+          Signature Spaces
+        </h2>
+      </MotionReveal>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4">
+      <MotionStagger
+        stagger={0.07}
+        layout
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4"
+      >
         {bentoProperties.map((item, index) => {
           const slot = BENTO_SLOT_STYLES[index % BENTO_SLOT_STYLES.length];
           const coverImage =
@@ -77,36 +88,39 @@ export function FeaturesBento() {
             "/images/canadian-wooden-house.jpg";
 
           return (
-            <Link
+            <MotionStaggerItem
               key={item.id}
-              href={`/properties/${item.id}`}
-              className={cn(
-                "group relative overflow-hidden rounded-[2px] border border-border/70 bg-[#171716] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
-                slot.spanClassName
-              )}
+              layout
+              hoverLift
+              className={cn("h-full w-full", slot.spanClassName)}
             >
-              <Image
-                src={coverImage}
-                alt={item.title}
-                fill
-                sizes={slot.sizes}
-                unoptimized={
-                  coverImage.startsWith("data:") ||
-                  coverImage.startsWith("blob:")
-                }
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171716]/80 via-[#171716]/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"
-              />
-              <h3 className="font-heading absolute inset-x-0 bottom-0 p-5 text-xl font-normal tracking-tight text-[#F1EEE8] sm:p-6 sm:text-2xl">
-                {item.title}
-              </h3>
-            </Link>
+              <Link
+                href={`/properties/${item.id}`}
+                className="group relative block h-full w-full overflow-hidden rounded-[2px] border border-border/70 bg-[#171716] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                <Image
+                  src={coverImage}
+                  alt={item.title}
+                  fill
+                  sizes={slot.sizes}
+                  unoptimized={
+                    coverImage.startsWith("data:") ||
+                    coverImage.startsWith("blob:")
+                  }
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171716]/80 via-[#171716]/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <h3 className="font-heading absolute inset-x-0 bottom-0 p-5 text-xl font-normal tracking-tight text-[#F1EEE8] sm:p-6 sm:text-2xl">
+                  {item.title}
+                </h3>
+              </Link>
+            </MotionStaggerItem>
           );
         })}
-      </div>
+      </MotionStagger>
     </section>
   );
 }

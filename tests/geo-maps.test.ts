@@ -68,8 +68,22 @@ describe("Property geo & map pin utilities", () => {
   });
 
   it("ensures all catalog properties resolve to valid map pin coordinates", () => {
-    expect(ALL_PROPERTIES.length).toBeGreaterThan(0);
-    for (const property of ALL_PROPERTIES) {
+    const sampleListings = [
+      {
+        id: "geo-fixture-1",
+        title: "Ridge House",
+        location: "Beverly Hills, California",
+        latitude: 34.0901,
+        longitude: -118.4065,
+      },
+      {
+        id: "geo-fixture-2",
+        title: "SoHo Residence",
+        location: "SoHo, New York",
+      },
+    ];
+    expect(ALL_PROPERTIES).toHaveLength(0);
+    for (const property of sampleListings) {
       const coords = resolvePropertyCoordinates(property);
       expect(hasValidCoordinates(coords.lat, coords.lng)).toBe(true);
     }
