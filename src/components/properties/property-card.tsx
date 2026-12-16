@@ -133,7 +133,7 @@ export const PropertyCard = memo(function PropertyCard({
             )}
           </div>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-border/70 pt-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/70 pt-3 text-xs text-muted-foreground">
             <span>{property.bhk} BHK</span>
             <span>{property.homeAreaSqM} m²</span>
           </div>

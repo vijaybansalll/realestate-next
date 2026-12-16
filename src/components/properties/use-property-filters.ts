@@ -4,6 +4,10 @@ import { useState, useMemo, useCallback } from "react";
 import { useProperties } from "@/hooks";
 import type { PropertyFilters, PropertyType } from "@/types";
 import { INITIAL_FILTERS } from "./constants";
+import {
+  getEffectiveCommercialDetails,
+  isWaterfrontProperty,
+} from "@/lib/saved-searches";
 
 const VALID_TYPES = new Set<PropertyType>([
   "estate",
@@ -11,6 +15,7 @@ const VALID_TYPES = new Set<PropertyType>([
   "penthouse",
   "townhouse",
   "apartment",
+  "commercial",
 ]);
 
 const VALID_BHK = new Set(["all", "1", "2", "3", "4", "5+"]);
@@ -60,6 +65,60 @@ export function parsePropertyFilterParams(
   const rawBhk = params.get("bhk")?.trim();
   if (rawBhk && VALID_BHK.has(rawBhk)) {
     next.bhk = rawBhk;
+  }
+
+  const numParam = (key: string) => {
+    const raw = params.get(key);
+    if (!raw) return null;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+
+  const bathrooms = numParam("bathrooms");
+  if (bathrooms !== null && bathrooms >= 0) next.bathrooms = bathrooms;
+  const minBudget = numParam("minBudget");
+  if (minBudget !== null && minBudget >= 0) next.minBudget = minBudget;
+  const maxBudget = numParam("maxBudget");
+  if (maxBudget !== null && maxBudget > 0) next.maxBudget = maxBudget;
+  const minHomeArea = numParam("minHomeArea");
+  if (minHomeArea !== null && minHomeArea >= 0) next.minHomeArea = minHomeArea;
+  const maxHomeArea = numParam("maxHomeArea");
+  if (maxHomeArea !== null && maxHomeArea > 0) next.maxHomeArea = maxHomeArea;
+  const minLandArea = numParam("minLandArea");
+  if (minLandArea !== null && minLandArea >= 0) next.minLandArea = minLandArea;
+  const maxLandArea = numParam("maxLandArea");
+  if (maxLandArea !== null && maxLandArea > 0) next.maxLandArea = maxLandArea;
+
+  if (params.get("luxuryOnly") === "1") next.luxuryOnly = true;
+  if (params.get("featuredOnly") === "1") next.featuredOnly = true;
+  if (params.get("hasPool") === "1") next.hasPool = true;
+  if (params.get("waterfront") === "1") next.waterfrontOnly = true;
+
+  const commUse = params.get("commercialUseType")?.trim();
+  if (commUse) next.commercialUseType = commUse;
+  const commZoning = params.get("commercialZoning")?.trim();
+  if (commZoning) next.commercialZoning = commZoning;
+  const commTerm = params.get("commercialLeaseTerm")?.trim();
+  if (commTerm) next.commercialLeaseTerm = commTerm;
+  const minParking = numParam("minParking");
+  if (minParking !== null && minParking >= 0) next.minParking = minParking;
+
+  const sortBy = params.get("sortBy")?.trim();
+  if (
+    sortBy === "featured" ||
+    sortBy === "newest" ||
+    sortBy === "price-asc" ||
+    sortBy === "price-desc" ||
+    sortBy === "homeArea-desc"
+  ) {
+    next.sortBy = sortBy;
+  }
+
+  const preset = params.get("preset")?.trim().toLowerCase();
+  if (preset === "waterfront") next.waterfrontOnly = true;
+  if (preset === "recently-added") next.sortBy = "newest";
+  if (preset === "under-budget") {
+    next.maxBudget = next.purpose === "rent" ? 20000 : 10000000;
   }
 
   return next;
@@ -158,9 +217,10 @@ export function usePropertyFilters(
           return false;
         }
 
-        // 2. Search query (Name, Address/Location, Type, Size/Area, Features, or Overview)
+        // 2. Search query (ID, Name, Address/Location, Type, Size/Area, Features, or Overview)
         if (filters.search.trim()) {
           const q = filters.search.toLowerCase().trim();
+          const matchId = property.id.toLowerCase().includes(q);
           const matchTitle = property.title.toLowerCase().includes(q);
           const matchLocation = property.location.toLowerCase().includes(q);
           const matchType = property.type.toLowerCase().includes(q);
@@ -172,6 +232,7 @@ export function usePropertyFilters(
             f.toLowerCase().includes(q)
           );
           if (
+            !matchId &&
             !matchTitle &&
             !matchLocation &&
             !matchType &&
@@ -233,6 +294,47 @@ export function usePropertyFilters(
           return false;
         }
 
+        // 9B. Waterfront
+        if (filters.waterfrontOnly && !isWaterfrontProperty(property)) {
+          return false;
+        }
+
+        // 9C. Commercial Criteria
+        if (property.type === "commercial" || filters.propertyType === "commercial") {
+          const comm = getEffectiveCommercialDetails(property);
+          if (
+            filters.commercialUseType &&
+            filters.commercialUseType !== "all" &&
+            comm?.useType !== filters.commercialUseType
+          ) {
+            return false;
+          }
+          if (
+            filters.commercialZoning?.trim() &&
+            !(comm?.zoning || "")
+              .toLowerCase()
+              .includes(filters.commercialZoning.trim().toLowerCase())
+          ) {
+            return false;
+          }
+          if (
+            filters.commercialLeaseTerm &&
+            filters.commercialLeaseTerm !== "all" &&
+            !(comm?.leaseTerm || "")
+              .toLowerCase()
+              .includes(filters.commercialLeaseTerm.toLowerCase())
+          ) {
+            return false;
+          }
+          if (
+            filters.minParking &&
+            filters.minParking > 0 &&
+            (comm?.parkingSpaces ?? property.garage) < filters.minParking
+          ) {
+            return false;
+          }
+        }
+
         // 10. Budget Range
         if (
           property.price < filters.minBudget ||
@@ -260,6 +362,11 @@ export function usePropertyFilters(
         return true;
       })
       .sort((a, b) => {
+        if (filters.sortBy === "newest") {
+          const ta = new Date(a.updatedAt || a.createdAt || 0).getTime();
+          const tb = new Date(b.updatedAt || b.createdAt || 0).getTime();
+          return tb - ta;
+        }
         if (filters.sortBy === "price-asc") return a.price - b.price;
         if (filters.sortBy === "price-desc") return b.price - a.price;
         if (filters.sortBy === "homeArea-desc")
@@ -283,6 +390,11 @@ export function usePropertyFilters(
       filters.bathrooms > 0,
       filters.luxuryOnly,
       filters.featuredOnly,
+      filters.waterfrontOnly,
+      Boolean(filters.commercialUseType && filters.commercialUseType !== "all"),
+      Boolean(filters.commercialZoning?.trim()),
+      Boolean(filters.commercialLeaseTerm && filters.commercialLeaseTerm !== "all"),
+      Boolean(filters.minParking && filters.minParking > 0),
       filters.minBudget > 0,
       filters.purpose === "rent"
         ? filters.maxBudget < 50000
@@ -359,6 +471,30 @@ export function usePropertyFilters(
         id: "featuredOnly",
         label: "Featured Only",
         onRemove: () => handleFilterChange("featuredOnly", false),
+      });
+    }
+
+    if (filters.waterfrontOnly) {
+      chips.push({
+        id: "waterfrontOnly",
+        label: "Waterfront",
+        onRemove: () => handleFilterChange("waterfrontOnly", false),
+      });
+    }
+
+    if (filters.commercialUseType && filters.commercialUseType !== "all") {
+      chips.push({
+        id: "commercialUseType",
+        label: `Use: ${filters.commercialUseType}`,
+        onRemove: () => handleFilterChange("commercialUseType", "all"),
+      });
+    }
+
+    if (filters.minParking && filters.minParking > 0) {
+      chips.push({
+        id: "minParking",
+        label: `${filters.minParking}+ Parking`,
+        onRemove: () => handleFilterChange("minParking", 0),
       });
     }
 

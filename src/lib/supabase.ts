@@ -695,11 +695,35 @@ export async function createProperty(
       ? propertyData.images
       : [coverImage].filter(Boolean);
 
+  const nowIso = new Date().toISOString();
   const newProperty: Property = {
     ...propertyData,
     id: newId,
     image: coverImage,
     images: allImages,
+    listingStatus: propertyData.listingStatus || "active",
+    createdAt: propertyData.createdAt || nowIso,
+    updatedAt: propertyData.updatedAt || nowIso,
+    activityHistory:
+      propertyData.activityHistory && propertyData.activityHistory.length > 0
+        ? propertyData.activityHistory
+        : [
+            {
+              id: `evt-listed-${Date.now()}`,
+              type: "listed",
+              date: nowIso,
+              title:
+                propertyData.purpose === "rent"
+                  ? "Offered for Private Lease"
+                  : "Listed on Market",
+              detail: `Introduced at ${
+                propertyData.formattedPrice ||
+                `$${Number(propertyData.price || 0).toLocaleString()}`
+              }`,
+              price: propertyData.price,
+              status: propertyData.listingStatus || "active",
+            },
+          ],
     formattedPrice:
       propertyData.formattedPrice ||
       `$${Number(propertyData.price || 0).toLocaleString()}`,
@@ -850,12 +874,48 @@ export async function updateProperty(
     reason: PersistenceFailureReason,
     error?: string
   ): MutationResult<Property> => {
+    const nowIso = new Date().toISOString();
     const currentList = getInitialProperties();
     const updatedList = currentList.map((p) => {
       if (p.id === id) {
+        const nextHistory = [
+          ...(updates.activityHistory ?? p.activityHistory ?? []),
+        ];
+        let nextStatus = updates.listingStatus ?? p.listingStatus ?? "active";
+        if (typeof updates.price === "number" && updates.price !== p.price) {
+          const diff = updates.price - p.price;
+          nextHistory.unshift({
+            id: `evt-price-${Date.now()}`,
+            type: "price-change",
+            date: nowIso,
+            title: `${diff < 0 ? "Price Reduced" : "Price Adjusted"} (${diff < 0 ? "-" : "+"}$${Math.abs(diff).toLocaleString()})`,
+            detail: `Updated from $${p.price.toLocaleString()} to $${updates.price.toLocaleString()}`,
+            price: updates.price,
+            previousPrice: p.price,
+          });
+          if (!updates.listingStatus && diff < 0) {
+            nextStatus = "price-reduced";
+          }
+        }
+        if (
+          updates.listingStatus &&
+          updates.listingStatus !== (p.listingStatus || "active")
+        ) {
+          nextHistory.unshift({
+            id: `evt-status-${Date.now()}`,
+            type: "status-change",
+            date: nowIso,
+            title: `Status changed to ${updates.listingStatus}`,
+            detail: `Updated from ${p.listingStatus || "active"}`,
+            status: updates.listingStatus,
+          });
+        }
         return {
           ...p,
           ...updates,
+          listingStatus: nextStatus,
+          activityHistory: nextHistory.slice(0, 50),
+          updatedAt: nowIso,
           featured:
             updates.featured !== undefined
               ? Boolean(updates.featured)

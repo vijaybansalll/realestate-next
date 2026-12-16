@@ -45,6 +45,8 @@ import {
   LOCATION_OPTIONS,
   RENT_BUDGET_PRESETS,
   BUY_BUDGET_PRESETS,
+  COMMERCIAL_USE_TYPES,
+  COMMERCIAL_LEASE_TERMS,
 } from "./constants";
 
 export interface PropertyFiltersSheetProps {
@@ -487,7 +489,110 @@ export function PropertyFiltersSheet({
                     }
                   />
                 </div>
+
+                <div className="flex items-center justify-between py-1">
+                  <span className="text-xs font-medium text-foreground">
+                    Waterfront &amp; Coastal Setting
+                  </span>
+                  <Switch
+                    checked={Boolean(filters.waterfrontOnly)}
+                    onCheckedChange={(checked) =>
+                      onFilterChange("waterfrontOnly", Boolean(checked))
+                    }
+                  />
+                </div>
               </div>
+
+              {/* Commercial Property Filters */}
+              {(filters.propertyType === "commercial" ||
+                filters.propertyType === "all") && (
+                <div className="space-y-3 border-t border-border/70 pt-3.5">
+                  <span className="block text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                    Commercial Criteria
+                  </span>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-foreground">
+                        Use Type
+                      </label>
+                      <Select
+                        value={filters.commercialUseType || "all"}
+                        onValueChange={(val) =>
+                          onFilterChange("commercialUseType", val)
+                        }
+                      >
+                        <SelectTrigger className="h-9 rounded-[4px] border-border bg-background text-xs">
+                          <SelectValue placeholder="All Use Types" />
+                        </SelectTrigger>
+                        <SelectContent className="z-[90] rounded-[4px] border-border bg-popover text-xs">
+                          {COMMERCIAL_USE_TYPES.map((useType) => (
+                            <SelectItem key={useType} value={useType}>
+                              {useType === "all" ? "All Use Types" : useType}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-foreground">
+                        Lease / Ownership Term
+                      </label>
+                      <Select
+                        value={filters.commercialLeaseTerm || "all"}
+                        onValueChange={(val) =>
+                          onFilterChange("commercialLeaseTerm", val)
+                        }
+                      >
+                        <SelectTrigger className="h-9 rounded-[4px] border-border bg-background text-xs">
+                          <SelectValue placeholder="Any Term" />
+                        </SelectTrigger>
+                        <SelectContent className="z-[90] rounded-[4px] border-border bg-popover text-xs">
+                          {COMMERCIAL_LEASE_TERMS.map((term) => (
+                            <SelectItem key={term} value={term}>
+                              {term === "all" ? "Any Term" : term}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-foreground">
+                        Zoning Code
+                      </label>
+                      <input
+                        type="text"
+                        value={filters.commercialZoning || ""}
+                        onChange={(e) =>
+                          onFilterChange("commercialZoning", e.target.value)
+                        }
+                        placeholder="e.g. C-2, MU-1"
+                        className="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-foreground">
+                        Min Parking Spaces
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        max={500}
+                        value={filters.minParking || 0}
+                        onChange={(e) =>
+                          onFilterChange(
+                            "minParking",
+                            Math.max(0, Number(e.target.value) || 0)
+                          )
+                        }
+                        className="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

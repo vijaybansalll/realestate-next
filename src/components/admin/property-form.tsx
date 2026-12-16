@@ -69,10 +69,13 @@ import { AdminPageHeader } from "@/components/admin/layout";
 import {
   fetchNearbyPoisByCoordinates,
   formatCoordinates,
+  getCurrencySymbol,
   hasValidCoordinates,
   resolvePropertyCoordinates,
 } from "@/lib/geo";
 import type {
+  CurrencyCode,
+  ListingStatus,
   Property,
   PropertyPurpose,
   PropertyType,
@@ -129,6 +132,7 @@ const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   longitude: undefined,
   purpose: "buy",
   type: "estate",
+  currency: "USD",
   price: 5500000,
   formattedPrice: "$5,500,000",
   bhk: 4,
@@ -142,6 +146,7 @@ const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   images: [],
   isLuxury: true,
   featured: false,
+  listingStatus: "active",
   description:
     "Four-bedroom residence with natural limestone flooring, timber-lined living galleries, western garden orientation, and a covered terrace beside the pool.",
   features: [
@@ -670,10 +675,13 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         1,
         Number(formData.landAreaSqM || formData.specs?.landAreaSqM || 300)
       );
-      const formattedPriceStr = `$${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
+      const formattedPriceStr =
+        formData.formattedPrice?.trim() ||
+        `${getCurrencySymbol(formData.currency || "USD")}${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
 
       const payload: Partial<Property> = {
         ...formData,
+        currency: formData.currency || "USD",
         bhk: bhkCount,
         bedrooms: bedroomsCount,
         bathrooms: bathroomsCount,
@@ -685,6 +693,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         longitude: resolvedCoords.lng,
         featured: Boolean(formData.featured),
         isLuxury: Boolean(formData.isLuxury),
+        listingStatus: formData.listingStatus || "active",
         verified: Boolean(formData.verified),
         verifiedNote: formData.verifiedNote?.trim() || undefined,
         nearbyPointsOfInterest:
@@ -1086,6 +1095,61 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     <SelectItem value="penthouse">Penthouse</SelectItem>
                     <SelectItem value="townhouse">Townhouse</SelectItem>
                     <SelectItem value="apartment">Apartment</SelectItem>
+                    <SelectItem value="commercial">Commercial / Mixed-Use</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Listing Status */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Listing Status &amp; Availability
+                </Label>
+                <Select
+                  value={formData.listingStatus || "active"}
+                  onValueChange={(val) =>
+                    handleChange("listingStatus", val as ListingStatus)
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select availability status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="active">Active</SelectItem>
+                    <SelectItem value="price-reduced">Price Adjusted</SelectItem>
+                    <SelectItem value="under-offer">Under Offer</SelectItem>
+                    <SelectItem value="sold">Sold</SelectItem>
+                    <SelectItem value="leased">Leased</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Currency */}
+              <div className="space-y-1.5">
+                <Label className="text-xs font-medium text-foreground">
+                  Listing Currency
+                </Label>
+                <Select
+                  value={formData.currency || "USD"}
+                  onValueChange={(val) => {
+                    const nextCurrency = val as CurrencyCode;
+                    const sym = getCurrencySymbol(nextCurrency);
+                    const numeric = Number(formData.price || 0);
+                    handleChange("currency", nextCurrency);
+                    handleChange(
+                      "formattedPrice",
+                      `${sym}${numeric.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`
+                    );
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Currency" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="USD">USD ($)</SelectItem>
+                    <SelectItem value="CAD">CAD (CA$)</SelectItem>
+                    <SelectItem value="GBP">GBP (£)</SelectItem>
+                    <SelectItem value="EUR">EUR (€)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -1093,15 +1157,19 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
               {/* Price */}
               <div className="space-y-1.5">
                 <Label className="text-xs font-medium text-foreground">
-                  Price ($ USD) *
+                  Price ({formData.currency || "USD"}) *
                 </Label>
                 <Input
                   type="number"
                   value={formData.price || 0}
                   onChange={(e) => {
                     const num = Number(e.target.value);
+                    const sym = getCurrencySymbol(formData.currency || "USD");
                     handleChange("price", num);
-                    handleChange("formattedPrice", `$${num.toLocaleString()}`);
+                    handleChange(
+                      "formattedPrice",
+                      `${sym}${num.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`
+                    );
                   }}
                   className="font-mono font-semibold"
                   required

@@ -8,11 +8,15 @@ import {
   MessageSquare,
   Loader2,
   CheckCircle2,
+  Sparkles,
+  XCircle,
 } from "lucide-react";
+import Link from "next/link";
 import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { FormProgressSteps } from "@/components/common/form-progress-steps";
+import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import {
   type ContactFieldErrors,
   type ContactFormValues,
@@ -28,8 +32,14 @@ interface PropertyDetailInquiryFormProps {
 export function PropertyDetailInquiryForm({
   property,
 }: PropertyDetailInquiryFormProps) {
+  const { addInquiryReceipt, markInquiryCancelled } = useVisitorPreferences();
   const [confirmationCode, setConfirmationCode] = useState<string | null>(null);
+  const [inquiryId, setInquiryId] = useState<string | null>(null);
+  const [cancelToken, setCancelToken] = useState<string | null>(null);
+  const [submittedEmail, setSubmittedEmail] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -98,6 +108,26 @@ export function PropertyDetailInquiryForm({
         ? rawImage
         : undefined;
 
+    const searchParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const leadContext = {
+      landingPath:
+        typeof window !== "undefined" ? window.location.pathname : undefined,
+      searchQuery:
+        searchParams?.get("search") || searchParams?.get("q") || undefined,
+      preset: searchParams?.get("preset") || undefined,
+      campaign:
+        searchParams?.get("utm_campaign") ||
+        searchParams?.get("campaign") ||
+        undefined,
+      referrer:
+        typeof document !== "undefined" && document.referrer
+          ? document.referrer.slice(0, 200)
+          : undefined,
+    };
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
@@ -113,18 +143,41 @@ export function PropertyDetailInquiryForm({
           propertyPrice: property.formattedPrice,
           ...(safePropertyImage ? { propertyImage: safePropertyImage } : {}),
           source: "property-detail-page",
+          leadContext,
         }),
       });
 
       const res = (await response.json()) as {
         success?: boolean;
+        inquiryId?: string;
         confirmationCode?: string;
+        cancelToken?: string;
         error?: string;
       };
 
       if (response.ok && res.success) {
-        setConfirmationCode(res.confirmationCode || "VL-CONFIRMED");
+        const finalId = res.inquiryId || `inq-${Date.now()}`;
+        const finalCode = res.confirmationCode || "VL-CONFIRMED";
+        setInquiryId(finalId);
+        setConfirmationCode(finalCode);
+        setCancelToken(res.cancelToken || null);
+        setSubmittedEmail(formData.email.trim());
+        setCancelled(false);
         setSubmitted(true);
+        addInquiryReceipt({
+          id: finalId,
+          confirmationCode: finalCode,
+          cancelToken: res.cancelToken,
+          email: formData.email.trim(),
+          propertyId: property.id,
+          propertyTitle: property.title,
+          propertyLocation: property.location,
+          propertyPrice: property.formattedPrice,
+          message: formData.message.trim(),
+          source: "property-detail-page",
+          status: "active",
+          createdAt: new Date().toISOString(),
+        });
         toast.success("Inquiry Sent", {
           description: `Your inquiry for ${property.title} was emailed directly to our team. We will reply to you via email.`,
         });
@@ -144,6 +197,42 @@ export function PropertyDetailInquiryForm({
     }
   };
 
+  const handleCancelInquiry = async () => {
+    if (!inquiryId || !submittedEmail || !cancelToken) {
+      toast.error("Cancellation token unavailable for this inquiry.");
+      return;
+    }
+    setCancelling(true);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          inquiryId,
+          email: submittedEmail,
+          cancelToken,
+        }),
+      });
+      if (res.ok) {
+        setCancelled(true);
+        markInquiryCancelled(inquiryId);
+        toast("Inquiry Cancelled", {
+          description: `Your request (${confirmationCode}) was marked cancelled.`,
+        });
+      } else {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        toast.error("Could not cancel inquiry", {
+          description:
+            err.error || "Please reply to our confirmation email instead.",
+        });
+      }
+    } catch {
+      toast.error("Network error while cancelling inquiry.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   if (submitted) {
     return (
       <div className="mt-5 space-y-4">
@@ -153,9 +242,13 @@ export function PropertyDetailInquiryForm({
           isCompleted={true}
         />
         <div className="flex flex-col items-center justify-center rounded-[4px] border border-success/25 bg-success/5 p-6 text-center">
-          <CheckCircle2 className="mb-2 size-10 text-success" />
+          {cancelled ? (
+            <XCircle className="mb-2 size-10 text-muted-foreground" />
+          ) : (
+            <CheckCircle2 className="mb-2 size-10 text-success" />
+          )}
           <h4 className="font-heading text-sm font-semibold text-foreground">
-            Inquiry Sent
+            {cancelled ? "Inquiry Request Cancelled" : "Inquiry Sent"}
           </h4>
           {confirmationCode && (
             <span className="mt-1 rounded-[4px] border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
@@ -163,27 +256,54 @@ export function PropertyDetailInquiryForm({
             </span>
           )}
           <p className="mt-2 text-xs text-muted-foreground">
-            Your message for{" "}
-            <strong className="font-medium text-foreground">
-              {property.title}
-            </strong>{" "}
-            has been sent to our admin inbox. Our team will follow up directly
-            by email.
+            {cancelled ? (
+              "Your viewing or availability inquiry has been cancelled."
+            ) : (
+              <>
+                Your message for{" "}
+                <strong className="font-medium text-foreground">
+                  {property.title}
+                </strong>{" "}
+                has been sent to our admin inbox. Review or manage requests in{" "}
+                <Link href="/saved" className="text-accent underline">
+                  My Saved Hub
+                </Link>
+                .
+              </>
+            )}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmitted(false);
-              setFormData({ name: "", email: "", phone: "", message: "" });
-            }}
-            className="mt-4 cursor-pointer text-xs font-medium text-foreground underline-offset-4 hover:text-accent hover:underline"
-          >
-            Send another inquiry
-          </button>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            {!cancelled && (
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={handleCancelInquiry}
+                className="cursor-pointer rounded-[4px] border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-destructive"
+              >
+                {cancelling ? "Cancelling..." : "Cancel Request"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                setCancelled(false);
+                setFormData({ name: "", email: "", phone: "", message: "" });
+              }}
+              className="cursor-pointer text-xs font-medium text-foreground underline-offset-4 hover:text-accent hover:underline"
+            >
+              Send another inquiry
+            </button>
+          </div>
         </div>
       </div>
     );
   }
+
+  const handleAttachAvailabilityPrompt = () => {
+    const promptText = `Hello, could you confirm whether ${property.title} (${property.location}) at ${property.formattedPrice} is still available for viewing and ${property.purpose === "rent" ? "lease" : "acquisition"}?`;
+    handleFieldChange("message", promptText);
+  };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
@@ -191,6 +311,21 @@ export function PropertyDetailInquiryForm({
         steps={["Your Details", "Confirmed"]}
         currentStep={1}
       />
+
+      {/* #10 Quick Listing Availability Prompt */}
+      <button
+        type="button"
+        onClick={handleAttachAvailabilityPrompt}
+        className="flex w-full cursor-pointer items-center justify-between rounded-[4px] border border-accent/40 bg-accent/10 px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-accent/15"
+      >
+        <span className="inline-flex items-center gap-1.5">
+          <Sparkles className="size-3.5 text-accent" />
+          Ask: &ldquo;Is this property still available?&rdquo;
+        </span>
+        <span className="text-[10px] font-semibold text-accent uppercase">
+          Prefill
+        </span>
+      </button>
 
       <div>
         <label className="mb-1 block text-xs font-medium text-foreground">

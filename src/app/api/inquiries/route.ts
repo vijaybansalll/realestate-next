@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import {
+  createVisitorInquiryCancelToken,
+  verifyVisitorInquiryCancelToken,
+} from "@/lib/auth";
 import { sendInquiryEmail } from "@/lib/email";
-import { createInquiryRecord } from "@/lib/inquiries-store";
+import {
+  cancelInquiryByVisitor,
+  createInquiryRecord,
+} from "@/lib/inquiries-store";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { generateViewingConfirmationCode } from "@/lib/viewing-slots";
 
@@ -89,6 +96,15 @@ const inquiryRequestSchema = z
     viewingMode: z.enum(["in-person", "virtual"]).optional(),
     source: z
       .enum(["contact-page", "property-inquiry-modal", "property-detail-page"])
+      .optional(),
+    leadContext: z
+      .object({
+        landingPath: z.string().trim().max(240).optional(),
+        searchQuery: z.string().trim().max(240).optional(),
+        preset: z.string().trim().max(100).optional(),
+        campaign: z.string().trim().max(120).optional(),
+        referrer: z.string().trim().max(240).optional(),
+      })
       .optional(),
   })
   .strict();
@@ -197,7 +213,12 @@ export async function POST(request: Request) {
     preferredTimeSlot: parsed.data.preferredTimeSlot,
     viewingMode: parsed.data.viewingMode,
     source: parsed.data.source,
+    leadContext: parsed.data.leadContext,
   });
+  const cancelToken = await createVisitorInquiryCancelToken(
+    stored.data.id,
+    parsed.data.email
+  );
 
   const smtpConfigured = Boolean(
     process.env.EMAIL_USER?.trim() && process.env.EMAIL_PASS?.trim()
@@ -208,6 +229,7 @@ export async function POST(request: Request) {
       success: true,
       inquiryId: stored.data.id,
       confirmationCode,
+      cancelToken,
       emailSent: false,
       message: "Inquiry recorded successfully.",
     });
@@ -222,6 +244,7 @@ export async function POST(request: Request) {
       success: true,
       inquiryId: stored.data.id,
       confirmationCode,
+      cancelToken,
       emailSent: true,
       message: "Inquiry delivered to admin mailbox.",
       messageId: result.messageId,
@@ -236,4 +259,72 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+}
+
+const visitorCancelSchema = z
+  .object({
+    inquiryId: z.string().trim().min(1).max(120),
+    email: z.string().trim().toLowerCase().email().max(254),
+    cancelToken: z.string().trim().min(16).max(200),
+  })
+  .strict();
+
+export async function PATCH(request: Request) {
+  let rawJson: unknown;
+  try {
+    rawJson = await request.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Invalid JSON payload." },
+      { status: 400 }
+    );
+  }
+
+  const parsed = visitorCancelSchema.safeParse(rawJson);
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          parsed.error.issues[0]?.message ||
+          "Inquiry ID, email, and signed cancellation token are required.",
+      },
+      { status: 400 }
+    );
+  }
+
+  const tokenOk = await verifyVisitorInquiryCancelToken(
+    parsed.data.cancelToken,
+    parsed.data.inquiryId,
+    parsed.data.email
+  );
+  if (!tokenOk) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Invalid or expired cancellation authorization token.",
+      },
+      { status: 403 }
+    );
+  }
+
+  const result = await cancelInquiryByVisitor(
+    parsed.data.inquiryId,
+    parsed.data.email
+  );
+  if (!result.data) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Matching inquiry request not found.",
+      },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    inquiry: result.data,
+    message: "Your inquiry request has been cancelled.",
+  });
 }

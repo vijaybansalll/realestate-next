@@ -4,26 +4,35 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Bell,
   ChevronLeft,
   ChevronRight,
+  Expand,
   Globe,
   MapPin,
+  Pencil,
   Search,
+  SlidersHorizontal,
+  TrendingUp,
   X,
 } from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { SaveSearchDialog } from "@/components/properties/save-search-dialog";
 import { useProperties } from "@/hooks";
 import {
+  clusterPropertiesForZoom,
   DEFAULT_MAP_CENTER,
   extractRegionLabel,
   formatShortPrice,
+  pointInPolygon,
   resolvePropertyCoordinates,
+  type Coordinates,
 } from "@/lib/geo";
 import { isGoogleMapsConfigured } from "@/lib/google-maps";
 import { cn } from "@/lib/utils";
-import type { Property } from "@/types";
+import type { Property, PropertyFilters } from "@/types";
 import {
   GoogleMap,
   createGooglePricePillOverlay,
@@ -43,7 +52,13 @@ export interface PropertiesExplorerMapProps {
    * When omitted (e.g. on Home page), loads & subscribes to live properties.
    */
   properties?: Property[];
+  catalogFilters?: PropertyFilters;
   onResetFilters?: () => void;
+  onWidenBudget?: () => void;
+  onExpandArea?: () => void;
+  onRelaxFilters?: () => void;
+  canWidenBudget?: boolean;
+  canExpandArea?: boolean;
   showSearchAndPurpose?: boolean;
   showPropertyList?: boolean;
   compact?: boolean;
@@ -52,7 +67,13 @@ export interface PropertiesExplorerMapProps {
 
 export function PropertiesExplorerMap({
   properties: externalProperties,
+  catalogFilters,
   onResetFilters,
+  onWidenBudget,
+  onExpandArea,
+  onRelaxFilters,
+  canWidenBudget = false,
+  canExpandArea = false,
   showSearchAndPurpose = true,
   showPropertyList = true,
   compact = false,
@@ -70,10 +91,20 @@ export function PropertiesExplorerMap({
   const [purposeFilter, setPurposeFilter] = useState<"all" | "buy" | "rent">(
     "all"
   );
+  const [maxMapPrice, setMaxMapPrice] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapZoom, setMapZoom] = useState(4);
+  const [saveSearchOpen, setSaveSearchOpen] = useState(false);
+  const [drawMode, setDrawMode] = useState(false);
+  const [drawingScreenPoints, setDrawingScreenPoints] = useState<
+    Array<{ x: number; y: number }>
+  >([]);
+  const [drawnPolygon, setDrawnPolygon] = useState<Coordinates[] | null>(null);
+  const isDrawingRef = useRef(false);
+  const drawCanvasRef = useRef<HTMLDivElement | null>(null);
 
   // Google Maps refs
   const gMapRef = useRef<google.maps.Map | null>(null);
@@ -105,6 +136,25 @@ export function PropertiesExplorerMap({
       ? selectedRegion
       : "all";
 
+  const mapPriceOptions = useMemo(
+    () =>
+      purposeFilter === "rent"
+        ? [
+            { label: "Any Price", value: null },
+            { label: "Up to $15k/mo", value: 15000 },
+            { label: "Up to $30k/mo", value: 30000 },
+            { label: "Up to $50k/mo", value: 50000 },
+          ]
+        : [
+            { label: "Any Price", value: null },
+            { label: "Up to $3M", value: 3000000 },
+            { label: "Up to $8M", value: 8000000 },
+            { label: "Up to $15M", value: 15000000 },
+            { label: "Up to $25M", value: 25000000 },
+          ],
+    [purposeFilter]
+  );
+
   const visibleProperties = useMemo(() => {
     return sourceProperties.filter((prop) => {
       if (activeRegion !== "all") {
@@ -115,9 +165,17 @@ export function PropertiesExplorerMap({
       if (showSearchAndPurpose && purposeFilter !== "all") {
         if (prop.purpose !== purposeFilter) return false;
       }
+      if (showSearchAndPurpose && maxMapPrice !== null) {
+        if (prop.price > maxMapPrice) return false;
+      }
+      if (drawnPolygon && drawnPolygon.length >= 3) {
+        const coords = resolvePropertyCoordinates(prop);
+        if (!pointInPolygon(coords, drawnPolygon)) return false;
+      }
       if (showSearchAndPurpose && searchQuery.trim()) {
         const q = searchQuery.trim().toLowerCase();
         const matches =
+          prop.id.toLowerCase().includes(q) ||
           prop.title.toLowerCase().includes(q) ||
           prop.location.toLowerCase().includes(q) ||
           prop.type.toLowerCase().includes(q);
@@ -129,6 +187,8 @@ export function PropertiesExplorerMap({
     sourceProperties,
     activeRegion,
     purposeFilter,
+    maxMapPrice,
+    drawnPolygon,
     searchQuery,
     showSearchAndPurpose,
   ]);
@@ -241,9 +301,14 @@ export function PropertiesExplorerMap({
     ({ maps, map }: { maps: typeof google.maps; map: google.maps.Map }) => {
       gMapsNsRef.current = maps;
       gMapRef.current = map;
+      setMapZoom(map.getZoom() ?? 4);
+      const zoomListener = map.addListener("zoom_changed", () => {
+        setMapZoom(map.getZoom() ?? 4);
+      });
       setMapReady(true);
 
       return () => {
+        zoomListener?.remove?.();
         gOverlaysRef.current.forEach((o) => o.remove());
         gOverlaysRef.current.clear();
         gMapRef.current = null;
@@ -260,9 +325,15 @@ export function PropertiesExplorerMap({
       lMapRef.current = map;
       const layerGroup = L.layerGroup().addTo(map);
       lMarkersLayerRef.current = layerGroup;
+      setMapZoom(map.getZoom() ?? 4);
+      const onZoomEnd = () => {
+        setMapZoom(map.getZoom() ?? 4);
+      };
+      map.on("zoomend", onZoomEnd);
       setMapReady(true);
 
       return () => {
+        map.off("zoomend", onZoomEnd);
         layerGroup.clearLayers();
         layerGroup.remove();
         lMarkersLayerRef.current = null;
@@ -275,7 +346,26 @@ export function PropertiesExplorerMap({
     []
   );
 
-  // Rebuild pins when visibleProperties change and fit map bounds
+  // Cluster markers when zoomed far out unless a single property is selected
+  const mapClusters = useMemo(
+    () =>
+      selectedId
+        ? visibleProperties.map((prop) => ({
+            id: prop.id,
+            center: resolvePropertyCoordinates(prop),
+            properties: [prop],
+            minPriceLabel: formatShortPrice(
+              prop.price,
+              prop.purpose,
+              prop.formattedPrice,
+              prop.currency
+            ),
+          }))
+        : clusterPropertiesForZoom(visibleProperties, mapZoom),
+    [mapZoom, selectedId, visibleProperties]
+  );
+
+  // Rebuild pins & drawn boundary when visibleProperties / zoom / polygon change
   useEffect(() => {
     if (!mapReady) {
       prevFilterSignatureRef.current = null;
@@ -292,22 +382,40 @@ export function PropertiesExplorerMap({
       gOverlaysRef.current.forEach((o) => o.remove());
       gOverlaysRef.current.clear();
 
-      for (const prop of visibleProperties) {
-        const coords = resolvePropertyCoordinates(prop);
-        const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
+      for (const cluster of mapClusters) {
+        if (cluster.properties.length === 1) {
+          const prop = cluster.properties[0];
+          const coords = resolvePropertyCoordinates(prop);
+          const isHighlighted =
+            prop.id === hoveredId || prop.id === selectedId;
 
-        const overlay = createGooglePricePillOverlay(maps, map, {
-          position: coords,
-          priceLabel: formatShortPrice(prop.price, prop.purpose),
-          tooltip: `${prop.title} • ${prop.location}`,
-          active: isHighlighted,
-          onHoverChange: (hovered) => {
-            setHoveredId(hovered ? prop.id : null);
-          },
-          onClick: () => focusPropertyOnMap(prop),
-        });
+          const overlay = createGooglePricePillOverlay(maps, map, {
+            position: coords,
+            priceLabel: formatShortPrice(
+              prop.price,
+              prop.purpose,
+              prop.formattedPrice,
+              prop.currency
+            ),
+            tooltip: `${prop.title} • ${prop.location}`,
+            active: isHighlighted,
+            onHoverChange: (hovered) => {
+              setHoveredId(hovered ? prop.id : null);
+            },
+            onClick: () => focusPropertyOnMap(prop),
+          });
 
-        gOverlaysRef.current.set(prop.id, overlay);
+          gOverlaysRef.current.set(prop.id, overlay);
+        } else {
+          const overlay = createGooglePricePillOverlay(maps, map, {
+            position: cluster.center,
+            priceLabel: `${cluster.properties.length} Homes · ${cluster.minPriceLabel}+`,
+            tooltip: `${cluster.properties.length} properties — click to zoom in`,
+            active: true,
+            onClick: () => fitAllProperties(cluster.properties),
+          });
+          gOverlaysRef.current.set(cluster.id, overlay);
+        }
       }
       rendered = true;
     } else {
@@ -319,42 +427,80 @@ export function PropertiesExplorerMap({
       layer.clearLayers();
       lMarkerMapRef.current.clear();
 
-      for (const prop of visibleProperties) {
-        const coords = resolvePropertyCoordinates(prop);
-        const isSelected = prop.id === selectedId;
-        const isHighlighted = prop.id === hoveredId || isSelected;
-
-        const marker = L.marker([coords.lat, coords.lng], {
-          icon: createPricePillMarkerIcon(L, {
-            priceLabel: formatShortPrice(prop.price, prop.purpose),
-            active: isHighlighted,
-          }),
-          zIndexOffset: isSelected ? 600 : isHighlighted ? 500 : 0,
-        }).addTo(layer);
-
-        marker.bindTooltip(
-          `<div style="font-size:11px;font-weight:600;">${escapeHtml(prop.title)}</div><div style="font-size:10px;opacity:0.75;">${escapeHtml(prop.location)}</div>`,
+      if (drawnPolygon && drawnPolygon.length >= 3) {
+        L.polygon(
+          drawnPolygon.map((pt) => [pt.lat, pt.lng] as [number, number]),
           {
-            direction: "top",
-            offset: [0, -34],
-            opacity: 0.95,
+            color: "#8a704b",
+            weight: 2,
+            fillColor: "#8a704b",
+            fillOpacity: 0.14,
           }
-        );
+        ).addTo(layer);
+      }
 
-        marker.on("mouseover", () => setHoveredId(prop.id));
-        marker.on("mouseout", () =>
-          setHoveredId((prev) => (prev === prop.id ? null : prev))
-        );
-        marker.on("click", () => focusPropertyOnMap(prop));
+      for (const cluster of mapClusters) {
+        if (cluster.properties.length === 1) {
+          const prop = cluster.properties[0];
+          const coords = resolvePropertyCoordinates(prop);
+          const isSelected = prop.id === selectedId;
+          const isHighlighted = prop.id === hoveredId || isSelected;
 
-        lMarkerMapRef.current.set(prop.id, marker);
+          const marker = L.marker([coords.lat, coords.lng], {
+            icon: createPricePillMarkerIcon(L, {
+              priceLabel: formatShortPrice(
+                prop.price,
+                prop.purpose,
+                prop.formattedPrice,
+                prop.currency
+              ),
+              active: isHighlighted,
+            }),
+            zIndexOffset: isSelected ? 600 : isHighlighted ? 500 : 0,
+          }).addTo(layer);
+
+          marker.bindTooltip(
+            `<div style="font-size:11px;font-weight:600;">${escapeHtml(prop.title)}</div><div style="font-size:10px;opacity:0.75;">${escapeHtml(prop.location)}</div>`,
+            {
+              direction: "top",
+              offset: [0, -34],
+              opacity: 0.95,
+            }
+          );
+
+          marker.on("mouseover", () => setHoveredId(prop.id));
+          marker.on("mouseout", () =>
+            setHoveredId((prev) => (prev === prop.id ? null : prev))
+          );
+          marker.on("click", () => focusPropertyOnMap(prop));
+
+          lMarkerMapRef.current.set(prop.id, marker);
+        } else {
+          const marker = L.marker([cluster.center.lat, cluster.center.lng], {
+            icon: createPricePillMarkerIcon(L, {
+              priceLabel: `${cluster.properties.length} Homes · ${cluster.minPriceLabel}+`,
+              active: true,
+            }),
+            zIndexOffset: 550,
+          }).addTo(layer);
+
+          marker.bindTooltip(
+            `<div style="font-size:11px;font-weight:600;">${cluster.properties.length} Estates Clustered</div><div style="font-size:10px;opacity:0.75;">Click to zoom into this market</div>`,
+            {
+              direction: "top",
+              offset: [0, -34],
+              opacity: 0.95,
+            }
+          );
+          marker.on("click", () => fitAllProperties(cluster.properties));
+        }
       }
       rendered = true;
     }
 
     if (!rendered) return;
 
-    const filterSignature = `${activeRegion}|${showSearchAndPurpose ? `${purposeFilter}|${searchQuery.trim()}` : ""}`;
+    const filterSignature = `${activeRegion}|${drawnPolygon ? drawnPolygon.length : 0}|${showSearchAndPurpose ? `${purposeFilter}|${maxMapPrice ?? ""}|${searchQuery.trim()}` : ""}`;
     const idsSignature = visibleProperties.map((p) => p.id).join(",");
     const isInitialFit = prevFilterSignatureRef.current === null;
     const filterChanged = prevFilterSignatureRef.current !== filterSignature;
@@ -364,9 +510,8 @@ export function PropertiesExplorerMap({
       visibleProperties.some((prop) => prop.id === selectedId);
 
     if (
-      isInitialFit ||
-      filterChanged ||
-      (idsChanged && !hasSelectedInView)
+      !drawnPolygon &&
+      (isInitialFit || filterChanged || (idsChanged && !hasSelectedInView))
     ) {
       fitAllProperties(visibleProperties);
     }
@@ -377,7 +522,7 @@ export function PropertiesExplorerMap({
       [hoveredId, selectedId].filter((id): id is string => Boolean(id))
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, visibleProperties, useGoogle]);
+  }, [mapReady, mapClusters, drawnPolygon, useGoogle]);
 
   // Update only markers whose highlight state changed (O(1) per hover/select)
   useEffect(() => {
@@ -418,7 +563,12 @@ export function PropertiesExplorerMap({
       const isHighlighted = nextActive.has(id);
       marker.setIcon(
         createPricePillMarkerIcon(L, {
-          priceLabel: formatShortPrice(prop.price, prop.purpose),
+          priceLabel: formatShortPrice(
+            prop.price,
+            prop.purpose,
+            prop.formattedPrice,
+            prop.currency
+          ),
           active: isHighlighted,
         })
       );
@@ -426,15 +576,115 @@ export function PropertiesExplorerMap({
     }
   }, [mapReady, propertyByIdMap, hoveredId, selectedId, useGoogle]);
 
+  const finishDrawnArea = useCallback((points: Array<{ x: number; y: number }>) => {
+    setDrawMode(false);
+    isDrawingRef.current = false;
+    setDrawingScreenPoints([]);
+    if (points.length < 3) return;
+
+    const lMap = lMapRef.current;
+    if (lMap) {
+      const coords = points.map((pt) => {
+        const ll = lMap.containerPointToLatLng([pt.x, pt.y]);
+        return { lat: ll.lat, lng: ll.lng };
+      });
+      setDrawnPolygon(coords);
+      return;
+    }
+
+    const gMap = gMapRef.current;
+    const bounds = gMap?.getBounds();
+    const canvas = drawCanvasRef.current;
+    if (gMap && bounds && canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const ne = bounds.getNorthEast();
+      const sw = bounds.getSouthWest();
+      const coords = points.map((pt) => ({
+        lat: ne.lat() - (pt.y / Math.max(rect.height, 1)) * (ne.lat() - sw.lat()),
+        lng: sw.lng() + (pt.x / Math.max(rect.width, 1)) * (ne.lng() - sw.lng()),
+      }));
+      setDrawnPolygon(coords);
+    }
+  }, []);
+
   const handleResetLocal = () => {
     setSelectedRegion("all");
     setPurposeFilter("all");
+    setMaxMapPrice(null);
+    setDrawnPolygon(null);
     setSearchQuery("");
     setSelectedId(null);
     if (visibleProperties.length === 0 && onResetFilters) {
       onResetFilters();
     }
   };
+
+  const handleWidenPrice = () => {
+    if (maxMapPrice !== null) {
+      const doubled = maxMapPrice * 2;
+      const highestPreset =
+        purposeFilter === "rent" ? 50000 : 25000000;
+      setMaxMapPrice(doubled > highestPreset ? null : doubled);
+      return;
+    }
+    onWidenBudget?.();
+  };
+
+  const handleExpandMapArea = () => {
+    setSelectedRegion("all");
+    setDrawnPolygon(null);
+    setSearchQuery("");
+    setSelectedId(null);
+    onExpandArea?.();
+    if (sourceProperties.length > 0) {
+      fitAllProperties(sourceProperties);
+    }
+  };
+
+  const handleRelaxCriteria = () => {
+    setPurposeFilter("all");
+    setSearchQuery("");
+    onRelaxFilters?.();
+  };
+
+  const hasLocalBudget = maxMapPrice !== null;
+  const hasLocalArea =
+    activeRegion !== "all" ||
+    Boolean(searchQuery.trim()) ||
+    Boolean(drawnPolygon);
+  const hasLocalFilters =
+    purposeFilter !== "all" || Boolean(searchQuery.trim());
+
+  const showWidenAction = hasLocalBudget || canWidenBudget;
+  const showExpandAreaAction =
+    hasLocalArea || canExpandArea || sourceProperties.length > 0;
+  const showRelaxAction = hasLocalFilters || Boolean(onRelaxFilters);
+
+  const effectiveSaveCriteria = useMemo(
+    () => ({
+      purpose:
+        purposeFilter !== "all"
+          ? purposeFilter
+          : catalogFilters?.purpose ?? "all",
+      propertyType: catalogFilters?.propertyType ?? "all",
+      location:
+        activeRegion !== "all"
+          ? activeRegion
+          : catalogFilters?.location && catalogFilters.location !== "all"
+            ? catalogFilters.location
+            : "",
+      searchQuery:
+        searchQuery.trim() || catalogFilters?.search?.trim() || undefined,
+      maxPrice:
+        maxMapPrice ??
+        (catalogFilters &&
+        catalogFilters.maxBudget <
+          (catalogFilters.purpose === "rent" ? 50000 : 50000000)
+          ? catalogFilters.maxBudget
+          : undefined),
+    }),
+    [activeRegion, catalogFilters, maxMapPrice, purposeFilter, searchQuery]
+  );
 
   const handleStepProperty = (delta: -1 | 1) => {
     if (visibleProperties.length === 0) return;
@@ -447,23 +697,77 @@ export function PropertiesExplorerMap({
   };
 
   const emptyOverlay = visibleProperties.length === 0 && (
-    <div className="absolute inset-0 z-[450] flex flex-col items-center justify-center bg-background/85 p-6 text-center text-foreground backdrop-blur-xs">
-      <MapPin className="mb-2 size-6 text-accent" />
-      <p className="text-sm font-semibold text-foreground">
-        No estates match this location filter
-      </p>
-      <p className="mt-1 max-w-xs text-xs text-muted-foreground">
-        Reset the region or search criteria to display all pinned properties on
-        the map.
-      </p>
-      <Button
-        type="button"
-        size="sm"
-        onClick={handleResetLocal}
-        className="mt-4 cursor-pointer bg-primary text-xs font-semibold text-primary-foreground hover:opacity-90"
-      >
-        Show All Locations
-      </Button>
+    <div className="absolute inset-0 z-[450] flex flex-col items-center justify-center bg-background/90 p-6 text-center text-foreground backdrop-blur-sm">
+      <div className="max-w-md rounded-[6px] border border-border bg-card p-6 shadow-xl">
+        <MapPin className="mx-auto mb-2.5 size-6 text-accent" />
+        <p className="font-heading text-xl font-normal text-foreground">
+          No estates match this map view
+        </p>
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+          Try widening your price range, expanding the map area, or relaxing
+          selected filters to surface matching homes.
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {showWidenAction && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={handleWidenPrice}
+              className="h-8 cursor-pointer gap-1.5 text-xs"
+            >
+              <TrendingUp className="size-3.5 text-accent" />
+              Widen Price Range
+            </Button>
+          )}
+          {showExpandAreaAction && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={handleExpandMapArea}
+              className="h-8 cursor-pointer gap-1.5 text-xs"
+            >
+              <Expand className="size-3.5 text-accent" />
+              Expand Map Area
+            </Button>
+          )}
+          {showRelaxAction && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={handleRelaxCriteria}
+              className="h-8 cursor-pointer gap-1.5 text-xs"
+            >
+              <SlidersHorizontal className="size-3.5 text-accent" />
+              Relax Filters
+            </Button>
+          )}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-border/70 pt-3">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setSaveSearchOpen(true)}
+            className="h-8 cursor-pointer gap-1.5 text-xs"
+          >
+            <Bell className="size-3.5 text-accent" />
+            Save Search
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            onClick={handleResetLocal}
+            className="h-8 cursor-pointer bg-primary text-xs font-medium text-primary-foreground hover:opacity-90"
+          >
+            Show All Locations
+          </Button>
+        </div>
+      </div>
     </div>
   );
 
@@ -514,7 +818,10 @@ export function PropertiesExplorerMap({
                       <button
                         key={purpose}
                         type="button"
-                        onClick={() => setPurposeFilter(purpose)}
+                        onClick={() => {
+                          setPurposeFilter(purpose);
+                          setMaxMapPrice(null);
+                        }}
                         className={cn(
                           "cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
                           purposeFilter === purpose
@@ -530,14 +837,69 @@ export function PropertiesExplorerMap({
                       </button>
                     ))}
                   </div>
+
+                  <select
+                    aria-label="Map maximum price filter"
+                    value={maxMapPrice === null ? "" : String(maxMapPrice)}
+                    onChange={(e) =>
+                      setMaxMapPrice(
+                        e.target.value ? Number(e.target.value) : null
+                      )
+                    }
+                    className="h-9 cursor-pointer rounded-[4px] border border-border bg-background px-2.5 text-xs text-foreground focus:border-accent focus:outline-none"
+                  >
+                    {mapPriceOptions.map((opt) => (
+                      <option
+                        key={opt.label}
+                        value={opt.value === null ? "" : String(opt.value)}
+                      >
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               ) : (
                 <div className="text-xs text-muted-foreground">
-                  Select a pinned property to preview details.
+                  Select a pinned property to preview details or save this map
+                  view.
                 </div>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
+                {drawnPolygon ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setDrawnPolygon(null)}
+                    className="h-8 cursor-pointer gap-1.5 border-accent/60 text-xs text-accent"
+                  >
+                    <X className="size-3.5" />
+                    <span>Clear Drawn Area</span>
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={drawMode ? "primary" : "outline"}
+                    onClick={() => setDrawMode((prev) => !prev)}
+                    className="h-8 cursor-pointer gap-1.5 text-xs"
+                  >
+                    <Pencil className="size-3.5" />
+                    <span>{drawMode ? "Sketch Boundary..." : "Draw Area"}</span>
+                  </Button>
+                )}
+
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => setSaveSearchOpen(true)}
+                  className="h-8 cursor-pointer gap-1.5 bg-primary text-xs font-medium text-primary-foreground hover:opacity-90"
+                >
+                  <Bell className="size-3.5" />
+                  <span>Save Search</span>
+                </Button>
+
                 <Badge
                   variant="outline"
                   className="border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-foreground"
@@ -767,6 +1129,49 @@ export function PropertiesExplorerMap({
             </LeafletMap>
           )}
 
+          {/* Freehand Boundary Draw Canvas (#6 Draw-on-Map Search) */}
+          {drawMode && (
+            <div
+              ref={drawCanvasRef}
+              onPointerDown={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                isDrawingRef.current = true;
+                setDrawingScreenPoints([
+                  { x: e.clientX - rect.left, y: e.clientY - rect.top },
+                ]);
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                if (!isDrawingRef.current) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const pt = {
+                  x: e.clientX - rect.left,
+                  y: e.clientY - rect.top,
+                };
+                setDrawingScreenPoints((prev) => [...prev, pt]);
+              }}
+              onPointerUp={() => finishDrawnArea(drawingScreenPoints)}
+              className="absolute inset-0 z-[480] cursor-crosshair bg-black/20 select-none"
+            >
+              <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full border border-white/30 bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                Click and drag on the map to outline your search boundary
+              </div>
+              {drawingScreenPoints.length > 1 && (
+                <svg className="pointer-events-none h-full w-full">
+                  <polygon
+                    points={drawingScreenPoints
+                      .map((p) => `${p.x},${p.y}`)
+                      .join(" ")}
+                    fill="rgba(138, 112, 75, 0.25)"
+                    stroke="#c8a26a"
+                    strokeWidth="2.5"
+                    strokeDasharray="6 4"
+                  />
+                </svg>
+              )}
+            </div>
+          )}
+
           {/* Clean Floating Pin Navigator in Compact Mode */}
           {compact && visibleProperties.length > 0 && (
             <div className="pointer-events-auto absolute top-3 left-3 z-[460] flex items-center gap-1.5">
@@ -817,6 +1222,15 @@ export function PropertiesExplorerMap({
                   <span>Reset</span>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={() => setSaveSearchOpen(true)}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[4px] border border-primary bg-primary px-2.5 text-[11px] font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+              >
+                <Bell className="size-3" />
+                <span>Save Search</span>
+              </button>
             </div>
           )}
 
@@ -887,6 +1301,13 @@ export function PropertiesExplorerMap({
           )}
         </div>
       </div>
+
+      <SaveSearchDialog
+        open={saveSearchOpen}
+        onOpenChange={setSaveSearchOpen}
+        defaultCriteria={effectiveSaveCriteria}
+        properties={sourceProperties}
+      />
     </div>
   );
 }

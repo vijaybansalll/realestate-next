@@ -15,7 +15,15 @@ import { PropertiesActiveChips } from "./properties-active-chips";
 import { PropertiesGrid } from "./properties-grid";
 import { PropertiesEmptyState } from "./properties-empty-state";
 import { RecentlyViewedSection } from "./recently-viewed-section";
+import { RecentlyUpdatedSection } from "./recently-updated-section";
 import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
+import { INITIAL_FILTERS, SEARCH_PRESETS } from "./constants";
+import { SaveSearchDialog } from "./save-search-dialog";
+import { extractCriteriaFromCatalogFilters } from "@/lib/saved-searches";
+import { useProperties } from "@/hooks";
+import { Button } from "@/components/ui/button";
+import { Bell, CheckCircle2, SlidersHorizontal, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const LazyPropertyQuickViewSheet = dynamic(
   () =>
@@ -65,6 +73,84 @@ function PropertiesCatalogContent({
     null
   );
   const [viewMode, setViewMode] = useState<"card" | "list" | "map">("card");
+  const [saveSearchOpen, setSaveSearchOpen] = useState(false);
+  const [feedbackVote, setFeedbackVote] = useState<"helpful" | "adjust" | null>(
+    null
+  );
+  const { properties: allProperties } = useProperties({ refreshOnFocus: true });
+
+  const applyPreset = useCallback(
+    (presetId: string) => {
+      if (presetId === "recently-added") {
+        handleFilterChange(
+          "sortBy",
+          filters.sortBy === "newest" ? "featured" : "newest"
+        );
+        return;
+      }
+      if (presetId === "waterfront") {
+        handleFilterChange("waterfrontOnly", !filters.waterfrontOnly);
+        return;
+      }
+      if (presetId === "under-budget") {
+        const targetCeiling = filters.purpose === "rent" ? 20000 : 10000000;
+        handleFilterChange(
+          "maxBudget",
+          filters.maxBudget <= targetCeiling
+            ? filters.purpose === "rent"
+              ? 50000
+              : INITIAL_FILTERS.maxBudget
+            : targetCeiling
+        );
+      }
+    },
+    [filters, handleFilterChange]
+  );
+
+  const isPresetActive = (presetId: string) => {
+    if (presetId === "recently-added") return filters.sortBy === "newest";
+    if (presetId === "waterfront") return Boolean(filters.waterfrontOnly);
+    if (presetId === "under-budget") {
+      return filters.purpose === "rent"
+        ? filters.maxBudget <= 20000
+        : filters.maxBudget <= 10000000;
+    }
+    return false;
+  };
+
+  const defaultCeiling =
+    filters.purpose === "rent" ? 50000 : INITIAL_FILTERS.maxBudget;
+  const canWidenBudget =
+    filters.maxBudget < defaultCeiling || filters.minBudget > 0;
+  const canExpandArea =
+    filters.location !== "all" || Boolean(filters.search.trim());
+
+  const handleWidenBudget = useCallback(() => {
+    const expanded = Math.min(
+      defaultCeiling,
+      Math.round((filters.maxBudget || defaultCeiling) * 1.25)
+    );
+    handleFilterChange("maxBudget", expanded);
+    if (filters.minBudget > 0) {
+      handleFilterChange("minBudget", 0);
+    }
+  }, [defaultCeiling, filters.maxBudget, filters.minBudget, handleFilterChange]);
+
+  const handleExpandArea = useCallback(() => {
+    handleFilterChange("location", "all");
+    if (filters.search.trim()) {
+      handleFilterChange("search", "");
+    }
+  }, [filters.search, handleFilterChange]);
+
+  const handleRelaxFilters = useCallback(() => {
+    handleFilterChange("luxuryOnly", false);
+    handleFilterChange("featuredOnly", false);
+    handleFilterChange("hasPool", false);
+    handleFilterChange("bathrooms", 0);
+    handleFilterChange("bhk", "all");
+    handleFilterChange("propertyType", "all");
+  }, [handleFilterChange]);
 
   return (
     <>
@@ -84,7 +170,34 @@ function PropertiesCatalogContent({
           onFilterSheetOpenChange={setFilterSheetOpen}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
+          onOpenSaveSearch={() => setSaveSearchOpen(true)}
         />
+
+        {/* Quick Search Presets */}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+            <Sparkles className="size-3 text-accent" />
+            Presets:
+          </span>
+          {SEARCH_PRESETS.map((preset) => {
+            const active = isPresetActive(preset.id);
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => applyPreset(preset.id)}
+                className={cn(
+                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                  active
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
+                )}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Active Filter Chips */}
         <PropertiesActiveChips
@@ -112,10 +225,67 @@ function PropertiesCatalogContent({
                 pageSizeOptions={[6, 9, 12, 18]}
                 label="Estates per page:"
               />
+
+              {/* Feedback on Search Results (#22) */}
+              <div className="flex flex-col items-start justify-between gap-4 rounded-[6px] border border-border bg-card p-5 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold text-foreground">
+                    Are these results matching what you are looking for?
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    Save this view for price and status alerts, or adjust
+                    criteria to refine matches.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={feedbackVote === "helpful" ? "primary" : "outline"}
+                    onClick={() => {
+                      setFeedbackVote("helpful");
+                      setSaveSearchOpen(true);
+                    }}
+                    className="h-8 cursor-pointer gap-1.5 text-xs"
+                  >
+                    <CheckCircle2 className="size-3.5 text-accent" />
+                    Yes — Save Preferences
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setFeedbackVote("adjust");
+                      setFilterSheetOpen(true);
+                    }}
+                    className="h-8 cursor-pointer gap-1.5 text-xs"
+                  >
+                    <SlidersHorizontal className="size-3.5 text-accent" />
+                    Adjust Filters
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setSaveSearchOpen(true)}
+                    className="h-8 cursor-pointer gap-1 text-xs text-accent"
+                  >
+                    <Bell className="size-3.5" />
+                    Notify Me
+                  </Button>
+                </div>
+              </div>
             </div>
           ) : (
             <PropertiesEmptyState
               onReset={handleReset}
+              onWidenBudget={handleWidenBudget}
+              onExpandArea={handleExpandArea}
+              onRelaxFilters={handleRelaxFilters}
+              onSaveSearch={() => setSaveSearchOpen(true)}
+              canWidenBudget={canWidenBudget}
+              canExpandArea={canExpandArea}
               onOpenSheet={() => setFilterSheetOpen(true)}
               activeChips={activeChips}
             />
@@ -127,7 +297,13 @@ function PropertiesCatalogContent({
       <PropertiesMapSection
         id="properties-map"
         properties={filteredProperties}
+        catalogFilters={filters}
         onResetFilters={handleReset}
+        onWidenBudget={handleWidenBudget}
+        onExpandArea={handleExpandArea}
+        onRelaxFilters={handleRelaxFilters}
+        canWidenBudget={canWidenBudget}
+        canExpandArea={canExpandArea}
         showSearchAndPurpose={false}
         showViewAllButton={false}
         eager={viewMode === "map"}
@@ -138,8 +314,16 @@ function PropertiesCatalogContent({
         }
       />
 
-      {/* Recently Viewed Properties */}
+      <SaveSearchDialog
+        open={saveSearchOpen}
+        onOpenChange={setSaveSearchOpen}
+        defaultCriteria={extractCriteriaFromCatalogFilters(filters)}
+        properties={allProperties}
+      />
+
+      {/* Returning-Visitor Changes & Recently Viewed Properties */}
       <div className="w-full px-5 sm:px-8 lg:px-14">
+        <RecentlyUpdatedSection />
         <RecentlyViewedSection />
       </div>
 

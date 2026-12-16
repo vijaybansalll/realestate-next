@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/auth";
+import { sendSavedSearchAlertEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { fetchProperties } from "@/lib/supabase";
 import {
   createListingAlert,
   listListingAlerts,
   listingAlertCreateSchema,
+  markListingAlertDispatched,
   matchesListingAlert,
 } from "@/lib/alerts-store";
 
@@ -67,14 +69,39 @@ export async function POST(request: Request) {
     createListingAlert(parsed.data),
     fetchProperties(),
   ]);
-  const matchingCount = propsRes.data.filter((prop) =>
+  const matchingProperties = propsRes.data.filter((prop) =>
     matchesListingAlert(prop, saved.data)
-  ).length;
+  );
+
+  let emailSent = false;
+  try {
+    const emailRes = await sendSavedSearchAlertEmail({
+      recipientEmail: saved.data.email,
+      searchName: saved.data.name,
+      location: saved.data.location,
+      frequency: saved.data.frequency,
+      mode: "confirmation",
+      matches: matchingProperties.map((prop) => ({
+        id: prop.id,
+        title: prop.title,
+        location: prop.location,
+        formattedPrice: prop.formattedPrice,
+        purpose: prop.purpose,
+      })),
+    });
+    emailSent = emailRes.sent;
+    if (emailRes.sent) {
+      await markListingAlertDispatched(saved.data.id);
+    }
+  } catch (err) {
+    console.warn("Alert confirmation email failed (subscription still saved):", err);
+  }
 
   return NextResponse.json({
     success: true,
     alert: saved.data,
-    matchingCount,
+    matchingCount: matchingProperties.length,
+    emailSent,
     isLiveSupabase: saved.isLiveSupabase,
   });
 }

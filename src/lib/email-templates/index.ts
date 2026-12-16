@@ -8,6 +8,7 @@ export * from "./base-layout";
 export * from "./inquiry-notification";
 export * from "./client-confirmation";
 export * from "./viewing-request";
+export * from "./alert-notification";
 
 export type EmailTemplateType =
   | "inquiry-notification"

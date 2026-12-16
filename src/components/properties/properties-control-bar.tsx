@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpDown, MapPin, LayoutGrid, List } from "lucide-react";
+import { ArrowUpDown, Bell, LayoutGrid, List, MapPin } from "lucide-react";
 import type { PropertyFilters } from "@/types";
 import { MotionLayoutPill } from "@/components/motion/reveal";
 import {
@@ -29,6 +29,7 @@ export interface PropertiesControlBarProps {
   onFilterSheetOpenChange: (open: boolean) => void;
   viewMode: "card" | "list" | "map";
   onViewModeChange: (mode: "card" | "list" | "map") => void;
+  onOpenSaveSearch?: () => void;
 }
 
 export function PropertiesControlBar({
@@ -43,6 +44,7 @@ export function PropertiesControlBar({
   onFilterSheetOpenChange,
   viewMode,
   onViewModeChange,
+  onOpenSaveSearch,
 }: PropertiesControlBarProps) {
   return (
     <div className="mb-10 border-y border-border bg-background/95 py-4 backdrop-blur-md md:sticky md:top-20 md:z-30">
@@ -138,6 +140,17 @@ export function PropertiesControlBar({
             open={filterSheetOpen}
             onOpenChange={onFilterSheetOpenChange}
           />
+
+          {onOpenSaveSearch && (
+            <button
+              type="button"
+              onClick={onOpenSaveSearch}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[4px] border border-primary bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <Bell className="size-3.5" />
+              <span>Save Search</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

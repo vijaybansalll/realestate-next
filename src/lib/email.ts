@@ -11,6 +11,8 @@ import {
   renderInquiryNotificationEmail,
   renderClientConfirmationEmail,
   renderViewingRequestEmail,
+  renderSavedSearchAlertEmail,
+  type SavedSearchAlertEmailPayload,
 } from "./email-templates";
 
 export type {
@@ -18,8 +20,16 @@ export type {
   EmailRenderOptions,
   RenderedEmail,
   EmailTemplateType,
+  SavedSearchAlertEmailPayload,
 };
 export { renderEmailTemplate };
+
+export function isSmtpConfigured(): boolean {
+  const user = process.env.EMAIL_USER?.trim();
+  const rawPass = process.env.EMAIL_PASS;
+  const pass = rawPass ? rawPass.replace(/\s+/g, "").trim() : "";
+  return Boolean(user && pass);
+}
 
 function getTransporter() {
   const user = process.env.EMAIL_USER?.trim();
@@ -210,5 +220,39 @@ export async function sendTestEmail(
     success: true,
     messageId: info.messageId,
     recipient: toEmail,
+  };
+}
+
+export async function sendSavedSearchAlertEmail(
+  payload: SavedSearchAlertEmailPayload,
+  options?: EmailRenderOptions
+): Promise<{
+  sent: boolean;
+  messageId?: string;
+  reason?: string;
+}> {
+  if (!isSmtpConfigured()) {
+    return { sent: false, reason: "SMTP_NOT_CONFIGURED" };
+  }
+
+  const transporter = getTransporter();
+  const senderUser = process.env.EMAIL_USER?.trim();
+  const fromAddress = `"${siteConfig.name} Alerts" <${senderUser}>`;
+  const rendered = renderSavedSearchAlertEmail(payload, options);
+  const attachments = getEmailAttachments();
+
+  const info = await transporter.sendMail({
+    from: fromAddress,
+    to: payload.recipientEmail,
+    replyTo: senderUser,
+    subject: rendered.subject,
+    text: rendered.text,
+    html: rendered.html,
+    attachments,
+  });
+
+  return {
+    sent: true,
+    messageId: info.messageId,
   };
 }

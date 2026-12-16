@@ -170,6 +170,7 @@ export function NavbarSearchModal({
       if (purpose !== "all" && p.purpose !== purpose) return false;
       if (!q) return true;
       return (
+        p.id.toLowerCase().includes(q) ||
         p.title.toLowerCase().includes(q) ||
         p.location.toLowerCase().includes(q) ||
         p.type.toLowerCase().includes(q) ||
@@ -343,8 +344,8 @@ export function NavbarSearchModal({
                 setActiveIndex(0);
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder="Search by name, address, area, buy or rent..."
-              aria-label="Search real estate by name, address, or area"
+              placeholder="Search address, listing ID, neighbourhood, or estate..."
+              aria-label="Search real estate by address, listing ID, neighbourhood, or estate"
               className="h-7 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
             {query && (
@@ -518,7 +519,12 @@ export function NavbarSearchModal({
 
                         <div className="shrink-0 text-right">
                           <p className="font-mono text-xs font-semibold text-foreground">
-                            {formatShortPrice(prop.price, prop.purpose)}
+                            {formatShortPrice(
+                              prop.price,
+                              prop.purpose,
+                              prop.formattedPrice,
+                              prop.currency
+                            )}
                           </p>
                           <p className="text-[10px] text-muted-foreground uppercase">
                             {prop.purpose === "buy" ? "Buy" : "Rent"}
@@ -578,7 +584,8 @@ export function NavbarSearchModal({
               </div>
             )}
 
-            {matchingProperties.length === 0 && matchingAreas.length === 0 && (
+            {matchingProperties.length === 0 &&
+              matchingAreas.length === 0 && (
               <div className="px-4 py-6 text-center text-xs text-muted-foreground">
                 Press{" "}
                 <strong className="font-medium text-foreground">Enter</strong>{" "}

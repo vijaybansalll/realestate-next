@@ -6,8 +6,8 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/common";
 import { MotionReveal } from "@/components/motion/reveal";
-import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
+import type { Property, PropertyFilters } from "@/types";
 
 const LazyPropertiesExplorerMap = dynamic(
   () =>
@@ -47,7 +47,13 @@ function MapSectionSkeleton({ compact = false }: { compact?: boolean }) {
 export interface PropertiesMapSectionProps {
   id?: string;
   properties?: Property[];
+  catalogFilters?: PropertyFilters;
   onResetFilters?: () => void;
+  onWidenBudget?: () => void;
+  onExpandArea?: () => void;
+  onRelaxFilters?: () => void;
+  canWidenBudget?: boolean;
+  canExpandArea?: boolean;
   showSearchAndPurpose?: boolean;
   showViewAllButton?: boolean;
   showPropertyList?: boolean;
@@ -59,7 +65,13 @@ export interface PropertiesMapSectionProps {
 export function PropertiesMapSection({
   id = "locations-map",
   properties,
+  catalogFilters,
   onResetFilters,
+  onWidenBudget,
+  onExpandArea,
+  onRelaxFilters,
+  canWidenBudget = false,
+  canExpandArea = false,
   showSearchAndPurpose = true,
   showViewAllButton = true,
   showPropertyList = true,
@@ -152,7 +164,13 @@ export function PropertiesMapSection({
         {eager || shouldLoadMap ? (
           <LazyPropertiesExplorerMap
             properties={properties}
+            catalogFilters={catalogFilters}
             onResetFilters={onResetFilters}
+            onWidenBudget={onWidenBudget}
+            onExpandArea={onExpandArea}
+            onRelaxFilters={onRelaxFilters}
+            canWidenBudget={canWidenBudget}
+            canExpandArea={canExpandArea}
             showSearchAndPurpose={showSearchAndPurpose}
             showPropertyList={showPropertyList}
             compact={compact}

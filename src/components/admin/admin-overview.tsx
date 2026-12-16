@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DashboardStats } from "./dashboard-stats";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -13,21 +14,81 @@ import {
 } from "@/components/ui/card";
 import { useProperties } from "@/hooks";
 import { siteConfig } from "@/config/site";
+import type { InquiryRecord } from "@/types";
 import { cn } from "@/lib/utils";
 import {
   Building2,
   LayoutGrid,
+  Mail,
   Plus,
   ArrowRight,
   Layers,
   MapPin,
+  TrendingUp,
 } from "lucide-react";
+import { toast } from "@/components/ui/sonner";
 import { AdminPageHeader } from "./layout";
 
 export function AdminOverview() {
   const { properties: allProperties } = useProperties({
     refreshOnFocus: true,
   });
+  const [recentLeads, setRecentLeads] = useState<InquiryRecord[]>([]);
+  const [isDispatchingAlerts, setIsDispatchingAlerts] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+
+    fetch("/api/admin/inquiries", { cache: "no-store", credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: { data?: InquiryRecord[] } | null) => {
+        if (mounted && Array.isArray(json?.data)) {
+          setRecentLeads(json.data.slice(0, 5));
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleDispatchAlerts = async () => {
+    setIsDispatchingAlerts(true);
+    try {
+      const res = await fetch("/api/alerts/dispatch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({}),
+      });
+      const json = (await res.json()) as {
+        success?: boolean;
+        smtpConfigured?: boolean;
+        dispatchedCount?: number;
+        dueCount?: number;
+        totalAlerts?: number;
+        error?: string;
+      };
+      if (!res.ok) {
+        toast.error(json.error || "Could not dispatch saved-search alerts.");
+        return;
+      }
+      if (!json.smtpConfigured) {
+        toast.message(
+          `${json.dueCount ?? 0} of ${json.totalAlerts ?? 0} alert(s) are due, but SMTP credentials (EMAIL_USER / EMAIL_PASS) are not configured.`
+        );
+        return;
+      }
+      toast.success(
+        `Dispatched ${json.dispatchedCount ?? 0} email alert digest(s) out of ${json.totalAlerts ?? 0} saved subscriptions.`
+      );
+    } catch {
+      toast.error("Failed to dispatch saved-search email alerts.");
+    } finally {
+      setIsDispatchingAlerts(false);
+    }
+  };
 
   const recentProperties = allProperties.slice(0, 6);
 
@@ -38,16 +99,29 @@ export function AdminOverview() {
         icon={<LayoutGrid className="size-4" />}
         description={`Active residences, valuations, and recent updates across ${siteConfig.name}.`}
         actions={
-          <Link
-            href="/admin/properties/new"
-            className={cn(
-              buttonVariants({ variant: "primary", size: "sm" }),
-              "h-9 w-full gap-1.5 text-xs font-semibold sm:w-auto"
-            )}
-          >
-            <Plus className="size-4" />
-            Add New Estate
-          </Link>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isDispatchingAlerts}
+              onClick={handleDispatchAlerts}
+              className="h-9 w-full cursor-pointer gap-1.5 text-xs font-semibold sm:w-auto"
+            >
+              <Mail className="size-3.5" />
+              {isDispatchingAlerts ? "Dispatching..." : "Dispatch Alerts"}
+            </Button>
+            <Link
+              href="/admin/properties/new"
+              className={cn(
+                buttonVariants({ variant: "primary", size: "sm" }),
+                "h-9 w-full gap-1.5 text-xs font-semibold sm:w-auto"
+              )}
+            >
+              <Plus className="size-4" />
+              Add New Estate
+            </Link>
+          </div>
         }
       />
 
@@ -282,6 +356,44 @@ export function AdminOverview() {
             Full Estate Inventory →
           </Link>
         </div>
+      </Card>
+
+      {/* Lead Source Context */}
+      <Card className="border-border bg-card shadow-none">
+        <CardHeader className="border-b border-border pb-3">
+          <CardTitle className="flex items-center gap-2 font-sans text-sm font-semibold text-foreground">
+            <TrendingUp className="size-4 text-accent" />
+            Recent Lead Context ({recentLeads.length})
+          </CardTitle>
+          <CardDescription className="text-xs text-muted-foreground">
+            Which property, search query, or campaign originated recent inquiries.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3 pt-4 text-xs">
+          {recentLeads.length === 0 ? (
+            <p className="text-muted-foreground">
+              Incoming lead context will appear here as visitors submit
+              inquiries.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {recentLeads.map((lead) => (
+                <div
+                  key={lead.id}
+                  className="rounded-[4px] border border-border/80 bg-background p-3"
+                >
+                  <p className="truncate font-medium text-foreground">
+                    {lead.name} · {lead.propertyTitle || "General Inquiry"}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    Source: {lead.source || "website"}
+                    {lead.notes ? ` · ${lead.notes}` : ""}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
       </Card>
     </div>
   );

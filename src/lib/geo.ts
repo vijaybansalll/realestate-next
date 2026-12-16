@@ -218,20 +218,71 @@ export function formatCoordinates(lat: number, lng: number): string {
   return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
 }
 
+export type CurrencyCode = "USD" | "CAD" | "GBP" | "EUR";
+
+export function inferListingCurrency(formattedPrice?: string): CurrencyCode {
+  const s = (formattedPrice || "").trim();
+  if (s.startsWith("£")) return "GBP";
+  if (s.startsWith("CA$")) return "CAD";
+  if (s.startsWith("€")) return "EUR";
+  return "USD";
+}
+
+export function resolveListingCurrency(
+  property?: Pick<Property, "currency" | "formattedPrice">
+): CurrencyCode {
+  if (
+    property?.currency === "USD" ||
+    property?.currency === "CAD" ||
+    property?.currency === "GBP" ||
+    property?.currency === "EUR"
+  ) {
+    return property.currency;
+  }
+  return inferListingCurrency(property?.formattedPrice);
+}
+
+export function getCurrencySymbol(currency: CurrencyCode): string {
+  switch (currency) {
+    case "GBP":
+      return "£";
+    case "CAD":
+      return "CA$";
+    case "EUR":
+      return "€";
+    default:
+      return "$";
+  }
+}
+
+export function formatMoneyAmount(
+  amount: number,
+  currency: CurrencyCode = "USD"
+): string {
+  if (!Number.isFinite(amount)) return `${getCurrencySymbol(currency)}0`;
+  const rounded = Math.round(amount);
+  const symbol = getCurrencySymbol(currency);
+  return `${symbol}${rounded.toLocaleString("en-US")}`;
+}
+
 export function formatShortPrice(
   price: number,
-  purpose: "buy" | "rent"
+  purpose: "buy" | "rent",
+  formattedPrice?: string,
+  explicitCurrency?: CurrencyCode
 ): string {
-  if (!Number.isFinite(price) || price <= 0) return "$0";
+  const currency = explicitCurrency ?? inferListingCurrency(formattedPrice);
+  const symbol = getCurrencySymbol(currency);
+  if (!Number.isFinite(price) || price <= 0) return `${symbol}0`;
   const suffix = purpose === "rent" ? "/mo" : "";
   if (price >= 1_000_000) {
     const val = price / 1_000_000;
-    return `$${val >= 10 ? val.toFixed(1).replace(/\.0$/, "") : val.toFixed(2).replace(/\.?0+$/, "")}M${suffix}`;
+    return `${symbol}${val >= 10 ? val.toFixed(1).replace(/\.0$/, "") : val.toFixed(2).replace(/\.?0+$/, "")}M${suffix}`;
   }
   if (price >= 1_000) {
-    return `$${Math.round(price / 1_000)}K${suffix}`;
+    return `${symbol}${Math.round(price / 1_000)}K${suffix}`;
   }
-  return `$${price.toLocaleString()}${suffix}`;
+  return `${symbol}${price.toLocaleString("en-US")}${suffix}`;
 }
 
 export function buildGoogleMapsUrl(lat: number, lng: number): string {
@@ -596,4 +647,100 @@ out center 40;`;
     clearTimeout(timeoutId);
     options.signal?.removeEventListener("abort", onExternalAbort);
   }
+}
+
+export function pointInPolygon(
+  point: Coordinates,
+  polygon: Coordinates[]
+): boolean {
+  if (polygon.length < 3) return false;
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const xi = polygon[i].lat;
+    const yi = polygon[i].lng;
+    const xj = polygon[j].lat;
+    const yj = polygon[j].lng;
+
+    const intersect =
+      yi > point.lng !== yj > point.lng &&
+      point.lat < ((xj - xi) * (point.lng - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+export interface PropertyMapCluster {
+  id: string;
+  center: Coordinates;
+  properties: Property[];
+  minPriceLabel: string;
+}
+
+export function clusterPropertiesForZoom(
+  properties: Property[],
+  zoom: number
+): PropertyMapCluster[] {
+  // Cluster only at distant zoom levels (country / multi-state view)
+  if (zoom > 6 || properties.length <= 1) {
+    return properties.map((prop) => ({
+      id: prop.id,
+      center: resolvePropertyCoordinates(prop),
+      properties: [prop],
+      minPriceLabel: formatShortPrice(
+        prop.price,
+        prop.purpose,
+        prop.formattedPrice,
+        prop.currency
+      ),
+    }));
+  }
+
+  const thresholdKm = zoom <= 3 ? 280 : zoom <= 4 ? 140 : zoom <= 5 ? 70 : 35;
+  const assigned = new Set<string>();
+  const clusters: PropertyMapCluster[] = [];
+
+  for (const prop of properties) {
+    if (assigned.has(prop.id)) continue;
+    const coords = resolvePropertyCoordinates(prop);
+    const group: Property[] = [prop];
+    assigned.add(prop.id);
+
+    for (const candidate of properties) {
+      if (assigned.has(candidate.id)) continue;
+      const candCoords = resolvePropertyCoordinates(candidate);
+      if (
+        calculateDistanceKm(
+          coords.lat,
+          coords.lng,
+          candCoords.lat,
+          candCoords.lng
+        ) <= thresholdKm
+      ) {
+        group.push(candidate);
+        assigned.add(candidate.id);
+      }
+    }
+
+    const avgLat =
+      group.reduce((sum, p) => sum + resolvePropertyCoordinates(p).lat, 0) /
+      group.length;
+    const avgLng =
+      group.reduce((sum, p) => sum + resolvePropertyCoordinates(p).lng, 0) /
+      group.length;
+    const cheapest = [...group].sort((a, b) => a.price - b.price)[0];
+
+    clusters.push({
+      id: group.length === 1 ? prop.id : `cluster-${group.map((g) => g.id).join("-")}`,
+      center: { lat: avgLat, lng: avgLng },
+      properties: group,
+      minPriceLabel: formatShortPrice(
+        cheapest.price,
+        cheapest.purpose,
+        cheapest.formattedPrice,
+        cheapest.currency
+      ),
+    });
+  }
+
+  return clusters;
 }

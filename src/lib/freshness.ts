@@ -1,70 +1,12 @@
-import type { NearbyPoi, Property } from "@/types";
+import type {
+  ListingActivityEvent,
+  ListingStatus,
+  NearbyPoi,
+  Property,
+} from "@/types";
 import { hasValidCoordinates, inferKnownLocationLabel } from "@/lib/geo";
 
 export const STALE_LISTING_THRESHOLD_DAYS = 45;
-
-// Deterministic anchor timestamps by seed property ID so freshness never breaks prerenders
-const SEED_UPDATED_DATES: Record<
-  string,
-  { createdAt: string; updatedAt: string }
-> = {
-  "prop-1": {
-    createdAt: "2026-09-12T10:00:00Z",
-    updatedAt: "2026-11-26T14:00:00Z",
-  },
-  "prop-2": {
-    createdAt: "2026-08-20T09:00:00Z",
-    updatedAt: "2026-11-18T11:30:00Z",
-  },
-  "prop-3": {
-    createdAt: "2026-07-15T12:00:00Z",
-    updatedAt: "2026-11-29T16:45:00Z",
-  },
-  "prop-4": {
-    createdAt: "2026-06-10T08:00:00Z",
-    updatedAt: "2026-09-02T10:15:00Z",
-  },
-  "prop-5": {
-    createdAt: "2026-08-05T15:00:00Z",
-    updatedAt: "2026-11-21T09:20:00Z",
-  },
-  "prop-6": {
-    createdAt: "2026-05-19T11:00:00Z",
-    updatedAt: "2026-08-25T13:00:00Z",
-  },
-  "prop-7": {
-    createdAt: "2026-09-28T14:00:00Z",
-    updatedAt: "2026-11-30T17:00:00Z",
-  },
-  "prop-8": {
-    createdAt: "2026-10-04T10:30:00Z",
-    updatedAt: "2026-11-24T12:10:00Z",
-  },
-  "prop-9": {
-    createdAt: "2026-07-02T09:45:00Z",
-    updatedAt: "2026-09-15T08:30:00Z",
-  },
-  "prop-10": {
-    createdAt: "2026-10-14T11:20:00Z",
-    updatedAt: "2026-11-28T15:10:00Z",
-  },
-  "prop-11": {
-    createdAt: "2026-08-29T13:00:00Z",
-    updatedAt: "2026-11-15T10:00:00Z",
-  },
-  "prop-12": {
-    createdAt: "2026-10-20T09:15:00Z",
-    updatedAt: "2026-12-01T10:00:00Z",
-  },
-  "prop-13": {
-    createdAt: "2026-06-22T12:00:00Z",
-    updatedAt: "2026-09-20T14:30:00Z",
-  },
-  "prop-14": {
-    createdAt: "2026-09-18T16:00:00Z",
-    updatedAt: "2026-11-22T11:45:00Z",
-  },
-};
 
 export interface ListingFreshnessSummary {
   createdAtIso: string;
@@ -81,16 +23,15 @@ export function getListingTimestamps(property: Property): {
   createdAt: string;
   updatedAt: string;
 } {
-  const seed = SEED_UPDATED_DATES[property.id];
-  const createdAt =
-    property.createdAt || seed?.createdAt || "2026-10-01T12:00:00Z";
-  const updatedAt = property.updatedAt || seed?.updatedAt || createdAt;
+  const createdAt = property.createdAt || "";
+  const updatedAt = property.updatedAt || property.createdAt || "";
   return { createdAt, updatedAt };
 }
 
 function formatShortUtcDate(iso: string): string {
+  if (!iso) return "Not recorded";
   const parsed = new Date(iso);
-  if (Number.isNaN(parsed.getTime())) return "Recently";
+  if (Number.isNaN(parsed.getTime())) return "Not recorded";
   return parsed.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -104,6 +45,19 @@ export function evaluateListingFreshness(
   referenceTimestampMs: number
 ): ListingFreshnessSummary {
   const { createdAt, updatedAt } = getListingTimestamps(property);
+  if (!updatedAt) {
+    return {
+      createdAtIso: createdAt,
+      updatedAtIso: "",
+      createdDateFormatted: formatShortUtcDate(createdAt),
+      updatedDateFormatted: "Not recorded",
+      daysSinceUpdate: 0,
+      status: "stale",
+      badgeLabel: "Review timestamp missing",
+      isStale: true,
+    };
+  }
+
   const updatedMs = new Date(updatedAt).getTime();
   const diffMs = Number.isNaN(updatedMs)
     ? 0
@@ -536,5 +490,113 @@ export function getEffectiveNearbyPois(property: Property): NearbyPoi[] {
     property.location,
     property.latitude,
     property.longitude
+  );
+}
+
+export const LISTING_STATUS_META: Record<
+  ListingStatus,
+  { label: string; tone: "neutral" | "accent" | "warning" | "muted" }
+> = {
+  active: { label: "Active", tone: "neutral" },
+  "price-reduced": { label: "Price Adjusted", tone: "accent" },
+  "under-offer": { label: "Under Offer", tone: "warning" },
+  sold: { label: "Sold", tone: "muted" },
+  leased: { label: "Leased", tone: "muted" },
+};
+
+export function resolveListingStatus(property: Property): ListingStatus {
+  if (property.listingStatus) return property.listingStatus;
+  if (
+    Array.isArray(property.activityHistory) &&
+    property.activityHistory.length > 0
+  ) {
+    const latestWithStatus = [...property.activityHistory]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .find((event) => Boolean(event.status));
+    if (latestWithStatus?.status) {
+      return latestWithStatus.status;
+    }
+  }
+  return "active";
+}
+
+export function formatListingStatusLabel(status: ListingStatus): string {
+  return LISTING_STATUS_META[status]?.label ?? "Active";
+}
+
+export interface TimelineEntry {
+  id: string;
+  type: ListingActivityEvent["type"];
+  dateIso: string;
+  dateFormatted: string;
+  title: string;
+  detail?: string;
+  price?: number;
+  previousPrice?: number;
+  status?: ListingStatus;
+}
+
+export function buildListingActivityTimeline(
+  property: Property
+): TimelineEntry[] {
+  const { createdAt, updatedAt } = getListingTimestamps(property);
+  const stored = Array.isArray(property.activityHistory)
+    ? property.activityHistory
+    : [];
+
+  const entries: TimelineEntry[] = stored.map((item) => ({
+    id: item.id,
+    type: item.type,
+    dateIso: item.date,
+    dateFormatted: formatShortUtcDate(item.date),
+    title: item.title,
+    detail: item.detail,
+    price: item.price,
+    previousPrice: item.previousPrice,
+    status: item.status,
+  }));
+
+  const hasListedEvent = entries.some((item) => item.type === "listed");
+  if (!hasListedEvent && createdAt) {
+    entries.push({
+      id: `listed-${property.id}`,
+      type: "listed",
+      dateIso: createdAt,
+      dateFormatted: formatShortUtcDate(createdAt),
+      title:
+        property.purpose === "rent"
+          ? "Offered for Private Lease"
+          : "Listed on Market",
+      detail: `Asking price recorded at ${property.formattedPrice}`,
+      price: property.price,
+      status: "active",
+    });
+  }
+
+  const createdMs = createdAt ? new Date(createdAt).getTime() : NaN;
+  const updatedMs = updatedAt ? new Date(updatedAt).getTime() : NaN;
+  const hasSignificantUpdate =
+    !Number.isNaN(updatedMs) &&
+    (Number.isNaN(createdMs) || updatedMs - createdMs > 60 * 60 * 1000);
+
+  if (hasSignificantUpdate && entries.length <= 1) {
+    const status = resolveListingStatus(property);
+    entries.push({
+      id: `updated-${property.id}`,
+      type: status !== "active" ? "status-change" : "updated",
+      dateIso: updatedAt,
+      dateFormatted: formatShortUtcDate(updatedAt),
+      title:
+        status !== "active"
+          ? `Status: ${formatListingStatusLabel(status)}`
+          : "Listing Updated",
+      detail: `Current offering: ${property.formattedPrice}`,
+      price: property.price,
+      status,
+    });
+  }
+
+  return entries.sort(
+    (a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime()
   );
 }

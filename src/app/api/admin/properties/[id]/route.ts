@@ -9,7 +9,7 @@ import {
   propertyUpdateSchema,
   propertyWriteSchema,
 } from "@/lib/supabase-admin";
-import type { Property } from "@/types";
+import type { ListingActivityEvent, Property } from "@/types";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -66,7 +66,73 @@ export async function PATCH(request: Request, context: RouteContext) {
     );
   }
 
-  const updates = parsed.data as Partial<Property>;
+  let updates = parsed.data as Partial<Property>;
+
+  // Automatically record price or listing status transitions into activityHistory
+  try {
+    const existingRes = await supabase
+      .from("properties")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+    if (existingRes.data) {
+      const current = mapRowToProperty(existingRes.data as Record<string, unknown>);
+      const nowIso = new Date().toISOString();
+      const nextHistory: ListingActivityEvent[] = [
+        ...(updates.activityHistory ?? current.activityHistory ?? []),
+      ];
+
+      if (
+        typeof updates.price === "number" &&
+        updates.price !== current.price
+      ) {
+        const diff = updates.price - current.price;
+        const absDiff = Math.abs(diff).toLocaleString();
+        const priceAction = diff < 0 ? "Price Reduced" : "Price Adjusted";
+        nextHistory.unshift({
+          id: `evt-price-${Date.now()}`,
+          type: "price-change",
+          date: nowIso,
+          title: `${priceAction} (${diff < 0 ? "-" : "+"}$${absDiff})`,
+          detail: `Updated from $${current.price.toLocaleString()} to $${updates.price.toLocaleString()}`,
+          price: updates.price,
+          previousPrice: current.price,
+        });
+        if (!updates.listingStatus && diff < 0) {
+          updates = { ...updates, listingStatus: "price-reduced" };
+        }
+      }
+
+      if (
+        updates.listingStatus &&
+        updates.listingStatus !== (current.listingStatus || "active")
+      ) {
+        const labels: Record<string, string> = {
+          active: "Active on Market",
+          "price-reduced": "Price Adjusted",
+          "under-offer": "Under Offer",
+          sold: "Sold",
+          leased: "Leased",
+        };
+        nextHistory.unshift({
+          id: `evt-status-${Date.now()}`,
+          type: "status-change",
+          date: nowIso,
+          title: `Status changed to ${labels[updates.listingStatus] || updates.listingStatus}`,
+          detail: `Updated from ${labels[current.listingStatus || "active"] || "Active"}`,
+          status: updates.listingStatus,
+        });
+      }
+
+      updates = {
+        ...updates,
+        activityHistory: nextHistory.slice(0, 50),
+      };
+    }
+  } catch {
+    // Best-effort history enrichment; proceed with update even if pre-fetch fails
+  }
+
   const rowUpdates = buildServerPropertyRow(updates);
 
   try {

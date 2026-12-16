@@ -10,6 +10,11 @@ export const INITIAL_FILTERS: PropertyFilters = {
   luxuryOnly: false,
   featuredOnly: false,
   hasPool: false,
+  waterfrontOnly: false,
+  commercialUseType: "all",
+  commercialZoning: "",
+  commercialLeaseTerm: "all",
+  minParking: 0,
   minBudget: 0,
   maxBudget: 50000000,
   minHomeArea: 0,
@@ -21,6 +26,7 @@ export const INITIAL_FILTERS: PropertyFilters = {
 
 export const SORT_OPTIONS = [
   { value: "featured", label: "Featured First" },
+  { value: "newest", label: "Recently Added" },
   { value: "price-asc", label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
   { value: "homeArea-desc", label: "Area: Largest First" },
@@ -33,6 +39,30 @@ export const PROPERTY_TYPE_OPTIONS = [
   { value: "penthouse", label: "Architectural Penthouse" },
   { value: "townhouse", label: "Modern Townhouse" },
   { value: "apartment", label: "Luxury Apartment" },
+  { value: "commercial", label: "Commercial / Mixed-Use" },
+] as const;
+
+export const COMMERCIAL_USE_TYPES = [
+  "all",
+  "Retail",
+  "Office",
+  "Mixed-Use",
+  "Hospitality",
+  "Gallery",
+] as const;
+
+export const COMMERCIAL_LEASE_TERMS = [
+  "all",
+  "Fee Simple",
+  "1-3 Year",
+  "5-10 Year NNN",
+  "Long-Term Ground Lease",
+] as const;
+
+export const SEARCH_PRESETS = [
+  { id: "recently-added", label: "Recently Added" },
+  { id: "waterfront", label: "Waterfront" },
+  { id: "under-budget", label: "Under $10M" },
 ] as const;
 
 export const LOCATION_OPTIONS = [

@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "@/lib/auth";
-import { resetAlertsStoreForTests } from "@/lib/alerts-store";
+import {
+  isAlertDueForDispatch,
+  resetAlertsStoreForTests,
+} from "@/lib/alerts-store";
 import {
   evaluateListingFreshness,
   getEffectiveNearbyPois,
@@ -13,6 +16,7 @@ import {
   GET as listAlerts,
   POST as subscribeAlert,
 } from "@/app/api/alerts/route";
+import { POST as dispatchAlertsRoute } from "@/app/api/alerts/dispatch/route";
 import type { Property } from "@/types";
 
 const FIXTURE_PROPERTY: Property = {
@@ -217,10 +221,80 @@ describe("Listing alert subscription API", () => {
     const json = (await res.json()) as {
       success: boolean;
       matchingCount: number;
+      emailSent: boolean;
       alert: { location: string };
     };
     expect(json.success).toBe(true);
     expect(json.alert.location).toBe("");
     expect(json.matchingCount).toBe(1);
+    expect(typeof json.emailSent).toBe("boolean");
+  });
+
+  it("enforces auth on /api/alerts/dispatch and respects frequency cadence windows", async () => {
+    const prevUser = process.env.EMAIL_USER;
+    const prevPass = process.env.EMAIL_PASS;
+    const prevCron = process.env.CRON_SECRET;
+    process.env.EMAIL_USER = "";
+    process.env.EMAIL_PASS = "";
+    process.env.CRON_SECRET = "cron-test-secret";
+
+    try {
+      const unauth = await dispatchAlertsRoute(
+        new Request("http://localhost:3000/api/alerts/dispatch", {
+          method: "POST",
+        })
+      );
+      expect(unauth.status).toBe(401);
+
+      const bearerRes = await dispatchAlertsRoute(
+        new Request("http://localhost:3000/api/alerts/dispatch", {
+          method: "POST",
+          headers: { authorization: "Bearer cron-test-secret" },
+        })
+      );
+      expect(bearerRes.status).toBe(200);
+      const summary = (await bearerRes.json()) as {
+        success: boolean;
+        smtpConfigured: boolean;
+      };
+      expect(summary.success).toBe(true);
+      expect(summary.smtpConfigured).toBe(false);
+
+      const now = Date.UTC(2026, 11, 16, 12, 0, 0);
+      expect(
+        isAlertDueForDispatch(
+          {
+            id: "a1",
+            email: "d@example.com",
+            purpose: "buy",
+            propertyType: "estate",
+            location: "",
+            frequency: "daily",
+            createdAt: new Date(now - 3600_000).toISOString(),
+            lastDispatchedAt: new Date(now - 2 * 3600_000).toISOString(),
+          },
+          now
+        )
+      ).toBe(false);
+      expect(
+        isAlertDueForDispatch(
+          {
+            id: "a2",
+            email: "d2@example.com",
+            purpose: "buy",
+            propertyType: "estate",
+            location: "",
+            frequency: "daily",
+            createdAt: new Date(now - 48 * 3600_000).toISOString(),
+            lastDispatchedAt: new Date(now - 24 * 3600_000).toISOString(),
+          },
+          now
+        )
+      ).toBe(true);
+    } finally {
+      process.env.EMAIL_USER = prevUser;
+      process.env.EMAIL_PASS = prevPass;
+      process.env.CRON_SECRET = prevCron;
+    }
   });
 });

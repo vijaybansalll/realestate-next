@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { MapPin, ArrowLeft } from "lucide-react";
+import {
+  MapPin,
+  ArrowLeft,
+} from "lucide-react";
 import type { Property } from "@/types";
 import { siteConfig } from "@/config/site";
 import { MotionAccordion } from "@/components/motion/reveal";
@@ -8,12 +11,17 @@ import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyDetailInquiryForm } from "@/components/properties/property-detail-inquiry-form";
 import { PropertyNearbyPois } from "@/components/properties/property-nearby-pois";
-import { PropertyVerifiedBadge } from "@/components/properties/listing-freshness-badge";
+import {
+  ListingStatusBadge,
+  PropertyVerifiedBadge,
+} from "@/components/properties/listing-freshness-badge";
+import { PropertyActivityTimeline } from "@/components/properties/property-activity-timeline";
 import { PropertyDetailActions } from "@/components/properties/property-detail-actions";
 import { RecentlyViewedSection } from "@/components/properties/recently-viewed-section";
 import { LazyPropertyDetailMap } from "@/components/maps/lazy-property-detail-map";
+import { resolveListingStatus } from "@/lib/freshness";
 import { getRecommendedProperties } from "@/lib/recommendations";
-import { resolvePropertyCoordinates } from "@/lib/geo";
+import { resolveListingCurrency, resolvePropertyCoordinates } from "@/lib/geo";
 
 interface PropertyDetailViewProps {
   property: Property;
@@ -30,6 +38,7 @@ export function PropertyDetailView({
       : [property.image];
 
   const coords = resolvePropertyCoordinates(property);
+  const currency = resolveListingCurrency(property);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "RealEstateListing",
@@ -51,7 +60,7 @@ export function PropertyDetailView({
     offers: {
       "@type": "Offer",
       price: property.price,
-      priceCurrency: "USD",
+      priceCurrency: currency,
       availability: "https://schema.org/InStock",
     },
     numberOfRooms: property.bedrooms,
@@ -64,6 +73,7 @@ export function PropertyDetailView({
 
   // Personalized recommendations scored by location, budget, type, and features
   const recommendations = getRecommendedProperties(property, allProps, 3);
+  const listingStatus = resolveListingStatus(property);
 
   return (
     <main className="min-h-screen bg-background pb-24 text-foreground transition-colors duration-200">
@@ -125,6 +135,7 @@ export function PropertyDetailView({
               <span>
                 {property.bhk} BHK · {property.homeAreaSqM} m²
               </span>
+              <ListingStatusBadge status={listingStatus} />
               <PropertyVerifiedBadge
                 verified={property.verified}
                 note={property.verifiedNote}
@@ -206,11 +217,14 @@ export function PropertyDetailView({
                 <PropertyNearbyPois property={property} />
               </MotionAccordion>
             </div>
+
+            {/* Listing Activity & Status History */}
+            <PropertyActivityTimeline property={property} />
           </div>
 
           {/* Primary Single Inquiry Column */}
           <div className="lg:col-span-1">
-            <div className="border-t border-border/70 pt-8 lg:sticky lg:top-28 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <div className="space-y-6 border-t border-border/70 pt-8 lg:sticky lg:top-28 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div className="border-b border-border pb-4">
                 <h2 className="font-heading text-2xl font-normal tracking-tight text-foreground">
                   Inquire Privately

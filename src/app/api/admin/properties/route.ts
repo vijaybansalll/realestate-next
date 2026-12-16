@@ -54,7 +54,33 @@ export async function POST(request: Request) {
   }
 
   const newId = `prop-${Date.now()}`;
-  const input = parsed.data as Partial<Property>;
+  const rawInput = parsed.data as Partial<Property>;
+  const initialStatus = rawInput.listingStatus || "active";
+  const initialHistory =
+    rawInput.activityHistory && rawInput.activityHistory.length > 0
+      ? rawInput.activityHistory
+      : [
+          {
+            id: `evt-listed-${Date.now()}`,
+            type: "listed" as const,
+            date: new Date().toISOString(),
+            title:
+              rawInput.purpose === "rent"
+                ? "Offered for Private Lease"
+                : "Listed on Market",
+            detail: `Introduced at ${
+              rawInput.formattedPrice ||
+              `$${Number(rawInput.price || 0).toLocaleString()}`
+            }`,
+            price: rawInput.price,
+            status: initialStatus,
+          },
+        ];
+  const input: Partial<Property> = {
+    ...rawInput,
+    listingStatus: initialStatus,
+    activityHistory: initialHistory,
+  };
   const row = { id: newId, ...buildServerPropertyRow(input) };
 
   try {

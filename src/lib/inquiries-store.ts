@@ -54,12 +54,29 @@ export async function createInquiryRecord(
   const status: InquiryStatus =
     input.preferredDate && input.preferredTimeSlot ? "scheduled" : "new";
 
+  const leadSummary = input.leadContext
+    ? [
+        input.leadContext.landingPath
+          ? `Page: ${input.leadContext.landingPath}`
+          : "",
+        input.leadContext.searchQuery
+          ? `Search: "${input.leadContext.searchQuery}"`
+          : "",
+        input.leadContext.preset ? `Preset: ${input.leadContext.preset}` : "",
+        input.leadContext.campaign
+          ? `Campaign: ${input.leadContext.campaign}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" | ")
+    : "";
+
   const record: InquiryRecord = {
     ...input,
     id,
     status,
     assignedTo: "Unassigned",
-    notes: "",
+    notes: leadSummary ? `[Lead Context] ${leadSummary}` : "",
     followUpDate: input.preferredDate || "",
     createdAt: now,
     updatedAt: now,
@@ -219,6 +236,26 @@ export async function deleteInquiryRecord(id: string): Promise<{
     success: inMemoryInquiries.length < prevLen,
     isLiveSupabase: false,
   };
+}
+
+export async function cancelInquiryByVisitor(
+  id: string,
+  email: string
+): Promise<{ data: InquiryRecord | null; isLiveSupabase: boolean }> {
+  const normalizedEmail = email.trim().toLowerCase();
+  const listRes = await listInquiryRecords();
+  const match = listRes.data.find(
+    (item) =>
+      item.id === id && item.email.trim().toLowerCase() === normalizedEmail
+  );
+  if (!match) {
+    return { data: null, isLiveSupabase: listRes.isLiveSupabase };
+  }
+  const updated = await updateInquiryRecord(id, {
+    status: "closed",
+    notes: `${match.notes ? `${match.notes} · ` : ""}Cancelled by visitor`,
+  });
+  return { data: updated.data, isLiveSupabase: updated.isLiveSupabase };
 }
 
 export function resetInquiriesStoreForTests(): void {

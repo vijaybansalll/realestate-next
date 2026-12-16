@@ -27,18 +27,26 @@ export const FOOTER_SECTIONS: FooterSection[] = [
         title: "All Properties",
         href: "/properties",
       },
+      {
+        title: "Locations Map",
+        href: "/properties#properties-map",
+      },
     ],
   },
   {
-    title: "Get in Touch",
+    title: "Client Tools",
     links: [
+      {
+        title: "Saved & Alerts",
+        href: "/saved",
+      },
+      {
+        title: "Privacy & Cookies",
+        href: "/privacy",
+      },
       {
         title: "Contact Us",
         href: "/contact-us",
-      },
-      {
-        title: "Saved Properties",
-        href: "/saved",
       },
     ],
   },

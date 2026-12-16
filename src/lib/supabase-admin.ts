@@ -78,12 +78,20 @@ export const propertyWriteSchema = z.object({
   latitude: z.coerce.number().min(-90).max(90).optional(),
   longitude: z.coerce.number().min(-180).max(180).optional(),
   purpose: z.enum(["buy", "rent"]),
-  type: z.enum(["estate", "villa", "penthouse", "townhouse", "apartment"]),
+  type: z.enum([
+    "estate",
+    "villa",
+    "penthouse",
+    "townhouse",
+    "apartment",
+    "commercial",
+  ]),
   bhk: z.coerce.number().int().min(1).max(50).default(3),
   bedrooms: z.coerce.number().int().min(1).max(50).default(3),
   bathrooms: z.coerce.number().int().min(1).max(50).default(2),
   garage: z.coerce.number().int().min(0).max(50).default(1),
   price: z.coerce.number().min(1).max(2_000_000_000),
+  currency: z.enum(["USD", "CAD", "GBP", "EUR"]).optional(),
   formattedPrice: z.string().trim().max(60).optional(),
   isLuxury: z.boolean().default(false),
   homeAreaSqM: z.coerce.number().min(1).max(100000).default(200),
@@ -115,6 +123,88 @@ export const propertyWriteSchema = z.object({
     .optional(),
   verified: z.boolean().optional(),
   verifiedNote: z.string().trim().max(160).optional(),
+  advisorId: z.string().trim().max(100).optional(),
+  listingStatus: z
+    .enum(["active", "under-offer", "sold", "leased", "price-reduced"])
+    .optional(),
+  activityHistory: z
+    .array(
+      z.object({
+        id: z.string().trim().min(1).max(80),
+        type: z.enum(["listed", "price-change", "status-change", "updated"]),
+        date: z.string().trim().min(1).max(60),
+        title: z.string().trim().min(1).max(160),
+        detail: z.string().trim().max(300).optional(),
+        price: z.coerce.number().min(0).optional(),
+        previousPrice: z.coerce.number().min(0).optional(),
+        status: z
+          .enum(["active", "under-offer", "sold", "leased", "price-reduced"])
+          .optional(),
+      })
+    )
+    .max(50)
+    .optional(),
+  openHouses: z
+    .array(
+      z.object({
+        id: z.string().trim().min(1).max(80),
+        date: z.string().trim().min(1).max(40),
+        startTime: z.string().trim().min(1).max(20),
+        endTime: z.string().trim().min(1).max(20),
+        mode: z.enum(["in-person", "virtual"]),
+        hostName: z.string().trim().max(120).optional(),
+        notes: z.string().trim().max(240).optional(),
+      })
+    )
+    .max(12)
+    .optional(),
+  tourFormats: z
+    .array(
+      z.enum(["3d-tour", "video-walkthrough", "floor-plan", "live-viewing"])
+    )
+    .max(4)
+    .optional(),
+  tourUrl: z.string().trim().max(600).optional(),
+  floorPlanUrl: z.string().trim().max(600).optional(),
+  carryingCosts: z
+    .object({
+      monthlyTax: z.coerce.number().min(0).optional(),
+      monthlyMaintenance: z.coerce.number().min(0).optional(),
+      monthlyUtilities: z.coerce.number().min(0).optional(),
+      isEstimated: z.boolean().optional(),
+    })
+    .optional(),
+  accessibilityFeatures: z
+    .array(
+      z.enum([
+        "step-free-entry",
+        "elevator-access",
+        "accessible-bathroom",
+        "wide-doorways",
+        "main-level-suite",
+      ])
+    )
+    .max(5)
+    .optional(),
+  rentalDetails: z
+    .object({
+      leaseDuration: z.string().trim().max(120).optional(),
+      utilitiesIncluded: z.string().trim().max(200).optional(),
+      furnished: z.enum(["Furnished", "Unfurnished", "Optional"]).optional(),
+      depositRequirement: z.string().trim().max(160).optional(),
+      petPolicy: z.string().trim().max(160).optional(),
+    })
+    .optional(),
+  commercialDetails: z
+    .object({
+      useType: z
+        .enum(["Retail", "Office", "Mixed-Use", "Hospitality", "Gallery"])
+        .optional(),
+      zoning: z.string().trim().max(120).optional(),
+      parkingSpaces: z.coerce.number().int().min(0).max(5000).optional(),
+      leaseTerm: z.string().trim().max(120).optional(),
+    })
+    .optional(),
 });
 
 export const propertyUpdateSchema = propertyWriteSchema.partial();

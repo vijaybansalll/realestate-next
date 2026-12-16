@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS public.properties (
     latitude DOUBLE PRECISION,
     longitude DOUBLE PRECISION,
     purpose TEXT NOT NULL CHECK (purpose IN ('buy', 'rent')),
-    type TEXT NOT NULL CHECK (type IN ('estate', 'villa', 'penthouse', 'townhouse', 'apartment')),
+    type TEXT NOT NULL CHECK (type IN ('estate', 'villa', 'penthouse', 'townhouse', 'apartment', 'commercial')),
     bhk INTEGER NOT NULL DEFAULT 3,
     bedrooms INTEGER NOT NULL DEFAULT 3,
     bathrooms INTEGER NOT NULL DEFAULT 2,
@@ -151,13 +151,15 @@ CREATE TRIGGER on_inquiries_updated
 -- 5C. Listing Alert Subscriptions Table (Private to service_role)
 CREATE TABLE IF NOT EXISTS public.listing_alerts (
     id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    name TEXT NOT NULL DEFAULT '',
     email TEXT NOT NULL,
     purpose TEXT NOT NULL DEFAULT 'all' CHECK (purpose IN ('all', 'buy', 'rent')),
-    property_type TEXT NOT NULL DEFAULT 'all' CHECK (property_type IN ('all', 'estate', 'villa', 'penthouse', 'townhouse', 'apartment')),
+    property_type TEXT NOT NULL DEFAULT 'all' CHECK (property_type IN ('all', 'estate', 'villa', 'penthouse', 'townhouse', 'apartment', 'commercial')),
     location TEXT NOT NULL DEFAULT '',
     max_price NUMERIC,
     min_bedrooms INTEGER,
-    frequency TEXT NOT NULL DEFAULT 'instant' CHECK (frequency IN ('instant', 'weekly')),
+    frequency TEXT NOT NULL DEFAULT 'instant' CHECK (frequency IN ('instant', 'daily', 'weekly')),
+    last_dispatched_at TIMESTAMP WITH TIME ZONE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
@@ -169,6 +171,30 @@ ALTER TABLE public.listing_alerts ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Service role full access to listing_alerts" ON public.listing_alerts;
 CREATE POLICY "Service role full access to listing_alerts"
 ON public.listing_alerts FOR ALL
+TO service_role
+USING (true)
+WITH CHECK (true);
+
+-- 5D. Visitor Listing & Photo Issue Reports (Private to service_role)
+CREATE TABLE IF NOT EXISTS public.property_issue_reports (
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    property_id TEXT NOT NULL,
+    property_title TEXT NOT NULL,
+    issue_type TEXT NOT NULL CHECK (issue_type IN ('incorrect-details', 'broken-photo', 'outdated-availability', 'map-pin')),
+    description TEXT NOT NULL,
+    reporter_email TEXT DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+REVOKE ALL ON TABLE public.property_issue_reports FROM PUBLIC, anon, authenticated;
+GRANT ALL ON TABLE public.property_issue_reports TO service_role;
+
+ALTER TABLE public.property_issue_reports ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Service role full access to property_issue_reports" ON public.property_issue_reports;
+CREATE POLICY "Service role full access to property_issue_reports"
+ON public.property_issue_reports FOR ALL
 TO service_role
 USING (true)
 WITH CHECK (true);

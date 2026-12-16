@@ -198,3 +198,39 @@ export async function verifyAdminRequest(
   );
   return verifyAdminSessionToken(token);
 }
+
+export async function createVisitorInquiryCancelToken(
+  inquiryId: string,
+  email: string
+): Promise<string> {
+  const normalized = `${inquiryId.trim()}:${email.trim().toLowerCase()}:cancel-v1`;
+  const key = await getHmacKey(["sign"]);
+  const signature = await globalThis.crypto.subtle.sign(
+    "HMAC",
+    key,
+    textEncoder.encode(normalized)
+  );
+  return toBase64Url(new Uint8Array(signature));
+}
+
+export async function verifyVisitorInquiryCancelToken(
+  token: string | null | undefined,
+  inquiryId: string,
+  email: string
+): Promise<boolean> {
+  if (!token || typeof token !== "string") return false;
+  const sigBytes = fromBase64Url(token);
+  if (!sigBytes) return false;
+  try {
+    const normalized = `${inquiryId.trim()}:${email.trim().toLowerCase()}:cancel-v1`;
+    const key = await getHmacKey(["verify"]);
+    return await globalThis.crypto.subtle.verify(
+      "HMAC",
+      key,
+      sigBytes.buffer as ArrayBuffer,
+      textEncoder.encode(normalized)
+    );
+  } catch {
+    return false;
+  }
+}
