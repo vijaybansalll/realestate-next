@@ -132,22 +132,6 @@ export interface PropertyFilters {
   sortBy: "featured" | "price-asc" | "price-desc" | "homeArea-desc";
 }
 
-export interface PortfolioGalleryItem {
-  image: string;
-  label: string;
-  link?: string;
-  alt?: string;
-}
-
-export interface ShowcaseCard {
-  id: number | string;
-  image: string;
-  alt?: string;
-  title?: string;
-  subtitle?: string;
-  tag?: string;
-}
-
 export interface StatItem {
   value: string;
   label: string;

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Logo } from "@/components/layout";
+import { Logo } from "@/components/layout/logo";
 import {
   Sidebar,
   SidebarContent,

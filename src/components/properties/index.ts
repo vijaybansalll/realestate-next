@@ -13,17 +13,11 @@ export { PropertyCard } from "./property-card";
 export { PropertyImageCarousel } from "./property-image-carousel";
 export { PropertyGridGallery } from "./property-grid-gallery";
 export { PropertySpecsGrid } from "./property-specs-grid";
-export {
-  PropertyFiltersSheet,
-  PropertyFiltersSheet as PropertyFiltersComponent,
-} from "./property-filters-sheet";
+export { PropertyFiltersSheet } from "./property-filters-sheet";
 export { PropertyInquiryModal } from "./property-inquiry-modal";
 export { PropertyDetailInquiryForm } from "./property-detail-inquiry-form";
 export { LiquidPurposeSelector } from "./liquid-purpose-selector";
-export {
-  PropertiesPagination,
-  PropertiesPagination as Pagination14,
-} from "./properties-pagination";
+export { PropertiesPagination } from "./properties-pagination";
 
 // Hooks & State Management
 export { usePropertyFilters, type ActiveChip } from "./use-property-filters";

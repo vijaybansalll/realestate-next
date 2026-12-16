@@ -15,7 +15,7 @@ import { PropertiesActiveChips } from "./properties-active-chips";
 import { PropertiesGrid } from "./properties-grid";
 import { PropertiesEmptyState } from "./properties-empty-state";
 import { RecentlyViewedSection } from "./recently-viewed-section";
-import { PropertiesMapSection } from "@/components/sections/properties-map";
+import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
 
 const LazyPropertyQuickViewSheet = dynamic(
   () =>

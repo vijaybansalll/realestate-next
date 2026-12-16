@@ -303,6 +303,7 @@ export function NavbarSearchModal({
                     ? "header-search-morph-desktop"
                     : undefined
                 }
+                layoutDependency={open}
                 initial={
                   sourceVariant === "mobile"
                     ? { opacity: 0, y: -22, scale: 0.94 }
@@ -328,10 +329,10 @@ export function NavbarSearchModal({
                   borderRadius: 10,
                   transformOrigin: "top center",
                 }}
-                className="pointer-events-auto flex max-h-[min(34rem,calc(100dvh-2rem))] w-full max-w-xl transform-gpu flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-xl will-change-transform"
+                className="pointer-events-auto flex h-[min(34rem,calc(100dvh-2rem))] w-full max-w-xl transform-gpu flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-xl will-change-transform"
               >
                 {/* Modal Header: Search Input */}
-                <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
+                <div className="flex shrink-0 items-center gap-2.5 border-b border-border px-4 py-3">
             <Search className="size-4 shrink-0 text-accent" />
             <input
               ref={inputRef}
