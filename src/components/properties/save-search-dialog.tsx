@@ -238,7 +238,7 @@ export function SaveSearchDialog({
                       maxLength={120}
                       value={name}
                       onChange={(e) => setCustomName(e.target.value)}
-                      placeholder="e.g., Beverly Hills Under $15M"
+                      placeholder="e.g., West Vancouver Under CA$15M"
                       className="h-10 w-full rounded-[4px] border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                     />
                   </div>

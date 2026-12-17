@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1797425716741,
+  "updated_ms": 1797486763878,
   "checks": [
     {
       "round": 1,
@@ -1972,6 +1972,132 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1797425716707
+    },
+    {
+      "round": 110,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797425713996
+    },
+    {
+      "round": 110,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797425716707
+    },
+    {
+      "round": 111,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797483730415
+    },
+    {
+      "round": 111,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797483732717
+    },
+    {
+      "round": 112,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797484657791
+    },
+    {
+      "round": 112,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797484660324
+    },
+    {
+      "round": 113,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797485268078
+    },
+    {
+      "round": 113,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797485270776
+    },
+    {
+      "round": 114,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797485595619
+    },
+    {
+      "round": 114,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797485599032
+    },
+    {
+      "round": 115,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797486467089
+    },
+    {
+      "round": 115,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797486469734
+    },
+    {
+      "round": 116,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797486760945
+    },
+    {
+      "round": 116,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797486763841
     }
   ],
   "agent_session": "1f8bfc4c-f100-4888-b3b6-1438eee660aa",
@@ -1979,7 +2105,7 @@
   "agent_session_deep": false,
   "capture_deep": false,
   "allowed_actions": [],
-  "last_reply": "Removed all requested modules, components, APIs, and references; running type generation, TypeScript checks, unit tests, lint, and production build now.\nFixed the remaining filter preset lines; TypeScript checks and all 50 unit tests passed, and ESLint plus the production build are finishing now.\nRemoved the Local Market Updates homepage section, Monthly Cost & Affordability calculator, Dossier Completeness, Private Advisory Desk, Visitor Issue Reports, Listing Quality Checks, and the Tours, Carrying Costs, Open House & Accessibility modules along with their UI controls, API endpoints, and filter/reminder hooks. Updated the test suite and verified everything after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.",
+  "last_reply": "The cleanup and production hardening updates are in place, and the verification suite (typegen, TypeScript check, tests, lint, and production build) is currently finishing.\nRemoved leftover empty directories, unused exports, and unused dependencies (`gsap` and `@gsap/react`), and added production security headers, dynamic search-engine sitemap and robots rules, and a health check endpoint. Verified everything with route type generation, strict unused-locals TypeScript checking, all 50 automated tests across 9 suites, ESLint, and a full Next.js production build, all passing cleanly.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

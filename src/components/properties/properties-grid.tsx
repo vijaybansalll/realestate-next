@@ -31,9 +31,108 @@ function PropertiesTable({
       id="properties-grid"
       role="region"
       aria-label="Available architectural residences"
-      className="scroll-mt-24 overflow-x-auto rounded-[2px] border border-border bg-card"
+      className="scroll-mt-24"
     >
-      <table className="w-full min-w-[820px] border-collapse text-left text-xs sm:text-sm">
+      {/* Mobile Stacked List View */}
+      <div className="space-y-3 md:hidden">
+        {properties.map((property) => {
+          const isSaved = savedIds.includes(property.id);
+          const coverImage =
+            property.images && property.images.length > 0
+              ? property.images[0]
+              : property.image;
+
+          return (
+            <div
+              key={`${property.id}-mobile`}
+              className="flex flex-col gap-3 rounded-[4px] border border-border bg-card p-3.5"
+            >
+              <div className="flex items-start gap-3">
+                <Link
+                  href={`/properties/${property.id}`}
+                  className="relative size-20 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary"
+                >
+                  {coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={coverImage}
+                      alt={property.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : null}
+                </Link>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+                      {property.purpose === "buy" ? "For Sale" : "For Lease"} ·{" "}
+                      <span className="capitalize">{property.type}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const res = toggleSaved(property.id);
+                        toast(
+                          res.saved
+                            ? "Added to Saved List"
+                            : "Removed from Saved List",
+                          { description: property.title }
+                        );
+                      }}
+                      aria-label={
+                        isSaved ? "Remove bookmark" : "Bookmark property"
+                      }
+                      className={cn(
+                        "flex size-8 items-center justify-center rounded-[4px] border border-border transition-colors",
+                        isSaved ? "text-accent" : "text-muted-foreground"
+                      )}
+                    >
+                      <Bookmark
+                        className={cn("size-3.5", isSaved && "fill-current")}
+                      />
+                    </button>
+                  </div>
+
+                  <Link
+                    href={`/properties/${property.id}`}
+                    className="font-heading mt-0.5 block truncate text-lg leading-snug font-normal text-foreground"
+                  >
+                    {property.title}
+                  </Link>
+                  <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
+                    <MapPin className="size-3 shrink-0" />
+                    <span className="truncate">{property.location}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-xs">
+                <div>
+                  <span className="block font-semibold text-foreground">
+                    {property.formattedPrice}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">
+                    {property.bhk} BHK · {property.homeAreaSqM} m²
+                  </span>
+                </div>
+
+                <Link
+                  href={`/properties/${property.id}`}
+                  className="inline-flex h-9 items-center gap-1 rounded-[4px] bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <span>View</span>
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop Structured Table */}
+      <div className="hidden overflow-x-auto rounded-[2px] border border-border bg-card md:block">
+        <table className="w-full min-w-[820px] border-collapse text-left text-xs sm:text-sm">
         <thead>
           <tr className="border-b border-border bg-secondary/40 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
             <th className="px-4 py-3.5">Property</th>
@@ -184,6 +283,7 @@ function PropertiesTable({
           })}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

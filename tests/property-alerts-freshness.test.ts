@@ -49,9 +49,16 @@ const originalAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const originalServiceRole = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 describe("POIs and listing freshness", () => {
-  it("provides nearby points of interest for properties", () => {
-    const pois = getEffectiveNearbyPois(FIXTURE_PROPERTY);
-    expect(pois.length).toBeGreaterThanOrEqual(5);
+  it("returns only supplied nearby points of interest without fabricating dummy POIs", () => {
+    expect(getEffectiveNearbyPois(FIXTURE_PROPERTY)).toEqual([]);
+    const withPois = getEffectiveNearbyPois({
+      ...FIXTURE_PROPERTY,
+      nearbyPointsOfInterest: [
+        { name: "Stanley Park", category: "Parks", distance: "0.8 km" },
+      ],
+    });
+    expect(withPois.length).toBe(1);
+    expect(withPois[0].name).toBe("Stanley Park");
   });
 
   it("evaluates listing freshness and flags stale listings", () => {

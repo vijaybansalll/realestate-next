@@ -1,8 +1,7 @@
 "use client";
 
-import { Bell, Expand, RotateCcw, SlidersHorizontal, TrendingUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import type { ActiveChip } from "./use-property-filters";
+import { SearchRecoveryActions } from "./search-recovery-actions";
 
 export interface PropertiesEmptyStateProps {
   onReset: () => void;
@@ -39,68 +38,19 @@ export function PropertiesEmptyState({
           : "Try refreshing or saving a custom search alert to hear as new listings launch."}
       </p>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        {canWidenBudget && onWidenBudget && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onWidenBudget}
-            className="min-h-10 cursor-pointer gap-1.5 text-xs"
-          >
-            <TrendingUp className="size-3.5 text-accent" />
-            Widen Price Range (+25%)
-          </Button>
-        )}
-
-        {canExpandArea && onExpandArea && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onExpandArea}
-            className="min-h-10 cursor-pointer gap-1.5 text-xs"
-          >
-            <Expand className="size-3.5 text-accent" />
-            Expand Map Area
-          </Button>
-        )}
-
-        {activeChips.length > 0 && onRelaxFilters && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onRelaxFilters}
-            className="min-h-10 cursor-pointer gap-1.5 text-xs"
-          >
-            <SlidersHorizontal className="size-3.5 text-accent" />
-            Relax Extra Filters
-          </Button>
-        )}
-
-        {onSaveSearch && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onSaveSearch}
-            className="min-h-10 cursor-pointer gap-1.5 text-xs"
-          >
-            <Bell className="size-3.5 text-accent" />
-            Save Search Alert
-          </Button>
-        )}
-
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={onReset}
-          className="min-h-10 cursor-pointer px-5 text-xs"
-        >
-          <RotateCcw className="mr-1.5 size-3.5" />
-          Reset All Filters
-        </Button>
+      <div className="mt-6">
+        <SearchRecoveryActions
+          onReset={onReset}
+          onWidenBudget={onWidenBudget}
+          onExpandArea={onExpandArea}
+          onRelaxFilters={onRelaxFilters}
+          onSaveSearch={onSaveSearch}
+          canWidenBudget={canWidenBudget}
+          canExpandArea={canExpandArea}
+          canRelaxFilters={activeChips.length > 0}
+          relaxLabel="Relax Extra Filters"
+          resetLabel="Reset All Filters"
+        />
       </div>
     </div>
   );

@@ -28,6 +28,27 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   keywords: string[];
   coords: Coordinates;
 }> = [
+  { keywords: ["yorkville", "rosedale", "bridle path", "toronto"], coords: { lat: 43.6532, lng: -79.3832 } },
+  { keywords: ["oakville"], coords: { lat: 43.4675, lng: -79.6877 } },
+  { keywords: ["muskoka"], coords: { lat: 45.0543, lng: -79.3168 } },
+  { keywords: ["ottawa"], coords: { lat: 45.4215, lng: -75.6972 } },
+  { keywords: ["ontario"], coords: { lat: 43.6532, lng: -79.3832 } },
+  { keywords: ["west vancouver"], coords: { lat: 49.3286, lng: -123.1602 } },
+  { keywords: ["vancouver"], coords: { lat: 49.2827, lng: -123.1207 } },
+  { keywords: ["whistler"], coords: { lat: 50.1163, lng: -122.9574 } },
+  { keywords: ["victoria"], coords: { lat: 48.4284, lng: -123.3656 } },
+  { keywords: ["kelowna", "okanagan"], coords: { lat: 49.888, lng: -119.496 } },
+  { keywords: ["british columbia", "bc"], coords: { lat: 49.2827, lng: -123.1207 } },
+  { keywords: ["westmount", "montreal"], coords: { lat: 45.5017, lng: -73.5673 } },
+  { keywords: ["mont-tremblant", "tremblant"], coords: { lat: 46.1185, lng: -74.5962 } },
+  { keywords: ["quebec city", "quebec"], coords: { lat: 46.8139, lng: -71.208 } },
+  { keywords: ["banff"], coords: { lat: 51.1784, lng: -115.5708 } },
+  { keywords: ["canmore"], coords: { lat: 51.0884, lng: -115.3479 } },
+  { keywords: ["calgary"], coords: { lat: 51.0447, lng: -114.0719 } },
+  { keywords: ["edmonton", "alberta"], coords: { lat: 53.5461, lng: -113.4938 } },
+  { keywords: ["halifax", "mahone bay", "nova scotia"], coords: { lat: 44.6488, lng: -63.5752 } },
+  { keywords: ["winnipeg", "manitoba"], coords: { lat: 49.8951, lng: -97.1384 } },
+  { keywords: ["canada"], coords: { lat: 56.1304, lng: -106.3468 } },
   { keywords: ["beverly hills"], coords: { lat: 34.0901, lng: -118.4065 } },
   { keywords: ["malibu"], coords: { lat: 34.0259, lng: -118.7798 } },
   { keywords: ["bel air"], coords: { lat: 34.1002, lng: -118.4595 } },
@@ -64,34 +85,7 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   { keywords: ["austin", "texas"], coords: { lat: 30.2672, lng: -97.7431 } },
   { keywords: ["miami", "florida"], coords: { lat: 25.7617, lng: -80.1918 } },
   { keywords: ["palm beach"], coords: { lat: 26.7056, lng: -80.0364 } },
-  { keywords: ["toronto", "ontario"], coords: { lat: 43.6532, lng: -79.3832 } },
-  { keywords: ["vancouver", "british columbia"], coords: { lat: 49.2827, lng: -123.1207 } },
-  { keywords: ["whistler"], coords: { lat: 50.1163, lng: -122.9574 } },
-  { keywords: ["victoria"], coords: { lat: 48.4284, lng: -123.3656 } },
-  { keywords: ["montreal", "quebec"], coords: { lat: 45.5017, lng: -73.5673 } },
-  { keywords: ["calgary", "banff", "alberta"], coords: { lat: 51.0447, lng: -114.0719 } },
-  { keywords: ["ottawa"], coords: { lat: 45.4215, lng: -75.6972 } },
-  { keywords: ["edmonton"], coords: { lat: 53.5461, lng: -113.4938 } },
-  { keywords: ["halifax", "nova scotia"], coords: { lat: 44.6488, lng: -63.5752 } },
-  { keywords: ["canada"], coords: { lat: 56.1304, lng: -106.3468 } },
 ];
-
-export const SEED_COORDINATES_BY_ID: Record<string, Coordinates> = {
-  "prop-1": { lat: 34.0901, lng: -118.4065 },
-  "prop-2": { lat: 34.0259, lng: -118.7798 },
-  "prop-3": { lat: 40.7163, lng: -74.0086 },
-  "prop-4": { lat: 33.5312, lng: -111.9426 },
-  "prop-5": { lat: 39.1911, lng: -106.8175 },
-  "prop-6": { lat: 33.4942, lng: -111.9261 },
-  "prop-7": { lat: 40.7233, lng: -74.003 },
-  "prop-8": { lat: 33.985, lng: -118.4695 },
-  "prop-9": { lat: 51.4875, lng: -0.1687 },
-  "prop-10": { lat: 40.7178, lng: -74.0431 },
-  "prop-11": { lat: 34.1002, lng: -118.4595 },
-  "prop-12": { lat: 30.2672, lng: -97.7431 },
-  "prop-13": { lat: 34.0489, lng: -118.5264 },
-  "prop-14": { lat: 37.7885, lng: -122.4581 },
-};
 
 export function hasValidCoordinates(
   lat?: number | null,
@@ -189,11 +183,6 @@ export function resolvePropertyCoordinates(
     };
   }
 
-  const seeded = SEED_COORDINATES_BY_ID[property.id];
-  if (seeded) {
-    return { ...seeded, isApproximate: false };
-  }
-
   const known = findKnownLocationCoordinates(property.location || "");
   if (known) {
     const offset = deterministicOffset(property.id || property.location || "");
@@ -223,9 +212,10 @@ export type CurrencyCode = "USD" | "CAD" | "GBP" | "EUR";
 export function inferListingCurrency(formattedPrice?: string): CurrencyCode {
   const s = (formattedPrice || "").trim();
   if (s.startsWith("£")) return "GBP";
-  if (s.startsWith("CA$")) return "CAD";
   if (s.startsWith("€")) return "EUR";
-  return "USD";
+  if (s.startsWith("US$")) return "USD";
+  if (s.startsWith("CA$")) return "CAD";
+  return "CAD";
 }
 
 export function resolveListingCurrency(
@@ -257,12 +247,12 @@ export function getCurrencySymbol(currency: CurrencyCode): string {
 
 export function formatMoneyAmount(
   amount: number,
-  currency: CurrencyCode = "USD"
+  currency: CurrencyCode = "CAD"
 ): string {
   if (!Number.isFinite(amount)) return `${getCurrencySymbol(currency)}0`;
   const rounded = Math.round(amount);
   const symbol = getCurrencySymbol(currency);
-  return `${symbol}${rounded.toLocaleString("en-US")}`;
+  return `${symbol}${rounded.toLocaleString("en-CA")}`;
 }
 
 export function formatShortPrice(

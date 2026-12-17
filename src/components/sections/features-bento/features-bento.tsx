@@ -9,6 +9,7 @@ import {
   MotionStagger,
   MotionStaggerItem,
 } from "@/components/motion/reveal";
+import { getRecentProperties } from "@/lib/recommendations";
 import { cn } from "@/lib/utils";
 
 const BENTO_SLOT_STYLES = [
@@ -48,13 +49,7 @@ export function FeaturesBento() {
   const { properties } = useProperties({ refreshOnFocus: true });
 
   const bentoProperties = useMemo(() => {
-    return [...properties]
-      .sort((a, b) => {
-        const ta = new Date(a.createdAt || a.updatedAt || 0).getTime() || 0;
-        const tb = new Date(b.createdAt || b.updatedAt || 0).getTime() || 0;
-        return tb - ta;
-      })
-      .slice(0, 6);
+    return getRecentProperties(properties, 6);
   }, [properties]);
 
   if (bentoProperties.length === 0) {

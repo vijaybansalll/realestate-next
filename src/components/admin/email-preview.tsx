@@ -34,13 +34,13 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const defaultSamplePayload: ContactEmailPayload = {
-  name: "Lord Sterling Archer",
-  email: "sterling.archer@estates-client.com",
-  phone: "+44 20 7946 0912",
+  name: "Claire Moreau",
+  email: "claire.moreau@estates-client.ca",
+  phone: "+1 (604) 555-0148",
   propertyTitle: "Villa Lumina Estate",
-  propertyLocation: "London & Countryside, UK",
-  propertyPrice: "$14,500,000",
-  preferredDate: "Thursday, December 10 at 2:00 PM GMT",
+  propertyLocation: "West Vancouver, British Columbia, Canada",
+  propertyPrice: "CA$14,500,000",
+  preferredDate: "Thursday, December 10 at 2:00 PM PST",
   source: "property-inquiry-modal",
   message:
     "I am inquiring regarding the private acquisition of Villa Lumina. Kindly arrange a private showing for my principal and forward the architectural specifications dossier.",

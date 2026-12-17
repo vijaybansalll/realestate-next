@@ -96,13 +96,13 @@ export function PropertiesPagination({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between",
+        "flex w-full flex-col items-stretch gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between",
         className
       )}
       aria-label="Pagination Navigation"
     >
       {/* Left: Page Size Selector */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center justify-between gap-2.5 sm:justify-start">
         <Label className="text-xs font-medium whitespace-nowrap text-muted-foreground">
           {label}
         </Label>
@@ -155,7 +155,7 @@ export function PropertiesPagination({
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => handlePageChange(page - 1)}
-                className="size-8 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35"
+                className="size-9 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
               >
                 <ChevronLeftIcon className="size-4" />
               </Button>
@@ -166,7 +166,7 @@ export function PropertiesPagination({
               if (item === "...") {
                 return (
                   <PaginationItem key={`ellipsis-${idx}`}>
-                    <span className="flex size-8 items-center justify-center text-xs text-muted-foreground">
+                    <span className="flex size-9 items-center justify-center text-xs text-muted-foreground sm:size-8">
                       …
                     </span>
                   </PaginationItem>
@@ -181,7 +181,7 @@ export function PropertiesPagination({
                     size="icon-sm"
                     onClick={() => handlePageChange(item)}
                     className={cn(
-                      "size-8 rounded-[4px] text-xs font-medium transition-colors",
+                      "size-9 rounded-[4px] text-xs font-medium transition-colors sm:size-8",
                       isCurrent
                         ? "bg-primary text-primary-foreground"
                         : "border border-border bg-card text-foreground hover:bg-secondary/70"
@@ -204,7 +204,7 @@ export function PropertiesPagination({
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => handlePageChange(page + 1)}
-                className="size-8 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35"
+                className="size-9 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
               >
                 <ChevronRightIcon className="size-4" />
               </Button>

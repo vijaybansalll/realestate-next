@@ -3,7 +3,6 @@ import { GET as getNearbyPois } from "@/app/api/nearby-pois/route";
 import { POST as resolveMapsLinkRoute } from "@/app/api/admin/resolve-maps-link/route";
 import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "@/lib/auth";
 import { ALL_PROPERTIES } from "@/data/properties";
-import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness";
 import {
   buildGoogleMapsUrl,
   calculateDistanceKm,
@@ -93,9 +92,12 @@ describe("Property geo & map pin utilities", () => {
     expect(formatCoordinates(34.0901, -118.4065)).toBe(
       "34.0901° N, 118.4065° W"
     );
-    expect(formatShortPrice(14500000, "buy")).toBe("$14.5M");
-    expect(formatShortPrice(42000, "rent")).toBe("$42K/mo");
-    expect(extractRegionLabel("Beverly Hills, California")).toBe("California");
+    expect(formatShortPrice(14500000, "buy")).toBe("CA$14.5M");
+    expect(formatShortPrice(14500000, "buy", undefined, "USD")).toBe("$14.5M");
+    expect(formatShortPrice(42000, "rent")).toBe("CA$42K/mo");
+    expect(extractRegionLabel("West Vancouver, British Columbia")).toBe(
+      "British Columbia"
+    );
     expect(buildGoogleMapsUrl(34.0901, -118.4065)).toBe(
       "https://www.google.com/maps/search/?api=1&query=34.0901,-118.4065"
     );
@@ -135,14 +137,6 @@ describe("Property geo & map pin utilities", () => {
   it("infers nearby highlights from coordinates and Overpass POI responses", async () => {
     expect(calculateDistanceKm(34.0901, -118.4065, 34.0901, -118.4065)).toBe(0);
     expect(inferKnownLocationLabel(39.1911, -106.8175)).toBe("aspen");
-
-    const coordFallback = getSuggestedNearbyPoisForLocation(
-      "",
-      39.1911,
-      -106.8175
-    );
-    expect(coordFallback.length).toBeGreaterThanOrEqual(4);
-    expect(coordFallback[0]?.name.toLowerCase()).toContain("aspen");
 
     const originalFetch = globalThis.fetch;
     globalThis.fetch = (async () =>
@@ -187,14 +181,6 @@ describe("Property geo & map pin utilities", () => {
     expect(isGenericPoiName("park")).toBe(true);
     expect(isGenericPoiName("park 2")).toBe(true);
     expect(isGenericPoiName("Diamond Garden")).toBe(false);
-
-    // Pinned coordinates in Aspen should override an unrelated string label
-    const mismatchedFallback = getSuggestedNearbyPoisForLocation(
-      "Beverly Hills, California",
-      39.1911,
-      -106.8175
-    );
-    expect(mismatchedFallback[0]?.name.toLowerCase()).toContain("aspen");
 
     const badReq = await getNearbyPois(
       new Request("http://localhost:3000/api/nearby-pois?lat=0&lng=0")

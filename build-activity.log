@@ -9311,3 +9311,680 @@
 12:55:16 done  Check own-tests: `npm test` passed.
 12:55:16 stage Ready: all 2 checks pass.
 12:55:16 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-16 13:00:05 UTC ---
+13:00:05 stage Getting the builder ready…
+13:00:05 stage Improving the build…
+13:00:05 note  Asking Antigravity…
+13:00:22 start run command
+13:00:23 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+13:00:28 start read file
+13:00:28 done  read file: 31 lines, 1018 bytes
+13:00:28 start read file
+13:00:28 done  read file: 90 lines, 2379 bytes
+13:00:28 start read file
+13:00:28 done  read file: 627 lines, 24595 bytes
+13:00:28 start read file
+13:00:28 done  read file: 35 lines, 1192 bytes
+13:00:28 start read file
+13:00:28 done  read file: 12 lines, 459 bytes
+13:00:33 start read file
+13:00:33 done  read file: 375 lines, 12843 bytes
+13:00:33 start read file
+13:00:33 done  read file: 282 lines, 10754 bytes
+13:00:33 start read file
+13:00:33 done  read file: 475 lines, 15557 bytes
+13:00:37 start read file
+13:00:37 done  read file: 580 lines, 20869 bytes
+13:00:37 start read file
+13:00:37 done  read file: 74 lines, 1566 bytes
+13:00:37 start read file
+13:00:37 done  read file: 277 lines, 9450 bytes
+13:00:42 start read file
+13:00:42 done  read file: 157 lines, 4249 bytes
+13:00:42 start read file
+13:00:42 done  read file: 128 lines, 4252 bytes
+13:00:42 start read file
+13:00:42 done  read file: 135 lines, 4180 bytes
+13:00:42 start read file
+13:00:42 done  read file: 195 lines, 8850 bytes
+13:00:42 start read file
+13:00:42 done  read file: 247 lines, 10020 bytes
+13:00:56 said  Here is the complete breakdown of all active features in the website for both clients (visitors) and admins:
+13:00:56 said  ### Client-Facing Features
+13:00:56 said  - **Navigation, Theme & Animations:**
+13:00:56 said  - Initial brand loading bar (`PageLoader` behavior) and staggered page-ladder transition animations across routes, with smooth Lenis scrolling and automatic scroll-to-top on navigation.
+13:00:56 said  - Transparent adaptive header over hero sections with site logo, quick search bar (supporting keyboard shortcut and animated search modal), saved-homes badge link, dark/light theme switcher, mobile menu drawer/bottom bar, and an Admin shortcut icon when an admin is signed in.
+13:00:57 said  - Privacy & Consent Center (`/privacy`) allowing visitors to manage Essential, Personalization, Analytics, and Alerts preferences, plus a site footer with WhatsApp, Instagram, and email links and a floating WhatsApp quick-chat button.
+13:00:57 said  - **Home Page (`/`):**
+13:00:57 said  - Scroll-driven hero architectural video walkthrough synced smoothly to scroll position (with reduced-motion support).
+13:00:57 said  - Animated portfolio counter statistics bar powered by Motion.
+13:00:57 said  - Featured Residences carousel automatically displaying the 6 most recently uploaded properties.
+13:00:57 said  - Signature Spaces bento showcase pulled from uploaded listing photos, clicking directly into each residence.
+13:00:57 said  - Interactive Locations Map displaying all active properties across Google Maps or Leaflet with zoom-based marker clustering and interactive preview cards.
+13:00:57 said  - End-of-page Call-to-Action section.
+13:00:57 said  - **Properties Directory & Map Search (`/properties`):**
+13:00:58 said  - Search and filter bar for Acquisition (Buy) vs. Lease (Rent) vs. All, keyword search (matching ID, title, location, type, or features), sorting (Featured, Recently Added, Price Low/High, Largest Area), quick presets (Recently Added, Waterfront, Under $10M), pagination, and Card / List / Map view switching.
+13:00:58 said  - Full Filter Sheet for property category (Estate, Villa, Penthouse, Townhouse, Apartment, Commercial/Mixed-Use), region, budget slider, BHK/bedrooms, bathrooms, interior and land area ranges, Featured Only, Signature Portfolio Only, Waterfront, plus Commercial filters (Use Type, Lease Term, Zoning Code, Minimum Parking).
+13:00:59 said  - Interactive Map Explorer with freehand Draw-on-Map boundary filtering, region chips, price filters, cluster pins, quick-preview cards, one-click empty-state recovery buttons (widen budget, relax criteria, expand map area), and "Save Search & Alerts" with Instant, Daily, or Weekly cadence.
+13:00:59 said  - Recently Updated and Recently Viewed carousels along with property cards featuring swipeable photo carousels and Save/Bookmark buttons.
+13:00:59 said  - **Property Details (`/properties/[id]`):**
+13:00:59 said  - Full-width hero photo gallery, offering price with multi-currency support (`USD`, `CAD`, `GBP`, `EUR`), listing status and verification badges, bookmark button, and architectural overview.
+13:00:59 said  - Embedded Exact Location Map highlighting the property's exact pinned coordinates with a Google Maps link.
+13:00:59 said  - Default-open Dimensions & Specifications and Nearby Points of Interest sections.
+13:00:59 said  - Listing Activity & Status History timeline tracking price adjustments, listing updates, and availability changes, alongside Tailored Similar Residences and Recently Viewed recommendations.
+13:01:00 said  - Private Inquiry & Viewing Request form that emails the admin inbox directly and gives the visitor a confirmation reference code.
+13:01:00 said  - **Saved Hub (`/saved`) & Contact (`/contact-us`):**
+13:01:00 said  - Saved Hub to manage bookmarked homes, add private notes and custom shortlist labels (such as "Weekend tour"), create read-only shareable shortlist links (keeping private notes hidden), track submitted inquiries with verified cancellation, and review Saved Search Alert feeds highlighting new listings, price changes, and status updates (with real SMTP email notifications when configured).
+13:01:00 said  - Dedicated Contact Us page with validated inquiry form and direct phone, email, and WhatsApp channels.
+13:01:00 said  ### Admin Portal Features
+13:01:00 said  - **Secure Authentication (`/login`):**
+13:01:00 said  - Protected Admin Portal and Admin APIs using signed HTTP-only session cookies, with Sign Out inside the sidebar.
+13:01:00 said  - **Portfolio Overview (`/admin`):**
+13:01:01 said  - Portfolio summary statistics cards, Recent Portfolio Additions list with quick edit access, Recent Lead Context panel showing which property or search originated incoming inquiries, and a "Dispatch Alerts" button to send due saved-search email digests via SMTP.
+13:01:01 said  - **Properties Inventory (`/admin/properties`):**
+13:01:01 said  - Searchable, filterable listings directory with live Supabase connection status, stale-listing filter (flagging listings unreviewed for 45+ days), single or bulk delete actions, bulk Featured/Standard updates, and CSV/JSON export & import tools.
+13:01:01 said  - **Create & Edit Listings (`/admin/properties/new`, `/admin/properties/[id]/edit`):**
+13:01:01 said  - Multi-image drag-and-drop uploader to Supabase Storage with automatic client-side image optimization, cover photo selection, gallery reordering, and duplicate-listing detection warnings.
+13:01:01 said  - Full property editor supporting multi-currency (`USD`, `CAD`, `GBP`, `EUR`), status/availability controls, verification badge notes, expandable Amenities Checklist (open by default), Dimensions & Specs, and automated price/status history tracking on updates.
+13:01:01 said  - Interactive Map Pinpicker supporting direct pin placement, coordinate input, or Google Maps link resolution, plus automatic and manual Nearby Points of Interest management.
+13:01:01 said  - **Email Template Studio (`/admin/emails`):**
+13:01:01 said  - Live previewer (Desktop/Mobile widths, Dark/Light mode, HTML source, Plain Text) for Advisory Notification, Client Confirmation, and Viewing Request templates, with a one-click Test Email sender via Nodemailer SMTP.
+13:01:03 note  The builder's turn ended (204840154 tokens in, 1126781 out)
+13:01:03 stage Checking the build…
+13:01:03 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:01:03 done  Check build: `npm run build --if-present` passed.
+13:01:03 done  Check own-tests: `npm test` passed.
+13:01:03 stage Ready: all 2 checks pass.
+13:01:03 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 04:59:04 UTC ---
+04:59:04 stage Getting the builder ready…
+04:59:04 stage Improving the build…
+04:59:05 note  Asking Antigravity…
+04:59:24 start read file
+04:59:24 done  read file: 215 lines, 6790 bytes
+04:59:24 start run command
+04:59:24 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+04:59:32 start run command
+04:59:32 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\components\admin\property-form.tsx D:\vijay\realestate-next\src\components\maps\properties-explorer-map.tsx D:\vijay\realest
+04:59:38 start read file
+04:59:38 done  read file: 540 lines, 16887 bytes
+04:59:38 start read file
+04:59:38 done  read file: 39 lines, 1431 bytes
+04:59:38 start read file
+04:59:38 done  read file: 160 lines, 5627 bytes
+04:59:38 start read file
+04:59:38 done  read file: 219 lines, 7359 bytes
+04:59:43 start read file
+04:59:43 done  read file: 540 lines, 16887 bytes
+04:59:43 start read file
+04:59:43 done  read file: 1315 lines, 50538 bytes
+04:59:43 start read file
+04:59:43 done  read file: 630 lines, 24663 bytes
+04:59:47 start read file
+04:59:47 done  read file: 540 lines, 16887 bytes
+04:59:47 start run command
+04:59:48 done  run command: Command exited with code 0. Command output: LineNumber Line ---------- ---- 841 <select
+04:59:55 start read file
+04:59:55 done  read file: 173 lines, 7135 bytes
+04:59:55 start run command
+04:59:56 done  run command: Command exited with code 0. Command output: LineNumber Line ---------- ---- 229 position: relative; 251 .leafle
+05:00:01 start read file
+05:00:01 done  read file: 173 lines, 7135 bytes
+05:00:11 start read file
+05:00:11 done  read file: 406 lines, 18988 bytes
+05:00:11 start run command
+05:00:11 done  run command: Command exited with code 0. Command output: Filename LineNumber Line -------- -----
+05:00:22 start run command
+05:00:23 done  run command: Command exited with code 0. Command output: Filename LineNumber Line -------- ---------- ---- collapsible.tsx 24
+05:00:31 start read file
+05:00:31 done  read file: 540 lines, 16887 bytes
+05:00:43 start run command
+05:00:43 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\@base-ui\react\internals\useAnchorPositioning.mjs
+05:00:43 start read file
+05:00:43 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+05:00:48 start read file
+05:00:48 done  read file: 447 lines, 19056 bytes
+05:00:48 start read file
+05:00:48 done  read file: 406 lines, 18988 bytes
+05:01:03 start update steps
+05:01:03 done  update steps: OK
+05:01:03 start edit file
+05:01:03 done  edit file
+05:01:09 start update steps
+05:01:09 done  update steps: OK
+05:01:09 start run command
+05:01:25 out   root agent idle; waiting for 1 background task(s) to finish
+05:01:49 done  run command (39 s): Duration: 40s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+05:01:49 said  Updated select dropdown positioning to prevent options from animating in from the bottom of the page; TypeScript checks and all 50 unit tests passed while lint and production build finish.
+05:01:54 start update steps
+05:01:54 done  update steps: OK
+05:01:59 said  Removed the layout transition from the shared Base UI select popup and configured fixed anchor positioning without overlapping trigger-item alignment so dropdown options always open smoothly right beside the clicked select box instead of animating up from the bottom of the page. Verified the fix after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.
+05:02:02 note  The builder's turn ended (210001757 tokens in, 1149627 out)
+05:02:02 stage Checking the build…
+05:02:02 stage Checking the build (1 of 2): build…
+05:02:10 stage Checking the build (2 of 2): own-tests…
+05:02:12 done  Check build: `npm run build --if-present` passed.
+05:02:12 done  Check own-tests: `npm test` passed.
+05:02:12 stage Ready: all 2 checks pass.
+05:02:12 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 05:13:41 UTC ---
+05:13:41 stage Getting the builder ready…
+05:13:41 stage Improving the build…
+05:13:41 note  Asking Antigravity…
+05:13:53 start run command
+05:13:54 done  run command: Command exited with code 0. Command output: Path LineNumber Line ----
+05:14:00 start read file
+05:14:00 done  read file: 28 lines, 1074 bytes
+05:14:00 start read file
+05:14:00 done  read file: 16 lines, 288 bytes
+05:14:00 start read file
+05:14:00 done  read file: 746 lines, 21887 bytes
+05:14:00 start read file
+05:14:00 done  read file: 89 lines, 2628 bytes
+05:14:00 start run command
+05:14:00 done  run command: Command exited with code 0. Command output: Filename LineNumber Line -------- --------
+05:14:06 start read file
+05:14:06 done  read file: 86 lines, 2229 bytes
+05:14:06 start read file
+05:14:06 done  read file: 746 lines, 21887 bytes
+05:14:06 start read file
+05:14:06 done  read file: 602 lines, 15471 bytes
+05:14:06 start read file
+05:14:06 done  read file: 722 lines, 24372 bytes
+05:14:06 start read file
+05:14:06 done  read file: 74 lines, 2921 bytes
+05:14:12 start read file
+05:14:12 done  read file: 455 lines, 14223 bytes
+05:14:12 start read file
+05:14:12 done  read file: 455 lines, 14223 bytes
+05:14:12 start read file
+05:14:12 done  read file: 221 lines, 9611 bytes
+05:14:12 start read file
+05:14:12 done  read file: 746 lines, 21887 bytes
+05:14:12 start read file
+05:14:12 done  read file: 602 lines, 15471 bytes
+05:14:19 start read file
+05:14:19 done  read file: 336 lines, 12952 bytes
+05:14:19 start read file
+05:14:19 done  read file: 80 lines, 3622 bytes
+05:14:19 start read file
+05:14:19 done  read file: 320 lines, 12306 bytes
+05:14:19 start read file
+05:14:19 done  read file: 320 lines, 12306 bytes
+05:14:19 start run command
+05:14:19 done  run command: Command exited with code 0. Command output: Filename LineNumber Line --------
+05:14:34 start read file
+05:14:34 done  read file: 746 lines, 21887 bytes
+05:14:34 start read file
+05:14:34 done  read file: 62 lines, 2084 bytes
+05:14:34 start read file
+05:14:34 done  read file: 214 lines, 6424 bytes
+05:14:34 start read file
+05:14:34 done  read file: 275 lines, 11360 bytes
+05:14:40 start read file
+05:14:40 done  read file: 746 lines, 21887 bytes
+05:14:40 start read file
+05:14:40 done  read file: 1899 lines, 73307 bytes
+05:14:40 start read file
+05:14:40 done  read file: 1899 lines, 73307 bytes
+05:14:44 start read file
+05:14:44 done  read file: 1899 lines, 73307 bytes
+05:14:48 start read file
+05:14:48 done  read file: 746 lines, 21887 bytes
+05:14:53 start read file
+05:14:53 done  read file: 746 lines, 21887 bytes
+05:14:57 start run command
+05:14:58 done  run command: Command exited with code 0. Command output: src\lib\geo.ts:387: * location quick-jump filters on maps. src\lib\geo.ts:388: */ > src\lib\geo.ts:389:export function extractRegionLabel(location:
+05:15:09 start update steps
+05:15:09 done  update steps: OK
+05:15:09 start read file
+05:15:09 done  read file: 630 lines, 24663 bytes
+05:15:09 start read file
+05:15:09 done  read file: 258 lines, 7504 bytes
+05:15:09 start read file
+05:15:09 done  read file: 1315 lines, 50538 bytes
+05:15:17 start read file
+05:15:17 done  read file: 1315 lines, 50538 bytes
+05:15:31 start edit file
+05:15:31 done  edit file
+05:15:31 start edit file
+05:15:32 done  edit file
+05:15:32 start edit file
+05:15:32 done  edit file
+05:15:32 start edit file
+05:15:32 done  edit file
+05:15:32 start edit file
+05:15:32 done  edit file
+05:15:32 start edit file
+05:15:32 done  edit file
+05:15:56 start update steps
+05:15:56 done  update steps: OK
+05:15:56 start edit file
+05:15:56 done  edit file
+05:15:56 start edit file
+05:15:56 done  edit file
+05:15:56 start edit file
+05:15:56 done  edit file
+05:16:04 start update steps
+05:16:04 done  update steps: OK
+05:16:04 start read file
+05:16:04 done  read file: 1899 lines, 73307 bytes
+05:16:04 start read file
+05:16:04 done  read file: 334 lines, 11091 bytes
+05:16:16 start edit file
+05:16:16 done  edit file
+05:16:16 start edit file
+05:16:16 done  edit file
+05:16:16 start edit file
+05:16:16 done  edit file
+05:16:16 start edit file
+05:16:16 done  edit file
+05:16:16 start edit file
+05:16:16 done  edit file
+05:16:21 start update steps
+05:16:21 done  update steps: OK
+05:16:21 start run command
+05:16:30 done  run command (8 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+05:16:35 start read file
+05:16:35 done  read file: 421 lines, 14812 bytes
+05:16:40 start edit file
+05:16:40 done  edit file
+05:16:40 start read file
+05:16:40 done  read file: 200 lines, 8567 bytes
+05:16:44 start run command
+05:16:59 out   root agent idle; waiting for 1 background task(s) to finish
+05:17:12 done  run command (28 s): Duration: 28s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+05:17:12 said  Updated site branding, Canadian regions, CAD pricing defaults, curated Canadian points of interest, form placeholders, and email templates; TypeScript checks and all 50 unit tests passed while lint and production build complete.
+05:17:19 start update steps
+05:17:19 done  update steps: OK
+05:17:23 said  Localized the site for Canada by updating branding, flagship Toronto office details, Canadian regional filter options, CAD default currency formatting, Canadian geocoding and curated point-of-interest fallbacks, admin form defaults, and sample email templates. Verified everything after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.
+05:17:29 note  The builder's turn ended (218617652 tokens in, 1180108 out)
+05:17:29 stage Checking the build…
+05:17:29 stage Checking the build (1 of 2): build…
+05:17:37 stage Checking the build (2 of 2): own-tests…
+05:17:40 done  Check build: `npm run build --if-present` passed.
+05:17:40 done  Check own-tests: `npm test` passed.
+05:17:40 stage Ready: all 2 checks pass.
+05:17:40 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 05:24:38 UTC ---
+05:24:38 stage Getting the builder ready…
+05:24:38 stage Improving the build…
+05:24:38 note  Asking Antigravity…
+05:24:52 start read file
+05:24:52 done  read file: 3 lines, 88 bytes
+05:24:52 start read file
+05:24:52 done  read file: 157 lines, 4249 bytes
+05:24:52 start read file
+05:24:52 done  read file: 128 lines, 4252 bytes
+05:24:52 start read file
+05:24:52 done  read file: 1252 lines, 36256 bytes
+05:24:52 start read file
+05:24:52 done  read file: 758 lines, 22797 bytes
+05:25:04 start read file
+05:25:04 done  read file: 145 lines, 5018 bytes
+05:25:04 start read file
+05:25:04 done  read file: 50 lines, 1317 bytes
+05:25:04 start read file
+05:25:04 done  read file: 98 lines, 2790 bytes
+05:25:04 start run command
+05:25:04 done  run command: Command exited with code 0. Command output: ---TESTS--- LineNumber Line ---------- ----
+05:25:14 start read file
+05:25:14 done  read file: 424 lines, 14924 bytes
+05:25:14 start read file
+05:25:14 done  read file: 424 lines, 14924 bytes
+05:25:14 start read file
+05:25:14 done  read file: 1899 lines, 73318 bytes
+05:25:14 start read file
+05:25:14 done  read file: 580 lines, 20878 bytes
+05:25:25 start read file
+05:25:25 done  read file: 775 lines, 19638 bytes
+05:25:25 start read file
+05:25:25 done  read file: 1899 lines, 73318 bytes
+05:25:25 start read file
+05:25:25 done  read file: 145 lines, 5018 bytes
+05:25:34 start run command
+05:25:34 done  run command: Command exited with code 0. Command output: Path LineNumber Line ----
+05:25:39 start read file
+05:25:39 done  read file: 1899 lines, 73318 bytes
+05:25:44 start update steps
+05:25:44 done  update steps: OK
+05:25:44 start read file
+05:25:44 done  read file: 775 lines, 19638 bytes
+05:25:44 start read file
+05:25:44 done  read file: 775 lines, 19638 bytes
+05:25:44 start read file
+05:25:44 done  read file: 1899 lines, 73318 bytes
+05:25:53 start read file
+05:25:53 done  read file: 424 lines, 14924 bytes
+05:25:53 start read file
+05:25:53 done  read file: 775 lines, 19638 bytes
+05:26:06 start read file
+05:26:06 done  read file: 775 lines, 19638 bytes
+05:26:06 start write file
+05:26:06 done  write file
+05:26:06 start edit file
+05:26:06 done  edit file
+05:26:06 start edit file
+05:26:06 done  edit file
+05:26:06 start edit file
+05:26:06 done  edit file
+05:26:26 start update steps
+05:26:26 done  update steps: OK
+05:26:26 start write file
+05:26:26 done  write file
+05:26:26 start write file
+05:26:26 done  write file
+05:26:26 start edit file
+05:26:26 done  edit file
+05:26:26 start edit file
+05:26:26 done  edit file
+05:26:41 start write file
+05:26:42 done  write file
+05:26:42 start edit file
+05:26:42 done  edit file
+05:26:47 start update steps
+05:26:47 done  update steps: OK
+05:26:47 start run command
+05:27:01 out   root agent idle; waiting for 1 background task(s) to finish
+05:27:22 done  run command (34 s): Duration: 34s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+05:27:22 said  Removed dummy homepage stats, pre-filled admin form defaults, seed coordinates, and fabricated nearby points of interest; TypeScript checks and all 50 unit tests passed while lint and production build finish.
+05:27:28 start update steps
+05:27:28 done  update steps: OK
+05:27:31 said  Removed all remaining dummy data from the site: replaced hardcoded homepage statistics with live counts calculated from real Supabase listings, cleared pre-filled dummy values from the new-listing admin form, deleted legacy seed property coordinates, and removed fabricated regional points of interest in favor of admin-saved and live OpenStreetMap coordinate lookups. Verified everything after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.
+05:27:36 note  The builder's turn ended (224764637 tokens in, 1210442 out)
+05:27:36 stage Checking the build…
+05:27:37 stage Checking the build (1 of 2): build…
+05:27:48 stage Checking the build (2 of 2): own-tests…
+05:27:50 done  Check build: `npm run build --if-present` passed.
+05:27:50 done  Check own-tests: `npm test` passed.
+05:27:50 stage Ready: all 2 checks pass.
+05:27:50 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 05:29:59 UTC ---
+05:29:59 stage Getting the builder ready…
+05:29:59 stage Improving the build…
+05:29:59 note  Asking Antigravity…
+05:30:19 start read file
+05:30:19 done  read file: 93 lines, 3579 bytes
+05:30:19 start read file
+05:30:19 done  read file: 87 lines, 3397 bytes
+05:30:19 start read file
+05:30:19 done  read file: 60 lines, 3071 bytes
+05:30:19 start read file
+05:30:19 done  read file: 109 lines, 3327 bytes
+05:30:19 start read file
+05:30:19 done  read file: 247 lines, 10020 bytes
+05:30:27 start update steps
+05:30:28 done  update steps: OK
+05:30:28 start read file
+05:30:28 done  read file: 814 lines, 34836 bytes
+05:30:28 start read file
+05:30:28 done  read file: 1315 lines, 50555 bytes
+05:30:28 start read file
+05:30:28 done  read file: 468 lines, 16693 bytes
+05:30:35 start read file
+05:30:35 done  read file: 11 lines, 243 bytes
+05:30:35 start read file
+05:30:35 done  read file: 74 lines, 2921 bytes
+05:30:35 start read file
+05:30:35 done  read file: 1315 lines, 50555 bytes
+05:30:40 start read file
+05:30:40 done  read file: 195 lines, 8850 bytes
+05:30:40 start read file
+05:30:40 done  read file: 98 lines, 2790 bytes
+05:30:44 start read file
+05:30:44 done  read file: 195 lines, 8850 bytes
+05:31:02 start write file
+05:31:02 done  write file
+05:31:02 start write file
+05:31:02 done  write file
+05:31:02 start edit file
+05:31:02 done  edit file
+05:31:02 start write file
+05:31:02 done  write file
+05:31:02 start edit file
+05:31:03 done  edit file
+05:31:09 start read file
+05:31:09 done  read file: 109 lines, 3327 bytes
+05:31:09 start run command
+05:31:10 done  run command: Command exited with code 0. Command output: LineNumber Line ---------- ----
+05:31:29 start update steps
+05:31:29 done  update steps: OK
+05:31:29 start run command
+05:31:30 done  run command: Command exited with code 0. Command output: LineNumber Line ---------- ----
+05:31:30 start write file
+05:31:30 done  write file
+05:31:30 start edit file
+05:31:30 done  edit file
+05:31:30 start edit file
+05:31:30 done  edit file
+05:31:30 start edit file
+05:31:30 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+05:31:55 start read file
+05:31:55 done  read file: 814 lines, 34836 bytes
+05:31:55 start edit file
+05:31:55 done  edit file
+05:31:55 start edit file
+05:31:55 done  edit file
+05:31:55 start write file
+05:31:55 done  write file
+05:31:55 start edit file
+05:31:55 done  edit file
+05:31:55 start edit file
+05:31:55 done  edit file
+05:31:55 start edit file
+05:31:55 done  edit file
+05:32:06 start edit file
+05:32:06 done  edit file
+05:32:13 start update steps
+05:32:13 done  update steps: OK
+05:32:13 start edit file
+05:32:13 done  edit file
+05:32:13 start run command
+05:32:28 out   root agent idle; waiting for 1 background task(s) to finish
+05:32:49 done  run command (35 s): Duration: 36s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+05:32:49 said  Consolidated repeated page hero banners, social icons, search recovery actions, and recent-property sorting into shared reusable components; TypeScript checks and all 50 unit tests passed while lint and production build finish.
+05:32:54 start update steps
+05:32:54 done  update steps: OK
+05:32:59 said  Extracted and reused shared `PageHero` banners across the Properties, Contact, Privacy, and Saved pages, shared `SearchRecoveryActions` across both the catalog empty state and interactive map overlay, shared `WhatsAppIcon` and `InstagramIcon` components across the footer and floating WhatsApp button, and a shared recent-properties sorting helper across the homepage featured carousel and Signature Spaces bento grid. Verified everything after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.
+05:33:03 note  The builder's turn ended (231082283 tokens in, 1236821 out)
+05:33:03 stage Checking the build…
+05:33:03 stage Checking the build (1 of 2): build…
+05:33:15 stage Checking the build (2 of 2): own-tests…
+05:33:19 done  Check build: `npm run build --if-present` passed.
+05:33:19 done  Check own-tests: `npm test` passed.
+05:33:19 stage Ready: all 2 checks pass.
+05:33:19 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 05:44:57 UTC ---
+05:44:57 stage Getting the builder ready…
+05:44:57 stage Improving the build…
+05:44:57 note  Asking Antigravity…
+05:45:16 start read file
+05:45:16 done  read file: 160 lines, 5627 bytes
+05:45:16 start read file
+05:45:16 done  read file: 375 lines, 12843 bytes
+05:45:16 start read file
+05:45:16 done  read file: 503 lines, 19707 bytes
+05:45:16 start read file
+05:45:16 done  read file: 130 lines, 4030 bytes
+05:45:16 start read file
+05:45:16 done  read file: 298 lines, 8652 bytes
+05:45:22 start read file
+05:45:22 done  read file: 248 lines, 9859 bytes
+05:45:22 start read file
+05:45:22 done  read file: 503 lines, 19707 bytes
+05:45:22 start read file
+05:45:22 done  read file: 1270 lines, 49193 bytes
+05:45:22 start read file
+05:45:22 done  read file: 1270 lines, 49193 bytes
+05:45:22 start read file
+05:45:22 done  read file: 219 lines, 7359 bytes
+05:45:28 start read file
+05:45:28 done  read file: 248 lines, 9859 bytes
+05:45:28 start read file
+05:45:28 done  read file: 76 lines, 2268 bytes
+05:45:28 start read file
+05:45:28 done  read file: 1270 lines, 49193 bytes
+05:45:28 start read file
+05:45:28 done  read file: 1270 lines, 49193 bytes
+05:45:41 start update steps
+05:45:41 done  update steps: OK
+05:45:41 start read file
+05:45:41 done  read file: 298 lines, 8652 bytes
+05:45:41 start read file
+05:45:41 done  read file: 158 lines, 5993 bytes
+05:45:41 start read file
+05:45:41 done  read file: 503 lines, 19707 bytes
+05:46:18 start edit file
+05:46:18 done  edit file
+05:46:18 start edit file
+05:46:18 done  edit file
+05:46:18 start edit file
+05:46:18 done  edit file
+05:46:18 start edit file
+05:46:18 done  edit file
+05:46:18 start edit file
+05:46:18 done  edit file
+05:46:33 start update steps
+05:46:33 done  update steps: OK
+05:46:33 start edit file
+05:46:33 done  edit file
+05:46:33 start edit file
+05:46:33 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+05:46:33 start edit file
+05:46:33 done  edit file
+05:46:37 start read file
+05:46:37 done  read file: 503 lines, 19707 bytes
+05:46:45 start edit file
+05:46:45 done  edit file
+05:46:45 start update steps
+05:46:45 done  update steps: OK
+05:46:45 start run command
+05:47:00 out   root agent idle; waiting for 1 background task(s) to finish
+05:47:16 done  run command (30 s): Duration: 31s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+05:47:16 said  Polished mobile responsiveness across catalog controls, list cards, map filters, pagination, and property detail views; TypeScript checks and all 50 unit tests passed while lint and production build complete.
+05:47:26 start update steps
+05:47:26 done  update steps: OK
+05:47:31 said  Upgraded mobile responsiveness across the property catalog, interactive map, and listing detail pages: added stacked mobile cards for List view, horizontal swipeable preset and region strips, comfortable mobile button and pagination touch targets, a responsive map preview card, larger mobile gallery controls, and a top quick-inquire jump button on property detail pages. Verified everything after the final edit with TypeScript checks, 50 passing unit tests across 9 files, ESLint, and a clean Next.js production build.
+05:47:36 note  The builder's turn ended (236547305 tokens in, 1257449 out)
+05:47:36 stage Checking the build…
+05:47:36 stage Checking the build (1 of 2): build…
+05:47:47 stage Checking the build (2 of 2): own-tests…
+05:47:49 done  Check build: `npm run build --if-present` passed.
+05:47:49 done  Check own-tests: `npm test` passed.
+05:47:49 stage Ready: all 2 checks pass.
+05:47:49 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 05:48:40 UTC ---
+05:48:40 stage Getting the builder ready…
+05:48:40 stage Improving the build…
+05:48:41 note  Asking Antigravity…
+05:48:55 start read file
+05:48:55 done  read file: 66 lines, 1396 bytes
+05:48:55 start read file
+05:48:55 done  read file: 66 lines, 1715 bytes
+05:48:55 start run command
+05:48:56 done  run command: Command exited with code 0. Command output: ---UI COMPONENTS--- D:\vijay\realestate-next\src\components\admin D:\vijay\realestate-next\src\components\auth D:\vijay\realestate-next\src\components\co
+05:49:17 start update steps
+05:49:17 done  update steps: OK
+05:49:17 start run command
+05:49:18 done  run command: Command exited with code 0. Command output: === EMPTY DIRS === D:\vijay\realestate-next\src\app\(marketing)\neighborhoods\[slug] D:\vijay\realestate-next\src\app\(marketing)\properties\[id] D:\vija
+05:49:23 start read file
+05:49:23 done  read file: 3 lines, 85 bytes
+05:49:23 start read file
+05:49:23 done  read file: 10 lines, 351 bytes
+05:49:23 start read file
+05:49:23 done  read file: 33 lines, 1354 bytes
+05:49:23 start run command
+05:49:23 done  run command: Command exited with code 1. Command output: The string is missing the terminator: ". + CategoryInfo : ParserError: (:) [], ParentContainsErrorRecordException + FullyQualifiedErrorI
+05:49:26 start run command
+05:49:27 done  run command: Command exited with code 0. Command output: === BARRELS === === NEXT DOCS === FullName --------
+05:49:33 start read file
+05:49:33 done  read file: 204 lines, 4780 bytes
+05:49:33 start read file
+05:49:33 done  read file: 428 lines, 11672 bytes
+05:49:33 start run command
+05:49:34 done  run command: Command exited with code 0. Command output: === TRUE EMPTY DIRS === D:\vijay\realestate-next\src\app\(marketing)\neighborhoods\[slug] D:\vijay\realestate-next\src\components\privacy === NEIGHBORHOO
+05:49:39 start run command
+05:49:39 done  run command: Command exited with code 0. Command output: === HOOK SYMBOLS === D:\vijay\realestate-next\src\hooks\index.ts:1: export { useIsMobile } from "./use-mobile"; D:\vijay\realestate-next\src\hooks\index.t
+05:49:43 start run command
+05:49:44 done  run command: Command exited with code 0. Command output: === PROPERTIES DIR === === HOOK FILE REFS === === ALL SRC FILES === Name Length ---- ------ con
+05:49:50 start run command
+05:49:51 done  run command (1 s): Command exited with code 0. Command output: Total TS/TSX files: 197 === UNUSED DEPS IN SRC === gsap : 0 @gsap/react : 0 @radix-ui/react-visually-hidden : 1 embla-carousel-autoplay : 1 @tailwindcs
+05:49:57 start run command
+05:50:55 done  run command (58 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+05:50:55 start read file
+05:50:55 done  read file: 28 lines, 1205 bytes
+05:50:55 start run command
+05:50:55 done  run command: Command exited with code 0. Command output: === UNREFERENCED SRC FILES === === BARREL USAGE === @/components/admin/index.ts : 1 @/components/admin/layout/index.ts : 3 @/components/auth/index.ts : 1
+05:50:55 start run command
+05:50:55 done  run command: Command exited with code 0. Command output: Get-ChildItem : Cannot find path 'D:\vijay\realestate-next\scripts' because it does not exist. At line:1 char:131 + ... }; $files = Get-ChildItem -Path s
+05:50:55 start update steps
+05:50:55 done  update steps: OK
+05:50:55 start run command
+05:50:55 done  run command: Command exited with code 0. Command output: Removed empty folders and stats.ts D:\vijay\realestate-next\src\app\(auth)\login\page.tsx D:\vijay\realestate-next\src\app\(marketing)\page.tsx D:\vijay\
+05:50:55 start read file
+05:50:55 FAIL  read file: {"message":"file does not exist","type":"TOOL_ERROR"}
+05:50:55 start edit file
+05:50:55 done  edit file
+05:50:55 start read file
+05:50:55 done  read file: 99 lines, 3076 bytes
+05:50:55 start run command
+05:50:55 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+05:50:55 start read file
+05:50:55 done  read file: 1252 lines, 36256 bytes
+05:50:55 start run command
+05:50:55 done  run command: Command exited with code 0. Command output: [0.16ms] ".env" bun remove v1.4.4 (38afee6c8) Saved lockfile - gsap - @gsap/react 2 packages removed [245.00ms] === API ROUTES === D:\vijay\realestate-nex
+05:50:55 start run command
+05:50:55 done  run command: Command exited with code 0. Command output: === UNIMPORTED LIB/HOOK/DATA/CONFIG/TYPE FILES === === UNIMPORTED COMPONENT FILES ===
+05:50:55 start update steps
+05:50:55 done  update steps: OK
+05:50:55 start read file
+05:50:55 done  read file: 32 lines, 1030 bytes
+05:50:55 start read file
+05:50:55 done  read file: 35 lines, 1192 bytes
+05:51:00 start read file
+05:51:00 done  read file: 226 lines, 9068 bytes
+05:51:00 start read file
+05:51:00 done  read file: 99 lines, 3076 bytes
+05:51:00 start edit file
+05:51:00 done  edit file
+05:51:00 start write file
+05:51:00 done  write file
+05:51:08 start run command
+05:51:08 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\app\(marketing)\saved\page.tsx:39: import { useVisitorPreferences } from "@/lib/visitor-preferences"; D:\vijay\realestate-nex
+05:51:08 start write file
+05:51:08 done  write file
+05:51:08 start write file
+05:51:08 done  write file
+05:51:13 start update steps
+05:51:13 done  update steps: OK
+05:51:13 start edit file
+05:51:13 done  edit file
+05:51:13 start run command
+05:51:22 done  run command (9 s): Command exited with code 2. Command output: Generating route types... ✓ Types generated successfully src/app/sitemap.ts(40,24): error TS2339: Property 'status' does not exist on type 'Property'.
+05:51:28 start read file
+05:51:28 done  read file: 341 lines, 7903 bytes
+05:51:31 start read file
+05:51:31 done  read file: 341 lines, 7903 bytes
+05:51:34 start read file
+05:51:34 done  read file: 341 lines, 7903 bytes
+05:51:37 start read file
+05:51:37 done  read file: 341 lines, 7903 bytes
+05:51:39 start read file
+05:51:39 done  read file: 341 lines, 7903 bytes
+05:51:43 start edit file
+05:51:43 done  edit file
+05:51:43 start run command
+05:51:57 out   root agent idle; waiting for 1 background task(s) to finish
+05:52:24 done  run command (40 s): Duration: 40s Command exited with code 0. Command output: Generating route types... ✓ Types generated successfully bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session secur
+05:52:24 said  The cleanup and production hardening updates are in place, and the verification suite (typegen, TypeScript check, tests, lint, and production build) is currently finishing.
+05:52:28 start update steps
+05:52:28 done  update steps: OK
+05:52:30 said  Removed leftover empty directories, unused exports, and unused dependencies (`gsap` and `@gsap/react`), and added production security headers, dynamic search-engine sitemap and robots rules, and a health check endpoint. Verified everything with route type generation, strict unused-locals TypeScript checking, all 50 automated tests across 9 suites, ESLint, and a full Next.js production build, all passing cleanly.
+05:52:31 note  The builder's turn ended (239155900 tokens in, 1280566 out)
+05:52:31 stage Checking the build…
+05:52:31 stage Checking the build (1 of 2): build…
+05:52:40 stage Checking the build (2 of 2): own-tests…
+05:52:43 done  Check build: `npm run build --if-present` passed.
+05:52:43 done  Check own-tests: `npm test` passed.
+05:52:43 stage Ready: all 2 checks pass.
+05:52:43 stage Ready: all 2 checks pass.

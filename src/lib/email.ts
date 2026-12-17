@@ -192,13 +192,13 @@ export async function sendTestEmail(
   const fromAddress = `"${siteConfig.name} Concierge" <${senderUser}>`;
 
   const samplePayload: ContactEmailPayload = {
-    name: "Lord Sterling Archer",
+    name: "Claire Moreau",
     email: toEmail,
-    phone: "+44 20 7946 0912",
+    phone: "+1 (604) 555-0148",
     propertyTitle: "Villa Lumina Estate",
-    propertyLocation: "London & Countryside, UK",
-    propertyPrice: "$14,500,000",
-    preferredDate: "Thursday, December 10 at 2:00 PM GMT",
+    propertyLocation: "West Vancouver, British Columbia, Canada",
+    propertyPrice: "CA$14,500,000",
+    preferredDate: "Thursday, December 10 at 2:00 PM PST",
     source: "property-inquiry-modal",
     message:
       "I am inquiring regarding the private acquisition of Villa Lumina. Kindly arrange a private showing for my principal and forward the architectural specifications dossier.",

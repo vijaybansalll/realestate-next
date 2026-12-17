@@ -203,7 +203,7 @@ export function PropertyGridGallery({
                   openLightbox(activeIdx);
                 }}
                 aria-label="Expand fullscreen gallery"
-                className="pointer-events-auto flex size-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition-colors active:scale-95"
+                className="pointer-events-auto flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-sm transition-colors active:scale-95"
               >
                 <Expand className="size-3.5" />
               </button>
@@ -219,7 +219,7 @@ export function PropertyGridGallery({
                       prevImage();
                     }}
                     aria-label="Previous gallery photo"
-                    className="pointer-events-auto flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
+                    className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
                   >
                     <ChevronLeft className="size-4" />
                   </button>
@@ -230,7 +230,7 @@ export function PropertyGridGallery({
                       nextImage();
                     }}
                     aria-label="Next gallery photo"
-                    className="pointer-events-auto flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
+                    className="pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-sm backdrop-blur-sm transition-transform active:scale-95"
                   >
                     <ChevronRight className="size-4" />
                   </button>
@@ -316,7 +316,7 @@ export function PropertyGridGallery({
                   aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
                   aria-current={activeIdx === i ? "true" : undefined}
                   className={cn(
-                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-opacity sm:h-12 sm:w-16",
+                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-opacity",
                     activeIdx === i
                       ? "border-transparent opacity-100"
                       : "border-border opacity-65 hover:opacity-100"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   animate,
   motion,
@@ -8,7 +8,8 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
-import { ESTATE_STATS } from "@/data";
+import { useProperties } from "@/hooks";
+import { extractRegionLabel } from "@/lib/geo";
 import type { StatItem } from "@/types";
 
 interface StatsProps {
@@ -127,10 +128,53 @@ function AnimatedStatNumber({
   );
 }
 
-export function Stats({ stats = ESTATE_STATS }: StatsProps) {
+export function Stats({ stats }: StatsProps) {
+  const { properties } = useProperties({ refreshOnFocus: true });
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
   const reducedMotion = Boolean(useReducedMotion());
+
+  const resolvedStats = useMemo<StatItem[]>(() => {
+    if (Array.isArray(stats) && stats.length > 0) {
+      return stats;
+    }
+    if (properties.length === 0) {
+      return [];
+    }
+    const regionCount = new Set(
+      properties
+        .map((p) => extractRegionLabel(p.location))
+        .filter((label) => label && label !== "Other")
+    ).size;
+    const signatureCount = properties.filter(
+      (p) => p.featured || p.isLuxury
+    ).length;
+
+    return [
+      {
+        value: String(properties.length),
+        label:
+          properties.length === 1
+            ? "Active Listed Residence"
+            : "Active Listed Residences",
+      },
+      {
+        value: String(regionCount || 1),
+        label: regionCount === 1 ? "Canadian Market" : "Canadian Markets",
+      },
+      {
+        value: String(signatureCount),
+        label:
+          signatureCount === 1
+            ? "Featured Residence"
+            : "Featured Residences",
+      },
+    ];
+  }, [properties, stats]);
+
+  if (resolvedStats.length === 0) {
+    return null;
+  }
 
   return (
     <section
@@ -138,7 +182,7 @@ export function Stats({ stats = ESTATE_STATS }: StatsProps) {
       className="w-full border-y border-border/70 bg-card/70 px-5 py-12 sm:px-8 sm:py-16 lg:px-14"
     >
       <div className="grid w-full grid-cols-1 divide-y divide-border/70 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {stats.map((item, index) => (
+        {resolvedStats.map((item, index) => (
           <div key={item.label} className="py-6 text-center md:px-8 md:py-2">
             <AnimatedStatNumber
               value={item.value}

@@ -62,14 +62,20 @@ function SelectContent({
   children,
   side = "bottom",
   sideOffset = 4,
-  align = "center",
+  align = "start",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
+  positionMethod = "fixed",
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+    | "align"
+    | "alignOffset"
+    | "side"
+    | "sideOffset"
+    | "alignItemWithTrigger"
+    | "positionMethod"
   >) {
   return (
     <SelectPrimitive.Portal>
@@ -79,7 +85,8 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50"
+        positionMethod={positionMethod}
+        className="isolate z-[90]"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
@@ -87,8 +94,7 @@ function SelectContent({
           render={(popupProps, state) => (
             <motion.div
               {...(popupProps as HTMLMotionProps<"div">)}
-              layout
-              initial={{ opacity: 0, y: -6, scale: 0.97 }}
+              initial={{ opacity: 0, y: -4, scale: 0.97 }}
               animate={
                 state.open && state.transitionStatus !== "ending"
                   ? { opacity: 1, y: 0, scale: 1 }
@@ -97,7 +103,10 @@ function SelectContent({
               transition={MOTION_SPRING}
             />
           )}
-          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-[4px] border border-border bg-popover text-popover-foreground shadow-md transition-opacity duration-150", className)}
+          className={cn(
+            "relative isolate z-[90] max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-[4px] border border-border bg-popover text-popover-foreground shadow-md",
+            className
+          )}
           {...props}
         >
           <SelectScrollUpButton />

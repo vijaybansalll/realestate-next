@@ -1,24 +1,24 @@
 const siteName = "CN Estates";
-const sitePhone = "+1 (800) 555-0199";
+const sitePhone = "+1 (416) 555-0199";
 
 export const siteConfig = {
   name: siteName,
   brandPrefix: "CN",
   brandSuffix: "Estates",
-  title: `${siteName} | Architectural Residences & Private Advisory`,
+  title: `${siteName} | Canadian Architectural Residences & Private Estates`,
   description:
-    "An editorial collection of private estates, architectural residences, and discreet buyer representation.",
+    "An editorial collection of Canadian private estates, architectural residences, and discreet buyer representation across Ontario, British Columbia, Quebec, and Alberta.",
   tagline:
-    "Architectural residences and private estates selected for material craft, light, and enduring setting.",
+    "Canadian architectural residences and private estates selected for material craft, natural light, and enduring setting.",
   url: "https://cnestates.com",
   copyrightYear: String(new Date().getFullYear()),
   contact: {
     email: "concierge@cnestates.com",
     phone: sitePhone,
-    address: "81 Rivington Street, London EC2A 3AY",
+    address: "181 Bay Street, Suite 2400, Toronto, ON M5J 2T3, Canada",
     whatsappNumber: sitePhone.replace(/[^0-9]/g, ""),
-    whatsappMessage: `Hello ${siteName}, I would like to inquire about your properties.`,
-    responseNotice: "We do our best to respond within 1 business day.",
+    whatsappMessage: `Hello ${siteName}, I would like to inquire about a Canadian property listing.`,
+    responseNotice: "We respond to every inquiry within 1 business day (EST/PST).",
   },
   social: {
     twitter: "https://twitter.com",

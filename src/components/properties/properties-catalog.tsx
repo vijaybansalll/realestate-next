@@ -174,8 +174,8 @@ function PropertiesCatalogContent({
         />
 
         {/* Quick Search Presets */}
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+        <div className="mb-6 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <Sparkles className="size-3 text-accent" />
             Presets:
           </span>
@@ -187,7 +187,7 @@ function PropertiesCatalogContent({
                 type="button"
                 onClick={() => applyPreset(preset.id)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                  "min-h-9 shrink-0 cursor-pointer rounded-full border px-3.5 py-1 text-xs font-medium transition-colors sm:min-h-0",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
@@ -227,7 +227,7 @@ function PropertiesCatalogContent({
               />
 
               {/* Feedback on Search Results (#22) */}
-              <div className="flex flex-col items-start justify-between gap-4 rounded-[6px] border border-border bg-card p-5 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-stretch justify-between gap-4 rounded-[6px] border border-border bg-card p-4 sm:flex-row sm:items-center sm:p-5">
                 <div>
                   <p className="text-xs font-semibold text-foreground">
                     Are these results matching what you are looking for?
@@ -237,7 +237,7 @@ function PropertiesCatalogContent({
                     criteria to refine matches.
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <Button
                     type="button"
                     size="sm"
@@ -246,7 +246,7 @@ function PropertiesCatalogContent({
                       setFeedbackVote("helpful");
                       setSaveSearchOpen(true);
                     }}
-                    className="h-8 cursor-pointer gap-1.5 text-xs"
+                    className="h-9 w-full cursor-pointer gap-1.5 text-xs sm:h-8 sm:w-auto"
                   >
                     <CheckCircle2 className="size-3.5 text-accent" />
                     Yes — Save Preferences
@@ -259,7 +259,7 @@ function PropertiesCatalogContent({
                       setFeedbackVote("adjust");
                       setFilterSheetOpen(true);
                     }}
-                    className="h-8 cursor-pointer gap-1.5 text-xs"
+                    className="h-9 w-full cursor-pointer gap-1.5 text-xs sm:h-8 sm:w-auto"
                   >
                     <SlidersHorizontal className="size-3.5 text-accent" />
                     Adjust Filters
@@ -269,7 +269,7 @@ function PropertiesCatalogContent({
                     size="sm"
                     variant="ghost"
                     onClick={() => setSaveSearchOpen(true)}
-                    className="h-8 cursor-pointer gap-1 text-xs text-accent"
+                    className="h-9 w-full cursor-pointer gap-1 text-xs text-accent sm:h-8 sm:w-auto"
                   >
                     <Bell className="size-3.5" />
                     Notify Me

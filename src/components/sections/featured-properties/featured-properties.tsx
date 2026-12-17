@@ -15,6 +15,7 @@ import type { Property } from "@/types";
 import { PropertyCard } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
 import { MotionReveal } from "@/components/motion/reveal";
+import { getRecentProperties } from "@/lib/recommendations";
 
 const LazyPropertyInquiryModal = dynamic(
   () =>
@@ -37,13 +38,7 @@ export function FeaturedProperties({
   });
 
   const properties = useMemo(() => {
-    return [...sourceProperties]
-      .sort((a, b) => {
-        const ta = new Date(a.createdAt || a.updatedAt || 0).getTime() || 0;
-        const tb = new Date(b.createdAt || b.updatedAt || 0).getTime() || 0;
-        return tb - ta;
-      })
-      .slice(0, 6);
+    return getRecentProperties(sourceProperties, 6);
   }, [sourceProperties]);
 
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(
@@ -89,10 +84,10 @@ export function FeaturedProperties({
             <CarouselContent>
               {properties.map((property) => (
                 <CarouselItem
-                  className="basis-[90%] sm:basis-1/2 lg:basis-1/3"
+                  className="basis-[88%] sm:basis-1/2 lg:basis-1/3"
                   key={property.id}
                 >
-                  <div className="h-full p-2">
+                  <div className="h-full p-1 sm:p-2">
                     <PropertyCard
                       property={property}
                       onInquire={(prop) => setSelectedProperty(prop)}

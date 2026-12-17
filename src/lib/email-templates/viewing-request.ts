@@ -11,7 +11,7 @@ export function renderViewingRequestEmail(
     email,
     phone,
     propertyTitle = "Villa Lumina Estate",
-    propertyLocation = "London, United Kingdom",
+    propertyLocation = "Toronto, Ontario, Canada",
     propertyPrice = "Price on Application",
     preferredDate = "To Be Confirmed",
     message,

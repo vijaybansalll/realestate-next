@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -10,6 +9,7 @@ import {
   BellRing,
   CheckCircle2,
 } from "lucide-react";
+import { PageHero } from "@/components/common";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
@@ -22,40 +22,19 @@ export default function PrivacyPreferencesPage() {
 
   return (
     <main className="min-h-screen bg-background pb-24 text-foreground">
-      <section
-        data-page-hero="true"
-        className="relative isolate flex min-h-[36svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[42svh]"
-      >
-        <Image
-          src="/images/canadian-wooden-house.jpg"
-          alt="Modern architectural residence exterior"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/20"
-        />
-        <div className="relative z-20 w-full px-5 pt-32 pb-10 sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
-          <div className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-white/80 uppercase">
+      <PageHero
+        imageSrc="/images/canadian-wooden-house.jpg"
+        imageAlt="Modern architectural residence exterior"
+        className="min-h-[36svh] sm:min-h-[42svh]"
+        eyebrow={
+          <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="size-3.5 text-white" />
             Privacy &amp; Consent Center
-          </div>
-          <h1 className="font-heading text-3xl font-normal tracking-tight text-white sm:text-5xl">
-            Consent &amp; Privacy Preferences
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-white/80">
-            Understand what information {siteConfig.name} collects and customize
-            optional browsing, analytics, and alert preferences at any time.
-          </p>
-        </div>
-      </section>
+          </span>
+        }
+        title="Consent & Privacy Preferences"
+        description={`Understand what information ${siteConfig.name} collects and customize optional browsing, analytics, and alert preferences at any time.`}
+      />
 
       <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
 

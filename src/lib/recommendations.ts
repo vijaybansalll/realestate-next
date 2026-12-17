@@ -96,3 +96,19 @@ export function getRecommendedProperties(
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
 }
+
+/**
+ * Returns properties ordered from newest creation/update timestamp first.
+ */
+export function getRecentProperties(
+  properties: Property[],
+  limit = 6
+): Property[] {
+  return [...properties]
+    .sort((a, b) => {
+      const ta = new Date(a.createdAt || a.updatedAt || 0).getTime() || 0;
+      const tb = new Date(b.createdAt || b.updatedAt || 0).getTime() || 0;
+      return tb - ta;
+    })
+    .slice(0, limit);
+}

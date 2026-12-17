@@ -63,7 +63,6 @@ import {
   testSupabaseConnection,
 } from "@/lib/supabase";
 import { findPotentialDuplicates } from "@/lib/duplicates";
-import { getSuggestedNearbyPoisForLocation } from "@/lib/freshness";
 import { PropertyLocationPicker } from "@/components/maps/property-location-picker";
 import { AdminPageHeader } from "@/components/admin/layout";
 import {
@@ -132,43 +131,36 @@ const DEFAULT_NEW_PROPERTY: Partial<Property> = {
   longitude: undefined,
   purpose: "buy",
   type: "estate",
-  currency: "USD",
-  price: 5500000,
-  formattedPrice: "$5,500,000",
-  bhk: 4,
-  bedrooms: 4,
-  bathrooms: 4,
-  garage: 2,
-  homeAreaSqM: 450,
-  landAreaSqM: 1200,
-  size: "450 m² (4,844 sq ft)",
+  currency: "CAD",
+  price: 0,
+  formattedPrice: "",
+  bhk: 1,
+  bedrooms: 1,
+  bathrooms: 1,
+  garage: 0,
+  homeAreaSqM: 0,
+  landAreaSqM: 0,
+  size: "",
   image: "",
   images: [],
-  isLuxury: true,
+  isLuxury: false,
   featured: false,
   listingStatus: "active",
-  description:
-    "Four-bedroom residence with natural limestone flooring, timber-lined living galleries, western garden orientation, and a covered terrace beside the pool.",
-  features: [
-    "Infinity Pool",
-    "Panoramic Horizons",
-    "Wine Sommelier Cellar",
-    "Smart Home Automation",
-    "Butler's Pantry",
-  ],
+  description: "",
+  features: [],
   specs: {
-    homeAreaSqM: 450,
-    landAreaSqM: 1200,
-    bedrooms: 4,
-    bathrooms: 4,
-    livingRooms: 2,
-    pantry: true,
-    alfrescoOutdoor: true,
-    garage: 2,
-    garden: true,
-    pool: true,
-    wineCellar: true,
-    smartHome: true,
+    homeAreaSqM: 0,
+    landAreaSqM: 0,
+    bedrooms: 1,
+    bathrooms: 1,
+    livingRooms: 1,
+    pantry: false,
+    alfrescoOutdoor: false,
+    garage: 0,
+    garden: false,
+    pool: false,
+    wineCellar: false,
+    smartHome: false,
   },
 };
 
@@ -262,14 +254,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
         setFormData((prev) => ({
           ...prev,
-          nearbyPointsOfInterest:
-            livePois.length > 0
-              ? livePois
-              : getSuggestedNearbyPoisForLocation(
-                  prev.location || locationHint || "",
-                  lat,
-                  lng
-                ),
+          nearbyPointsOfInterest: livePois,
         }));
       } finally {
         if (seq === poiRequestSeqRef.current) {
@@ -621,17 +606,17 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
       const specsData: PropertySpecs = {
         homeAreaSqM: Number(
-          formData.homeAreaSqM || formData.specs?.homeAreaSqM || 200
+          formData.homeAreaSqM ?? formData.specs?.homeAreaSqM ?? 0
         ),
         landAreaSqM: Number(
-          formData.landAreaSqM || formData.specs?.landAreaSqM || 300
+          formData.landAreaSqM ?? formData.specs?.landAreaSqM ?? 0
         ),
-        bedrooms: Number(formData.bedrooms || formData.specs?.bedrooms || 3),
-        bathrooms: Number(formData.bathrooms || formData.specs?.bathrooms || 2),
-        garage: Number(formData.garage || formData.specs?.garage || 1),
+        bedrooms: Number(formData.bedrooms ?? formData.specs?.bedrooms ?? 1),
+        bathrooms: Number(formData.bathrooms ?? formData.specs?.bathrooms ?? 1),
+        garage: Number(formData.garage ?? formData.specs?.garage ?? 0),
         livingRooms:
-          formData.specs?.livingRooms ||
-          Math.max(1, Math.floor(Number(formData.bedrooms || 3) / 2)),
+          formData.specs?.livingRooms ??
+          Math.max(1, Math.floor(Number(formData.bedrooms ?? 1) / 2)),
         pantry: formData.specs?.pantry ?? false,
         alfrescoOutdoor: formData.specs?.alfrescoOutdoor ?? false,
         garden: formData.specs?.garden ?? false,
@@ -653,35 +638,35 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
       const numericPrice = Number(formData.price);
       const bedroomsCount = Math.max(
         1,
-        Math.round(Number(formData.bedrooms || formData.specs?.bedrooms || 3))
+        Math.round(Number(formData.bedrooms ?? formData.specs?.bedrooms ?? 1))
       );
       const bathroomsCount = Math.max(
         1,
-        Math.round(Number(formData.bathrooms || formData.specs?.bathrooms || 2))
+        Math.round(Number(formData.bathrooms ?? formData.specs?.bathrooms ?? 1))
       );
       const bhkCount = Math.max(
         1,
-        Math.round(Number(formData.bhk || bedroomsCount))
+        Math.round(Number(formData.bhk ?? bedroomsCount))
       );
       const garageCount = Math.max(
         0,
-        Math.round(Number(formData.garage ?? formData.specs?.garage ?? 1))
+        Math.round(Number(formData.garage ?? formData.specs?.garage ?? 0))
       );
       const homeArea = Math.max(
-        1,
-        Number(formData.homeAreaSqM || formData.specs?.homeAreaSqM || 200)
+        0,
+        Number(formData.homeAreaSqM ?? formData.specs?.homeAreaSqM ?? 0)
       );
       const landArea = Math.max(
-        1,
-        Number(formData.landAreaSqM || formData.specs?.landAreaSqM || 300)
+        0,
+        Number(formData.landAreaSqM ?? formData.specs?.landAreaSqM ?? 0)
       );
       const formattedPriceStr =
         formData.formattedPrice?.trim() ||
-        `${getCurrencySymbol(formData.currency || "USD")}${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
+        `${getCurrencySymbol(formData.currency || "CAD")}${numericPrice.toLocaleString()}${formData.purpose === "rent" ? "/mo" : ""}`;
 
       const payload: Partial<Property> = {
         ...formData,
-        currency: formData.currency || "USD",
+        currency: formData.currency || "CAD",
         bhk: bhkCount,
         bedrooms: bedroomsCount,
         bathrooms: bathroomsCount,
@@ -1049,7 +1034,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 <Input
                   value={formData.location || ""}
                   onChange={(e) => handleChange("location", e.target.value)}
-                  placeholder="e.g. Beverly Hills, California"
+                  placeholder="e.g. West Vancouver, British Columbia"
                   required
                 />
               </div>
@@ -1130,7 +1115,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   Listing Currency
                 </Label>
                 <Select
-                  value={formData.currency || "USD"}
+                  value={formData.currency || "CAD"}
                   onValueChange={(val) => {
                     const nextCurrency = val as CurrencyCode;
                     const sym = getCurrencySymbol(nextCurrency);
@@ -1146,8 +1131,8 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     <SelectValue placeholder="Currency" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="USD">USD ($)</SelectItem>
                     <SelectItem value="CAD">CAD (CA$)</SelectItem>
+                    <SelectItem value="USD">USD ($)</SelectItem>
                     <SelectItem value="GBP">GBP (£)</SelectItem>
                     <SelectItem value="EUR">EUR (€)</SelectItem>
                   </SelectContent>
@@ -1157,14 +1142,14 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
               {/* Price */}
               <div className="space-y-1.5">
                 <Label className="text-xs font-medium text-foreground">
-                  Price ({formData.currency || "USD"}) *
+                  Price ({formData.currency || "CAD"}) *
                 </Label>
                 <Input
                   type="number"
                   value={formData.price || 0}
                   onChange={(e) => {
                     const num = Number(e.target.value);
-                    const sym = getCurrencySymbol(formData.currency || "USD");
+                    const sym = getCurrencySymbol(formData.currency || "CAD");
                     handleChange("price", num);
                     handleChange(
                       "formattedPrice",
@@ -1186,7 +1171,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   onChange={(e) =>
                     handleChange("formattedPrice", e.target.value)
                   }
-                  placeholder="e.g. $14,500,000"
+                  placeholder="e.g. CA$14,500,000"
                 />
               </div>
 

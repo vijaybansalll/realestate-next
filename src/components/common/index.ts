@@ -9,3 +9,5 @@ export {
   type SectionBadgeProps,
   type HeadingLevel,
 } from "./section-header";
+export { PageHero, type PageHeroProps } from "./page-hero";
+export { WhatsAppIcon, InstagramIcon } from "./social-icons";

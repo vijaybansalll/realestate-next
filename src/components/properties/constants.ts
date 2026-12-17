@@ -62,28 +62,30 @@ export const COMMERCIAL_LEASE_TERMS = [
 export const SEARCH_PRESETS = [
   { id: "recently-added", label: "Recently Added" },
   { id: "waterfront", label: "Waterfront" },
-  { id: "under-budget", label: "Under $10M" },
+  { id: "under-budget", label: "Under CA$10M" },
 ] as const;
 
 export const LOCATION_OPTIONS = [
-  { value: "all", label: "All Locations" },
-  { value: "california", label: "California (Malibu, Beverly Hills)" },
-  { value: "florida", label: "Florida (Miami, Palm Beach)" },
-  { value: "colorado", label: "Colorado (Aspen)" },
-  { value: "new york", label: "New York (Tribeca, Manhattan)" },
-  { value: "texas", label: "Texas (Austin)" },
-  { value: "arizona", label: "Arizona (Scottsdale)" },
+  { value: "all", label: "All Canadian Regions" },
+  { value: "ontario", label: "Ontario (Toronto, Muskoka, Ottawa)" },
+  {
+    value: "british columbia",
+    label: "British Columbia (Vancouver, Whistler, Victoria)",
+  },
+  { value: "quebec", label: "Quebec (Montreal, Mont-Tremblant)" },
+  { value: "alberta", label: "Alberta (Calgary, Banff, Canmore)" },
+  { value: "nova scotia", label: "Nova Scotia (Halifax, Mahone Bay)" },
 ] as const;
 
 export const RENT_BUDGET_PRESETS = [
-  { label: "Under $10k", min: 0, max: 10000 },
-  { label: "$10k - $25k", min: 10000, max: 25000 },
-  { label: "$25k - $50k", min: 25000, max: 50000 },
+  { label: "Under CA$10k", min: 0, max: 10000 },
+  { label: "CA$10k - CA$25k", min: 10000, max: 25000 },
+  { label: "CA$25k - CA$50k", min: 25000, max: 50000 },
 ] as const;
 
 export const BUY_BUDGET_PRESETS = [
-  { label: "< $5M", min: 0, max: 5000000 },
-  { label: "$5M - $15M", min: 5000000, max: 15000000 },
-  { label: "$15M - $30M", min: 15000000, max: 30000000 },
-  { label: "$30M+", min: 30000000, max: 50000000 },
+  { label: "< CA$5M", min: 0, max: 5000000 },
+  { label: "CA$5M - CA$15M", min: 5000000, max: 15000000 },
+  { label: "CA$15M - CA$30M", min: 15000000, max: 30000000 },
+  { label: "CA$30M+", min: 30000000, max: 50000000 },
 ] as const;

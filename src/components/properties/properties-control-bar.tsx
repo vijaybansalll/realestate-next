@@ -47,31 +47,33 @@ export function PropertiesControlBar({
   onOpenSaveSearch,
 }: PropertiesControlBarProps) {
   return (
-    <div className="mb-10 border-y border-border bg-background/95 py-4 backdrop-blur-md md:sticky md:top-20 md:z-30">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span>
-            <strong className="font-medium text-foreground">
-              {filteredCount}
-            </strong>{" "}
-            of {totalCount} residences
-          </span>
-          {activeChipsCount > 0 && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="cursor-pointer font-medium text-accent hover:underline"
-            >
-              Clear filters ({activeChipsCount})
-            </button>
-          )}
+    <div className="mb-8 border-y border-border bg-background/95 py-3.5 backdrop-blur-md sm:mb-10 sm:py-4 md:sticky md:top-20 md:z-30">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <span>
+              <strong className="font-medium text-foreground">
+                {filteredCount}
+              </strong>{" "}
+              of {totalCount} residences
+            </span>
+            {activeChipsCount > 0 && (
+              <button
+                type="button"
+                onClick={onReset}
+                className="cursor-pointer font-medium text-accent hover:underline"
+              >
+                Clear filters ({activeChipsCount})
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:justify-end">
           <div
             role="group"
             aria-label="Catalog view mode"
-            className="inline-flex rounded-[4px] border border-border bg-secondary/40 p-0.5"
+            className="grid w-full grid-cols-3 rounded-[4px] border border-border bg-secondary/40 p-0.5 sm:inline-flex sm:w-auto"
           >
             {(
               [
@@ -88,7 +90,7 @@ export function PropertiesControlBar({
                   onClick={() => onViewModeChange(id)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "relative inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                    "relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-8",
                     isSelected
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -107,50 +109,52 @@ export function PropertiesControlBar({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <ArrowUpDown className="hidden size-3.5 text-muted-foreground sm:block" />
-            <div className="relative z-40 w-40">
-              <Select
-                value={filters.sortBy}
-                onValueChange={(val) =>
-                  onFilterChange("sortBy", val as PropertyFilters["sortBy"])
-                }
-              >
-                <SelectTrigger className="min-h-9 rounded-[4px] border-border bg-card py-1.5 text-xs text-foreground">
-                  <SelectValue placeholder="Featured First" />
-                </SelectTrigger>
-                <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground">
-                  {SORT_OPTIONS.map((opt) => (
-                    <SelectItem key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none">
+              <ArrowUpDown className="hidden size-3.5 shrink-0 text-muted-foreground sm:block" />
+              <div className="relative z-40 w-full sm:w-44">
+                <Select
+                  value={filters.sortBy}
+                  onValueChange={(val) =>
+                    onFilterChange("sortBy", val as PropertyFilters["sortBy"])
+                  }
+                >
+                  <SelectTrigger className="min-h-10 rounded-[4px] border-border bg-card py-1.5 text-xs text-foreground sm:min-h-9">
+                    <SelectValue placeholder="Featured First" />
+                  </SelectTrigger>
+                  <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground">
+                    {SORT_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
+
+            <PropertyFiltersSheet
+              filters={filters}
+              onFilterChange={onFilterChange}
+              onPurposeChange={onPurposeChange}
+              onReset={onReset}
+              totalCount={totalCount}
+              filteredCount={filteredCount}
+              open={filterSheetOpen}
+              onOpenChange={onFilterSheetOpenChange}
+            />
+
+            {onOpenSaveSearch && (
+              <button
+                type="button"
+                onClick={onOpenSaveSearch}
+                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-primary bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:min-h-9 sm:w-auto"
+              >
+                <Bell className="size-3.5" />
+                <span>Save Search</span>
+              </button>
+            )}
           </div>
-
-          <PropertyFiltersSheet
-            filters={filters}
-            onFilterChange={onFilterChange}
-            onPurposeChange={onPurposeChange}
-            onReset={onReset}
-            totalCount={totalCount}
-            filteredCount={filteredCount}
-            open={filterSheetOpen}
-            onOpenChange={onFilterSheetOpenChange}
-          />
-
-          {onOpenSaveSearch && (
-            <button
-              type="button"
-              onClick={onOpenSaveSearch}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[4px] border border-primary bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              <Bell className="size-3.5" />
-              <span>Save Search</span>
-            </button>
-          )}
         </div>
       </div>
     </div>

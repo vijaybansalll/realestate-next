@@ -1,10 +1,10 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { PageHero } from "@/components/common";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import {
   ArrowLeft,
@@ -180,50 +180,33 @@ function SavedPropertiesContent() {
 
   return (
     <main className="min-h-screen bg-background pb-24 text-foreground transition-colors duration-200">
-      <section
-        data-page-hero="true"
-        className="relative isolate flex min-h-[38svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[44svh]"
-      >
-        <Image
-          src="/images/estates/alpine-timber-retreat.jpg"
-          alt="Saved residences portfolio backdrop"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/15"
-        />
-
-        <div className="relative z-20 flex w-full flex-col justify-between gap-4 px-5 pt-32 pb-10 sm:flex-row sm:items-end sm:px-8 sm:pt-36 sm:pb-12 lg:px-14">
-          <div>
-            <Link
-              href="/properties"
-              className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors hover:text-white"
-            >
-              <ArrowLeft className="size-3.5" />
-              Back to Estates Catalog
-            </Link>
-            <h1 className="flex items-center gap-2.5 font-heading text-3xl font-normal tracking-tight text-white sm:text-5xl">
-              <Bookmark className="size-6 text-white/90 sm:size-7" />
-              {sharedPayload
-                ? `${sharedPayload.title} (${sharedProperties.length})`
-                : `Saved Hub (${savedProperties.length})`}
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/80">
-              {sharedPayload
-                ? "Read-only shared property shortlist (private visitor notes are never shared in links)."
-                : "Your bookmarked homes, private notes, shareable shortlists, saved search alerts, and inquiry follow-ups."}
-            </p>
-          </div>
-
-          {!sharedPayload && (
+      <PageHero
+        imageSrc="/images/estates/alpine-timber-retreat.jpg"
+        imageAlt="Saved residences portfolio backdrop"
+        topSlot={
+          <Link
+            href="/properties"
+            className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors hover:text-white"
+          >
+            <ArrowLeft className="size-3.5" />
+            Back to Estates Catalog
+          </Link>
+        }
+        title={
+          <span className="flex items-center gap-2.5">
+            <Bookmark className="size-6 text-white/90 sm:size-7" />
+            {sharedPayload
+              ? `${sharedPayload.title} (${sharedProperties.length})`
+              : `Saved Hub (${savedProperties.length})`}
+          </span>
+        }
+        description={
+          sharedPayload
+            ? "Read-only shared property shortlist (private visitor notes are never shared in links)."
+            : "Your bookmarked homes, private notes, shareable shortlists, saved search alerts, and inquiry follow-ups."
+        }
+        rightSlot={
+          !sharedPayload && (
             <div className="flex flex-wrap items-center gap-2">
               {savedProperties.length > 0 && (
                 <Button
@@ -257,9 +240,9 @@ function SavedPropertiesContent() {
                 </Button>
               )}
             </div>
-          )}
-        </div>
-      </section>
+          )
+        }
+      />
 
       <div className="w-full space-y-16 px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
         {/* #13 Read-Only Shared Shortlist Banner when ?shared=... is visited */}

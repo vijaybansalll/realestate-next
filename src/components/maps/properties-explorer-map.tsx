@@ -7,19 +7,17 @@ import {
   Bell,
   ChevronLeft,
   ChevronRight,
-  Expand,
   Globe,
   MapPin,
   Pencil,
   Search,
-  SlidersHorizontal,
-  TrendingUp,
   X,
 } from "lucide-react";
 import type * as LeafletNamespace from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SaveSearchDialog } from "@/components/properties/save-search-dialog";
+import { SearchRecoveryActions } from "@/components/properties/search-recovery-actions";
 import { useProperties } from "@/hooks";
 import {
   clusterPropertiesForZoom,
@@ -141,16 +139,16 @@ export function PropertiesExplorerMap({
       purposeFilter === "rent"
         ? [
             { label: "Any Price", value: null },
-            { label: "Up to $15k/mo", value: 15000 },
-            { label: "Up to $30k/mo", value: 30000 },
-            { label: "Up to $50k/mo", value: 50000 },
+            { label: "Up to CA$15k/mo", value: 15000 },
+            { label: "Up to CA$30k/mo", value: 30000 },
+            { label: "Up to CA$50k/mo", value: 50000 },
           ]
         : [
             { label: "Any Price", value: null },
-            { label: "Up to $3M", value: 3000000 },
-            { label: "Up to $8M", value: 8000000 },
-            { label: "Up to $15M", value: 15000000 },
-            { label: "Up to $25M", value: 25000000 },
+            { label: "Up to CA$3M", value: 3000000 },
+            { label: "Up to CA$8M", value: 8000000 },
+            { label: "Up to CA$15M", value: 15000000 },
+            { label: "Up to CA$25M", value: 25000000 },
           ],
     [purposeFilter]
   );
@@ -708,64 +706,21 @@ export function PropertiesExplorerMap({
           selected filters to surface matching homes.
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-          {showWidenAction && (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleWidenPrice}
-              className="h-8 cursor-pointer gap-1.5 text-xs"
-            >
-              <TrendingUp className="size-3.5 text-accent" />
-              Widen Price Range
-            </Button>
-          )}
-          {showExpandAreaAction && (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleExpandMapArea}
-              className="h-8 cursor-pointer gap-1.5 text-xs"
-            >
-              <Expand className="size-3.5 text-accent" />
-              Expand Map Area
-            </Button>
-          )}
-          {showRelaxAction && (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={handleRelaxCriteria}
-              className="h-8 cursor-pointer gap-1.5 text-xs"
-            >
-              <SlidersHorizontal className="size-3.5 text-accent" />
-              Relax Filters
-            </Button>
-          )}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-border/70 pt-3">
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => setSaveSearchOpen(true)}
-            className="h-8 cursor-pointer gap-1.5 text-xs"
-          >
-            <Bell className="size-3.5 text-accent" />
-            Save Search
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleResetLocal}
-            className="h-8 cursor-pointer bg-primary text-xs font-medium text-primary-foreground hover:opacity-90"
-          >
-            Show All Locations
-          </Button>
+        <div className="mt-4">
+          <SearchRecoveryActions
+            compact
+            onWidenBudget={handleWidenPrice}
+            onExpandArea={handleExpandMapArea}
+            onRelaxFilters={handleRelaxCriteria}
+            onSaveSearch={() => setSaveSearchOpen(true)}
+            onReset={handleResetLocal}
+            canWidenBudget={showWidenAction}
+            canExpandArea={showExpandAreaAction}
+            canRelaxFilters={showRelaxAction}
+            widenLabel="Widen Price Range"
+            saveLabel="Save Search"
+            resetLabel="Show All Locations"
+          />
         </div>
       </div>
     </div>
@@ -798,7 +753,7 @@ export function PropertiesExplorerMap({
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Jump to city, state, or estate..."
+                      placeholder="Jump to city, province, or estate..."
                       className="h-9 w-full rounded-[4px] border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                     />
                     {searchQuery && (
@@ -964,7 +919,7 @@ export function PropertiesExplorerMap({
             </div>
 
             {regionOptions.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pt-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -972,7 +927,7 @@ export function PropertiesExplorerMap({
                     setSelectedId(null);
                   }}
                   className={cn(
-                    "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                    "shrink-0 cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                     activeRegion === "all"
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -990,7 +945,7 @@ export function PropertiesExplorerMap({
                       setSelectedId(null);
                     }}
                     className={cn(
-                      "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      "shrink-0 cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                       activeRegion === region
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -1112,7 +1067,7 @@ export function PropertiesExplorerMap({
               scrollWheelZoom={false}
               onMapReady={handleGoogleMapReady}
               onLoadError={() => setGoogleFailed(true)}
-              className="h-[clamp(26rem,58vh,38rem)] w-full rounded-none border-0"
+              className="h-[22rem] w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
             >
               {emptyOverlay}
             </GoogleMap>
@@ -1123,7 +1078,7 @@ export function PropertiesExplorerMap({
               scrollWheelZoom={false}
               allowLayerToggle={true}
               onMapReady={handleLeafletMapReady}
-              className="h-[clamp(26rem,58vh,38rem)] w-full rounded-none border-0"
+              className="h-[22rem] w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
             >
               {emptyOverlay}
             </LeafletMap>
@@ -1236,9 +1191,9 @@ export function PropertiesExplorerMap({
 
           {/* Selected Residence Floating Card */}
           {selectedProperty && selectedCoords && (
-            <div className="pointer-events-auto absolute right-3 bottom-3 left-3 z-[460] mx-auto max-w-md overflow-hidden rounded-[4px] border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
-              <div className="flex items-stretch gap-3 p-3">
-                <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+            <div className="pointer-events-auto absolute right-2.5 bottom-2.5 left-2.5 z-[460] mx-auto max-w-md overflow-hidden rounded-[4px] border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
+              <div className="flex items-stretch gap-2.5 p-2.5 sm:gap-3 sm:p-3">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary sm:w-24">
                   {selectedProperty.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img

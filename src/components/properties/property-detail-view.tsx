@@ -121,9 +121,9 @@ export function PropertyDetailView({
         </div>
 
         {/* Primary Listing Header: Title, Location, Price, Save Action */}
-        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border/70 pb-7 sm:mb-12 sm:pb-8 md:flex-row md:items-end">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground sm:gap-2.5">
               <span className="font-medium text-foreground">
                 {property.purpose === "buy"
                   ? "For Acquisition"
@@ -142,7 +142,7 @@ export function PropertyDetailView({
               />
             </div>
 
-            <h1 className="font-heading text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-5xl">
               {property.title}
             </h1>
 
@@ -162,21 +162,29 @@ export function PropertyDetailView({
               <span className="block text-xs text-muted-foreground md:text-right">
                 Offering Price
               </span>
-              <span className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <span className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {property.formattedPrice}
               </span>
             </div>
 
-            <PropertyDetailActions
-              propertyId={property.id}
-              propertyTitle={property.title}
-            />
+            <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
+              <PropertyDetailActions
+                propertyId={property.id}
+                propertyTitle={property.title}
+              />
+              <a
+                href="#inquire-privately"
+                className="inline-flex h-9 items-center justify-center rounded-[4px] bg-primary px-4 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 lg:hidden"
+              >
+                Inquire Privately
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Deliberate Rhythm: Overview & Inquiry Up Front; Secondary Specs Below */}
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-3">
-          <div className="space-y-12 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-14">
+          <div className="space-y-10 sm:space-y-12 lg:col-span-2">
             {/* Overview */}
             <section className="space-y-4">
               <h2 className="font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
@@ -223,7 +231,7 @@ export function PropertyDetailView({
           </div>
 
           {/* Primary Single Inquiry Column */}
-          <div className="lg:col-span-1">
+          <div id="inquire-privately" className="scroll-mt-24 lg:col-span-1">
             <div className="space-y-6 border-t border-border/70 pt-8 lg:sticky lg:top-28 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div className="border-b border-border pb-4">
                 <h2 className="font-heading text-2xl font-normal tracking-tight text-foreground">

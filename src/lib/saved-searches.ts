@@ -38,6 +38,11 @@ export function isWaterfrontProperty(property: Property): boolean {
     haystack.includes("beach") ||
     haystack.includes("lake") ||
     haystack.includes("coast") ||
+    haystack.includes("muskoka") ||
+    haystack.includes("georgian bay") ||
+    haystack.includes("harbour") ||
+    haystack.includes("okanagan") ||
+    haystack.includes("vancouver") ||
     haystack.includes("malibu")
   );
 }
