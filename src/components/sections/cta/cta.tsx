@@ -12,7 +12,7 @@ export function CTA() {
   return (
     <section id="contact" className="cv-auto w-full py-16 sm:py-24">
       <MotionReveal>
-        <div className="grid w-full overflow-hidden bg-card md:grid-cols-[0.95fr_1.05fr]">
+        <div className="mx-auto grid w-full overflow-hidden border-y border-border/80 bg-card shadow-xs md:grid-cols-[0.95fr_1.05fr]">
         <div className="relative order-1 min-h-[260px] md:order-2 md:min-h-[460px]">
           <Image
             src="/images/canadian-wooden-house.jpg"
@@ -42,7 +42,7 @@ export function CTA() {
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <Link
               href="/contact-us"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-[4px] bg-primary px-6 py-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-6 py-2.5 text-xs font-medium text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_2px_rgba(0,0,0,0.12)] transition-all hover:opacity-92 active:scale-[0.98]"
             >
               <span>Schedule a Viewing</span>
               <ArrowUpRight className="size-4" />

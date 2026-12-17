@@ -39,12 +39,12 @@ export default function PrivacyPreferencesPage() {
       <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
 
         {/* Plain-English Data Collection Overview */}
-        <section className="mb-8 rounded-[2px] border border-border bg-card p-6">
+        <section className="mb-8 rounded-xl border border-border bg-card p-6">
           <h2 className="text-base font-semibold text-foreground">
             How We Handle Your Information
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 text-xs leading-relaxed text-muted-foreground sm:grid-cols-2">
-            <div className="rounded-[2px] border border-border bg-secondary/40 p-4">
+            <div className="rounded-xl border border-border bg-secondary/40 p-4">
               <p className="font-semibold text-foreground">
                 1. Strictly Essential Storage
               </p>
@@ -54,7 +54,7 @@ export default function PrivacyPreferencesPage() {
                 across visits.
               </p>
             </div>
-            <div className="rounded-[2px] border border-border bg-secondary/40 p-4">
+            <div className="rounded-xl border border-border bg-secondary/40 p-4">
               <p className="font-semibold text-foreground">
                 2. Inquiries &amp; Listing Alerts
               </p>
@@ -68,7 +68,7 @@ export default function PrivacyPreferencesPage() {
         </section>
 
         {/* Interactive Toggle Controls */}
-        <section className="space-y-4 rounded-[2px] border border-border bg-card p-6">
+        <section className="space-y-4 rounded-xl border border-border bg-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div>
               <h2 className="text-base font-semibold text-foreground">
@@ -209,13 +209,13 @@ export default function PrivacyPreferencesPage() {
           </div>
 
           {preferences.updatedAt && (
-            <div className="flex items-center justify-between rounded-[4px] border border-success/30 bg-success/10 px-4 py-2.5 text-xs text-success">
+            <div className="flex items-center justify-between rounded-lg border border-success/30 bg-success/10 px-4 py-2.5 text-xs text-success">
               <span className="flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="size-4" />
                 Preferences saved cleanly in your browser.
               </span>
               <Link href="/properties" className="underline underline-offset-2">
-                Return to Portfolio →
+                Return to Portfolio 
               </Link>
             </div>
           )}

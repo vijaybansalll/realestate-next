@@ -232,8 +232,8 @@ export function PropertyInquiryModal({
               currentStep={1}
             />
             {/* Property Summary Card */}
-            <div className="flex items-center gap-3.5 rounded-[2px] border border-border bg-secondary/40 p-3">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-[2px] bg-secondary">
+            <div className="flex items-center gap-3.5 rounded-xl border border-border bg-secondary/40 p-3">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-secondary">
                 <Image
                   src={previewImage}
                   alt={property.title}
@@ -254,7 +254,7 @@ export function PropertyInquiryModal({
                   {property.location}
                 </p>
                 <p className="mt-1 text-xs font-medium text-foreground">
-                  {property.formattedPrice} • {property.bhk} BHK (
+                  {property.formattedPrice} - {property.bhk} BHK (
                   {property.homeAreaSqM} m²)
                 </p>
               </div>
@@ -278,7 +278,7 @@ export function PropertyInquiryModal({
                     onBlur={(e) => handleFieldBlur("name", e.target.value)}
                     placeholder="Lord / Lady / Dr. Harrison"
                     className={cn(
-                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
                       errors.name
                         ? "border-destructive focus:border-destructive"
                         : "border-border focus:border-foreground"
@@ -308,7 +308,7 @@ export function PropertyInquiryModal({
                     onBlur={(e) => handleFieldBlur("email", e.target.value)}
                     placeholder="harrison@estate-family.com"
                     className={cn(
-                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
                       errors.email
                         ? "border-destructive focus:border-destructive"
                         : "border-border focus:border-foreground"
@@ -337,7 +337,7 @@ export function PropertyInquiryModal({
                     onBlur={(e) => handleFieldBlur("phone", e.target.value)}
                     placeholder="+1 (555) 019-2834"
                     className={cn(
-                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
                       errors.phone
                         ? "border-destructive focus:border-destructive"
                         : "border-border focus:border-foreground"
@@ -368,7 +368,7 @@ export function PropertyInquiryModal({
                     onBlur={(e) => handleFieldBlur("message", e.target.value)}
                     placeholder="Discuss helicopter transfer, spatial staging, or NDA requirements..."
                     className={cn(
-                      "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
+                      "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none",
                       errors.message
                         ? "border-destructive focus:border-destructive"
                         : "border-border focus:border-foreground"

@@ -211,7 +211,7 @@ export function PropertyTable({
 
         <div className="flex max-w-full flex-wrap items-center gap-2 overflow-x-auto pb-1">
           {/* Purpose Filter Pills */}
-          <div className="inline-flex rounded-[4px] border border-border bg-secondary/50 p-1">
+          <div className="inline-flex rounded-lg border border-border bg-secondary/50 p-1">
             {["all", "buy", "rent"].map((purpose) => {
               const isSelected = purposeFilter === purpose;
               return (
@@ -220,7 +220,7 @@ export function PropertyTable({
                   key={purpose}
                   onClick={() => setPurposeFilter(purpose)}
                   className={cn(
-                    "relative cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3",
+                    "relative cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors sm:px-3",
                     isSelected
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -248,7 +248,7 @@ export function PropertyTable({
 
       {/* Stale Listing Freshness Review Callout */}
       {staleCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-accent/35 bg-card px-4 py-2.5 text-xs text-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent/35 bg-card px-4 py-2.5 text-xs text-foreground">
           <div className="flex items-center gap-2">
             <AlertTriangle className="size-4 shrink-0 text-accent" />
             <span>
@@ -272,7 +272,7 @@ export function PropertyTable({
       {/* Reveal Bulk Actions Only When Rows Are Selected */}
       {(onBulkUpdate || onBulkDelete || onExportProperties) &&
         selectedProperties.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-accent/40 bg-card px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-card px-3.5 py-2.5">
             <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
               <input
                 type="checkbox"
@@ -402,7 +402,7 @@ export function PropertyTable({
           Loading properties from database...
         </div>
       ) : filteredProperties.length === 0 ? (
-        <div className="rounded-[2px] border border-dashed border-border bg-card p-8 py-16 text-center">
+        <div className="rounded-xl border border-dashed border-border bg-card p-8 py-16 text-center">
           <p className="text-sm font-medium text-foreground">
             No properties matched your criteria.
           </p>
@@ -420,7 +420,7 @@ export function PropertyTable({
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-border overflow-hidden rounded-[2px] border border-border bg-card">
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {(onBulkUpdate || onBulkDelete || onExportProperties) && (
             <div className="flex items-center justify-between bg-secondary/40 px-4 py-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
               <label className="flex cursor-pointer items-center gap-2.5">
@@ -462,7 +462,7 @@ export function PropertyTable({
                     className="mt-1 size-4 shrink-0 cursor-pointer accent-accent sm:mt-0"
                   />
                 )}
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary sm:size-20">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary sm:size-20">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={
@@ -476,7 +476,7 @@ export function PropertyTable({
                   />
                   {Array.isArray(property.images) &&
                     property.images.length > 1 && (
-                      <span className="absolute right-1 bottom-1 rounded-[2px] bg-image-overlay/85 px-1 py-0.5 text-[9px] font-semibold text-image-overlay-foreground">
+                      <span className="absolute right-1 bottom-1 rounded-lg bg-image-overlay/85 px-1 py-0.5 text-[9px] font-semibold text-image-overlay-foreground">
                         +{property.images.length}
                       </span>
                     )}
@@ -562,7 +562,7 @@ export function PropertyTable({
                     <span className="flex items-center gap-1">
                       <BedIcon className="size-3" /> {property.bhk} BHK
                     </span>
-                    <span>•</span>
+                    <span>-</span>
                     <span className="flex items-center gap-1">
                       <Maximize2Icon className="size-3" /> {property.size}
                     </span>
@@ -585,7 +585,7 @@ export function PropertyTable({
                 <div className="flex items-center gap-1 sm:gap-1.5">
                   <Link
                     href={`/admin/properties/${property.id}/edit`}
-                    className="inline-flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
+                    className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
                     title="Edit Property"
                     aria-label="Edit Property"
                   >
@@ -597,7 +597,7 @@ export function PropertyTable({
                     variant="ghost"
                     onClick={() => handleDelete(property.id, property.title)}
                     disabled={deletingId === property.id}
-                    className="size-9 rounded-[4px] text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:size-8"
+                    className="size-9 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:size-8"
                     title="Delete Property"
                     aria-label="Delete Property"
                   >
@@ -607,7 +607,7 @@ export function PropertyTable({
                   <Link
                     href={`/properties/${property.id}`}
                     target="_blank"
-                    className="inline-flex size-9 items-center justify-center rounded-[4px] border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
+                    className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
                     title="View Public Listing"
                     aria-label="View Public Listing"
                   >

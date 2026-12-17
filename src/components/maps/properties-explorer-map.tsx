@@ -395,7 +395,7 @@ export function PropertiesExplorerMap({
               prop.formattedPrice,
               prop.currency
             ),
-            tooltip: `${prop.title} • ${prop.location}`,
+            tooltip: `${prop.title} - ${prop.location}`,
             active: isHighlighted,
             onHoverChange: (hovered) => {
               setHoveredId(hovered ? prop.id : null);
@@ -407,8 +407,8 @@ export function PropertiesExplorerMap({
         } else {
           const overlay = createGooglePricePillOverlay(maps, map, {
             position: cluster.center,
-            priceLabel: `${cluster.properties.length} Homes · ${cluster.minPriceLabel}+`,
-            tooltip: `${cluster.properties.length} properties — click to zoom in`,
+            priceLabel: `${cluster.properties.length} Homes - ${cluster.minPriceLabel}+`,
+            tooltip: `${cluster.properties.length} properties - click to zoom in`,
             active: true,
             onClick: () => fitAllProperties(cluster.properties),
           });
@@ -476,7 +476,7 @@ export function PropertiesExplorerMap({
         } else {
           const marker = L.marker([cluster.center.lat, cluster.center.lng], {
             icon: createPricePillMarkerIcon(L, {
-              priceLabel: `${cluster.properties.length} Homes · ${cluster.minPriceLabel}+`,
+              priceLabel: `${cluster.properties.length} Homes - ${cluster.minPriceLabel}+`,
               active: true,
             }),
             zIndexOffset: 550,
@@ -735,7 +735,7 @@ export function PropertiesExplorerMap({
       className={cn(
         "relative isolate z-0 w-full overflow-hidden bg-card",
         compact
-          ? "rounded-[4px] border border-border/80"
+          ? "rounded-lg border border-border/80"
           : "border-y border-border",
         className
       )}
@@ -754,7 +754,7 @@ export function PropertiesExplorerMap({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Jump to city, province, or estate..."
-                      className="h-9 w-full rounded-[4px] border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-border bg-background pr-8 pl-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                     />
                     {searchQuery && (
                       <button
@@ -768,7 +768,7 @@ export function PropertiesExplorerMap({
                     )}
                   </div>
 
-                  <div className="inline-flex rounded-[4px] border border-border bg-background p-1">
+                  <div className="inline-flex rounded-lg border border-border bg-background p-1">
                     {(["all", "buy", "rent"] as const).map((purpose) => (
                       <button
                         key={purpose}
@@ -778,7 +778,7 @@ export function PropertiesExplorerMap({
                           setMaxMapPrice(null);
                         }}
                         className={cn(
-                          "cursor-pointer rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors",
+                          "cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                           purposeFilter === purpose
                             ? "bg-primary text-primary-foreground"
                             : "text-muted-foreground hover:text-foreground"
@@ -801,7 +801,7 @@ export function PropertiesExplorerMap({
                         e.target.value ? Number(e.target.value) : null
                       )
                     }
-                    className="h-9 cursor-pointer rounded-[4px] border border-border bg-background px-2.5 text-xs text-foreground focus:border-accent focus:outline-none"
+                    className="h-9 cursor-pointer rounded-lg border border-border bg-background px-2.5 text-xs text-foreground focus:border-accent focus:outline-none"
                   >
                     {mapPriceOptions.map((opt) => (
                       <option
@@ -865,7 +865,7 @@ export function PropertiesExplorerMap({
                 </Badge>
 
                 {visibleProperties.length > 0 && (
-                  <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-background">
+                  <div className="inline-flex h-8 items-center overflow-hidden rounded-lg border border-border bg-background">
                     <button
                       type="button"
                       onClick={() => handleStepProperty(-1)}
@@ -1012,7 +1012,7 @@ export function PropertiesExplorerMap({
                           : "hover:bg-secondary/30"
                     )}
                   >
-                    <div className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
                       {prop.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -1043,7 +1043,7 @@ export function PropertiesExplorerMap({
                         <span className="truncate">{prop.location}</span>
                       </p>
                       <p className="text-[10px] text-muted-foreground">
-                        {prop.bhk} BHK · {prop.homeAreaSqM} m²
+                        {prop.bhk} BHK - {prop.homeAreaSqM} m²
                       </p>
                     </div>
                   </button>
@@ -1130,7 +1130,7 @@ export function PropertiesExplorerMap({
           {/* Clean Floating Pin Navigator in Compact Mode */}
           {compact && visibleProperties.length > 0 && (
             <div className="pointer-events-auto absolute top-3 left-3 z-[460] flex items-center gap-1.5">
-              <div className="inline-flex h-8 items-center overflow-hidden rounded-[4px] border border-border bg-popover/90 text-popover-foreground shadow-sm backdrop-blur-md">
+              <div className="inline-flex h-8 items-center overflow-hidden rounded-lg border border-border bg-popover/90 text-popover-foreground shadow-sm backdrop-blur-md">
                 <button
                   type="button"
                   onClick={() => handleStepProperty(-1)}
@@ -1171,7 +1171,7 @@ export function PropertiesExplorerMap({
                     setSelectedId(null);
                     fitAllProperties(visibleProperties);
                   }}
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[4px] border border-border bg-popover/90 px-2.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md transition-colors hover:bg-secondary"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-border bg-popover/90 px-2.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md transition-colors hover:bg-secondary"
                 >
                   <Globe className="size-3.5 text-muted-foreground" />
                   <span>Reset</span>
@@ -1181,7 +1181,7 @@ export function PropertiesExplorerMap({
               <button
                 type="button"
                 onClick={() => setSaveSearchOpen(true)}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[4px] border border-primary bg-primary px-2.5 text-[11px] font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-primary bg-primary px-2.5 text-[11px] font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
               >
                 <Bell className="size-3" />
                 <span>Save Search</span>
@@ -1191,9 +1191,9 @@ export function PropertiesExplorerMap({
 
           {/* Selected Residence Floating Card */}
           {selectedProperty && selectedCoords && (
-            <div className="pointer-events-auto absolute right-2.5 bottom-2.5 left-2.5 z-[460] mx-auto max-w-md overflow-hidden rounded-[4px] border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
+            <div className="pointer-events-auto absolute right-2.5 bottom-2.5 left-2.5 z-[460] mx-auto max-w-md overflow-hidden rounded-lg border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
               <div className="flex items-stretch gap-2.5 p-2.5 sm:gap-3 sm:p-3">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary sm:w-24">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary sm:w-24">
                   {selectedProperty.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -1220,7 +1220,7 @@ export function PropertiesExplorerMap({
                         type="button"
                         onClick={() => setSelectedId(null)}
                         aria-label="Close property preview"
-                        className="cursor-pointer rounded-[2px] p-0.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                        className="cursor-pointer rounded-lg p-0.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                       >
                         <X className="size-3.5" />
                       </button>
@@ -1244,7 +1244,7 @@ export function PropertiesExplorerMap({
 
                     <Link
                       href={`/properties/${selectedProperty.id}`}
-                      className="inline-flex h-7 items-center gap-1 rounded-[4px] bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                      className="inline-flex h-7 items-center gap-1 rounded-lg bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
                     >
                       <span>View</span>
                       <ArrowUpRight className="size-3" />

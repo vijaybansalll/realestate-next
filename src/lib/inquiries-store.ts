@@ -253,7 +253,7 @@ export async function cancelInquiryByVisitor(
   }
   const updated = await updateInquiryRecord(id, {
     status: "closed",
-    notes: `${match.notes ? `${match.notes} · ` : ""}Cancelled by visitor`,
+    notes: `${match.notes ? `${match.notes} - ` : ""}Cancelled by visitor`,
   });
   return { data: updated.data, isLiveSupabase: updated.isLiveSupabase };
 }

@@ -26,13 +26,13 @@ function MapSectionSkeleton({ compact = false }: { compact?: boolean }) {
       className={cn(
         "w-full overflow-hidden bg-card",
         compact
-          ? "rounded-[4px] border border-border/80"
+          ? "rounded-lg border border-border/80"
           : "border-y border-border"
       )}
     >
       {!compact && (
         <div className="w-full border-b border-border px-5 py-5 sm:px-8 lg:px-14">
-          <div className="h-9 w-64 animate-pulse rounded-[4px] bg-secondary" />
+          <div className="h-9 w-64 animate-pulse rounded-lg bg-secondary" />
         </div>
       )}
       <div className="flex h-[clamp(26rem,58vh,38rem)] w-full animate-pulse items-center justify-center bg-secondary">

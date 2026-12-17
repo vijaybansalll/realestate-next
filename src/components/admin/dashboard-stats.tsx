@@ -72,7 +72,7 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
         <MotionStaggerItem key={s.label} hoverLift>
           <Link
             href={s.href}
-            className="group block h-full rounded-[2px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="group block h-full rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <Card
               size="sm"

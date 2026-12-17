@@ -165,7 +165,7 @@ export function MotionLayoutPill({
       layoutId={layoutId}
       transition={MOTION_SPRING}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 rounded-[3px]", className)}
+      className={cn("pointer-events-none absolute inset-0 rounded-md", className)}
     />
   );
 }

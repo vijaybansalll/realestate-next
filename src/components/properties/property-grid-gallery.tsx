@@ -144,7 +144,7 @@ export function PropertyGridGallery({
         className
       )}
     >
-      {/* Editorial Gallery Stage — swipeable mobile carousel, 3-photo mosaic on desktop */}
+      {/* Editorial Gallery Stage - swipeable mobile carousel, 3-photo mosaic on desktop */}
       <div
         data-page-hero={asHero ? "true" : undefined}
         className="relative grid grid-cols-1 bg-[#171716] md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
@@ -296,7 +296,7 @@ export function PropertyGridGallery({
               type="button"
               onClick={prevImage}
               aria-label="Previous gallery photo"
-              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
+              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -316,7 +316,7 @@ export function PropertyGridGallery({
                   aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
                   aria-current={activeIdx === i ? "true" : undefined}
                   className={cn(
-                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[4px] border transition-opacity",
+                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-lg border transition-opacity",
                     activeIdx === i
                       ? "border-transparent opacity-100"
                       : "border-border opacity-65 hover:opacity-100"
@@ -336,7 +336,7 @@ export function PropertyGridGallery({
                       layoutId="gallery-thumb-active-ring"
                       transition={MOTION_SPRING}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-[4px] ring-2 ring-accent ring-inset"
+                      className="pointer-events-none absolute inset-0 rounded-lg ring-2 ring-accent ring-inset"
                     />
                   )}
                 </button>
@@ -347,7 +347,7 @@ export function PropertyGridGallery({
               type="button"
               onClick={nextImage}
               aria-label="Next gallery photo"
-              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
+              className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:bg-secondary/70 md:flex"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -359,11 +359,11 @@ export function PropertyGridGallery({
         <button
           type="button"
           onClick={() => openLightbox(activeIdx)}
-          className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-secondary/70 md:w-auto md:border-0 md:bg-transparent md:px-0 md:py-0 md:text-muted-foreground md:hover:bg-transparent md:hover:text-foreground"
+          className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-secondary/70 md:w-auto md:border-0 md:bg-transparent md:px-0 md:py-0 md:text-muted-foreground md:hover:bg-transparent md:hover:text-foreground"
         >
           <Grid3x3 className="size-3.5 text-accent" />
           <span>
-            {activeIdx + 1} of {displayImages.length} · Expand gallery
+            {activeIdx + 1} of {displayImages.length} - Expand gallery
           </span>
         </button>
       </div>
@@ -387,14 +387,14 @@ export function PropertyGridGallery({
               <span className="text-xs font-semibold tracking-wider text-accent uppercase">
                 Estate Gallery
               </span>
-              <span className="text-xs text-muted-foreground">•</span>
+              <span className="text-xs text-muted-foreground">-</span>
               <span className="max-w-xs truncate text-sm font-medium text-foreground sm:max-w-md">
                 {title}
               </span>
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="rounded-[4px] border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span className="rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
                 {activeIdx + 1} / {displayImages.length}
               </span>
 
@@ -402,7 +402,7 @@ export function PropertyGridGallery({
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close photo gallery"
-                className="flex size-9 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary"
+                className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary"
               >
                 <X className="size-4" />
               </button>
@@ -420,7 +420,7 @@ export function PropertyGridGallery({
               type="button"
               onClick={prevImage}
               aria-label="Previous photo"
-              className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-[4px] border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:left-6 sm:size-12"
+              className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:left-6 sm:size-12"
             >
               <ChevronLeft className="size-6" />
             </button>
@@ -456,7 +456,7 @@ export function PropertyGridGallery({
               type="button"
               onClick={nextImage}
               aria-label="Next photo"
-              className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-[4px] border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:right-6 sm:size-12"
+              className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:right-6 sm:size-12"
             >
               <ChevronRight className="size-6" />
             </button>
@@ -472,7 +472,7 @@ export function PropertyGridGallery({
                   onClick={() => setActiveIdx(i)}
                   aria-label={`Jump to photo ${i + 1}`}
                   className={cn(
-                    "relative h-14 w-20 shrink-0 overflow-hidden rounded-[4px] border transition-all duration-200",
+                    "relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-200",
                     activeIdx === i
                       ? "border-accent ring-2 ring-accent/30"
                       : "border-border opacity-60 hover:opacity-100"

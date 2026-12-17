@@ -140,7 +140,7 @@ export default function PropertiesAdminPage() {
           "Supabase is not configured; listing was removed from browser cache only.",
       });
     } else {
-      toast.error("Database Delete Failed — Removed Locally Only", {
+      toast.error("Database Delete Failed - Removed Locally Only", {
         description:
           res.error ||
           "Could not confirm deletion with Supabase. The listing may reappear on database refresh.",
@@ -382,7 +382,7 @@ export default function PropertiesAdminPage() {
       {/* Supabase Connection Warning Banner */}
       {dbStatus &&
         (!isLiveDb || dbStatus.isPermissionDenied || !dbStatus.tableExists) && (
-          <div className="rounded-[2px] border border-accent/40 bg-card p-4 text-foreground">
+          <div className="rounded-xl border border-accent/40 bg-card p-4 text-foreground">
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
               <div className="flex-1 space-y-1.5">
@@ -403,7 +403,7 @@ export default function PropertiesAdminPage() {
                   {dbStatus.isPermissionDenied ? (
                     <>
                       The{" "}
-                      <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                      <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                         public.properties
                       </code>{" "}
                       table exists, but Postgres denied access to the API key
@@ -415,7 +415,7 @@ export default function PropertiesAdminPage() {
                   ) : (
                     <>
                       Table{" "}
-                      <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                      <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                         public.properties
                       </code>{" "}
                       does not exist in your Supabase project
@@ -446,7 +446,7 @@ export default function PropertiesAdminPage() {
                   >
                     Open Supabase SQL Editor <ExternalLink className="size-3" />
                   </a>
-                  <span className="text-border">•</span>
+                  <span className="text-border">-</span>
                   <span className="text-muted-foreground">
                     Run{" "}
                     <strong className="text-foreground">

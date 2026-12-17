@@ -261,7 +261,7 @@ function SavedPropertiesContent() {
                 href="/saved"
                 className="text-xs font-medium text-accent underline underline-offset-4"
               >
-                Open My Own Saved Hub →
+                Open My Own Saved Hub 
               </Link>
             </div>
 
@@ -306,7 +306,7 @@ function SavedPropertiesContent() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-[3px] border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
+                      <span className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-foreground">
                         Ref: {inq.confirmationCode}
                       </span>
                       <span
@@ -327,7 +327,7 @@ function SavedPropertiesContent() {
                     {inq.propertyLocation && (
                       <p className="mt-0.5 text-muted-foreground">
                         {inq.propertyLocation}
-                        {inq.propertyPrice ? ` · ${inq.propertyPrice}` : ""}
+                        {inq.propertyPrice ? ` - ${inq.propertyPrice}` : ""}
                       </p>
                     )}
                     {inq.message && (
@@ -343,7 +343,7 @@ function SavedPropertiesContent() {
                         href={`/properties/${inq.propertyId}`}
                         className="font-medium text-accent hover:underline"
                       >
-                        View Listing →
+                        View Listing 
                       </Link>
                     ) : (
                       <span />
@@ -449,12 +449,12 @@ function SavedPropertiesContent() {
                                 ? "matching estate"
                                 : "matching estates"}
                               {search.email
-                                ? ` · Email alerts to ${search.email}`
-                                : " · Tracked in browser"}
+                                ? ` - Email alerts to ${search.email}`
+                                : " - Tracked in browser"}
                             </p>
                           </div>
 
-                          <div className="flex items-center gap-1 rounded-[4px] border border-border bg-background p-0.5">
+                          <div className="flex items-center gap-1 rounded-lg border border-border bg-background p-0.5">
                             {(["instant", "daily", "weekly"] as const).map(
                               (freq) => (
                                 <button
@@ -467,7 +467,7 @@ function SavedPropertiesContent() {
                                     )
                                   }
                                   className={cn(
-                                    "cursor-pointer rounded-[3px] px-2 py-1 text-[11px] font-medium capitalize transition-colors",
+                                    "cursor-pointer rounded-md px-2 py-1 text-[11px] font-medium capitalize transition-colors",
                                     search.frequency === freq
                                       ? "bg-primary text-primary-foreground"
                                       : "text-muted-foreground hover:text-foreground"
@@ -514,7 +514,7 @@ function SavedPropertiesContent() {
                         </div>
 
                         {diff.totalChanges > 0 ? (
-                          <div className="space-y-2 rounded-[4px] border border-border/80 bg-background p-3">
+                          <div className="space-y-2 rounded-lg border border-border/80 bg-background p-3">
                             <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                               Changes Since Last Check
                             </p>
@@ -545,14 +545,14 @@ function SavedPropertiesContent() {
                                       href={`/properties/${change.property.id}`}
                                       className="shrink-0 text-[11px] font-medium text-accent hover:underline"
                                     >
-                                      View →
+                                      View 
                                     </Link>
                                   </li>
                                 ))}
                             </ul>
                           </div>
                         ) : (
-                          <p className="rounded-[4px] border border-border/60 bg-background/60 px-3 py-2 text-xs text-muted-foreground">
+                          <p className="rounded-lg border border-border/60 bg-background/60 px-3 py-2 text-xs text-muted-foreground">
                             All {diff.matches.length} matches are up to date
                             since your last check.
                           </p>
@@ -567,7 +567,7 @@ function SavedPropertiesContent() {
                               onClick={() =>
                                 checkSavedSearch(search.id, properties)
                               }
-                              className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-accent"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-accent"
                             >
                               <CheckCheck className="size-3 text-accent" />
                               Mark Seen
@@ -577,7 +577,7 @@ function SavedPropertiesContent() {
                             type="button"
                             onClick={() => removeSavedSearch(search.id)}
                             aria-label={`Delete saved search ${search.name}`}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-destructive"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-secondary hover:text-destructive"
                           >
                             <Trash2 className="size-3" />
                             Delete
@@ -704,7 +704,7 @@ function SavedPropertiesContent() {
                         />
 
                         {/* Private Notes & Shortlist Labels Editor */}
-                        <div className="space-y-2.5 rounded-[4px] border border-border bg-card p-3.5 text-xs">
+                        <div className="space-y-2.5 rounded-lg border border-border bg-card p-3.5 text-xs">
                           <label className="flex items-center gap-1.5 font-medium text-foreground">
                             <StickyNote className="size-3.5 text-accent" />
                             <span>Private Note</span>
@@ -719,7 +719,7 @@ function SavedPropertiesContent() {
                               })
                             }
                             placeholder='e.g. "Check afternoon light in living room"'
-                            className="w-full rounded-[4px] border border-border bg-background p-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                            className="w-full rounded-lg border border-border bg-background p-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                           />
 
                           <div className="space-y-1.5">
@@ -742,7 +742,7 @@ function SavedPropertiesContent() {
                                         : "border-border bg-background text-muted-foreground hover:text-foreground"
                                     )}
                                   >
-                                    {assigned ? `✓ ${lbl}` : `+ ${lbl}`}
+                                    {assigned ? `${lbl}` : `+ ${lbl}`}
                                   </button>
                                 );
                               })}

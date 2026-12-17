@@ -96,7 +96,7 @@ export function PropertyDetailView({
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             <span>Back to Estates</span>
@@ -129,11 +129,11 @@ export function PropertyDetailView({
                   ? "For Acquisition"
                   : "Private Lease"}
               </span>
-              <span>·</span>
+              <span>-</span>
               <span className="capitalize">{property.type}</span>
-              <span>·</span>
+              <span>-</span>
               <span>
-                {property.bhk} BHK · {property.homeAreaSqM} m²
+                {property.bhk} BHK - {property.homeAreaSqM} m²
               </span>
               <ListingStatusBadge status={listingStatus} />
               <PropertyVerifiedBadge
@@ -174,7 +174,7 @@ export function PropertyDetailView({
               />
               <a
                 href="#inquire-privately"
-                className="inline-flex h-9 items-center justify-center rounded-[4px] bg-primary px-4 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 lg:hidden"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground shadow-xs transition-all hover:opacity-92 active:scale-[0.98] lg:hidden"
               >
                 Inquire Privately
               </a>
@@ -263,7 +263,7 @@ export function PropertyDetailView({
                 href="/properties"
                 className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                View Full Catalog →
+                View Full Catalog 
               </Link>
             </div>
 

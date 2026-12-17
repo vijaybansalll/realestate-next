@@ -34,7 +34,7 @@ export function PropertiesActiveChips({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.2, ease: MOTION_EASE }}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card py-1 pr-1.5 pl-3 text-xs font-medium text-foreground"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border/85 bg-card/90 py-1 pr-1.5 pl-3 text-xs font-medium text-foreground shadow-xs"
           >
             <span>{chip.label}</span>
             <Button
@@ -42,7 +42,7 @@ export function PropertiesActiveChips({
               variant="ghost"
               size="icon-xs"
               onClick={chip.onRemove}
-              className="size-6 cursor-pointer rounded-[3px] p-0 hover:bg-secondary"
+              className="size-6 cursor-pointer rounded-full p-0 hover:bg-secondary"
               aria-label={`Remove filter ${chip.label}`}
             >
               <X className="size-3.5" />
@@ -56,7 +56,7 @@ export function PropertiesActiveChips({
           variant="secondary"
           size="sm"
           onClick={onOpenSheet}
-          className="ml-1 min-h-8 cursor-pointer gap-1.5 rounded-[4px] px-3 text-xs"
+          className="ml-1 min-h-8 cursor-pointer gap-1.5 rounded-full px-3 text-xs"
         >
           <SlidersHorizontal className="size-3.5" />
           <span>Adjust Filters</span>

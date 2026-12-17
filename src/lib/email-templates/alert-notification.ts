@@ -80,7 +80,7 @@ export function renderSavedSearchAlertEmail(
                     </a>
                   </div>
                   <div style="font-size: 13px; color: ${textSecondary}; margin-bottom: 6px;">
-                    ${escapeHtml(item.location)} &bull; ${item.purpose === "rent" ? "For Lease" : "For Acquisition"}
+                    ${escapeHtml(item.location)} | ${item.purpose === "rent" ? "For Lease" : "For Acquisition"}
                   </div>
                   <div style="font-size: 14px; font-weight: 600; color: ${goldColor};">
                     ${escapeHtml(item.formattedPrice)}
@@ -142,7 +142,7 @@ export function renderSavedSearchAlertEmail(
   });
 
   const textLines = [
-    `${siteConfig.name} — ${searchLabel} (${frequencyLabel})`,
+    `${siteConfig.name} - ${searchLabel} (${frequencyLabel})`,
     "",
     payload.mode === "confirmation"
       ? `Your ${frequencyLabel} subscription is active. Matching listings: ${matchCount}.`
@@ -150,7 +150,7 @@ export function renderSavedSearchAlertEmail(
     "",
     ...topMatches.map(
       (item) =>
-        `- ${item.title} (${item.location}) — ${item.formattedPrice}: ${siteConfig.url}/properties/${encodeURIComponent(item.id)}`
+        `- ${item.title} (${item.location}) - ${item.formattedPrice}: ${siteConfig.url}/properties/${encodeURIComponent(item.id)}`
     ),
     "",
     `Browse all listings: ${siteConfig.url}/properties`,

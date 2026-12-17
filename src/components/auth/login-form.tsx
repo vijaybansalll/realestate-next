@@ -94,7 +94,7 @@ export function LoginForm() {
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4 sm:p-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-[4px] border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:gap-2 sm:text-sm"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:gap-2 sm:text-sm"
           aria-label="Back to home"
         >
           <ArrowLeft className="size-3.5 sm:size-4" />
@@ -107,7 +107,7 @@ export function LoginForm() {
       <div className="flex min-h-screen w-full">
         {/* Left Side: Login Form Section */}
         <div className="flex w-full flex-col items-center justify-center px-4 pt-20 pb-10 sm:p-12 lg:w-1/2">
-          <div className="relative flex w-full max-w-sm flex-col items-center rounded-[2px] border border-border bg-card p-6 sm:border-transparent sm:bg-transparent sm:p-8">
+          <div className="relative flex w-full max-w-sm flex-col items-center rounded-xl border border-border bg-card p-6 sm:border-transparent sm:bg-transparent sm:p-8">
             {/* Architectural Frame Accents (Desktop Only) */}
             <div className="absolute inset-x-0 top-0 w-[calc(100%+4rem)] -translate-x-8 border-t border-border max-sm:hidden" />
             <div className="absolute inset-x-0 bottom-0 w-[calc(100%+4rem)] -translate-x-8 border-b border-border max-sm:hidden" />
@@ -181,7 +181,7 @@ export function LoginForm() {
               {formState.errorMessage && (
                 <div
                   role="alert"
-                  className="rounded-[4px] border border-destructive/30 bg-destructive/10 p-2.5 text-center text-xs text-destructive"
+                  className="rounded-lg border border-destructive/30 bg-destructive/10 p-2.5 text-center text-xs text-destructive"
                 >
                   {formState.errorMessage}
                 </div>
@@ -190,7 +190,7 @@ export function LoginForm() {
               {formState.successMessage && (
                 <div
                   role="status"
-                  className="rounded-[4px] border border-success/30 bg-success/10 p-2.5 text-center text-xs text-success"
+                  className="rounded-lg border border-success/30 bg-success/10 p-2.5 text-center text-xs text-success"
                 >
                   {formState.successMessage}
                 </div>
@@ -212,11 +212,11 @@ export function LoginForm() {
               <div className="pt-2 text-center">
                 <span className="text-[11px] text-muted-foreground">
                   Demo access:{" "}
-                  <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                  <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                     admin
                   </code>{" "}
                   /{" "}
-                  <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                  <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                     password123
                   </code>
                 </span>

@@ -19,7 +19,7 @@ export default function GlobalError({
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-24 text-center text-foreground transition-colors duration-200">
       <div className="mx-auto max-w-md space-y-5">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-[4px] border border-destructive/30 bg-destructive/10 text-destructive">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-lg border border-destructive/30 bg-destructive/10 text-destructive">
           <AlertTriangle className="size-6" />
         </div>
 

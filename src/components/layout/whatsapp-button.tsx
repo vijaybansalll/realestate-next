@@ -43,7 +43,7 @@ export function WhatsAppButton({
         <WhatsAppIcon className="relative size-6" />
 
         {/* Tooltip on hover */}
-        <span className="pointer-events-none absolute right-full mr-3 hidden rounded-[4px] border border-border bg-popover px-3 py-1.5 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-lg transition-all duration-200 group-hover:block">
+        <span className="pointer-events-none absolute right-full mr-3 hidden rounded-lg border border-border bg-popover px-3 py-1.5 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-lg transition-all duration-200 group-hover:block">
           Chat with Concierge
         </span>
       </a>

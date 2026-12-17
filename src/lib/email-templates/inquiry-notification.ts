@@ -182,7 +182,7 @@ export function renderInquiryNotificationEmail(
                       Preferred Date
                     </td>
                     <td style="padding: 12px 18px; border-bottom: 1px solid ${dividerColor}; font-size: 14px; font-weight: 600; color: ${textColor};">
-                      🗓️ ${preferredDate}
+                      ${preferredDate}
                     </td>
                   </tr>`
                 : ""

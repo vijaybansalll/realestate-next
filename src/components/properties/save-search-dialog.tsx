@@ -190,7 +190,7 @@ export function SaveSearchDialog({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 12, scale: 0.97 }}
                 transition={{ duration: 0.25, ease: MOTION_EASE }}
-                className="pointer-events-auto w-full max-w-md overflow-hidden rounded-[8px] border border-border bg-popover text-popover-foreground shadow-2xl"
+                className="pointer-events-auto w-full max-w-md overflow-hidden rounded-2xl border border-border/85 bg-popover/95 text-popover-foreground shadow-2xl backdrop-blur-md"
               >
                 <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
                   <div>
@@ -206,14 +206,14 @@ export function SaveSearchDialog({
                     type="button"
                     onClick={() => handleOpenChange(false)}
                     aria-label="Close save search dialog"
-                    className="rounded-[4px] p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                    className="rounded-lg p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     <X className="size-4" />
                   </button>
                 </div>
 
                 <form onSubmit={handleSave} className="space-y-4 p-5">
-                  <div className="rounded-[4px] border border-border bg-secondary/40 px-3.5 py-2.5 text-xs">
+                  <div className="rounded-lg border border-border bg-secondary/40 px-3.5 py-2.5 text-xs">
                     <span className="font-medium text-foreground">
                       Currently matches {currentMatchCount}{" "}
                       {currentMatchCount === 1 ? "property" : "properties"}
@@ -239,7 +239,7 @@ export function SaveSearchDialog({
                       value={name}
                       onChange={(e) => setCustomName(e.target.value)}
                       placeholder="e.g., West Vancouver Under CA$15M"
-                      className="h-10 w-full rounded-[4px] border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                     />
                   </div>
 
@@ -256,7 +256,7 @@ export function SaveSearchDialog({
                             type="button"
                             onClick={() => setFrequency(opt.value)}
                             className={cn(
-                              "relative cursor-pointer rounded-[4px] py-2 text-xs font-medium transition-colors",
+                              "relative cursor-pointer rounded-lg py-2 text-xs font-medium transition-colors",
                               active
                                 ? "text-foreground"
                                 : "text-muted-foreground hover:text-foreground"
@@ -265,7 +265,7 @@ export function SaveSearchDialog({
                             {active && (
                               <MotionLayoutPill
                                 layoutId="save-search-frequency-pill"
-                                className="rounded-[4px] bg-card shadow-xs"
+                                className="rounded-lg bg-card shadow-xs"
                               />
                             )}
                             <span className="relative z-10">{opt.label}</span>
@@ -300,7 +300,7 @@ export function SaveSearchDialog({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com for inbox alerts"
-                      className="h-10 w-full rounded-[4px] border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                     />
                   </div>
 

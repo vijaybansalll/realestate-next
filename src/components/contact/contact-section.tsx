@@ -384,7 +384,7 @@ function ContactForm() {
         </Field>
       </FieldGroup>
       <Button
-        className="mt-6 min-h-11 w-full cursor-pointer rounded-[4px] font-medium"
+        className="mt-6 min-h-11 w-full cursor-pointer rounded-lg font-medium"
         variant="primary"
         type="submit"
         disabled={isSubmitting}

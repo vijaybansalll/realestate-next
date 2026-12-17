@@ -44,11 +44,11 @@ export function ThemeToggle({
                 : "text-foreground hover:text-accent"
             )
           : cn(
-              "rounded-[4px] border",
+              "rounded-lg border shadow-xs",
               showLabel ? "h-9 px-3" : "size-9",
               isTransparent
                 ? "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:border-white/70 hover:bg-[#171716]/60"
-                : "border-border bg-card text-foreground hover:bg-secondary"
+                : "border-border bg-card text-foreground hover:border-foreground/20 hover:bg-secondary/80"
             ),
         className
       )}

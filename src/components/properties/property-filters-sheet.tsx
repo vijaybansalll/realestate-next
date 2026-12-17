@@ -224,7 +224,7 @@ export function PropertyFiltersSheet({
                 value={filters.search}
                 onChange={(e) => onFilterChange("search", e.target.value)}
                 placeholder="Search title, location, architectural features..."
-                className="h-10 w-full rounded-[3px] border border-border/80 bg-background py-2 pr-9 pl-9 text-xs text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus:outline-none sm:text-sm"
+                className="h-10 w-full rounded-md border border-border/80 bg-background py-2 pr-9 pl-9 text-xs text-foreground transition-colors placeholder:text-muted-foreground focus:border-accent focus:outline-none sm:text-sm"
               />
               {filters.search && (
                 <Button
@@ -232,7 +232,7 @@ export function PropertyFiltersSheet({
                   variant="secondary"
                   size="icon-xs"
                   onClick={() => onFilterChange("search", "")}
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-[4px]"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-lg"
                   aria-label="Clear search"
                 >
                   <X className="size-3.5" />
@@ -258,10 +258,10 @@ export function PropertyFiltersSheet({
                   )
                 }
               >
-                <SelectTrigger className="h-10 w-full rounded-[4px] border-border bg-background py-2 text-xs text-foreground">
+                <SelectTrigger className="h-10 w-full rounded-lg border-border bg-background py-2 text-xs text-foreground">
                   <SelectValue placeholder="All Property Types" />
                 </SelectTrigger>
-                <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground shadow-lg">
+                <SelectContent className="z-50 rounded-lg border-border bg-popover text-xs text-popover-foreground shadow-lg">
                   {PROPERTY_TYPE_OPTIONS.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
                       {opt.label}
@@ -281,10 +281,10 @@ export function PropertyFiltersSheet({
                 value={filters.location}
                 onValueChange={(val) => onFilterChange("location", val)}
               >
-                <SelectTrigger className="h-10 w-full rounded-[4px] border-border bg-background py-2 text-xs text-foreground">
+                <SelectTrigger className="h-10 w-full rounded-lg border-border bg-background py-2 text-xs text-foreground">
                   <SelectValue placeholder="All Locations" />
                 </SelectTrigger>
-                <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground shadow-lg">
+                <SelectContent className="z-50 rounded-lg border-border bg-popover text-xs text-popover-foreground shadow-lg">
                   {LOCATION_OPTIONS.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
                       {opt.label}
@@ -330,7 +330,7 @@ export function PropertyFiltersSheet({
                       onFilterChange("maxBudget", p.max);
                     }}
                     className={cn(
-                      "h-8 cursor-pointer rounded-[4px] px-2.5 text-xs font-medium transition-colors",
+                      "h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium transition-colors",
                       isSelected &&
                         "border-primary bg-primary text-primary-foreground"
                     )}
@@ -348,7 +348,7 @@ export function PropertyFiltersSheet({
               type="button"
               onClick={() => setShowMoreFilters((prev) => !prev)}
               aria-expanded={showMoreFilters}
-              className="flex h-9 w-full cursor-pointer items-center justify-between rounded-[4px] px-1 text-left text-xs font-semibold text-foreground hover:text-accent"
+              className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg px-1 text-left text-xs font-semibold text-foreground hover:text-accent"
             >
               <span>More filters</span>
               <ChevronDown
@@ -521,10 +521,10 @@ export function PropertyFiltersSheet({
                           onFilterChange("commercialUseType", val)
                         }
                       >
-                        <SelectTrigger className="h-9 rounded-[4px] border-border bg-background text-xs">
+                        <SelectTrigger className="h-9 rounded-lg border-border bg-background text-xs">
                           <SelectValue placeholder="All Use Types" />
                         </SelectTrigger>
-                        <SelectContent className="z-[90] rounded-[4px] border-border bg-popover text-xs">
+                        <SelectContent className="z-[90] rounded-lg border-border bg-popover text-xs">
                           {COMMERCIAL_USE_TYPES.map((useType) => (
                             <SelectItem key={useType} value={useType}>
                               {useType === "all" ? "All Use Types" : useType}
@@ -544,10 +544,10 @@ export function PropertyFiltersSheet({
                           onFilterChange("commercialLeaseTerm", val)
                         }
                       >
-                        <SelectTrigger className="h-9 rounded-[4px] border-border bg-background text-xs">
+                        <SelectTrigger className="h-9 rounded-lg border-border bg-background text-xs">
                           <SelectValue placeholder="Any Term" />
                         </SelectTrigger>
-                        <SelectContent className="z-[90] rounded-[4px] border-border bg-popover text-xs">
+                        <SelectContent className="z-[90] rounded-lg border-border bg-popover text-xs">
                           {COMMERCIAL_LEASE_TERMS.map((term) => (
                             <SelectItem key={term} value={term}>
                               {term === "all" ? "Any Term" : term}
@@ -568,7 +568,7 @@ export function PropertyFiltersSheet({
                           onFilterChange("commercialZoning", e.target.value)
                         }
                         placeholder="e.g. C-2, MU-1"
-                        className="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
                       />
                     </div>
 
@@ -587,7 +587,7 @@ export function PropertyFiltersSheet({
                             Math.max(0, Number(e.target.value) || 0)
                           )
                         }
-                        className="h-9 w-full rounded-[4px] border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
                       />
                     </div>
                   </div>

@@ -34,7 +34,7 @@ export function PropertiesEmptyState({
       </h3>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
         {activeChips.length > 0
-          ? "Widen your price ceiling, expand to all locations, or relax extra criteria with one click — or save this search for future alerts."
+          ? "Widen your price ceiling, expand to all locations, or relax extra criteria with one click - or save this search for future alerts."
           : "Try refreshing or saving a custom search alert to hear as new listings launch."}
       </p>
 

@@ -80,7 +80,7 @@ export function renderViewingRequestEmail(
                 Location
               </td>
               <td style="padding: 12px 18px; border-bottom: 1px solid ${dividerColor}; font-size: 13px; color: ${textSecondary};">
-                📍 ${propertyLocation}
+                ${propertyLocation}
               </td>
             </tr>
             <tr>
@@ -96,7 +96,7 @@ export function renderViewingRequestEmail(
                 Requested Date
               </td>
               <td style="padding: 12px 18px; border-bottom: 1px solid ${dividerColor}; font-size: 14px; font-weight: 600; color: ${textColor};">
-                🗓️ ${preferredDate}
+                ${preferredDate}
               </td>
             </tr>
             <tr>
@@ -121,19 +121,19 @@ export function renderViewingRequestEmail(
           </div>
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 13px; line-height: 1.6; color: ${textSecondary};">
             <tr>
-              <td style="padding-bottom: 6px; vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">&bull;</td>
+              <td style="padding-bottom: 6px; vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">|</td>
               <td style="padding-bottom: 6px; padding-left: 8px;">
                 <strong>Discreet Arrival:</strong> Secure private parking and gate clearance arranged in advance.
               </td>
             </tr>
             <tr>
-              <td style="padding-bottom: 6px; vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">&bull;</td>
+              <td style="padding-bottom: 6px; vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">|</td>
               <td style="padding-bottom: 6px; padding-left: 8px;">
                 <strong>Architectural Briefing:</strong> A tailored dossier containing site context, architectural details, and deed particulars.
               </td>
             </tr>
             <tr>
-              <td style="vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">&bull;</td>
+              <td style="vertical-align: top; width: 16px; color: ${goldColor}; font-weight: bold;">|</td>
               <td style="padding-left: 8px;">
                 <strong>Dedicated Partner:</strong> Unhurried private walkthrough accompanied by an executive advisor.
               </td>

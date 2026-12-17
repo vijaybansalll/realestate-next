@@ -398,7 +398,7 @@ export function suggestSavedSearchName(filters: {
     );
   }
 
-  return parts.join(" · ");
+  return parts.join(" - ");
 }
 
 export function extractCriteriaFromCatalogFilters(

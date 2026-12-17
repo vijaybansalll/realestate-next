@@ -249,7 +249,7 @@ function PropertiesCatalogContent({
                     className="h-9 w-full cursor-pointer gap-1.5 text-xs sm:h-8 sm:w-auto"
                   >
                     <CheckCircle2 className="size-3.5 text-accent" />
-                    Yes — Save Preferences
+                    Yes - Save Preferences
                   </Button>
                   <Button
                     type="button"

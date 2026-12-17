@@ -241,7 +241,7 @@ export function PropertyDetailInquiryForm({
           currentStep={2}
           isCompleted={true}
         />
-        <div className="flex flex-col items-center justify-center rounded-[4px] border border-success/25 bg-success/5 p-6 text-center">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-success/25 bg-success/5 p-6 text-center">
           {cancelled ? (
             <XCircle className="mb-2 size-10 text-muted-foreground" />
           ) : (
@@ -251,7 +251,7 @@ export function PropertyDetailInquiryForm({
             {cancelled ? "Inquiry Request Cancelled" : "Inquiry Sent"}
           </h4>
           {confirmationCode && (
-            <span className="mt-1 rounded-[4px] border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
+            <span className="mt-1 rounded-lg border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
               Ref: {confirmationCode}
             </span>
           )}
@@ -278,7 +278,7 @@ export function PropertyDetailInquiryForm({
                 type="button"
                 disabled={cancelling}
                 onClick={handleCancelInquiry}
-                className="cursor-pointer rounded-[4px] border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-destructive"
+                className="cursor-pointer rounded-lg border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-destructive"
               >
                 {cancelling ? "Cancelling..." : "Cancel Request"}
               </button>
@@ -316,7 +316,7 @@ export function PropertyDetailInquiryForm({
       <button
         type="button"
         onClick={handleAttachAvailabilityPrompt}
-        className="flex w-full cursor-pointer items-center justify-between rounded-[4px] border border-accent/40 bg-accent/10 px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-accent/15"
+        className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-accent/15"
       >
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="size-3.5 text-accent" />
@@ -343,7 +343,7 @@ export function PropertyDetailInquiryForm({
             onChange={(e) => handleFieldChange("name", e.target.value)}
             onBlur={(e) => handleFieldBlur("name", e.target.value)}
             className={cn(
-              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
               errors.name
                 ? "border-destructive focus:border-destructive focus:ring-destructive/20"
                 : "border-border focus:border-ring focus:ring-ring/30"
@@ -373,7 +373,7 @@ export function PropertyDetailInquiryForm({
             onChange={(e) => handleFieldChange("email", e.target.value)}
             onBlur={(e) => handleFieldBlur("email", e.target.value)}
             className={cn(
-              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
               errors.email
                 ? "border-destructive focus:border-destructive focus:ring-destructive/20"
                 : "border-border focus:border-ring focus:ring-ring/30"
@@ -402,7 +402,7 @@ export function PropertyDetailInquiryForm({
             onChange={(e) => handleFieldChange("phone", e.target.value)}
             onBlur={(e) => handleFieldBlur("phone", e.target.value)}
             className={cn(
-              "w-full rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              "w-full rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
               errors.phone
                 ? "border-destructive focus:border-destructive focus:ring-destructive/20"
                 : "border-border focus:border-ring focus:ring-ring/30"
@@ -431,7 +431,7 @@ export function PropertyDetailInquiryForm({
             onChange={(e) => handleFieldChange("message", e.target.value)}
             onBlur={(e) => handleFieldBlur("message", e.target.value)}
             className={cn(
-              "w-full resize-none rounded-[4px] border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
+              "w-full resize-none rounded-lg border bg-card py-2.5 pr-3 pl-9 text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:outline-none",
               errors.message
                 ? "border-destructive focus:border-destructive focus:ring-destructive/20"
                 : "border-border focus:border-ring focus:ring-ring/30"

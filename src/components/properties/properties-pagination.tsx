@@ -114,7 +114,7 @@ export function PropertiesPagination({
         >
           <SelectTrigger
             size="sm"
-            className="h-8 w-18 rounded-[4px] border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
+            className="h-8 w-18 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
           >
             <SelectValue />
           </SelectTrigger>
@@ -136,7 +136,7 @@ export function PropertiesPagination({
       <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
         <span className="text-xs whitespace-nowrap text-neutral-600 dark:text-neutral-400">
           <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-            {startItem}–{endItem}
+            {startItem}-{endItem}
           </span>{" "}
           of{" "}
           <span className="font-semibold text-neutral-900 dark:text-neutral-100">
@@ -155,7 +155,7 @@ export function PropertiesPagination({
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => handlePageChange(page - 1)}
-                className="size-9 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
+                className="size-9 rounded-lg border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
               >
                 <ChevronLeftIcon className="size-4" />
               </Button>
@@ -167,7 +167,7 @@ export function PropertiesPagination({
                 return (
                   <PaginationItem key={`ellipsis-${idx}`}>
                     <span className="flex size-9 items-center justify-center text-xs text-muted-foreground sm:size-8">
-                      …
+                      ...
                     </span>
                   </PaginationItem>
                 );
@@ -181,7 +181,7 @@ export function PropertiesPagination({
                     size="icon-sm"
                     onClick={() => handlePageChange(item)}
                     className={cn(
-                      "size-9 rounded-[4px] text-xs font-medium transition-colors sm:size-8",
+                      "size-9 rounded-lg text-xs font-medium transition-colors sm:size-8",
                       isCurrent
                         ? "bg-primary text-primary-foreground"
                         : "border border-border bg-card text-foreground hover:bg-secondary/70"
@@ -204,7 +204,7 @@ export function PropertiesPagination({
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => handlePageChange(page + 1)}
-                className="size-9 rounded-[4px] border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
+                className="size-9 rounded-lg border border-border bg-card text-foreground disabled:pointer-events-none disabled:opacity-35 sm:size-8"
               >
                 <ChevronRightIcon className="size-4" />
               </Button>

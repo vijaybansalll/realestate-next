@@ -297,7 +297,7 @@ export function renderEmailBaseLayout({
                 <tr>
                   <td align="center" style="font-size: 12px; line-height: 1.6; color: ${colors.textMuted};">
                     <strong style="color: ${colors.textSecondary}; font-weight: 600;">${siteConfig.name} Private Advisory Concierge</strong><br>
-                    ${siteConfig.contact.address} &bull; <a href="tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}" style="color: ${colors.textMuted}; text-decoration: none;">${siteConfig.contact.phone}</a> &bull; <a href="mailto:${siteConfig.contact.email}" style="color: ${colors.textMuted}; text-decoration: none;">${siteConfig.contact.email}</a>
+                    ${siteConfig.contact.address} | <a href="tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}" style="color: ${colors.textMuted}; text-decoration: none;">${siteConfig.contact.phone}</a> | <a href="mailto:${siteConfig.contact.email}" style="color: ${colors.textMuted}; text-decoration: none;">${siteConfig.contact.email}</a>
                   </td>
                 </tr>
                 <tr>

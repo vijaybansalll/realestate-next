@@ -9,7 +9,7 @@ export const SPRING_PRESS = {
   mass: 0.6,
 } as const;
 
-/** Content swaps — label/icon slots trading places inside a control. */
+/** Content swaps - label/icon slots trading places inside a control. */
 export const SPRING_SWAP = {
   type: "spring",
   stiffness: 460,
@@ -17,7 +17,7 @@ export const SPRING_SWAP = {
   mass: 0.55,
 } as const;
 
-/** Shared-layout glides — pills, indicators and panels morphing between positions. */
+/** Shared-layout glides - pills, indicators and panels morphing between positions. */
 export const SPRING_LAYOUT = {
   type: "spring",
   stiffness: 360,
@@ -32,7 +32,7 @@ export const SPRING_MOUSE = {
   mass: 0.3,
 } as const;
 
-/** Dragged handles and fills (sliders) — critically damped `useSpring` config,
+/** Dragged handles and fills (sliders) - critically damped `useSpring` config,
  * so the value follows the pointer butterily and never rebounds off an end. */
 export const SPRING_GLIDE = {
   stiffness: 700,

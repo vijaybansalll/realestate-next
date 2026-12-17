@@ -47,7 +47,7 @@ export function RecentlyViewedSection({
           href="/saved"
           className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:underline"
         >
-          View Saved List →
+          View Saved List 
         </Link>
       </div>
 
@@ -56,7 +56,7 @@ export function RecentlyViewedSection({
           <Link
             key={prop.id}
             href={`/properties/${prop.id}`}
-            className="group overflow-hidden rounded-[2px] border border-border bg-card transition-colors hover:border-foreground/30"
+            className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,7 +70,7 @@ export function RecentlyViewedSection({
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-2 left-2 rounded-[2px] bg-image-overlay/85 px-2 py-0.5 text-xs font-semibold text-image-overlay-foreground backdrop-blur-xs">
+              <span className="absolute bottom-2 left-2 rounded-lg bg-image-overlay/85 px-2 py-0.5 text-xs font-semibold text-image-overlay-foreground backdrop-blur-xs">
                 {prop.formattedPrice}
               </span>
             </div>

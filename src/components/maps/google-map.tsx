@@ -275,7 +275,7 @@ export function GoogleMap({
     <div
       data-lenis-prevent={scrollWheelZoom ? "" : undefined}
       className={cn(
-        "relative isolate z-0 w-full overflow-hidden rounded-[2px] border border-border bg-secondary",
+        "relative isolate z-0 w-full overflow-hidden rounded-xl border border-border bg-secondary",
         className
       )}
     >
@@ -296,14 +296,14 @@ export function GoogleMap({
                 ? "Switch to Satellite View"
                 : "Switch to Map View"
             }
-            className="pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-border bg-popover/95 px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md transition-colors hover:bg-secondary"
+            className="pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-popover/95 px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md transition-colors hover:bg-secondary"
           >
             <Layers className="size-3.5 text-accent" />
             <span>{mapType === "roadmap" ? "Satellite" : "Map"}</span>
           </button>
 
           {/* Custom Theme-Matched Zoom Controls */}
-          <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-[4px] border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
+          <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
             <button
               type="button"
               onClick={handleZoomIn}

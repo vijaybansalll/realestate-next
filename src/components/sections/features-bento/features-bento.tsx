@@ -91,7 +91,7 @@ export function FeaturesBento() {
             >
               <Link
                 href={`/properties/${item.id}`}
-                className="group relative block h-full w-full overflow-hidden rounded-[2px] border border-border/70 bg-[#171716] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                className="group relative block h-full w-full overflow-hidden rounded-xl border border-border/80 bg-[#171716] shadow-sm transition-all duration-300 hover:border-accent/50 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 <Image
                   src={coverImage}

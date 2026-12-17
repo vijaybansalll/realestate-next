@@ -731,7 +731,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           reason: saveRes.failureReason || "database_error",
           message: errorMsg,
         });
-        toast.error("Database Save Failed — Cached Locally Only", {
+        toast.error("Database Save Failed - Cached Locally Only", {
           description: errorMsg,
           duration: 8000,
         });
@@ -825,14 +825,14 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
       {saveErrorBanner && (
         <div
           role="alert"
-          className="rounded-[2px] border border-destructive/50 bg-destructive/10 p-4 text-foreground"
+          className="rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-foreground"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" />
             <div className="flex-1 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-destructive">
-                  Database Save Failed — Local Browser Cache Only
+                  Database Save Failed - Local Browser Cache Only
                 </h3>
                 <Badge
                   variant="outline"
@@ -864,7 +864,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
       {/* Supabase Connection / Table Missing Warning Banner */}
       {dbStatus && (dbStatus.isPermissionDenied || !dbStatus.tableExists) && (
-        <div className="rounded-[2px] border border-accent/40 bg-card p-4 text-foreground">
+        <div className="rounded-xl border border-accent/40 bg-card p-4 text-foreground">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
             <div className="flex-1 space-y-1.5">
@@ -885,7 +885,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 {dbStatus.isPermissionDenied ? (
                   <>
                     The{" "}
-                    <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                    <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                       public.properties
                     </code>{" "}
                     table exists, but Postgres denied access to the API key role
@@ -896,7 +896,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 ) : (
                   <>
                     The database table{" "}
-                    <code className="rounded-[2px] bg-secondary px-1.5 py-0.5 font-mono text-foreground">
+                    <code className="rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-foreground">
                       public.properties
                     </code>{" "}
                     does not exist yet in your Supabase project
@@ -927,7 +927,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 >
                   Open Supabase SQL Editor <ExternalLink className="size-3" />
                 </a>
-                <span className="text-border">•</span>
+                <span className="text-border">-</span>
                 <span className="text-muted-foreground">
                   Run{" "}
                   <strong className="text-foreground">
@@ -945,7 +945,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
       {duplicateMatches.length > 0 && (
         <div
           role="status"
-          className="rounded-[2px] border border-accent/50 bg-card p-4 text-foreground"
+          className="rounded-xl border border-accent/50 bg-card p-4 text-foreground"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent" />
@@ -970,7 +970,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 {duplicateMatches.slice(0, 3).map((match) => (
                   <li
                     key={match.property.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-border bg-secondary/40 px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2"
                   >
                     <div>
                       <span className="font-semibold text-foreground">
@@ -980,7 +980,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                         ({match.property.location})
                       </span>
                       <span className="ml-2 text-accent">
-                        — {match.reasons.join(", ")}
+                        - {match.reasons.join(", ")}
                       </span>
                     </div>
                     <Link
@@ -1185,7 +1185,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   onChange={(e) => handleChange("description", e.target.value)}
                   rows={4}
                   placeholder="Describe architectural materials, daylight orientation, landscape setting, and sightlines..."
-                  className="w-full rounded-[4px] border border-input bg-card p-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 focus-visible:outline-none"
+                  className="w-full rounded-lg border border-input bg-card p-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 focus-visible:outline-none"
                 />
               </div>
             </CardContent>
@@ -1223,7 +1223,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-[2px] border-2 border-dashed p-5 text-center transition-all sm:p-8 ${
+                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-5 text-center transition-all sm:p-8 ${
                   dragActive
                     ? "border-accent bg-accent/10"
                     : "border-border bg-secondary/40 hover:border-foreground/30 hover:bg-secondary/70"
@@ -1259,7 +1259,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                       </span>
                     </div>
                     <p className="max-w-sm text-xs text-muted-foreground">
-                      Supports JPG, PNG, WEBP, AVIF — automatically resized and
+                      Supports JPG, PNG, WEBP, AVIF - automatically resized and
                       converted to WebP on upload.
                     </p>
                   </div>
@@ -1326,7 +1326,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                             setDraggedImageIndex(null);
                           }}
                           onDragEnd={() => setDraggedImageIndex(null)}
-                          className={`group relative aspect-[4/3] cursor-grab overflow-hidden rounded-[2px] border bg-secondary transition-all active:cursor-grabbing ${
+                          className={`group relative aspect-[4/3] cursor-grab overflow-hidden rounded-xl border bg-secondary transition-all active:cursor-grabbing ${
                             isDragging
                               ? "scale-[0.98] opacity-60 ring-2 ring-accent"
                               : isCover
@@ -1366,7 +1366,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                                     e.stopPropagation();
                                     handleMoveImage(index, index - 1);
                                   }}
-                                  className="flex size-6 cursor-pointer items-center justify-center rounded-[4px] bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
+                                  className="flex size-6 cursor-pointer items-center justify-center rounded-lg bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
                                   title="Move left"
                                   aria-label="Move photo left"
                                 >
@@ -1379,7 +1379,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                                     e.stopPropagation();
                                     handleMoveImage(index, index + 1);
                                   }}
-                                  className="flex size-6 cursor-pointer items-center justify-center rounded-[4px] bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
+                                  className="flex size-6 cursor-pointer items-center justify-center rounded-lg bg-image-overlay/85 text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay disabled:cursor-not-allowed disabled:opacity-40"
                                   title="Move right"
                                   aria-label="Move photo right"
                                 >
@@ -1393,7 +1393,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                                   e.stopPropagation();
                                   handleRemoveImage(index);
                                 }}
-                                className="flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-destructive text-destructive-foreground transition-opacity hover:opacity-90 sm:size-6"
+                                className="flex size-7 cursor-pointer items-center justify-center rounded-lg bg-destructive text-destructive-foreground transition-opacity hover:opacity-90 sm:size-6"
                                 title="Delete photo"
                                 aria-label="Delete photo"
                               >
@@ -1408,7 +1408,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                                   e.stopPropagation();
                                   handleSetCover(index);
                                 }}
-                                className="w-full cursor-pointer rounded-[4px] bg-image-overlay/90 py-1 text-center text-[10px] font-semibold text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay sm:text-[11px]"
+                                className="w-full cursor-pointer rounded-lg bg-image-overlay/90 py-1 text-center text-[10px] font-semibold text-image-overlay-foreground transition-colors hover:bg-image-overlay-foreground hover:text-image-overlay sm:text-[11px]"
                               >
                                 Set as Cover
                               </button>
@@ -1420,7 +1420,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-[2px] border border-dashed border-border bg-secondary/40 p-5 text-center">
+                <div className="rounded-xl border border-dashed border-border bg-secondary/40 p-5 text-center">
                   <p className="text-xs text-muted-foreground">
                     No images uploaded yet. Browse files above or paste an image
                     URL.
@@ -1489,7 +1489,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           {/* COLLAPSIBLE SECTION: ARCHITECTURAL DIMENSIONS & SPECS */}
           <MotionAccordion
             defaultOpen
-            className="rounded-[2px] border border-border bg-card"
+            className="rounded-xl border border-border bg-card"
             triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
             title={
               <span className="flex items-center gap-2">
@@ -1619,7 +1619,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
           <MotionAccordion
             defaultOpen
-            className="rounded-[2px] border border-border bg-card"
+            className="rounded-xl border border-border bg-card"
             triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
             title={
               <span className="flex items-center gap-2">
@@ -1762,7 +1762,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                         >
                           <span>
                             {poi.category}: {poi.name} ({poi.distance}
-                            {poi.travelTime ? ` · ${poi.travelTime}` : ""})
+                            {poi.travelTime ? ` - ${poi.travelTime}` : ""})
                           </span>
                           <button
                             type="button"
@@ -1793,7 +1793,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           {/* COLLAPSIBLE AMENITIES CHECKLIST */}
           <MotionAccordion
             defaultOpen
-            className="rounded-[2px] border border-border bg-card"
+            className="rounded-xl border border-border bg-card"
             triggerClassName="px-6 py-4 text-sm font-semibold text-foreground"
             title={
               <span className="flex items-center gap-2">
@@ -1861,7 +1861,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             "h-10 w-full justify-center text-xs sm:h-9 sm:w-auto"
           )}
         >
-          ← Cancel and Return
+          Cancel and Return
         </Link>
 
         <Button

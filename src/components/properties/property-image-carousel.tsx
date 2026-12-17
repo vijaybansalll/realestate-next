@@ -289,7 +289,7 @@ export function PropertyImageCarousel({
             type="button"
             onClick={scrollPrev}
             aria-label="Previous photo"
-            className="absolute top-1/2 left-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-[4px] bg-image-overlay/75 text-image-overlay-foreground opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay/95 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-80 sm:size-8"
+            className="absolute top-1/2 left-2.5 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-image-overlay-foreground/15 bg-image-overlay/80 text-image-overlay-foreground opacity-0 shadow-sm backdrop-blur-md transition-all duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-85"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -298,7 +298,7 @@ export function PropertyImageCarousel({
             type="button"
             onClick={scrollNext}
             aria-label="Next photo"
-            className="absolute top-1/2 right-2.5 z-20 flex size-7 -translate-y-1/2 items-center justify-center rounded-[4px] bg-image-overlay/75 text-image-overlay-foreground opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay/95 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-80 sm:size-8"
+            className="absolute top-1/2 right-2.5 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-image-overlay-foreground/15 bg-image-overlay/80 text-image-overlay-foreground opacity-0 shadow-sm backdrop-blur-md transition-all duration-200 group-hover:opacity-100 group-hover/carousel:opacity-100 hover:bg-image-overlay focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none max-sm:opacity-85"
           >
             <ChevronRight className="size-4" />
           </button>

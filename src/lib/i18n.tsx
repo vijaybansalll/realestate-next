@@ -15,7 +15,7 @@ import {
  */
 export type Messages = Record<string, string>;
 
-/** A language file: component namespace → any subset of that component's messages. */
+/** A language file: component namespace any subset of that component's messages. */
 export type LocaleMessages = Record<string, Partial<Messages>>;
 
 type LocaleContextValue = {
@@ -38,7 +38,7 @@ export interface LocaleProviderProps {
   /** BCP 47 tag, e.g. `de`, `pt-BR`. Drives `Intl` number formatting. */
   locale: string;
   /**
-   * Component namespace → translated strings. Missing keys fall back to English.
+   * Component namespace translated strings. Missing keys fall back to English.
    * Pass a stable object (a module constant, imported JSON or a memoized value):
    * a new object each render gives every translated component a new `t`.
    */
@@ -73,7 +73,7 @@ export function useMessages<T extends Messages>(
 ) {
   const { locale, messages } = useContext(LocaleContext);
   const provided = messages[namespace];
-  // Inline `labels={{ … }}` is a new object every render. Keying it by content
+  // Inline `labels={{ ... }}` is a new object every render. Keying it by content
   // keeps `t` one identity until a label changes, so effects and memos that
   // depend on `t` don't re-run per render, and render-time reads never lag.
   const labelsKey = labels ? JSON.stringify(labels) : "";

@@ -59,11 +59,11 @@ export function RecentlyUpdatedSection() {
             <Link
               key={prop.id}
               href={`/properties/${prop.id}`}
-              className="group flex items-center justify-between gap-3 rounded-[4px] border border-border/80 bg-background p-3 transition-colors hover:border-accent"
+              className="group flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-background p-3 transition-colors hover:border-accent"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-[2px] bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent uppercase">
+                  <span className="rounded-lg bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold text-accent uppercase">
                     {isNew ? "Added" : "Updated"}
                   </span>
                   <span className="truncate text-[11px] text-muted-foreground">

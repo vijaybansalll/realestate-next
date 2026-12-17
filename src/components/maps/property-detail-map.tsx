@@ -259,8 +259,8 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
           <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
             {liveProperty.location}
             {coords.isApproximate
-              ? " • Regional site center"
-              : " • Pin-pointed coordinates"}
+              ? " - Regional site center"
+              : " - Pin-pointed coordinates"}
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
             href={buildGoogleMapsUrl(coords.lat, coords.lng)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
           >
             <span>Open in Google Maps</span>
             <ExternalLink className="size-3 text-muted-foreground" />

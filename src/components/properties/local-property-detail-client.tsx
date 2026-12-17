@@ -33,7 +33,7 @@ export function LocalPropertyDetailClient({
 
   return (
     <main className="min-h-screen bg-background px-5 pt-28 pb-24 text-foreground sm:px-8 lg:px-14">
-      <div className="mx-auto max-w-xl rounded-[4px] border border-border bg-card p-8 text-center">
+      <div className="mx-auto max-w-xl rounded-lg border border-border bg-card p-8 text-center">
         <h1 className="font-heading text-3xl font-normal tracking-tight text-foreground">
           Estate Not Found
         </h1>
@@ -43,7 +43,7 @@ export function LocalPropertyDetailClient({
         </p>
         <Link
           href="/properties"
-          className="mt-6 inline-flex items-center gap-2 rounded-[4px] border border-border bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <ArrowLeft className="size-3.5" />
           <span>Browse All Estates</span>

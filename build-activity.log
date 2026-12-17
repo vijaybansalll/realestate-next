@@ -9988,3 +9988,343 @@
 05:52:43 done  Check own-tests: `npm test` passed.
 05:52:43 stage Ready: all 2 checks pass.
 05:52:43 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 06:03:10 UTC ---
+06:03:10 stage Getting the builder ready…
+06:03:10 stage Improving the build…
+06:03:11 note  Asking Antigravity…
+06:03:22 start read file
+06:03:22 done  read file: 31 lines, 1406 bytes
+06:03:22 start read file
+06:03:22 done  read file: 338 lines, 9200 bytes
+06:03:22 start run command
+06:03:22 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\app\(marketing)\privacy\page.tsx:13: import { Switch } from "@/components/ui/switch"; D:\vijay\realestate-next\src\app\(marke
+06:03:25 start read file
+06:03:25 done  read file: 338 lines, 9200 bytes
+06:03:25 start run command
+06:03:26 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\app\(marketing)\contact-us\page.tsx:39: <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translat
+06:03:31 start read file
+06:03:31 done  read file: 630 lines, 24671 bytes
+06:03:31 start read file
+06:03:31 done  read file: 1884 lines, 72694 bytes
+06:03:31 start read file
+06:03:31 done  read file: 226 lines, 9068 bytes
+06:03:42 start run command
+06:03:43 done  run command: Command exited with code 0. Command output: badge.tsx breadcrumb.tsx button.tsx card.tsx carousel.tsx collapsible.tsx field.tsx input.tsx kbd.tsx label.tsx pagination.tsx select.tsx separ
+06:03:49 start edit file
+06:03:49 done  edit file
+06:03:52 start run command
+06:04:05 out   root agent idle; waiting for 1 background task(s) to finish
+06:04:23 done  run command (30 s): Duration: 31s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+06:04:23 said  I have updated the toggle switch colors so the unchecked track and thumb have clear contrast in dark mode, and the verification checks and production build are currently running.
+06:04:26 said  Updated the toggle switch styling so that in dark mode the off-state track, border, and circular thumb use distinct light-on-dark contrast instead of blending into the background, while keeping the on-state gold track paired with a dark thumb. All TypeScript checks, 50 automated tests, linting, and the production build passed cleanly after the change.
+06:04:28 note  The builder's turn ended (239869354 tokens in, 1289388 out)
+06:04:28 stage Checking the build…
+06:04:28 stage Checking the build (1 of 2): build…
+06:04:36 stage Checking the build (2 of 2): own-tests…
+06:04:39 done  Check build: `npm run build --if-present` passed.
+06:04:39 done  Check own-tests: `npm test` passed.
+06:04:39 stage Ready: all 2 checks pass.
+06:04:39 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 06:13:47 UTC ---
+06:13:47 stage Getting the builder ready…
+06:13:47 stage Improving the build…
+06:13:47 note  Asking Antigravity…
+06:14:00 start run command
+06:14:01 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+06:14:10 start run command
+06:14:10 done  run command: Command exited with code 1. Command output: === PROD CSS RULES === .bg-surface-raised{background-color:var(--surface-raised)} .group-hover\:bg-surface-raised:is(:where(.group):hover *){background-co
+06:14:15 start run command
+06:14:15 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\@base-ui\react\switch D:\vijay\realestate-next\node_modules\@base-ui\react\docs\react\components\switch.md D:\vijay
+06:14:21 start read file
+06:14:21 done  read file: 50 lines, 1568 bytes
+06:14:21 start read file
+06:14:21 done  read file: 34 lines, 1252 bytes
+06:14:21 start read file
+06:14:21 done  read file: 50 lines, 1568 bytes
+06:14:21 start read file
+06:14:21 done  read file: 82 lines, 2203 bytes
+06:14:29 start run command
+06:14:30 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+06:14:36 start read file
+06:14:36 done  read file: 708 lines, 26806 bytes
+06:14:36 start read file
+06:14:37 done  read file: 708 lines, 26806 bytes
+06:14:40 start read file
+06:14:40 done  read file: 708 lines, 26806 bytes
+06:14:48 start run command
+06:14:49 done  run command: Command exited with code 0. Command output: === SHEET.TSX === "use client"; import * as React from "react"; import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"; import { motion, typ
+06:14:56 start read file
+06:14:56 done  read file: 213 lines, 7646 bytes
+06:14:56 start read file
+06:14:56 done  read file: 338 lines, 9200 bytes
+06:14:56 start run command
+06:14:56 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+06:15:04 start read file
+06:15:04 done  read file: 213 lines, 7646 bytes
+06:15:04 start run command
+06:15:05 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+06:15:14 start run command
+06:15:15 done  run command: Command exited with code 0. Command output: === CHECK SWITCH RENDERED WITH REACT DOM SERVER === OFF: <span data-unchecked="" role="switch" tabindex="0" id="base-ui-_R_0_" aria-checked="false" data-sl
+06:15:22 start run command
+06:15:23 done  run command: Command exited with code 0. Command output: -data-\[variant\=inset\]\:bg-sidebar:has([data-variant=inset]){background-color:var(--sidebar)}.has-data-checked\:border-primary\/30:has(:where([data-state
+06:15:23 start read file
+06:15:23 done  read file: 102 lines, 2888 bytes
+06:15:23 start read file
+06:15:23 done  read file: 164 lines, 6182 bytes
+06:15:30 start run command
+06:15:31 done  run command: Command exited with code 0. Command output: C:\Program Files\Google\Chrome\Application\chrome.exe : True C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe : True no pw
+06:15:36 start run command
+06:15:39 done  run command (2 s): Command exited with code 1. Command output: <html class="dark"><head><link rel="stylesheet" href="file:///D:/vijay/realestate-next/.next/static/chunks/31c5499ln651c.css"></head><body class="bg-
+06:15:44 start run command
+06:15:45 done  run command (1 s): Command exited with code 1. Command output: </style></head><body class="bg-card p-8"><span data-unchecked="" role="switch" tabindex="0" id="base-ui-_R_0_" aria-checked="false" data-slot="switch
+06:15:55 start read file
+06:15:55 done  read file: 1884 lines, 72694 bytes
+06:15:55 start read file
+06:15:55 done  read file: 164 lines, 6182 bytes
+06:15:55 start read file
+06:15:55 done  read file: 627 lines, 24595 bytes
+06:16:06 start read file
+06:16:06 done  read file: 126 lines, 3724 bytes
+06:16:06 start read file
+06:16:06 done  read file: 86 lines, 2232 bytes
+06:16:06 start read file
+06:16:06 done  read file: 22 lines, 669 bytes
+06:16:24 start run command
+06:16:24 done  run command: Command exited with code 0. Command output: Get-Content : A parameter cannot be found that matches parameter name 'Raw'. At line:1 char:334 + ... st 1; if ($devCss) { $txt = Get-Content $devCss.Ful
+06:16:35 start run command
+06:16:35 done  run command: Command exited with code 0. Command output: Indices -> bg-surface-raised:-1 | dark-unchecked-85:182975 | data-unchecked-muted:180672 | dark-unchecked-15:182350
+06:16:44 start edit file
+06:16:44 done  edit file
+06:16:44 start edit file
+06:16:44 done  edit file
+06:16:44 start edit file
+06:16:44 done  edit file
+06:16:48 start run command
+06:17:02 out   root agent idle; waiting for 1 background task(s) to finish
+06:17:15 done  run command (26 s): Duration: 27s Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and r
+06:17:15 said  I updated the toggle switch to use dedicated high-contrast theme variables for the off and on states in both dark and light modes, and the verification suite and build are running now.
+06:17:24 start run command
+06:17:28 done  run command (3 s): Command exited with code 0. Command output: </style></head><body class="bg-card p-8"><div id="off"><span data-unchecked="" role="switch" tabindex="0" id="base-ui-_R_0_" aria-checked="false" dat
+06:17:32 said  Updated the global theme tokens and toggle switch component to apply solid, high-contrast colors directly for the off state in dark mode—using a lighter warm-taupe track, a clear stone border, and a bright ivory thumb—eliminating CSS cascade and translucent contrast issues. Verified the computed dark-mode colors in headless Chrome along with TypeScript checks, all 50 automated tests, linting, and the production build, which all passed cleanly.
+06:17:34 note  The builder's turn ended (243176047 tokens in, 1332743 out)
+06:17:34 stage Checking the build…
+06:17:34 stage Checking the build (1 of 2): build…
+06:17:43 stage Checking the build (2 of 2): own-tests…
+06:17:46 done  Check build: `npm run build --if-present` passed.
+06:17:46 done  Check own-tests: `npm test` passed.
+06:17:46 stage Ready: all 2 checks pass.
+06:17:46 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 09:34:42 UTC ---
+09:34:42 stage Getting the builder ready…
+09:34:42 stage Improving the build…
+09:34:43 note  Asking Antigravity…
+09:35:01 start search web: site:21st.dev/community/components react tailwind shadcn ui component styles button input card switch badge
+09:35:04 done  search web: site:21st.dev/community/components react tailwind shadcn ui component styles button input card switch badge (3 s)
+09:35:04 start read file
+09:35:05 done  read file: 63 lines, 3291 bytes
+09:35:05 start read file
+09:35:05 done  read file: 102 lines, 2592 bytes
+09:35:05 start read file
+09:35:05 done  read file: 19 lines, 935 bytes
+09:35:05 start read file
+09:35:05 done  read file: 51 lines, 1924 bytes
+09:35:11 start read file
+09:35:11 done  read file: 17 lines, 735 bytes
+09:35:11 start read file
+09:35:11 done  read file: 224 lines, 6886 bytes
+09:35:11 start read file
+09:35:11 done  read file: 55 lines, 2048 bytes
+09:35:11 start read file
+09:35:11 done  read file: 65 lines, 2910 bytes
+09:35:11 start read file
+09:35:11 done  read file: 26 lines, 837 bytes
+09:35:11 start read file
+09:35:11 done  read file: 124 lines, 2598 bytes
+09:35:22 start read file
+09:35:22 done  read file: 130 lines, 2880 bytes
+09:35:22 start read file
+09:35:22 done  read file: 44 lines, 1418 bytes
+09:35:22 start read file
+09:35:22 done  read file: 156 lines, 5811 bytes
+09:35:22 start read file
+09:35:22 done  read file: 201 lines, 5426 bytes
+09:35:29 start run command
+09:35:29 done  run command: Command exited with code 0. Command output: === ROUNDED-[2px/4px] COUNTS === Name ---- adaptive-stepper.tsx liquid.tsx reveal.tsx select.tsx
+09:35:39 start update steps
+09:35:39 done  update steps: OK
+09:35:39 start read file
+09:35:39 done  read file: 36 lines, 1209 bytes
+09:35:39 start read file
+09:35:39 done  read file: 13 lines, 275 bytes
+09:35:39 start read file
+09:35:39 done  read file: 540 lines, 16887 bytes
+09:35:43 start read file
+09:35:43 done  read file: 540 lines, 16887 bytes
+09:35:43 start read file
+09:35:43 done  read file: 224 lines, 6886 bytes
+09:35:48 start read file
+09:35:48 done  read file: 540 lines, 16887 bytes
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:07 start edit file
+09:36:07 done  edit file
+09:36:22 start edit file
+09:36:22 done  edit file
+09:36:22 start edit file
+09:36:22 done  edit file
+09:36:22 start edit file
+09:36:22 done  edit file
+09:36:22 start edit file
+09:36:22 done  edit file
+09:36:22 start edit file
+09:36:22 done  edit file
+09:36:22 start edit file
+09:36:22 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+09:36:35 start read file
+09:36:35 done  read file: 31 lines, 1437 bytes
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:35 start edit file
+09:36:35 done  edit file
+09:36:41 start read file
+09:36:41 done  read file: 340 lines, 9598 bytes
+09:36:50 start update steps
+09:36:50 done  update steps: OK
+09:36:50 start edit file
+09:36:50 done  edit file
+09:36:50 start edit file
+09:36:50 done  edit file
+09:36:56 start read file
+09:36:56 done  read file: 156 lines, 5811 bytes
+09:36:56 start read file
+09:36:56 done  read file: 123 lines, 4102 bytes
+09:36:56 start read file
+09:36:56 done  read file: 64 lines, 2373 bytes
+09:36:56 start read file
+09:36:56 done  read file: 635 lines, 23902 bytes
+09:36:56 start read file
+09:36:56 done  read file: 455 lines, 14223 bytes
+09:37:02 start read file
+09:37:02 done  read file: 339 lines, 10345 bytes
+09:37:02 start read file
+09:37:02 done  read file: 164 lines, 6182 bytes
+09:37:02 start read file
+09:37:02 done  read file: 69 lines, 2196 bytes
+09:37:02 start read file
+09:37:03 done  read file: 290 lines, 11282 bytes
+09:37:08 start run command
+09:37:08 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+09:37:23 start edit file
+09:37:23 done  edit file
+09:37:23 start edit file
+09:37:23 done  edit file
+09:37:23 start edit file
+09:37:23 done  edit file
+09:37:23 start edit file
+09:37:23 done  edit file
+09:37:23 start edit file
+09:37:23 done  edit file
+09:37:23 start edit file
+09:37:24 done  edit file
+09:37:24 start edit file
+09:37:24 done  edit file
+09:37:24 start edit file
+09:37:24 done  edit file
+09:37:29 start run command
+09:37:30 done  run command (1 s): The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+09:37:38 start update steps
+09:37:38 done  update steps: OK
+09:37:38 start run command
+09:37:39 done  run command: Command exited with code 0. Command output: Updated: D:\vijay\realestate-next\src\app\(marketing)\privacy\page.tsx Updated: D:\vijay\realestate-next\src\app\(marketing)\properties\[id]\loading.tsx Up
+09:37:45 start read file
+09:37:45 done  read file: 635 lines, 23906 bytes
+09:37:45 start read file
+09:37:45 done  read file: 336 lines, 12937 bytes
+09:37:45 start read file
+09:37:45 done  read file: 411 lines, 15014 bytes
+09:37:45 start read file
+09:37:45 done  read file: 435 lines, 15217 bytes
+09:37:50 start read file
+09:37:50 done  read file: 635 lines, 23906 bytes
+09:37:50 start edit file
+09:37:50 done  edit file
+09:37:50 start update steps
+09:37:50 done  update steps: OK
+09:37:56 start run command
+09:38:10 out   root agent idle; waiting for 1 background task(s) to finish
+09:38:47 done  run command (51 s): Duration: 52s Command exited with code 0. Command output: Generating route types... ✓ Types generated successfully bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session secur
+09:38:48 said  I have updated the UI primitives and project-wide components to follow cohesive 21st.dev styling, and the full verification suite and production build are running now.
+09:38:53 start update steps
+09:38:53 done  update steps: OK
+09:38:58 said  Unified the entire project under cohesive 21st.dev community component styling—upgrading buttons, cards, inputs, textareas, selects, sliders, switches, pill badges, keycaps, sheets, dialogs, and admin/map/listing panels with refined rounded geometry, layered surface elevation, crisp focus rings, and frosted overlays. Verified across the codebase with route type generation, TypeScript checks, all 50 automated tests, ESLint, and a full production build, all passing cleanly.
+09:38:59 note  The builder's turn ended (248353502 tokens in, 1366034 out)
+09:38:59 stage Checking the build…
+09:38:59 stage Checking the build (1 of 2): build…
+09:39:12 stage Checking the build (2 of 2): own-tests…
+09:39:14 done  Check build: `npm run build --if-present` passed.
+09:39:14 done  Check own-tests: `npm test` passed.
+09:39:14 stage Ready: all 2 checks pass.
+09:39:14 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-17 09:41:08 UTC ---
+09:41:08 stage Getting the builder ready…
+09:41:08 stage Improving the build…
+09:41:08 note  Asking Antigravity…
+09:41:24 start run command
+09:41:25 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+09:41:29 start run command
+09:41:30 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/1f8bfc4c-f100-4888-b3b6-1438eee660aa/.system_gener
+09:41:36 start read file
+09:41:36 done  read file: 134 lines, 12472 bytes
+09:41:50 start run command
+09:41:50 done  run command: Command exited with code 0. Command output: TEST HAS: features-and-admin-tools.test.ts TEST HAS: geo-maps.test.ts TEST HAS: guides-saved-search-timeline.test.ts TEST HAS: properties-crud-and-fallback
+09:41:56 start read file
+09:41:56 done  read file: 635 lines, 23906 bytes
+09:41:56 start read file
+09:41:56 done  read file: 635 lines, 23906 bytes
+09:41:56 start read file
+09:41:56 done  read file: 27 lines, 720 bytes
+09:42:03 start run command
+09:42:04 done  run command: Command exited with code 1. Command output: At line:36 char:4 + ['•', '-'], + ~ Missing type name after '['. At line:36 char:7 + ['•', '-'], + ~ Missing argument in parameter list
+09:42:13 start write file
+09:42:13 done  write file
+09:42:13 start run command
+09:42:14 done  run command (1 s): Command exited with code 0. Command output: Fixed: src\app\(marketing)\privacy\page.tsx Fixed: src\app\(marketing)\properties\[id]\page.tsx Fixed: src\app\(marketing)\saved\page.tsx Fixed: src\app\ad
+09:42:20 start read file
+09:42:20 done  read file: 1884 lines, 72636 bytes
+09:42:20 start read file
+09:42:20 done  read file: 635 lines, 23894 bytes
+09:42:26 start edit file
+09:42:26 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+09:42:26 start edit file
+09:42:26 done  edit file
+09:42:30 start run command
+09:42:43 out   root agent idle; waiting for 1 background task(s) to finish
+09:43:17 done  run command (46 s): Duration: 47s Command exited with code 0. Command output: line: Cancel and Return bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection
+09:43:17 said  Cleaned up all remaining garbled characters and decorative bullet or arrow symbols across the project, and the TypeScript, test, lint, and production build checks are finishing now.
+09:43:25 said  Removed all garbled characters (`â€¢`, `Â·`, etc.) and replaced decorative bullet dots, middots, raw text arrows, and mac-specific symbols across pages, components, maps, email templates, and keyboard hints with plain hyphens, slashes, labels, or clean icons while keeping proper units and currency symbols intact. Verified with TypeScript checks, all 50 automated tests, ESLint, and a full production build, all passing cleanly.
+09:43:30 note  The builder's turn ended (251540733 tokens in, 1378641 out)
+09:43:30 stage Checking the build…
+09:43:30 stage Checking the build (1 of 2): build…
+09:43:43 stage Checking the build (2 of 2): own-tests…
+09:43:46 done  Check build: `npm run build --if-present` passed.
+09:43:46 done  Check own-tests: `npm test` passed.
+09:43:46 stage Ready: all 2 checks pass.
+09:43:46 stage Ready: all 2 checks pass.

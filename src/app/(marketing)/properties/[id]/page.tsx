@@ -32,7 +32,7 @@ export async function generateMetadata({
     };
   }
 
-  const pageTitle = `${property.title} — ${property.location} | ${siteConfig.name}`;
+  const pageTitle = `${property.title} - ${property.location} | ${siteConfig.name}`;
   const summaryFallback = `${property.bhk} BHK ${property.type} in ${property.location} (${property.homeAreaSqM} m², ${property.formattedPrice}) available ${property.purpose === "buy" ? "for acquisition" : "for luxury lease"}.`;
   const description = property.description?.trim() || summaryFallback;
   const canonicalPath = `/properties/${property.id}`;

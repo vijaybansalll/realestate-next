@@ -398,7 +398,7 @@ export function PropertyLocationPicker({
         <Badge className="border border-border bg-popover/95 px-2.5 py-1 font-mono text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
           {isExplicitPin
             ? formatCoordinates(initialLat, initialLng)
-            : "Default preview — click map to pinpoint"}
+            : "Default preview - click map to pinpoint"}
         </Badge>
         {!useGoogle && (
           <Badge className="border border-border bg-popover/95 px-2 py-1 text-[10px] font-normal text-muted-foreground backdrop-blur-md">
@@ -521,7 +521,7 @@ export function PropertyLocationPicker({
 
         {/* Geocode Dropdown Results */}
         {searchResults.length > 0 && (
-          <div className="divide-y divide-border overflow-hidden rounded-[4px] border border-border bg-popover shadow-lg">
+          <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-popover shadow-lg">
             {searchResults.map((res, idx) => (
               <button
                 key={`${res.lat}-${res.lng}-${idx}`}
@@ -568,7 +568,7 @@ export function PropertyLocationPicker({
       )}
 
       {/* Manual Coordinate Fields + Reverse Geocode Helper */}
-      <div className="grid grid-cols-1 gap-3 rounded-[2px] border border-border bg-secondary/40 p-3.5 sm:grid-cols-3 sm:items-end">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-secondary/40 p-3.5 sm:grid-cols-3 sm:items-end">
         <div className="space-y-1">
           <Label
             htmlFor="property-latitude"
@@ -697,7 +697,7 @@ export function PropertyLocationPicker({
         locationText?.trim() &&
         suggestedAddress.toLowerCase() !==
           locationText.trim().toLowerCase() && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-border bg-card px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs">
             <span className="text-muted-foreground">
               Pin area detected:{" "}
               <strong className="font-medium text-foreground">

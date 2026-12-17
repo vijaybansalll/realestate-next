@@ -58,7 +58,7 @@ export const PropertyCard = memo(function PropertyCard({
       <div className="relative">
         <Link
           href={`/properties/${property.id}`}
-          className="block overflow-hidden"
+          className="block overflow-hidden rounded-xl border border-border/75 bg-muted shadow-xs"
         >
           <PropertyImageCarousel
             images={images}
@@ -73,7 +73,7 @@ export const PropertyCard = memo(function PropertyCard({
           >
             {property.verified && (
               <div className="pointer-events-none absolute top-3 left-3 z-10">
-                <span className="inline-flex items-center gap-1 border border-image-overlay-foreground/15 bg-image-overlay/85 px-2.5 py-1 text-[10px] font-medium tracking-wide text-image-overlay-foreground backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1 rounded-full border border-image-overlay-foreground/15 bg-image-overlay/85 px-2.5 py-1 text-[10px] font-medium tracking-wide text-image-overlay-foreground shadow-sm backdrop-blur-md">
                   <ShieldCheck className="size-3 text-accent" />
                   Verified
                 </span>
@@ -94,8 +94,8 @@ export const PropertyCard = memo(function PropertyCard({
           }
           title={isSaved ? "Saved" : "Save residence"}
           className={cn(
-            "absolute top-3 right-3 z-20 flex size-10 cursor-pointer items-center justify-center border border-border/70 bg-background/90 text-muted-foreground backdrop-blur-sm transition-colors hover:text-accent",
-            isSaved && "text-accent"
+            "absolute top-3 right-3 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full border border-border/75 bg-background/85 text-muted-foreground shadow-sm backdrop-blur-md transition-all hover:border-accent/50 hover:text-accent",
+            isSaved && "border-accent/40 text-accent"
           )}
         >
           <Bookmark className={cn("size-4", isSaved && "fill-current")} />
@@ -108,7 +108,7 @@ export const PropertyCard = memo(function PropertyCard({
           <div className="flex items-center justify-between gap-3 text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
             <span>
               {property.purpose === "buy" ? "For acquisition" : "Private lease"}
-              {property.type ? ` · ${property.type}` : ""}
+              {property.type ? ` - ${property.type}` : ""}
             </span>
             <span className="shrink-0 text-base font-semibold tracking-tight text-foreground normal-case sm:text-lg">
               {property.formattedPrice}

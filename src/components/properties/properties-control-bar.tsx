@@ -73,7 +73,7 @@ export function PropertiesControlBar({
           <div
             role="group"
             aria-label="Catalog view mode"
-            className="grid w-full grid-cols-3 rounded-[4px] border border-border bg-secondary/40 p-0.5 sm:inline-flex sm:w-auto"
+            className="grid w-full grid-cols-3 rounded-lg border border-border/80 bg-secondary/45 p-0.5 shadow-2xs sm:inline-flex sm:w-auto"
           >
             {(
               [
@@ -90,7 +90,7 @@ export function PropertiesControlBar({
                   onClick={() => onViewModeChange(id)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-8",
+                    "relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-8",
                     isSelected
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -119,10 +119,10 @@ export function PropertiesControlBar({
                     onFilterChange("sortBy", val as PropertyFilters["sortBy"])
                   }
                 >
-                  <SelectTrigger className="min-h-10 rounded-[4px] border-border bg-card py-1.5 text-xs text-foreground sm:min-h-9">
+                  <SelectTrigger className="min-h-10 rounded-lg border-input bg-surface-raised/85 py-1.5 text-xs text-foreground shadow-xs dark:bg-card/90 sm:min-h-9">
                     <SelectValue placeholder="Featured First" />
                   </SelectTrigger>
-                  <SelectContent className="z-50 rounded-[4px] border-border bg-popover text-xs text-popover-foreground">
+                  <SelectContent className="z-50 rounded-xl border-border/85 bg-popover/95 text-xs text-popover-foreground shadow-xl backdrop-blur-md">
                     {SORT_OPTIONS.map((opt) => (
                       <SelectItem key={opt.value} value={opt.value}>
                         {opt.label}
@@ -148,7 +148,7 @@ export function PropertiesControlBar({
               <button
                 type="button"
                 onClick={onOpenSaveSearch}
-                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-primary bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:min-h-9 sm:w-auto"
+                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-primary bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground shadow-xs transition-all hover:opacity-92 active:scale-[0.98] sm:min-h-9 sm:w-auto"
               >
                 <Bell className="size-3.5" />
                 <span>Save Search</span>

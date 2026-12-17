@@ -12,13 +12,13 @@ export function CustomSidebarTrigger() {
       <TooltipTrigger
         delay={1000}
         render={
-          <SidebarTrigger className="size-9 rounded-[4px] border border-border bg-card text-foreground transition-colors hover:bg-secondary sm:size-8" />
+          <SidebarTrigger className="size-9 rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary sm:size-8" />
         }
       />
       <TooltipContent className="px-2 py-1" side="right">
         Toggle Sidebar{" "}
         <KbdGroup>
-          <Kbd>⌘</Kbd>
+          <Kbd>Cmd+</Kbd>
           <Kbd>b</Kbd>
         </KbdGroup>
       </TooltipContent>

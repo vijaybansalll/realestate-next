@@ -91,7 +91,7 @@ export interface SelectProps {
   onValueChange?: (value: string) => void;
   /**
    * Controlled open state of the panel. A layout that stacks selects can hold
-   * this to keep exactly one panel open — the panel is absolutely positioned
+   * this to keep exactly one panel open - the panel is absolutely positioned
    * inside its field, so two open at once paint over each other's options.
    */
   open?: boolean;
@@ -277,7 +277,7 @@ export function SelectTrigger({ className, children }: SelectTriggerProps) {
   const ctx = useSelectContext("SelectTrigger");
   const isTop = ctx.placement === "top";
   // The edge facing the panel flattens while the panel is attached to it and
-  // rounds back as the panel pulls away — the two pinch apart — on the same
+  // rounds back as the panel pulls away - the two pinch apart - on the same
   // curve the panel moves on. The far edge stays rounded.
   const nearRadius = useTransform(
     ctx.progress,
@@ -312,8 +312,8 @@ export function SelectTrigger({ className, children }: SelectTriggerProps) {
         borderBottomRightRadius: ctx.reduce || isTop ? RADIUS : nearRadius,
       }}
       className={cn(
-        "relative z-10 flex w-full items-center justify-between gap-2 border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors outline-none",
-        "hover:border-(--color-border-strong) focus-visible:ring-2 focus-visible:ring-foreground/20",
+        "relative z-10 flex w-full cursor-pointer items-center justify-between gap-2 border border-input bg-surface-raised/85 px-3 py-2 text-sm text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow] outline-none dark:bg-card/90",
+        "hover:border-foreground/25 hover:bg-secondary/45 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20",
         "disabled:pointer-events-none disabled:opacity-50",
         className
       )}

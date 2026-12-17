@@ -41,7 +41,7 @@ export function Footer() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className="rounded-[4px]"
+                    className="rounded-lg"
                     render={
                       <a
                         href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(siteConfig.contact.whatsappMessage)}`}
@@ -56,7 +56,7 @@ export function Footer() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className="rounded-[4px]"
+                    className="rounded-lg"
                     render={
                       <a
                         href={siteConfig.social.instagram}
@@ -71,7 +71,7 @@ export function Footer() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    className="rounded-[4px]"
+                    className="rounded-lg"
                     render={
                       <a
                         href={`mailto:${siteConfig.contact.email}`}

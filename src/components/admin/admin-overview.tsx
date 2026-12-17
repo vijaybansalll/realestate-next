@@ -170,7 +170,7 @@ export function AdminOverview() {
                   <tr>
                     <td colSpan={5} className="py-14 text-center">
                       <div className="mx-auto flex max-w-sm flex-col items-center justify-center gap-2">
-                        <div className="flex size-12 items-center justify-center rounded-[4px] border border-border bg-secondary/60 text-accent">
+                        <div className="flex size-12 items-center justify-center rounded-lg border border-border bg-secondary/60 text-accent">
                           <Building2 className="size-6" />
                         </div>
                         <p className="mt-1 text-sm font-semibold text-foreground">
@@ -200,7 +200,7 @@ export function AdminOverview() {
                     >
                       <td className="px-4 py-3 font-medium text-foreground">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-10 w-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                          <div className="relative h-10 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={
@@ -218,7 +218,7 @@ export function AdminOverview() {
                               {prop.title}
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
-                              {prop.bhk ? `${prop.bhk} BHK · ` : ""}
+                              {prop.bhk ? `${prop.bhk} BHK - ` : ""}
                               {prop.homeAreaSqM
                                 ? `${prop.homeAreaSqM} m²`
                                 : prop.size || "Estate"}
@@ -266,7 +266,7 @@ export function AdminOverview() {
           <div className="block divide-y divide-border md:hidden">
             {recentProperties.length === 0 ? (
               <div className="p-6 text-center">
-                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-[4px] border border-border bg-secondary/60 text-accent">
+                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-lg border border-border bg-secondary/60 text-accent">
                   <Building2 className="size-6" />
                 </div>
                 <p className="text-sm font-semibold text-foreground">
@@ -286,7 +286,7 @@ export function AdminOverview() {
               recentProperties.map((prop) => (
                 <div key={prop.id} className="space-y-3 p-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-[2px] border border-border bg-secondary">
+                    <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={
@@ -323,7 +323,7 @@ export function AdminOverview() {
 
                   <div className="flex items-center justify-between border-t border-border/60 pt-2">
                     <span className="text-[11px] text-muted-foreground">
-                      {prop.bhk ? `${prop.bhk} BHK · ` : ""}
+                      {prop.bhk ? `${prop.bhk} BHK - ` : ""}
                       {prop.homeAreaSqM
                         ? `${prop.homeAreaSqM} m²`
                         : prop.size || "Estate"}
@@ -353,7 +353,7 @@ export function AdminOverview() {
             href="/admin/properties"
             className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
           >
-            Full Estate Inventory →
+            Full Estate Inventory 
           </Link>
         </div>
       </Card>
@@ -380,14 +380,14 @@ export function AdminOverview() {
               {recentLeads.map((lead) => (
                 <div
                   key={lead.id}
-                  className="rounded-[4px] border border-border/80 bg-background p-3"
+                  className="rounded-lg border border-border/80 bg-background p-3"
                 >
                   <p className="truncate font-medium text-foreground">
-                    {lead.name} · {lead.propertyTitle || "General Inquiry"}
+                    {lead.name} - {lead.propertyTitle || "General Inquiry"}
                   </p>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
                     Source: {lead.source || "website"}
-                    {lead.notes ? ` · ${lead.notes}` : ""}
+                    {lead.notes ? ` - ${lead.notes}` : ""}
                   </p>
                 </div>
               ))}

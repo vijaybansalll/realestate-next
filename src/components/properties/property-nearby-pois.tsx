@@ -112,7 +112,7 @@ export function PropertyNearbyPois({ property }: { property: Property }) {
       </div>
 
       {pois.length === 0 ? (
-        <p className="rounded-[4px] border border-border/70 bg-card px-4 py-3 text-xs text-muted-foreground">
+        <p className="rounded-lg border border-border/70 bg-card px-4 py-3 text-xs text-muted-foreground">
           {isLoadingLive
             ? "Loading nearby amenities from OpenStreetMap for these coordinates..."
             : "No nearby points of interest have been added for this location yet."}

@@ -49,7 +49,7 @@ export function AdminPageHeader({
 
         <div className="flex flex-wrap items-center gap-2.5">
           {icon && (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-[4px] border border-border bg-secondary/60 text-accent">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary/60 text-accent">
               {icon}
             </span>
           )}

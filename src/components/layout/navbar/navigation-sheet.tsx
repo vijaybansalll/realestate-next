@@ -68,7 +68,7 @@ export function NavigationSheet({
                       : "text-white hover:text-white/75"
                   )
                 : cn(
-                    "size-9 rounded-[4px] border",
+                    "size-9 rounded-lg border",
                     isScrolled
                       ? "border-border bg-card text-foreground hover:bg-secondary"
                       : "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-[#171716]/60"
@@ -100,7 +100,7 @@ export function NavigationSheet({
                 key={item.title}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >
                 <span className="flex items-center gap-2">
                   {item.href === "/admin" && (
@@ -114,7 +114,7 @@ export function NavigationSheet({
             <Link
               href="/saved"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-[4px] px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <span className="flex items-center gap-2">
                 <Bookmark

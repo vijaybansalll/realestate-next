@@ -210,7 +210,7 @@ export function EmailPreviewClient() {
               key={key}
               onClick={() => setSelectedTemplate(key)}
               className={cn(
-                "group relative flex cursor-pointer flex-col items-start gap-2 rounded-[2px] border p-4 text-left transition-colors",
+                "group relative flex cursor-pointer flex-col items-start gap-2 rounded-xl border p-4 text-left transition-colors",
                 isSelected
                   ? "border-accent bg-surface-raised ring-1 ring-accent/40"
                   : "border-border bg-card hover:bg-secondary/40"
@@ -219,7 +219,7 @@ export function EmailPreviewClient() {
               <div className="flex w-full items-center justify-between">
                 <div
                   className={cn(
-                    "flex size-8 items-center justify-center rounded-[4px] border transition-colors",
+                    "flex size-8 items-center justify-center rounded-lg border transition-colors",
                     isSelected
                       ? "border-accent bg-accent text-accent-foreground"
                       : "border-border bg-secondary text-muted-foreground"
@@ -250,7 +250,7 @@ export function EmailPreviewClient() {
       </div>
 
       {/* Control Bar & Options */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-border bg-card p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3">
         {/* Left: View Mode Toggle */}
         <div className="flex items-center gap-1">
           <Button
@@ -287,13 +287,13 @@ export function EmailPreviewClient() {
           {viewMode === "preview" && (
             <>
               {/* Viewport Width */}
-              <div className="flex items-center rounded-[4px] border border-border p-0.5">
+              <div className="flex items-center rounded-lg border border-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewport("desktop")}
                   title="Desktop View (640px)"
                   className={cn(
-                    "flex cursor-pointer items-center gap-1 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs transition-colors",
                     viewport === "desktop"
                       ? "bg-secondary font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -307,7 +307,7 @@ export function EmailPreviewClient() {
                   onClick={() => setViewport("mobile")}
                   title="Mobile View (375px)"
                   className={cn(
-                    "flex cursor-pointer items-center gap-1 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-xs transition-colors",
                     viewport === "mobile"
                       ? "bg-secondary font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -319,12 +319,12 @@ export function EmailPreviewClient() {
               </div>
 
               {/* Light / Dark Email Preview Toggle */}
-              <div className="flex items-center rounded-[4px] border border-border p-0.5">
+              <div className="flex items-center rounded-lg border border-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setTheme("light")}
                   className={cn(
-                    "cursor-pointer rounded-[3px] px-2 py-1 text-xs transition-colors",
+                    "cursor-pointer rounded-md px-2 py-1 text-xs transition-colors",
                     theme === "light"
                       ? "bg-secondary font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -336,7 +336,7 @@ export function EmailPreviewClient() {
                   type="button"
                   onClick={() => setTheme("dark")}
                   className={cn(
-                    "cursor-pointer rounded-[3px] px-2 py-1 text-xs transition-colors",
+                    "cursor-pointer rounded-md px-2 py-1 text-xs transition-colors",
                     theme === "dark"
                       ? "bg-secondary font-medium text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -347,13 +347,13 @@ export function EmailPreviewClient() {
               </div>
 
               {/* House Banner Toggle */}
-              <div className="flex items-center rounded-[4px] border border-border p-0.5">
+              <div className="flex items-center rounded-lg border border-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setShowBanner(!showBanner)}
                   title={showBanner ? "Hide House Banner" : "Show House Banner"}
                   className={cn(
-                    "flex cursor-pointer items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-xs transition-colors",
+                    "flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors",
                     showBanner
                       ? "bg-accent/15 font-medium text-accent"
                       : "text-muted-foreground hover:text-foreground"
@@ -403,7 +403,7 @@ export function EmailPreviewClient() {
 
       {/* Editable Sample Data Drawer / Panel */}
       {isEditingData && (
-        <div className="rounded-[2px] border border-border bg-card p-5">
+        <div className="rounded-xl border border-border bg-card p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h4 className="text-xs font-semibold tracking-wider text-foreground uppercase">
@@ -515,7 +515,7 @@ export function EmailPreviewClient() {
       )}
 
       {/* Main Preview Screen */}
-      <div className="overflow-hidden rounded-[2px] border border-border bg-secondary/40">
+      <div className="overflow-hidden rounded-xl border border-border bg-secondary/40">
         {/* Subject Bar Display */}
         <div className="flex items-center gap-2 border-b border-border bg-card px-4 py-2.5 text-xs">
           <span className="font-semibold text-muted-foreground">Subject:</span>
@@ -527,7 +527,7 @@ export function EmailPreviewClient() {
           <div className="flex min-h-[720px] items-start justify-center bg-background p-4 transition-colors sm:p-8">
             <div
               className={cn(
-                "overflow-hidden rounded-[2px] transition-all duration-300",
+                "overflow-hidden rounded-lg transition-all duration-300",
                 viewport === "desktop"
                   ? "w-full max-w-[640px] shadow-xl"
                   : "w-[375px] shadow-xl ring-8 ring-[#282724]"
@@ -550,7 +550,7 @@ export function EmailPreviewClient() {
               Plain Text Fallback (Used by screen readers, smart watches, and
               text-only clients):
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-[2px] border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-[600px] overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.text}
             </pre>
           </div>
@@ -569,7 +569,7 @@ export function EmailPreviewClient() {
                 Copy Full Markup
               </button>
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-[2px] border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-[600px] overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.html}
             </pre>
           </div>

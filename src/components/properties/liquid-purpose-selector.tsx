@@ -48,7 +48,7 @@ export function LiquidPurposeSelector({
     <div
       ref={containerRef}
       className={cn(
-        "relative isolate w-full rounded-[4px] border border-border bg-secondary/50 p-1 select-none",
+        "relative isolate w-full rounded-lg border border-border bg-secondary/50 p-1 select-none",
         className
       )}
     >
@@ -69,7 +69,7 @@ export function LiquidPurposeSelector({
           radius={4}
           transition={{ duration: 240, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="size-full rounded-[3px] border border-border bg-card" />
+          <div className="size-full rounded-md border border-border bg-card" />
         </LiquidItem>
       </Liquid>
 

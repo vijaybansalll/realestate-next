@@ -6,13 +6,13 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-24 text-center text-foreground transition-colors duration-200">
       <div className="mx-auto max-w-md space-y-5">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-[4px] border border-border bg-card text-accent">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-lg border border-border bg-card text-accent">
           <Building2 className="size-6" />
         </div>
 
         <div className="space-y-2">
           <p className="text-[11px] font-medium tracking-[0.22em] text-muted-foreground uppercase">
-            404 • Residence Not Found
+            404 - Residence Not Found
           </p>
           <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
             Page Unavailable

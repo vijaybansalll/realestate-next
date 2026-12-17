@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   Building2,
   CornerDownLeft,
   MapPin,
@@ -111,7 +113,7 @@ export function NavbarSearchTrigger({
                 : "border-border bg-secondary/80 text-muted-foreground"
             )}
           >
-            ⌘K
+            Cmd+K
           </Kbd>
         </KbdGroup>
       )}
@@ -385,7 +387,7 @@ export function NavbarSearchModal({
             <div
               role="group"
               aria-label="Listing purpose"
-              className="inline-flex rounded-[4px] border border-border bg-background p-0.5"
+              className="inline-flex rounded-lg border border-border bg-background p-0.5"
             >
               {PURPOSE_OPTIONS.map((opt) => {
                 const isSelected = purpose === opt.value;
@@ -399,7 +401,7 @@ export function NavbarSearchModal({
                       setActiveIndex(0);
                     }}
                     className={cn(
-                      "relative cursor-pointer rounded-[3px] px-3 py-1 text-xs font-medium transition-colors",
+                      "relative cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-colors",
                       isSelected
                         ? "text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground"
@@ -492,7 +494,7 @@ export function NavbarSearchModal({
                         )}
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-border bg-secondary">
+                          <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-secondary">
                             {prop.image ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
@@ -600,10 +602,10 @@ export function NavbarSearchModal({
             <div className="hidden items-center gap-3 sm:flex">
               <span className="inline-flex items-center gap-1">
                 <Kbd className="border border-border bg-background px-1 text-[10px]">
-                  ↑
+                  <ArrowUp className="size-2.5" />
                 </Kbd>
                 <Kbd className="border border-border bg-background px-1 text-[10px]">
-                  ↓
+                  <ArrowDown className="size-2.5" />
                 </Kbd>
                 Navigate
               </span>

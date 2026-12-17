@@ -232,7 +232,7 @@ export function GoogleMapsPinDialog({
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={MOTION_SPRING}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-[4px] border border-border bg-card text-foreground shadow-2xl"
+            className="w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-card text-foreground shadow-2xl"
           >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
@@ -253,7 +253,7 @@ export function GoogleMapsPinDialog({
             type="button"
             onClick={onClose}
             aria-label="Close Google Maps picker"
-            className="flex size-8 cursor-pointer items-center justify-center rounded-[4px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <X className="size-4" />
           </button>
@@ -272,7 +272,7 @@ export function GoogleMapsPinDialog({
             />
           ) : (
             <>
-              <div className="space-y-3 rounded-[4px] border border-border bg-secondary/40 p-3.5">
+              <div className="space-y-3 rounded-lg border border-border bg-secondary/40 p-3.5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs font-semibold text-foreground">
                     How to pin a location in Google Maps:
@@ -281,7 +281,7 @@ export function GoogleMapsPinDialog({
                     href={launchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-[4px] border border-border bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                    className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-primary px-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     Open Google Maps
                     <ExternalLink className="size-3.5" />
@@ -304,7 +304,7 @@ export function GoogleMapsPinDialog({
                     </span>
                     ) to copy them, or click{" "}
                     <strong className="text-foreground">
-                      Share → Copy link
+                      Share  Copy link
                     </strong>
                     .
                   </li>
@@ -365,9 +365,9 @@ export function GoogleMapsPinDialog({
                 )}
               </div>
 
-              <div className="relative overflow-hidden rounded-[4px] border border-border bg-muted">
-                <span className="pointer-events-none absolute top-2 left-2 z-10 rounded-[4px] border border-border bg-popover/95 px-2 py-0.5 text-[10px] font-medium text-muted-foreground shadow-sm">
-                  Pin Preview (Read-Only — click Satellite/Street on the main
+              <div className="relative overflow-hidden rounded-lg border border-border bg-muted">
+                <span className="pointer-events-none absolute top-2 left-2 z-10 rounded-lg border border-border bg-popover/95 px-2 py-0.5 text-[10px] font-medium text-muted-foreground shadow-sm">
+                  Pin Preview (Read-Only - click Satellite/Street on the main
                   map to drop a pin directly)
                 </span>
                 <iframe
