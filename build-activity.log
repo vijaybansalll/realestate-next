@@ -10328,3 +10328,533 @@
 09:43:46 done  Check own-tests: `npm test` passed.
 09:43:46 stage Ready: all 2 checks pass.
 09:43:46 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 04:24:40 UTC ---
+04:24:40 stage Getting the builder ready…
+04:24:40 stage Improving the build…
+04:24:42 note  Asking Antigravity…
+04:24:58 start read file
+04:24:58 done  read file: 64 lines, 1663 bytes
+04:24:58 start read file
+04:24:58 done  read file: 84 lines, 4995 bytes
+04:24:58 start run command
+04:24:58 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/484bd887-3769-4946-bc09-abaf56ce0763/.system_gener
+04:24:58 start run command
+04:24:59 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\next\dist\docs\index.md D:\vijay\realestate-next\node_modules\next\dist\docs\01-app\04-glossary.md D:\vijay\realest
+04:25:03 start run command
+04:25:03 done  run command: Command exited with code 0. Command output: .env .env.example .gitignore .prettierignore .prettierrc AGENTS.md build-activity.log bun.lock components.json craft.json eslint.config.mjs feed
+04:25:03 start run command
+04:25:04 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json a1a2102 update border radius styles e011ade optimize code quality 9e8385a add new features for UX 6da207b
+04:25:10 start read file
+04:25:10 done  read file: 352 lines, 9968 bytes
+04:25:10 start read file
+04:25:10 done  read file: 86 lines, 2232 bytes
+04:25:10 start read file
+04:25:10 done  read file: 32 lines, 1030 bytes
+04:25:10 start read file
+04:25:10 done  read file: 35 lines, 1192 bytes
+04:25:10 start search web: site:casamomo.at casamomo architecture design luxury real estate layout typography animations
+04:25:14 done  search web: site:casamomo.at casamomo architecture design luxury real estate layout typography animations (4 s)
+04:25:14 start search web: site:elicyon.com elicyon luxury interior design studio website layout typography
+04:25:19 done  search web: site:elicyon.com elicyon luxury interior design studio website layout typography (4 s)
+04:25:19 start search web: site:lenvalproperties.com lenval properties luxury real estate website layout typography
+04:25:23 done  search web: site:lenvalproperties.com lenval properties luxury real estate website layout typography (4 s)
+04:25:28 start read file
+04:25:28 done  read file: 186 lines, 5442 bytes
+04:25:28 start read file
+04:25:28 done  read file: 1270 lines, 49286 bytes
+04:25:28 start read file
+04:25:28 done  read file: 744 lines, 25302 bytes
+04:25:28 start read file
+04:25:28 done  read file: 324 lines, 11397 bytes
+04:25:28 start read file
+04:25:28 done  read file: 375 lines, 13052 bytes
+04:25:28 start read file
+04:25:28 done  read file: 1884 lines, 72628 bytes
+04:25:34 start run command
+04:25:34 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\src\components\motion\adaptive-stepper.tsx D:\vijay\realestate-next\src\components\motion\liquid.tsx D:\vijay\realestate-next\sr
+04:25:34 start read file
+04:25:34 done  read file: 722 lines, 24372 bytes
+04:25:34 start read file
+04:25:34 done  read file: 201 lines, 5426 bytes
+04:25:34 start read file
+04:25:34 done  read file: 130 lines, 4037 bytes
+04:25:34 start read file
+04:25:34 done  read file: 123 lines, 4176 bytes
+04:25:34 start read file
+04:25:34 done  read file: 64 lines, 2503 bytes
+04:25:34 start read file
+04:25:34 done  read file: 277 lines, 9447 bytes
+04:25:34 start read file
+04:25:34 done  read file: 158 lines, 5984 bytes
+04:25:39 start read file
+04:25:39 done  read file: 1270 lines, 49286 bytes
+04:25:39 start read file
+04:25:39 done  read file: 1884 lines, 72628 bytes
+04:25:39 start read file
+04:25:39 done  read file: 290 lines, 11296 bytes
+04:25:39 start read file
+04:25:39 done  read file: 156 lines, 5946 bytes
+04:25:39 start read file
+04:25:39 done  read file: 243 lines, 5573 bytes
+04:25:39 start read file
+04:25:39 done  read file: 306 lines, 9863 bytes
+04:25:39 start run command
+04:25:40 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\tests\auth-security.test.ts D:\vijay\realestate-next\tests\features-and-admin-tools.test.ts D:\vijay\realestate-next\tests\geo-m
+04:25:44 start read file
+04:25:44 done  read file: 1884 lines, 72628 bytes
+04:25:44 start read file
+04:25:44 done  read file: 272 lines, 6611 bytes
+04:25:44 start read file
+04:25:44 done  read file: 54 lines, 1893 bytes
+04:25:44 start read file
+04:25:44 done  read file: 348 lines, 14205 bytes
+04:25:44 start run command
+04:25:49 done  run command (4 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+04:25:56 start search web: "casamomo.at" OR "Casa Momo" Graz website design animation scroll typography layout sections
+04:26:00 done  search web: "casamomo.at" OR "Casa Momo" Graz website design animation scroll typography layout sections (4 s)
+04:26:00 start search web: "elicyon.com" OR "Elicyon" website design animations layout grid typography spacing sections
+04:26:06 done  search web: "elicyon.com" OR "Elicyon" website design animations layout grid typography spacing sections (5 s)
+04:26:06 start search web: "lenvalproperties.com" OR "Lenval Properties" website design animations layout GSAP typography sections
+04:26:11 done  search web: "lenvalproperties.com" OR "Lenval Properties" website design animations layout GSAP typography sections (4 s)
+04:26:11 start read file
+04:26:11 done  read file: 722 lines, 24372 bytes
+04:26:11 start read file
+04:26:11 done  read file: 96 lines, 2571 bytes
+04:26:11 start read file
+04:26:11 done  read file: 59 lines, 1451 bytes
+04:26:11 start read file
+04:26:11 done  read file: 115 lines, 3378 bytes
+04:26:11 start read file
+04:26:11 done  read file: 31 lines, 1018 bytes
+04:26:16 start search web: "casamomo.at" homepage sections hero footer font color palette layout spacing
+04:26:21 done  search web: "casamomo.at" homepage sections hero footer font color palette layout spacing (5 s)
+04:26:21 start search web: "elicyon.com" homepage sections hero portfolio journal footer typography colors layout
+04:26:26 done  search web: "elicyon.com" homepage sections hero portfolio journal footer typography colors layout (5 s)
+04:26:26 start search web: "lenvalproperties.com" homepage sections hero projects philosophy footer colors typography
+04:26:32 done  search web: "lenvalproperties.com" homepage sections hero projects philosophy footer colors typography (6 s)
+04:26:36 start read file
+04:26:36 done  read file: 28 lines, 1205 bytes
+04:26:36 start read file
+04:26:36 done  read file: 455 lines, 14220 bytes
+04:26:36 start read file
+04:26:36 done  read file: 164 lines, 6278 bytes
+04:26:36 start read file
+04:26:36 done  read file: 503 lines, 19658 bytes
+04:26:36 start read file
+04:26:36 done  read file: 155 lines, 5129 bytes
+04:26:36 start read file
+04:26:36 done  read file: 12 lines, 467 bytes
+04:26:36 start read file
+04:26:36 done  read file: 23 lines, 615 bytes
+04:26:41 start read file
+04:26:41 done  read file: 29 lines, 940 bytes
+04:26:41 start read file
+04:26:41 done  read file: 417 lines, 14089 bytes
+04:26:41 start read file
+04:26:41 done  read file: 334 lines, 10533 bytes
+04:26:41 start read file
+04:26:41 done  read file: 298 lines, 8652 bytes
+04:27:02 start read file
+04:27:02 done  read file: 407 lines, 14308 bytes
+04:27:02 start read file
+04:27:02 done  read file: 62 lines, 2084 bytes
+04:27:02 start read file
+04:27:02 done  read file: 53 lines, 932 bytes
+04:27:20 start update steps
+04:27:20 done  update steps: OK
+04:27:20 start edit file
+04:27:20 done  edit file
+04:27:20 start edit file
+04:27:20 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+04:27:36 start edit file
+04:27:36 done  edit file
+04:27:43 start edit file
+04:27:43 done  edit file
+04:27:43 start edit file
+04:27:43 done  edit file
+04:27:43 start update steps
+04:27:43 done  update steps: OK
+04:27:52 start edit file
+04:27:52 done  edit file
+04:27:52 start edit file
+04:27:52 done  edit file
+04:27:52 start edit file
+04:27:52 done  edit file
+04:28:29 start update steps
+04:28:29 done  update steps: OK
+04:28:29 start edit file
+04:28:29 done  edit file
+04:28:29 start edit file
+04:28:29 done  edit file
+04:28:29 start write file
+04:28:29 done  write file
+04:28:29 start write file
+04:28:29 done  write file
+04:28:29 start write file
+04:28:29 done  write file
+04:28:29 start write file
+04:28:29 done  write file
+04:28:50 start update steps
+04:28:50 done  update steps: OK
+04:28:50 start write file
+04:28:50 done  write file
+04:28:50 start write file
+04:28:50 done  write file
+04:28:50 start edit file
+04:28:50 done  edit file
+04:28:50 start edit file
+04:28:50 done  edit file
+04:29:19 start update steps
+04:29:19 done  update steps: OK
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start write file
+04:29:19 done  write file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:19 start edit file
+04:29:19 done  edit file
+04:29:23 start update steps
+04:29:23 done  update steps: OK
+04:29:23 start run command
+04:29:25 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+04:29:25 start run command
+04:29:38 out   root agent idle; waiting for 1 background task(s) to finish
+04:29:39 done  run command (13 s): Duration: 14s Command exited with code 0. Command output: $ bun eslint
+04:29:39 said  Running the linter across the project and waiting for it to complete before verifying the production build.
+04:29:43 start run command
+04:29:59 done  run command (16 s): Duration: 16s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 43ms - Cache Components enabled - Partial Pr
+04:29:59 said  The production build compiled cleanly and is now running TypeScript verification and static route generation.
+04:30:04 start run command
+04:30:04 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M src/app/(marketing)/page.tsx M src/app/globals.css M src/app/layout.tsx M src/components/common/page
+04:30:04 start update steps
+04:30:04 done  update steps: OK
+04:30:09 said  I redesigned the website around the quiet architectural look, warm limestone and espresso-dark color contrast, staggered editorial grids, oversized serif headings, and smooth scroll, parallax, and ambient light-and-shadow animations inspired by Casa Momo, Elicyon, and Lenval Properties. All map features are in place and integrated with the new design: admins can pinpoint exact locations when adding or editing a property, each property details page displays its exact pinned map, and both the home page and properties page feature an interactive map atlas with region quick-filters and a clickable location list so visitors can easily browse every pinned residence. All automated tests, code checks, and the full production build passed after the final changes, though the live visual appearance in a browser could not be captured or compared side by side against the reference sites here because visual check tools are not available in this environment. As a next step, you could ask to add a dedicated architectural journal or neighborhood guide page matching this editorial style.
+04:30:14 note  The builder's turn ended (4372214 tokens in, 56927 out)
+04:30:14 stage Checking the build…
+04:30:14 stage Checking the build (1 of 2): build…
+04:30:23 stage Checking the build (2 of 2): own-tests…
+04:30:25 done  Check build: `npm run build --if-present` passed.
+04:30:25 done  Check own-tests: `npm test` passed.
+04:30:25 stage Ready: all 2 checks pass.
+04:30:25 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 04:45:56 UTC ---
+04:45:56 stage Getting the builder ready…
+04:45:56 stage Improving the build…
+04:45:58 note  Asking Antigravity…
+04:46:13 start search web: "casamomo.at" scroll animation parallax tunnel layout alignment sections awwwards
+04:46:15 done  search web: "casamomo.at" scroll animation parallax tunnel layout alignment sections awwwards (2 s)
+04:46:15 start search web: "casamomo.at" "Lucas" OR "Rossmann" animation Webflow GSAP Lenis alignment grid
+04:46:20 done  search web: "casamomo.at" "Lucas" OR "Rossmann" animation Webflow GSAP Lenis alignment grid (5 s)
+04:46:31 start run command
+04:46:32 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\public\images\canadian-wooden-house.jpg D:\vijay\realestate-next\public\images\estates\alpine-timber-retreat.jpg D:\vijay\reales
+04:46:42 start update steps
+04:46:42 done  update steps: OK
+04:46:42 start edit file
+04:46:42 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+04:46:42 start edit file
+04:46:42 FAIL  edit file: {"message":"target content not found in the file; the Target must exactly match existing file text, including whitespace","type":"TOOL_ERROR"}
+04:46:46 start read file
+04:46:46 done  read file: 243 lines, 5816 bytes
+04:46:46 start read file
+04:46:46 done  read file: 243 lines, 5816 bytes
+04:46:50 start run command
+04:46:50 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M usage.json
+04:46:54 start run command
+04:46:54 done  run command: Command exited with code 0. Command output: a1a2102 update border radius styles e011ade optimize code quality 9e8385a add new features for UX
+04:46:54 start read file
+04:46:54 done  read file: 352 lines, 9968 bytes
+04:47:24 start update steps
+04:47:24 done  update steps: OK
+04:47:24 start edit file
+04:47:24 done  edit file
+04:47:24 start edit file
+04:47:24 done  edit file
+04:47:24 start edit file
+04:47:24 done  edit file
+04:47:24 start edit file
+04:47:24 done  edit file
+04:48:11 start update steps
+04:48:11 done  update steps: OK
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start edit file
+04:48:11 done  edit file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:11 start write file
+04:48:11 done  write file
+04:48:40 start read file
+04:48:40 done  read file: 56 lines, 2530 bytes
+04:48:40 start read file
+04:48:40 done  read file: 797 lines, 33851 bytes
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start write file
+04:48:40 done  write file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:40 start edit file
+04:48:40 done  edit file
+04:48:46 start edit file
+04:48:46 done  edit file
+04:48:46 start edit file
+04:48:46 done  edit file
+04:48:46 start read file
+04:48:46 done  read file: 226 lines, 9050 bytes
+04:48:50 start edit file
+04:48:50 done  edit file
+04:48:50 start update steps
+04:48:50 done  update steps: OK
+04:48:50 start run command
+04:48:52 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+04:48:52 start run command
+04:49:06 out   root agent idle; waiting for 1 background task(s) to finish
+04:49:07 done  run command (14 s): Duration: 15s Command exited with code 0. Command output: $ bun eslint
+04:49:07 said  Running the linter and waiting for it to finish before running the production build.
+04:49:12 start run command
+04:49:37 done  run command (24 s): Duration: 25s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 41ms - Cache Components enabled - Partial Pr
+04:49:37 said  The production build compiled and is now completing TypeScript checks and static page generation.
+04:49:41 start update steps
+04:49:41 done  update steps: OK
+04:49:45 said  Every client-side section and page now shares a unified editorial alignment rail, warm cream and deep olive contrast styling, scroll-reactive split headlines, a sticky tunnel parallax showcase, a staggered counter-gliding two-column gallery, and an oversized split wordmark footer inspired by Casa Momo. All automated tests, code checks, and the full production build succeeded after the final edits. Live visual comparison against the reference site could not be run because browser capture and rebuild check tools are unavailable in this environment.
+04:49:47 note  The builder's turn ended (8855740 tokens in, 98868 out)
+04:49:47 stage Checking the build…
+04:49:47 stage Checking the build (1 of 2): build…
+04:49:58 stage Checking the build (2 of 2): own-tests…
+04:50:01 done  Check build: `npm run build --if-present` passed.
+04:50:01 done  Check own-tests: `npm test` passed.
+04:50:01 stage Ready: all 2 checks pass.
+04:50:01 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 04:52:26 UTC ---
+04:52:26 stage Getting the builder ready…
+04:52:26 stage Improving the build…
+04:52:27 note  Asking Antigravity…
+04:52:39 start run command
+04:52:39 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M src/app/(marketing)/contact-us/page.tsx M src/app/(marketing)/page.tsx M src/app/(marketing)/privacy/
+04:52:39 start search web: "era-residence.com" OR "ERA Residence" website design UI animations layout alignment sections
+04:52:44 done  search web: "era-residence.com" OR "ERA Residence" website design UI animations layout alignment sections (4 s)
+04:52:44 start search web: site:era-residence.com era residence luxury real estate architecture typography colors sections
+04:52:50 done  search web: site:era-residence.com era residence luxury real estate architecture typography colors sections (5 s)
+04:53:10 start update steps
+04:53:11 done  update steps: OK
+04:53:11 start edit file
+04:53:11 done  edit file
+04:53:11 start edit file
+04:53:11 done  edit file
+04:53:54 start update steps
+04:53:54 done  update steps: OK
+04:53:54 start edit file
+04:53:54 done  edit file
+04:53:54 start write file
+04:53:54 done  write file
+04:53:54 start write file
+04:53:54 done  write file
+04:53:54 start write file
+04:53:55 done  write file
+04:53:55 start edit file
+04:53:55 done  edit file
+04:53:55 start edit file
+04:53:55 done  edit file
+04:53:55 start write file
+04:53:55 done  write file
+04:53:55 start edit file
+04:53:55 done  edit file
+04:53:55 start edit file
+04:53:55 done  edit file
+04:54:02 start edit file
+04:54:02 done  edit file
+04:54:02 start update steps
+04:54:02 done  update steps: OK
+04:54:02 start run command
+04:54:05 done  run command (3 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+04:54:05 start run command
+04:54:19 out   root agent idle; waiting for 1 background task(s) to finish
+04:54:21 done  run command (16 s): Duration: 16s Command exited with code 0. Command output: $ bun eslint
+04:54:21 said  Running the linter across the updated files before verifying the production build.
+04:54:28 start run command
+04:54:48 done  run command (20 s): Duration: 21s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 131ms - Cache Components enabled - Partial P
+04:54:48 said  The production build compiled and is now completing TypeScript verification and static page generation.
+04:54:53 start update steps
+04:54:53 done  update steps: OK
+04:54:58 said  Every client-side section now reflects ERA Residence's sunlit warm-ivory and deep charcoal-navy palette, slim bottom hero facts strip, scroll-driven horizontal architectural walkthrough, interactive residence category tabs with smooth image scale reveals, and aligned master-plan map and footer sections. All 50 automated tests, lint checks, and the full production build succeeded after the final edits. Live browser visual comparison against the reference site could not be performed because browser capture and rebuild check tools are not available in this environment.
+04:55:03 note  The builder's turn ended (11817658 tokens in, 122062 out)
+04:55:03 stage Checking the build…
+04:55:03 stage Checking the build (1 of 2): build…
+04:55:12 stage Paused.
+--- Craft Anything 0.7.0: a run started 2026-12-18 04:57:01 UTC ---
+04:57:01 stage Getting the builder ready…
+04:57:01 stage Improving the build…
+04:57:02 note  Asking Antigravity…
+04:57:14 start run command
+04:57:15 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/484bd887-3769-4946-bc09-abaf56ce0763/.system_gener
+04:57:18 start run command
+04:57:19 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M usage.json
+04:57:19 start read file
+04:57:19 done  read file: 352 lines, 9968 bytes
+04:57:22 start read file
+04:57:22 done  read file: 225 lines, 26550 bytes
+04:57:27 start read file
+04:57:27 done  read file: 722 lines, 24372 bytes
+04:57:27 start read file
+04:57:27 done  read file: 123 lines, 4299 bytes
+04:57:27 start read file
+04:57:27 done  read file: 287 lines, 8318 bytes
+04:57:27 start read file
+04:57:27 done  read file: 40 lines, 1824 bytes
+04:57:27 start read file
+04:57:27 done  read file: 24 lines, 972 bytes
+04:57:35 start read file
+04:57:35 done  read file: 324 lines, 12342 bytes
+04:57:39 start read file
+04:57:39 done  read file: 32 lines, 1062 bytes
+04:57:39 start read file
+04:57:39 done  read file: 201 lines, 5627 bytes
+04:58:07 start update steps
+04:58:07 done  update steps: OK
+04:58:07 start edit file
+04:58:07 done  edit file
+04:58:07 start edit file
+04:58:07 done  edit file
+04:58:07 start edit file
+04:58:07 done  edit file
+04:58:07 start edit file
+04:58:07 done  edit file
+04:58:56 start update steps
+04:58:56 done  update steps: OK
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start edit file
+04:58:56 done  edit file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:58:56 start write file
+04:58:56 done  write file
+04:59:20 start edit file
+04:59:20 done  edit file
+04:59:20 start edit file
+04:59:20 done  edit file
+04:59:20 start edit file
+04:59:20 done  edit file
+04:59:20 start edit file
+04:59:20 done  edit file
+04:59:20 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:21 start edit file
+04:59:21 done  edit file
+04:59:27 start update steps
+04:59:27 done  update steps: OK
+04:59:27 start run command
+04:59:27 done  run command: Command exited with code 0. No output from the command.
+04:59:27 start run command
+04:59:30 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+04:59:30 start run command
+04:59:43 out   root agent idle; waiting for 1 background task(s) to finish
+04:59:45 done  run command (15 s): Duration: 15s Command exited with code 0. Command output: $ bun eslint
+04:59:45 said  Running the linter and waiting for it to finish before verifying the production build.
+04:59:52 start run command
+05:00:05 done  run command (12 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 38ms - Cache Components enabled - Partial Pr
+05:00:06 said  The production build compiled and finished TypeScript checks, and is now generating static pages.
+05:00:10 start update steps
+05:00:10 done  update steps: OK
+05:00:14 said  All cream backgrounds, surfaces, borders, and text tones across the website were replaced with crisp white and clean neutral grays while keeping the ERA Residence section layouts, horizontal scroll walkthrough, and smooth animations intact. All 50 automated tests, lint checks, and the full production build succeeded after the final changes. Live visual verification via rebuild check could not be run because browser capture and rebuild check tools are unavailable in this environment.
+05:00:19 note  The builder's turn ended (17377562 tokens in, 159678 out)
+05:00:19 stage Checking the build…
+05:00:19 stage Checking the build (1 of 2): build…
+05:00:30 stage Checking the build (2 of 2): own-tests…
+05:00:33 done  Check build: `npm run build --if-present` passed.
+05:00:33 done  Check own-tests: `npm test` passed.
+05:00:33 stage Ready: all 2 checks pass.
+05:00:33 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 05:02:36 UTC ---
+05:02:36 stage Getting the builder ready…
+05:02:36 stage Improving the build…
+05:02:36 note  Asking Antigravity…
+05:02:49 start run command
+05:02:50 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M src/app/(marketing)/contact-us/page.tsx M src/app/(marketing)/page.tsx M src/app/(marketing)/privacy/
+05:02:54 start update steps
+05:02:54 done  update steps: OK
+05:02:54 start run command
+05:02:55 done  run command: Command exited with code 0. Command output: M build-activity.log M craft.json M feed.json M usage.json
+05:03:00 start update steps
+05:03:00 done  update steps: OK
+05:03:00 start run command
+05:03:02 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+05:03:02 start run command
+05:03:14 done  run command (11 s): Duration: 12s Command exited with code 0. Command output: $ bun eslint
+05:03:15 said  Restored today's changes and running the linter before verifying the production build.
+05:03:18 start run command
+05:03:32 out   root agent idle; waiting for 1 background task(s) to finish
+05:03:33 done  run command (14 s): Duration: 14s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 40ms - Cache Components enabled - Partial Pr
+05:03:33 said  The production build compiled and is now finishing TypeScript checks and static page generation.
+05:03:36 start update steps
+05:03:36 done  update steps: OK
+05:03:39 said  All of today's changes to the website were undone, restoring the application back to its previous saved state from yesterday. All 50 automated tests, code checks, and the full production build succeeded after reverting. The rebuild check comparison could not be run because Craft Anything check tools are not available in this environment.
+05:03:44 note  The builder's turn ended (20566239 tokens in, 161527 out)
+05:03:44 stage Checking the build…
+05:03:44 stage Checking the build (1 of 2): build…
+05:03:53 stage Checking the build (2 of 2): own-tests…
+05:03:55 done  Check build: `npm run build --if-present` passed.
+05:03:55 done  Check own-tests: `npm test` passed.
+05:03:55 stage Ready: all 2 checks pass.
+05:03:55 stage Ready: all 2 checks pass.

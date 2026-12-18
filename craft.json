@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1797500626193,
+  "updated_ms": 1797570235761,
   "checks": [
     {
       "round": 1,
@@ -2170,14 +2170,86 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1797500626140
+    },
+    {
+      "round": 121,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797568223298
+    },
+    {
+      "round": 121,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797568225877
+    },
+    {
+      "round": 122,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797569398812
+    },
+    {
+      "round": 122,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797569401296
+    },
+    {
+      "round": 123,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797570030849
+    },
+    {
+      "round": 123,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797570033323
+    },
+    {
+      "round": 124,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797570233104
+    },
+    {
+      "round": 124,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797570235731
     }
   ],
-  "agent_session": "1f8bfc4c-f100-4888-b3b6-1438eee660aa",
+  "agent_session": "484bd887-3769-4946-bc09-abaf56ce0763",
   "agent_session_by": "antigravity",
-  "agent_session_deep": false,
-  "capture_deep": false,
+  "agent_session_deep": true,
+  "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "Cleaned up all remaining garbled characters and decorative bullet or arrow symbols across the project, and the TypeScript, test, lint, and production build checks are finishing now.\nRemoved all garbled characters (`â€¢`, `Â·`, etc.) and replaced decorative bullet dots, middots, raw text arrows, and mac-specific symbols across pages, components, maps, email templates, and keyboard hints with plain hyphens, slashes, labels, or clean icons while keeping proper units and currency symbols intact. Verified with TypeScript checks, all 50 automated tests, ESLint, and a full production build, all passing cleanly.",
+  "last_reply": "Restored today's changes and running the linter before verifying the production build.\nThe production build compiled and is now finishing TypeScript checks and static page generation.\nAll of today's changes to the website were undone, restoring the application back to its previous saved state from yesterday. All 50 automated tests, code checks, and the full production build succeeded after reverting. The rebuild check comparison could not be run because Craft Anything check tools are not available in this environment.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,
