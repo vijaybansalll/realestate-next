@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef, type TouchEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  type TouchEvent,
+} from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Grid3x3, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
@@ -65,7 +71,11 @@ export function PropertyGridGallery({
     (e: TouchEvent<HTMLElement>) => {
       const start = touchStartRef.current;
       touchStartRef.current = null;
-      if (!start || displayImages.length <= 1 || e.changedTouches.length === 0) {
+      if (
+        !start ||
+        displayImages.length <= 1 ||
+        e.changedTouches.length === 0
+      ) {
         return;
       }
 
@@ -152,7 +162,7 @@ export function PropertyGridGallery({
         {asHero && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
           />
         )}
         <div
@@ -166,8 +176,8 @@ export function PropertyGridGallery({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           className={cn(
-            "group relative aspect-[4/3] w-full touch-pan-y cursor-pointer overflow-hidden bg-muted md:aspect-auto md:h-full",
-            asHero && "min-h-[21rem]",
+            "group relative aspect-4/3 w-full cursor-pointer touch-pan-y overflow-hidden bg-muted md:aspect-auto md:h-full",
+            asHero && "min-h-84",
             mosaicImages.length > 1 ? "md:col-span-2" : "md:col-span-3"
           )}
         >
@@ -177,7 +187,9 @@ export function PropertyGridGallery({
             fill
             priority
             unoptimized={
-              (displayImages[activeIdx] || mosaicImages[0]).startsWith("data:") ||
+              (displayImages[activeIdx] || mosaicImages[0]).startsWith(
+                "data:"
+              ) ||
               (displayImages[activeIdx] || mosaicImages[0]).startsWith("blob:")
             }
             sizes="(max-width: 768px) 100vw, 66vw"
@@ -248,9 +260,7 @@ export function PropertyGridGallery({
                       aria-label={`Go to photo ${i + 1}`}
                       className={cn(
                         "pointer-events-auto h-1.5 rounded-full transition-all",
-                        activeIdx === i
-                          ? "w-5 bg-white"
-                          : "w-1.5 bg-white/55"
+                        activeIdx === i ? "w-5 bg-white" : "w-1.5 bg-white/55"
                       )}
                     />
                   ))}
@@ -316,7 +326,7 @@ export function PropertyGridGallery({
                   aria-label={`Select photo ${i + 1} of ${displayImages.length}`}
                   aria-current={activeIdx === i ? "true" : undefined}
                   className={cn(
-                    "relative h-14 w-20 shrink-0 snap-center cursor-pointer overflow-hidden rounded-lg border transition-opacity",
+                    "relative h-14 w-20 shrink-0 cursor-pointer snap-center overflow-hidden rounded-lg border transition-opacity",
                     activeIdx === i
                       ? "border-transparent opacity-100"
                       : "border-border opacity-65 hover:opacity-100"
@@ -326,7 +336,9 @@ export function PropertyGridGallery({
                     src={src}
                     alt={`${title} thumbnail ${i + 1}`}
                     fill
-                    unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
+                    unoptimized={
+                      src.startsWith("data:") || src.startsWith("blob:")
+                    }
                     sizes="80px"
                     className="object-cover"
                     draggable={false}
@@ -381,118 +393,118 @@ export function PropertyGridGallery({
             transition={{ duration: 0.22, ease: MOTION_EASE }}
             className="fixed inset-0 z-50 flex flex-col bg-background/98 text-foreground backdrop-blur-xl"
           >
-          {/* Lightbox Top Header Bar */}
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4 sm:px-6">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold tracking-wider text-accent uppercase">
-                Estate Gallery
-              </span>
-              <span className="text-xs text-muted-foreground">-</span>
-              <span className="max-w-xs truncate text-sm font-medium text-foreground sm:max-w-md">
-                {title}
-              </span>
+            {/* Lightbox Top Header Bar */}
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4 sm:px-6">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-semibold tracking-wider text-accent uppercase">
+                  Estate Gallery
+                </span>
+                <span className="text-xs text-muted-foreground">-</span>
+                <span className="max-w-xs truncate text-sm font-medium text-foreground sm:max-w-md">
+                  {title}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <span className="rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+                  {activeIdx + 1} / {displayImages.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close photo gallery"
+                  className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className="rounded-lg border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-                {activeIdx + 1} / {displayImages.length}
-              </span>
-
+            {/* Lightbox Main Stage */}
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative flex flex-1 touch-pan-y items-center justify-center overflow-hidden px-4 py-3 sm:px-12"
+            >
+              {/* Previous Button */}
               <button
                 type="button"
-                onClick={closeLightbox}
-                aria-label="Close photo gallery"
-                className="flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-secondary"
+                onClick={prevImage}
+                aria-label="Previous photo"
+                className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:left-6 sm:size-12"
               >
-                <X className="size-4" />
+                <ChevronLeft className="size-6" />
               </button>
-            </div>
-          </div>
 
-          {/* Lightbox Main Stage */}
-          <div
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="relative flex flex-1 touch-pan-y items-center justify-center overflow-hidden px-4 py-3 sm:px-12"
-          >
-            {/* Previous Button */}
-            <button
-              type="button"
-              onClick={prevImage}
-              aria-label="Previous photo"
-              className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:left-6 sm:size-12"
-            >
-              <ChevronLeft className="size-6" />
-            </button>
-
-            {/* Current Active Image */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`lightbox-img-${activeIdx}`}
-                initial={{ opacity: 0, scale: 0.985 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.985 }}
-                transition={{ duration: 0.22, ease: MOTION_EASE }}
-                className="relative h-full w-full max-w-5xl"
-              >
-                <Image
-                  src={displayImages[activeIdx]}
-                  alt={`${title} - Photo ${activeIdx + 1}`}
-                  fill
-                  priority
-                  unoptimized={
-                    displayImages[activeIdx]?.startsWith("data:") ||
-                    displayImages[activeIdx]?.startsWith("blob:")
-                  }
-                  sizes="100vw"
-                  className="object-contain"
-                  draggable={false}
-                />
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Next Button */}
-            <button
-              type="button"
-              onClick={nextImage}
-              aria-label="Next photo"
-              className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:right-6 sm:size-12"
-            >
-              <ChevronRight className="size-6" />
-            </button>
-          </div>
-
-          {/* Lightbox Bottom Thumbnail Filmstrip */}
-          <div className="h-20 shrink-0 overflow-x-auto border-t border-border bg-card/95 px-4 py-2">
-            <div className="flex h-full items-center justify-center gap-2">
-              {displayImages.map((src, i) => (
-                <button
-                  key={`${src}-thumb-${i}`}
-                  type="button"
-                  onClick={() => setActiveIdx(i)}
-                  aria-label={`Jump to photo ${i + 1}`}
-                  className={cn(
-                    "relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-200",
-                    activeIdx === i
-                      ? "border-accent ring-2 ring-accent/30"
-                      : "border-border opacity-60 hover:opacity-100"
-                  )}
+              {/* Current Active Image */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`lightbox-img-${activeIdx}`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.985 }}
+                  transition={{ duration: 0.22, ease: MOTION_EASE }}
+                  className="relative h-full w-full max-w-5xl"
                 >
                   <Image
-                    src={src}
-                    alt={`Thumbnail ${i + 1}`}
+                    src={displayImages[activeIdx]}
+                    alt={`${title} - Photo ${activeIdx + 1}`}
                     fill
+                    priority
                     unoptimized={
-                      src.startsWith("data:") || src.startsWith("blob:")
+                      displayImages[activeIdx]?.startsWith("data:") ||
+                      displayImages[activeIdx]?.startsWith("blob:")
                     }
-                    sizes="80px"
-                    className="object-cover"
+                    sizes="100vw"
+                    className="object-contain"
                     draggable={false}
                   />
-                </button>
-              ))}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Next Button */}
+              <button
+                type="button"
+                onClick={nextImage}
+                aria-label="Next photo"
+                className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-lg border border-border bg-card/95 text-foreground shadow-md backdrop-blur-md transition-colors hover:border-accent hover:bg-secondary sm:right-6 sm:size-12"
+              >
+                <ChevronRight className="size-6" />
+              </button>
             </div>
-          </div>
+
+            {/* Lightbox Bottom Thumbnail Filmstrip */}
+            <div className="h-20 shrink-0 overflow-x-auto border-t border-border bg-card/95 px-4 py-2">
+              <div className="flex h-full items-center justify-center gap-2">
+                {displayImages.map((src, i) => (
+                  <button
+                    key={`${src}-thumb-${i}`}
+                    type="button"
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`Jump to photo ${i + 1}`}
+                    className={cn(
+                      "relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-200",
+                      activeIdx === i
+                        ? "border-accent ring-2 ring-accent/30"
+                        : "border-border opacity-60 hover:opacity-100"
+                    )}
+                  >
+                    <Image
+                      src={src}
+                      alt={`Thumbnail ${i + 1}`}
+                      fill
+                      unoptimized={
+                        src.startsWith("data:") || src.startsWith("blob:")
+                      }
+                      sizes="80px"
+                      className="object-cover"
+                      draggable={false}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

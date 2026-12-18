@@ -15,32 +15,32 @@ import { cn } from "@/lib/utils";
 const BENTO_SLOT_STYLES = [
   {
     spanClassName:
-      "aspect-[4/3] sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2 lg:aspect-auto",
+      "aspect-4/3 sm:col-span-2 sm:aspect-16/10 lg:col-span-2 lg:row-span-2 lg:aspect-auto",
     sizes: "(max-width: 1024px) 100vw, 50vw",
   },
   {
     spanClassName:
-      "aspect-[4/3] sm:aspect-[4/3] lg:col-span-2 lg:row-span-1 lg:aspect-auto",
+      "aspect-4/3 sm:aspect-4/3 lg:col-span-2 lg:row-span-1 lg:aspect-auto",
     sizes: "(max-width: 1024px) 50vw, 50vw",
   },
   {
     spanClassName:
-      "aspect-[4/3] sm:aspect-[4/3] lg:col-span-1 lg:row-span-1 lg:aspect-auto",
+      "aspect-4/3 sm:aspect-4/3 lg:col-span-1 lg:row-span-1 lg:aspect-auto",
     sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
   },
   {
     spanClassName:
-      "aspect-[4/3] sm:aspect-[4/3] lg:col-span-1 lg:row-span-1 lg:aspect-auto",
+      "aspect-4/3 sm:aspect-4/3 lg:col-span-1 lg:row-span-1 lg:aspect-auto",
     sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
   },
   {
     spanClassName:
-      "aspect-[4/3] sm:aspect-[4/3] lg:col-span-2 lg:row-span-1 lg:aspect-auto",
+      "aspect-4/3 sm:aspect-4/3 lg:col-span-2 lg:row-span-1 lg:aspect-auto",
     sizes: "(max-width: 1024px) 50vw, 50vw",
   },
   {
     spanClassName:
-      "aspect-[4/3] sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-1 lg:aspect-auto",
+      "aspect-4/3 sm:col-span-2 sm:aspect-16/10 lg:col-span-2 lg:row-span-1 lg:aspect-auto",
     sizes: "(max-width: 1024px) 100vw, 50vw",
   },
 ] as const;
@@ -73,7 +73,7 @@ export function FeaturesBento() {
       <MotionStagger
         stagger={0.07}
         layout
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[230px] lg:grid-cols-4"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-57.5 lg:grid-cols-4"
       >
         {bentoProperties.map((item, index) => {
           const slot = BENTO_SLOT_STYLES[index % BENTO_SLOT_STYLES.length];
@@ -106,9 +106,9 @@ export function FeaturesBento() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"
+                  className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"
                 />
-                <h3 className="font-heading absolute inset-x-0 bottom-0 p-5 text-xl font-normal tracking-tight text-white sm:p-6 sm:text-2xl">
+                <h3 className="absolute inset-x-0 bottom-0 p-5 font-heading text-xl font-normal tracking-tight text-white sm:p-6 sm:text-2xl">
                   {item.title}
                 </h3>
               </Link>

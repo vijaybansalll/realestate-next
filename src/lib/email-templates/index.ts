@@ -1,4 +1,8 @@
-import type { ContactEmailPayload, EmailRenderOptions, RenderedEmail } from "./types";
+import type {
+  ContactEmailPayload,
+  EmailRenderOptions,
+  RenderedEmail,
+} from "./types";
 import { renderInquiryNotificationEmail } from "./inquiry-notification";
 import { renderClientConfirmationEmail } from "./client-confirmation";
 import { renderViewingRequestEmail } from "./viewing-request";
@@ -11,9 +15,7 @@ export * from "./viewing-request";
 export * from "./alert-notification";
 
 export type EmailTemplateType =
-  | "inquiry-notification"
-  | "client-confirmation"
-  | "viewing-request";
+  "inquiry-notification" | "client-confirmation" | "viewing-request";
 
 /**
  * Pure template renderer (safe for both client-side preview and server-side SMTP)

@@ -56,9 +56,12 @@ describe("Admin session security & login protection", () => {
     expect(resUnauth.status).toBe(307);
     expect(resUnauth.headers.get("location")).toContain("/login");
 
-    const reqForged = new NextRequest("http://localhost:3000/admin/properties", {
-      headers: { cookie: `${ADMIN_SESSION_COOKIE}=authenticated` },
-    });
+    const reqForged = new NextRequest(
+      "http://localhost:3000/admin/properties",
+      {
+        headers: { cookie: `${ADMIN_SESSION_COOKIE}=authenticated` },
+      }
+    );
     const resForged = await proxy(reqForged);
     expect(resForged.status).toBe(307);
     expect(resForged.headers.get("location")).toContain("/login");
@@ -81,10 +84,13 @@ describe("Admin session security & login protection", () => {
     expect(resAdmin.status).toBe(200);
     expect(resAdmin.headers.get("location")).toBeNull();
 
-    const reqApi = new NextRequest("http://localhost:3000/api/admin/properties", {
-      method: "POST",
-      headers: { cookie: `${ADMIN_SESSION_COOKIE}=${token}` },
-    });
+    const reqApi = new NextRequest(
+      "http://localhost:3000/api/admin/properties",
+      {
+        method: "POST",
+        headers: { cookie: `${ADMIN_SESSION_COOKIE}=${token}` },
+      }
+    );
     const resApi = await proxy(reqApi);
     expect(resApi.status).toBe(200);
 

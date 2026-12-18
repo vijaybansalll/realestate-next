@@ -45,10 +45,10 @@ export function PropertyQuickViewSheet({
         <div className="space-y-5">
           <SheetHeader className="p-0 pr-8 text-left">
             <span className="text-xs font-medium text-muted-foreground">
-              {property.purpose === "buy" ? "For Acquisition" : "Private Lease"} -{" "}
-              <span className="capitalize">{property.type}</span>
+              {property.purpose === "buy" ? "For Acquisition" : "Private Lease"}{" "}
+              - <span className="capitalize">{property.type}</span>
             </span>
-            <SheetTitle className="font-heading mt-1 text-2xl leading-snug font-normal">
+            <SheetTitle className="mt-1 font-heading text-2xl leading-snug font-normal">
               {property.title}
             </SheetTitle>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -58,7 +58,7 @@ export function PropertyQuickViewSheet({
           </SheetHeader>
 
           {/* Near-Square Cover Image */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-muted">
             <Image
               src={coverImage}
               alt={property.title}

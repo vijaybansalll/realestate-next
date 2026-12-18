@@ -345,7 +345,8 @@ h2,
 
 html[data-hide-header="true"] header,
 html[data-hide-header="true"] nav[aria-label="Mobile quick navigation"],
-html[data-hide-header="true"] aside[aria-label="Contact Concierge via WhatsApp"] {
+html[data-hide-header="true"]
+  aside[aria-label="Contact Concierge via WhatsApp"] {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;

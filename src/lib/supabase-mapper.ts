@@ -46,7 +46,9 @@ export function mapRowToProperty(row: Record<string, unknown>): Property {
       ? rawSpecs.__verifiedNote
       : undefined;
   const rawAdvisorId =
-    typeof rawSpecs?.__advisorId === "string" ? rawSpecs.__advisorId : undefined;
+    typeof rawSpecs?.__advisorId === "string"
+      ? rawSpecs.__advisorId
+      : undefined;
   const rawListingStatus =
     rawSpecs?.__listingStatus === "active" ||
     rawSpecs?.__listingStatus === "under-offer" ||
@@ -146,9 +148,7 @@ export function mapRowToProperty(row: Record<string, unknown>): Property {
     homeAreaSqM: Number(row.home_area_sqm) || 200,
     landAreaSqM: Number(row.land_area_sqm) || 300,
     size: (row.size as string) || `${row.home_area_sqm || 200} m²`,
-    image:
-      (row.image as string) ||
-      "/images/estates/canyon-ridge-estate.jpg",
+    image: (row.image as string) || "/images/estates/canyon-ridge-estate.jpg",
     images:
       Array.isArray(row.images) && row.images.length > 0
         ? (row.images as string[])
@@ -171,10 +171,8 @@ export function mapRowToProperty(row: Record<string, unknown>): Property {
     accessibilityFeatures: rawAccessibility,
     rentalDetails: rawRentalDetails,
     commercialDetails: rawCommercialDetails,
-    createdAt:
-      typeof row.created_at === "string" ? row.created_at : undefined,
-    updatedAt:
-      typeof row.updated_at === "string" ? row.updated_at : undefined,
+    createdAt: typeof row.created_at === "string" ? row.created_at : undefined,
+    updatedAt: typeof row.updated_at === "string" ? row.updated_at : undefined,
   };
 }
 
@@ -191,9 +189,13 @@ export function mapPropertyToRow(
         : [];
   const coverImage = property.image || imagesList[0] || "";
   const homeArea =
-    property.homeAreaSqM !== undefined ? Number(property.homeAreaSqM) : undefined;
+    property.homeAreaSqM !== undefined
+      ? Number(property.homeAreaSqM)
+      : undefined;
   const landArea =
-    property.landAreaSqM !== undefined ? Number(property.landAreaSqM) : undefined;
+    property.landAreaSqM !== undefined
+      ? Number(property.landAreaSqM)
+      : undefined;
   const numPrice =
     property.price !== undefined ? Number(property.price) : undefined;
 
@@ -236,9 +238,11 @@ export function mapPropertyToRow(
     row.images =
       imagesList.length > 0 ? imagesList : [coverImage].filter(Boolean);
   }
-  if (property.description !== undefined) row.description = property.description;
+  if (property.description !== undefined)
+    row.description = property.description;
   if (property.features !== undefined) row.features = property.features;
-  if (property.featured !== undefined) row.featured = Boolean(property.featured);
+  if (property.featured !== undefined)
+    row.featured = Boolean(property.featured);
   if (
     property.specs !== undefined ||
     property.nearbyPointsOfInterest !== undefined ||

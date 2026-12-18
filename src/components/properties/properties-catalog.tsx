@@ -38,9 +38,7 @@ const LazyPropertyQuickViewSheet = dynamic(
 
 const LazyPropertyInquiryModal = dynamic(
   () =>
-    import("./property-inquiry-modal").then(
-      (mod) => mod.PropertyInquiryModal
-    ),
+    import("./property-inquiry-modal").then((mod) => mod.PropertyInquiryModal),
   { ssr: false }
 );
 
@@ -137,7 +135,12 @@ function PropertiesCatalogContent({
     if (filters.minBudget > 0) {
       handleFilterChange("minBudget", 0);
     }
-  }, [defaultCeiling, filters.maxBudget, filters.minBudget, handleFilterChange]);
+  }, [
+    defaultCeiling,
+    filters.maxBudget,
+    filters.minBudget,
+    handleFilterChange,
+  ]);
 
   const handleExpandArea = useCallback(() => {
     handleFilterChange("location", "all");

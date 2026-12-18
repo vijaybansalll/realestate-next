@@ -27,7 +27,10 @@ export function MobileBottomNav() {
 
       if (isHome) {
         const hero = document.getElementById("walkthrough");
-        if (!hero || hero.getBoundingClientRect().bottom > HERO_CLEARANCE_OFFSET) {
+        if (
+          !hero ||
+          hero.getBoundingClientRect().bottom > HERO_CLEARANCE_OFFSET
+        ) {
           lastScrollYRef.current = clampedY;
           setIsVisible(false);
           return;

@@ -6,7 +6,7 @@ export function PropertyCardSkeletonGrid({ count = 4 }: { count?: number }) {
           key={i}
           className="flex flex-col overflow-hidden rounded-xl bg-card"
         >
-          <div className="aspect-[4/3] w-full animate-pulse bg-muted" />
+          <div className="aspect-4/3 w-full animate-pulse bg-muted" />
           <div className="flex flex-1 flex-col justify-between p-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -35,7 +35,7 @@ export function PropertyGallerySkeleton() {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-3 overflow-hidden rounded-lg md:grid-cols-3">
-        <div className="aspect-[4/3] h-full w-full animate-pulse bg-muted md:col-span-2" />
+        <div className="aspect-4/3 h-full w-full animate-pulse bg-muted md:col-span-2" />
         <div className="hidden grid-rows-2 gap-3 md:grid">
           <div className="h-full w-full animate-pulse bg-muted/80" />
           <div className="h-full w-full animate-pulse bg-muted/80" />

@@ -1,6 +1,12 @@
 "use client";
 
-import { Bell, Expand, RotateCcw, SlidersHorizontal, TrendingUp } from "lucide-react";
+import {
+  Bell,
+  Expand,
+  RotateCcw,
+  SlidersHorizontal,
+  TrendingUp,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +44,12 @@ export function SearchRecoveryActions({
   const btnHeight = compact ? "h-8" : "min-h-10";
 
   return (
-    <div className={cn("flex flex-wrap items-center justify-center gap-2", !compact && "gap-2.5")}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-2",
+        !compact && "gap-2.5"
+      )}
+    >
       {canWidenBudget && onWidenBudget && (
         <Button
           type="button"

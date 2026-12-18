@@ -25,7 +25,7 @@ export function LocalPropertyDetailClient({
         <div className="animate-pulse space-y-6">
           <div className="h-8 w-36 rounded bg-muted" />
           <div className="h-12 w-2/3 rounded bg-muted" />
-          <div className="h-[360px] w-full rounded bg-muted" />
+          <div className="h-90 w-full rounded bg-muted" />
         </div>
       </main>
     );

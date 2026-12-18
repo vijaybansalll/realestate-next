@@ -11,12 +11,7 @@ export interface ViewingDateOption {
   slots: ViewingTimeSlot[];
 }
 
-const STANDARD_SLOTS = [
-  "10:00 AM",
-  "12:30 PM",
-  "3:00 PM",
-  "5:30 PM",
-];
+const STANDARD_SLOTS = ["10:00 AM", "12:30 PM", "3:00 PM", "5:30 PM"];
 
 /**
  * Generates upcoming 7-day viewing appointment dates and available slots,
@@ -27,9 +22,7 @@ export function getAvailableViewingSchedule(
   bookedSlots: Array<{ date: string; timeSlot: string }> = [],
   baseDate: Date = new Date()
 ): ViewingDateOption[] {
-  const bookedSet = new Set(
-    bookedSlots.map((b) => `${b.date}__${b.timeSlot}`)
-  );
+  const bookedSet = new Set(bookedSlots.map((b) => `${b.date}__${b.timeSlot}`));
 
   // Deterministic seed from property ID for realistic slot availability
   const propHash = propertyId

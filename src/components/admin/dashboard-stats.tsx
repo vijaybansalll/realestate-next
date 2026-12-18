@@ -94,7 +94,9 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
                 </div>
                 <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                   <span>{s.hint}</span>
-                  <span className="font-medium text-foreground/80">{s.meta}</span>
+                  <span className="font-medium text-foreground/80">
+                    {s.meta}
+                  </span>
                 </div>
               </CardContent>
             </Card>

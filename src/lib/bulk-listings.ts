@@ -212,8 +212,7 @@ function normalizeCandidateRecord(
   const garage = toOptionalNumber(record.garage) ?? 1;
   const homeAreaSqM = toOptionalNumber(record.homeAreaSqM) ?? 320;
   const landAreaSqM = toOptionalNumber(record.landAreaSqM) ?? 650;
-  const size =
-    String(record.size ?? "").trim() || `${homeAreaSqM} m²`;
+  const size = String(record.size ?? "").trim() || `${homeAreaSqM} m²`;
   const formattedPrice =
     String(record.formattedPrice ?? "").trim() ||
     `$${Math.round(price).toLocaleString()}${purpose === "rent" ? "/mo" : ""}`;

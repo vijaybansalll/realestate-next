@@ -128,7 +128,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
         isTransparent
-          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0_/_0.5)]"
+          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0/0.5)]"
           : "border-b border-border bg-background/95 backdrop-blur-md"
       )}
     >
@@ -222,7 +222,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-black hover:[text-shadow:none]"
+                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-black hover:text-shadow-none"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >

@@ -31,7 +31,11 @@ import {
   buildGoogleMapsLaunchUrl,
   isGoogleMapsConfigured,
 } from "@/lib/google-maps";
-import { GoogleMap } from "./google-map";
+import {
+  GoogleMap,
+  createGooglePinMarker,
+  type GooglePinMarkerHandle,
+} from "./google-map";
 import { GoogleMapsPinDialog } from "./google-maps-pin-dialog";
 import {
   LeafletMap,
@@ -75,7 +79,7 @@ export function PropertyLocationPicker({
 
   // Google Maps refs
   const gMapRef = useRef<google.maps.Map | null>(null);
-  const gMarkerRef = useRef<google.maps.Marker | null>(null);
+  const gMarkerRef = useRef<GooglePinMarkerHandle | null>(null);
 
   // Fallback Leaflet refs
   const lMapRef = useRef<LeafletMapInstance | null>(null);
@@ -185,15 +189,10 @@ export function PropertyLocationPicker({
       const start = latestCoordsRef.current;
       map.setCenter({ lat: start.lat, lng: start.lng });
 
-      const marker = new maps.Marker({
+      const marker = createGooglePinMarker(maps, map, {
         position: { lat: start.lat, lng: start.lng },
-        map,
         draggable: true,
-        icon: {
-          url: GOOGLE_PIN_SVG_DATA_URL,
-          scaledSize: new maps.Size(34, 42),
-          anchor: new maps.Point(17, 40),
-        },
+        iconUrl: GOOGLE_PIN_SVG_DATA_URL,
       });
 
       const dragListener = marker.addListener("dragend", () => {
@@ -386,7 +385,7 @@ export function PropertyLocationPicker({
   const mapOverlays = (
     <>
       {/* Top-left Instruction Pill */}
-      <div className="pointer-events-none absolute top-3 left-3 z-[400] flex max-w-[calc(100%-6.5rem)] items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 left-3 z-400 flex max-w-[calc(100%-6.5rem)] items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
         <Crosshair className="size-3.5 shrink-0 text-accent" />
         <span className="truncate">
           Click anywhere or drag pin to pinpoint exact location
@@ -394,7 +393,7 @@ export function PropertyLocationPicker({
       </div>
 
       {/* Bottom-left Live Coordinate Badge */}
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[400] flex flex-wrap items-center gap-1.5">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-400 flex flex-wrap items-center gap-1.5">
         <Badge className="border border-border bg-popover/95 px-2.5 py-1 font-mono text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md">
           {isExplicitPin
             ? formatCoordinates(initialLat, initialLng)
@@ -550,7 +549,7 @@ export function PropertyLocationPicker({
           scrollWheelZoom={true}
           onMapReady={handleGoogleMapReady}
           onLoadError={() => setGoogleFailed(true)}
-          className="h-[340px] sm:h-[380px]"
+          className="h-85 sm:h-95"
         >
           {mapOverlays}
         </GoogleMap>
@@ -561,7 +560,7 @@ export function PropertyLocationPicker({
           scrollWheelZoom={true}
           allowLayerToggle={true}
           onMapReady={handleLeafletMapReady}
-          className="h-[340px] sm:h-[380px]"
+          className="h-85 sm:h-95"
         >
           {mapOverlays}
         </LeafletMap>

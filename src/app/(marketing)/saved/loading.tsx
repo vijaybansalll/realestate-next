@@ -9,7 +9,7 @@ export default function SavedLoading() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div className="space-y-2">
           <div className="h-4 w-28 animate-pulse rounded-lg bg-white/15" />

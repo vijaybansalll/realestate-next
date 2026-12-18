@@ -118,7 +118,7 @@ export function EmailPreviewClient() {
     }
   };
 
-  const handleSendTestEmail = async (e: React.FormEvent) => {
+  const handleSendTestEmail = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!testEmailAddress || !testEmailAddress.includes("@")) {
       toast.error("Please enter a valid email address.");
@@ -165,7 +165,7 @@ export function EmailPreviewClient() {
             onSubmit={handleSendTestEmail}
             className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center"
           >
-            <div className="relative min-w-[230px]">
+            <div className="relative min-w-57.5">
               <Input
                 type="email"
                 placeholder="Send test to your email..."
@@ -524,19 +524,19 @@ export function EmailPreviewClient() {
 
         {/* View Mode: Interactive Iframe Preview */}
         {viewMode === "preview" && (
-          <div className="flex min-h-[720px] items-start justify-center bg-background p-4 transition-colors sm:p-8">
+          <div className="flex min-h-180 items-start justify-center bg-background p-4 transition-colors sm:p-8">
             <div
               className={cn(
                 "overflow-hidden rounded-lg transition-all duration-300",
                 viewport === "desktop"
-                  ? "w-full max-w-[640px] shadow-xl"
-                  : "w-[375px] shadow-xl ring-8 ring-[#282724]"
+                  ? "w-full max-w-160 shadow-xl"
+                  : "w-93.75 shadow-xl ring-8 ring-[#282724]"
               )}
             >
               <iframe
                 title="Email Preview"
                 srcDoc={rendered.html}
-                className="h-[750px] w-full border-0 bg-transparent"
+                className="h-187.5 w-full border-0 bg-transparent"
                 sandbox="allow-same-origin"
               />
             </div>
@@ -550,7 +550,7 @@ export function EmailPreviewClient() {
               Plain Text Fallback (Used by screen readers, smart watches, and
               text-only clients):
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-150 overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.text}
             </pre>
           </div>
@@ -569,7 +569,7 @@ export function EmailPreviewClient() {
                 Copy Full Markup
               </button>
             </div>
-            <pre className="max-h-[600px] overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="max-h-150 overflow-auto rounded-xl border border-border bg-card p-5 font-mono text-xs leading-relaxed text-foreground">
               {rendered.html}
             </pre>
           </div>

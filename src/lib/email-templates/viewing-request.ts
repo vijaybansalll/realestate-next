@@ -1,6 +1,10 @@
 import { siteConfig } from "@/config/site";
 import { renderEmailBaseLayout } from "./base-layout";
-import type { ContactEmailPayload, EmailRenderOptions, RenderedEmail } from "./types";
+import type {
+  ContactEmailPayload,
+  EmailRenderOptions,
+  RenderedEmail,
+} from "./types";
 
 export function renderViewingRequestEmail(
   payload: ContactEmailPayload,

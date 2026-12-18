@@ -47,7 +47,7 @@ export function RecentlyViewedSection({
           href="/saved"
           className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground hover:underline"
         >
-          View Saved List 
+          View Saved List
         </Link>
       </div>
 
@@ -58,7 +58,7 @@ export function RecentlyViewedSection({
             href={`/properties/${prop.id}`}
             className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30"
           >
-            <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+            <div className="relative aspect-4/3 overflow-hidden bg-secondary">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={

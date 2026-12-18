@@ -32,8 +32,7 @@ function mapRowToInquiry(row: Record<string, unknown>): InquiryRecord {
       : "",
     viewingMode:
       row.viewing_mode === "virtual" ? "virtual" : ("in-person" as ViewingMode),
-    source:
-      (row.source as InquiryRecord["source"]) || "contact-page",
+    source: (row.source as InquiryRecord["source"]) || "contact-page",
     status: (row.status as InquiryStatus) || "new",
     assignedTo: String(row.assigned_to || "Unassigned"),
     notes: String(row.notes || ""),
@@ -46,7 +45,13 @@ function mapRowToInquiry(row: Record<string, unknown>): InquiryRecord {
 export async function createInquiryRecord(
   input: Omit<
     InquiryRecord,
-    "id" | "status" | "assignedTo" | "notes" | "followUpDate" | "createdAt" | "updatedAt"
+    | "id"
+    | "status"
+    | "assignedTo"
+    | "notes"
+    | "followUpDate"
+    | "createdAt"
+    | "updatedAt"
   >
 ): Promise<{ data: InquiryRecord; isLiveSupabase: boolean }> {
   const now = new Date().toISOString();

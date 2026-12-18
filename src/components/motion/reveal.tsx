@@ -2,7 +2,12 @@
 
 import { type ReactNode, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion, type Transition } from "motion/react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  type Transition,
+} from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
@@ -165,7 +170,10 @@ export function MotionLayoutPill({
       layoutId={layoutId}
       transition={MOTION_SPRING}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 rounded-md", className)}
+      className={cn(
+        "pointer-events-none absolute inset-0 rounded-md",
+        className
+      )}
     />
   );
 }

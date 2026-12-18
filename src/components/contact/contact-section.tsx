@@ -164,7 +164,7 @@ function ContactForm() {
     setErrors((prev) => ({ ...prev, [field]: nextErr }));
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const nextErrors = validateContactFields(

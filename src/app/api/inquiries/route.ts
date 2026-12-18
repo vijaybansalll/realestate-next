@@ -28,7 +28,7 @@ const inquiryRequestSchema = z
       .trim()
       .toLowerCase()
       .max(254, "Email address is too long.")
-      .email("A valid email address is required."),
+      .pipe(z.email("A valid email address is required.")),
     phone: z
       .string()
       .trim()
@@ -264,7 +264,7 @@ export async function POST(request: Request) {
 const visitorCancelSchema = z
   .object({
     inquiryId: z.string().trim().min(1).max(120),
-    email: z.string().trim().toLowerCase().email().max(254),
+    email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
     cancelToken: z.string().trim().min(16).max(200),
   })
   .strict();

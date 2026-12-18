@@ -21,7 +21,7 @@ export function AppBreadcrumbs({ page }: { page?: AppBreadcrumbPage | null }) {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm [&>svg]:size-3.5 max-w-[130px] sm:max-w-xs md:max-w-md truncate">
+          <BreadcrumbPage className="flex max-w-32.5 items-center gap-1.5 truncate text-xs sm:max-w-xs sm:gap-2 sm:text-sm md:max-w-md [&>svg]:size-3.5">
             {page.icon}
             <span className="truncate">{page.title}</span>
           </BreadcrumbPage>

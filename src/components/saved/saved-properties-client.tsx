@@ -284,7 +284,7 @@ function SavedPropertiesContent() {
                 href="/saved"
                 className="text-xs font-medium text-accent underline underline-offset-4"
               >
-                Open My Own Saved Hub 
+                Open My Own Saved Hub
               </Link>
             </div>
 
@@ -310,7 +310,10 @@ function SavedPropertiesContent() {
 
         {/* #11 Visitor Inquiry Follow-Up Tracking */}
         {inquiries.length > 0 && !sharedPayload && (
-          <section aria-label="Submitted inquiry follow-ups" className="space-y-4">
+          <section
+            aria-label="Submitted inquiry follow-ups"
+            className="space-y-4"
+          >
             <div className="border-b border-border pb-4">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.16em] text-accent uppercase">
                 <Clock className="size-3.5" />
@@ -340,7 +343,9 @@ function SavedPropertiesContent() {
                             : "bg-success/15 text-success"
                         )}
                       >
-                        {inq.status === "cancelled" ? "Cancelled" : "Active Request"}
+                        {inq.status === "cancelled"
+                          ? "Cancelled"
+                          : "Active Request"}
                       </span>
                     </div>
 
@@ -366,7 +371,7 @@ function SavedPropertiesContent() {
                         href={`/properties/${inq.propertyId}`}
                         className="font-medium text-accent hover:underline"
                       >
-                        View Listing 
+                        View Listing
                       </Link>
                     ) : (
                       <span />
@@ -447,8 +452,7 @@ function SavedPropertiesContent() {
                 <p className="mx-auto mt-1 max-w-lg text-xs text-muted-foreground">
                   Use &ldquo;Save Search&rdquo; on the interactive Map Search or
                   create a custom alert here to choose Instant, Daily, or Weekly
-                  updates and see new listings, price changes, or status
-                  shifts.
+                  updates and see new listings, price changes, or status shifts.
                 </p>
               </div>
             ) : (
@@ -568,7 +572,7 @@ function SavedPropertiesContent() {
                                       href={`/properties/${change.property.id}`}
                                       className="shrink-0 text-[11px] font-medium text-accent hover:underline"
                                     >
-                                      View 
+                                      View
                                     </Link>
                                   </li>
                                 ))}
@@ -788,7 +792,11 @@ function SavedPropertiesContent() {
         <LazySaveSearchDialog
           open={saveDialogOpen}
           onOpenChange={setSaveDialogOpen}
-          defaultCriteria={{ purpose: "all", propertyType: "all", location: "" }}
+          defaultCriteria={{
+            purpose: "all",
+            propertyType: "all",
+            location: "",
+          }}
           properties={properties}
         />
       )}

@@ -31,11 +31,7 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
         </nav>
       }
       eyebrow={`The ${siteConfig.name} portfolio`}
-      title={
-        <>
-          Residences &amp; private estates
-        </>
-      }
+      title={<>Residences &amp; private estates</>}
       headingClassName="max-w-4xl sm:text-6xl lg:text-7xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
       description="Architecturally considered homes, selected for their material craft, natural light, and relationship to place."
       rightSlot={

@@ -102,13 +102,12 @@ export function SaveSearchDialog({
 
   const currentMatchCount = useMemo(
     () =>
-      properties.filter((prop) =>
-        matchesSavedSearch(prop, normalizedCriteria)
-      ).length,
+      properties.filter((prop) => matchesSavedSearch(prop, normalizedCriteria))
+        .length,
     [normalizedCriteria, properties]
   );
 
-  const handleSave = async (e: React.FormEvent) => {
+  const handleSave = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedName = name.trim() || suggestedName;
     const trimmedEmail = email.trim();
@@ -137,8 +136,7 @@ export function SaveSearchDialog({
         };
         if (!res.ok) {
           toast.error("Unable to register email alert", {
-            description:
-              payload.error || "Please enter a valid email address.",
+            description: payload.error || "Please enter a valid email address.",
           });
           setSubmitting(false);
           return;

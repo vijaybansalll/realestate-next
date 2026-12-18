@@ -300,7 +300,10 @@ export function usePropertyFilters(
         }
 
         // 9C. Commercial Criteria
-        if (property.type === "commercial" || filters.propertyType === "commercial") {
+        if (
+          property.type === "commercial" ||
+          filters.propertyType === "commercial"
+        ) {
           const comm = getEffectiveCommercialDetails(property);
           if (
             filters.commercialUseType &&
@@ -393,7 +396,9 @@ export function usePropertyFilters(
       filters.waterfrontOnly,
       Boolean(filters.commercialUseType && filters.commercialUseType !== "all"),
       Boolean(filters.commercialZoning?.trim()),
-      Boolean(filters.commercialLeaseTerm && filters.commercialLeaseTerm !== "all"),
+      Boolean(
+        filters.commercialLeaseTerm && filters.commercialLeaseTerm !== "all"
+      ),
       Boolean(filters.minParking && filters.minParking > 0),
       filters.minBudget > 0,
       filters.purpose === "rent"

@@ -47,7 +47,11 @@ export function PageLadderTransition() {
     if (lastScrolledPathRef.current === pathname) return;
     lastScrolledPathRef.current = pathname;
     if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
     }
   }, [pathname]);
 
@@ -234,7 +238,7 @@ export function PageLadderTransition() {
     <div
       key={cycleId}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[200] grid grid-cols-5 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-200 grid grid-cols-5 overflow-hidden"
     >
       {Array.from({ length: LADDER_RUNGS }, (_, index) => {
         const isLastRung = index === LADDER_RUNGS - 1;
@@ -294,8 +298,8 @@ export function PageLadderTransition() {
             {index < LADDER_RUNGS - 1 && (
               <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-border" />
             )}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
-            <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
+            <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
+            <div className="absolute inset-x-0 bottom-0 h-0.5 bg-accent/40" />
           </motion.div>
         );
       })}

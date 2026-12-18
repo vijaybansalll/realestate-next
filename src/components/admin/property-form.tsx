@@ -222,7 +222,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   const schedulePoiAutoFill = (
     lat: number,
     lng: number,
-    locationHint?: string,
+    _locationHint?: string,
     options: { force?: boolean; immediate?: boolean } = {}
   ) => {
     if (!hasValidCoordinates(lat, lng)) return;
@@ -280,91 +280,90 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
   // Load existing property when in edit mode
   useEffect(() => {
-    if (mode === "edit" && propertyId) {
-      let isMounted = true;
-      async function loadProp() {
-        setIsLoadingProperty(true);
-        try {
-          const res = await fetchPropertyById(propertyId!);
-          if (res.data && isMounted) {
-            const existingImages =
-              Array.isArray(res.data.images) && res.data.images.length > 0
-                ? res.data.images
-                : res.data.image
-                  ? [res.data.image]
-                  : [];
+    if (mode !== "edit" || !propertyId) return;
+    let isMounted = true;
+    async function loadProp() {
+      setIsLoadingProperty(true);
+      try {
+        const res = await fetchPropertyById(propertyId!);
+        if (res.data && isMounted) {
+          const existingImages =
+            Array.isArray(res.data.images) && res.data.images.length > 0
+              ? res.data.images
+              : res.data.image
+                ? [res.data.image]
+                : [];
 
-            const propData = res.data;
-            const existingSpecs: PropertySpecs = {
-              homeAreaSqM:
-                propData.specs?.homeAreaSqM ?? propData.homeAreaSqM ?? 400,
-              landAreaSqM:
-                propData.specs?.landAreaSqM ?? propData.landAreaSqM ?? 1000,
-              bedrooms: propData.specs?.bedrooms ?? propData.bedrooms ?? 3,
-              bathrooms: propData.specs?.bathrooms ?? propData.bathrooms ?? 2,
-              garage: propData.specs?.garage ?? propData.garage ?? 1,
-              livingRooms:
-                propData.specs?.livingRooms ??
-                Math.max(1, Math.floor((propData.bedrooms || 3) / 2)),
-              pantry:
-                propData.specs?.pantry !== undefined
-                  ? propData.specs.pantry
-                  : propData.bedrooms >= 3
-                    ? "Walk-in Butler's Pantry"
-                    : false,
-              alfrescoOutdoor:
-                propData.specs?.alfrescoOutdoor !== undefined
-                  ? propData.specs.alfrescoOutdoor
-                  : propData.isLuxury
-                    ? "Large alfresco + pool"
-                    : "Outdoor Terrace",
-              garden:
-                propData.specs?.garden !== undefined
-                  ? propData.specs.garden
-                  : (propData.landAreaSqM || 0) > 500
-                    ? "Private Landscaped Grounds"
-                    : false,
-              pool:
-                propData.specs?.pool !== undefined
-                  ? propData.specs.pool
-                  : propData.features?.some((f) =>
-                      f.toLowerCase().includes("pool")
-                    ) || false,
-              wineCellar:
-                propData.specs?.wineCellar !== undefined
-                  ? propData.specs.wineCellar
-                  : propData.features?.some((f) =>
-                      f.toLowerCase().includes("wine")
-                    ) || false,
-              smartHome:
-                propData.specs?.smartHome !== undefined
-                  ? propData.specs.smartHome
-                  : propData.features?.some((f) =>
-                      f.toLowerCase().includes("smart")
-                    ) || false,
-            };
+          const propData = res.data;
+          const existingSpecs: PropertySpecs = {
+            homeAreaSqM:
+              propData.specs?.homeAreaSqM ?? propData.homeAreaSqM ?? 400,
+            landAreaSqM:
+              propData.specs?.landAreaSqM ?? propData.landAreaSqM ?? 1000,
+            bedrooms: propData.specs?.bedrooms ?? propData.bedrooms ?? 3,
+            bathrooms: propData.specs?.bathrooms ?? propData.bathrooms ?? 2,
+            garage: propData.specs?.garage ?? propData.garage ?? 1,
+            livingRooms:
+              propData.specs?.livingRooms ??
+              Math.max(1, Math.floor((propData.bedrooms || 3) / 2)),
+            pantry:
+              propData.specs?.pantry !== undefined
+                ? propData.specs.pantry
+                : propData.bedrooms >= 3
+                  ? "Walk-in Butler's Pantry"
+                  : false,
+            alfrescoOutdoor:
+              propData.specs?.alfrescoOutdoor !== undefined
+                ? propData.specs.alfrescoOutdoor
+                : propData.isLuxury
+                  ? "Large alfresco + pool"
+                  : "Outdoor Terrace",
+            garden:
+              propData.specs?.garden !== undefined
+                ? propData.specs.garden
+                : (propData.landAreaSqM || 0) > 500
+                  ? "Private Landscaped Grounds"
+                  : false,
+            pool:
+              propData.specs?.pool !== undefined
+                ? propData.specs.pool
+                : propData.features?.some((f) =>
+                    f.toLowerCase().includes("pool")
+                  ) || false,
+            wineCellar:
+              propData.specs?.wineCellar !== undefined
+                ? propData.specs.wineCellar
+                : propData.features?.some((f) =>
+                    f.toLowerCase().includes("wine")
+                  ) || false,
+            smartHome:
+              propData.specs?.smartHome !== undefined
+                ? propData.specs.smartHome
+                : propData.features?.some((f) =>
+                    f.toLowerCase().includes("smart")
+                  ) || false,
+          };
 
-            const resolvedCoords = resolvePropertyCoordinates(propData);
-            setFormData({
-              ...propData,
-              latitude: resolvedCoords.lat,
-              longitude: resolvedCoords.lng,
-              featured: Boolean(propData.featured),
-              isLuxury: Boolean(propData.isLuxury),
-              images: existingImages,
-              image: propData.image || existingImages[0] || "",
-              specs: existingSpecs,
-            });
-          }
-        } finally {
-          if (isMounted) setIsLoadingProperty(false);
+          const resolvedCoords = resolvePropertyCoordinates(propData);
+          setFormData({
+            ...propData,
+            latitude: resolvedCoords.lat,
+            longitude: resolvedCoords.lng,
+            featured: Boolean(propData.featured),
+            isLuxury: Boolean(propData.isLuxury),
+            images: existingImages,
+            image: propData.image || existingImages[0] || "",
+            specs: existingSpecs,
+          });
         }
+      } finally {
+        if (isMounted) setIsLoadingProperty(false);
       }
-      loadProp();
-      return () => {
-        isMounted = false;
-      };
     }
+    loadProp();
+    return () => {
+      isMounted = false;
+    };
   }, [mode, propertyId]);
 
   const handleChange = (field: keyof Property, value: unknown) => {
@@ -545,7 +544,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   };
 
   // Submit handler
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (
       !formData.title?.trim() ||
@@ -1080,7 +1079,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     <SelectItem value="penthouse">Penthouse</SelectItem>
                     <SelectItem value="townhouse">Townhouse</SelectItem>
                     <SelectItem value="apartment">Apartment</SelectItem>
-                    <SelectItem value="commercial">Commercial / Mixed-Use</SelectItem>
+                    <SelectItem value="commercial">
+                      Commercial / Mixed-Use
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -1101,7 +1102,9 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="price-reduced">Price Adjusted</SelectItem>
+                    <SelectItem value="price-reduced">
+                      Price Adjusted
+                    </SelectItem>
                     <SelectItem value="under-offer">Under Offer</SelectItem>
                     <SelectItem value="sold">Sold</SelectItem>
                     <SelectItem value="leased">Leased</SelectItem>
@@ -1326,7 +1329,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                             setDraggedImageIndex(null);
                           }}
                           onDragEnd={() => setDraggedImageIndex(null)}
-                          className={`group relative aspect-[4/3] cursor-grab overflow-hidden rounded-xl border bg-secondary transition-all active:cursor-grabbing ${
+                          className={`group relative aspect-4/3 cursor-grab overflow-hidden rounded-xl border bg-secondary transition-all active:cursor-grabbing ${
                             isDragging
                               ? "scale-[0.98] opacity-60 ring-2 ring-accent"
                               : isCover
@@ -1356,7 +1359,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                           </div>
 
                           {/* Action Overlay: visible on mobile, hover on desktop */}
-                          <div className="absolute inset-0 z-10 flex flex-col justify-between bg-gradient-to-t from-image-overlay/90 via-image-overlay/25 to-image-overlay/45 p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                          <div className="absolute inset-0 z-10 flex flex-col justify-between bg-linear-to-t from-image-overlay/90 via-image-overlay/25 to-image-overlay/45 p-2 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                             <div className="flex items-center justify-between gap-1">
                               <div className="flex items-center gap-1">
                                 <button
@@ -1499,121 +1502,121 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             }
             bodyClassName="grid grid-cols-2 gap-4 border-t border-border p-6 sm:grid-cols-4"
           >
-              <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Bed className="size-4 text-muted-foreground" />
-                  <span>Bedrooms</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={formData.bedrooms || 3}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("bedrooms", num);
-                    handleChange("bhk", num);
-                    handleSpecChange("bedrooms", num);
-                  }}
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Bed className="size-4 text-muted-foreground" />
+                <span>Bedrooms</span>
+              </Label>
+              <Input
+                type="number"
+                min={1}
+                value={formData.bedrooms || 3}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  handleChange("bedrooms", num);
+                  handleChange("bhk", num);
+                  handleSpecChange("bedrooms", num);
+                }}
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Bath className="size-4 text-muted-foreground" />
-                  <span>Bathrooms</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={formData.bathrooms || 2}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("bathrooms", num);
-                    handleSpecChange("bathrooms", num);
-                  }}
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Bath className="size-4 text-muted-foreground" />
+                <span>Bathrooms</span>
+              </Label>
+              <Input
+                type="number"
+                min={1}
+                value={formData.bathrooms || 2}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  handleChange("bathrooms", num);
+                  handleSpecChange("bathrooms", num);
+                }}
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Car className="size-4 text-muted-foreground" />
-                  <span>Garage Bays</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={0}
-                  value={formData.garage || 1}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("garage", num);
-                    handleSpecChange("garage", num);
-                  }}
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Car className="size-4 text-muted-foreground" />
+                <span>Garage Bays</span>
+              </Label>
+              <Input
+                type="number"
+                min={0}
+                value={formData.garage || 1}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  handleChange("garage", num);
+                  handleSpecChange("garage", num);
+                }}
+              />
+            </div>
 
-              <div className="space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Sofa className="size-4 text-muted-foreground" />
-                  <span>Living Rooms</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={formData.specs?.livingRooms || 2}
-                  onChange={(e) =>
-                    handleSpecChange("livingRooms", Number(e.target.value))
-                  }
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Sofa className="size-4 text-muted-foreground" />
+                <span>Living Rooms</span>
+              </Label>
+              <Input
+                type="number"
+                min={1}
+                value={formData.specs?.livingRooms || 2}
+                onChange={(e) =>
+                  handleSpecChange("livingRooms", Number(e.target.value))
+                }
+              />
+            </div>
 
-              <div className="col-span-2 space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Maximize2 className="size-4 text-muted-foreground" />
-                  <span>Interior Home Area (m²)</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={formData.homeAreaSqM || 350}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("homeAreaSqM", num);
-                    handleChange(
-                      "size",
-                      `${num} m² (${Math.round(num * 10.764).toLocaleString()} sq ft)`
-                    );
-                    handleSpecChange("homeAreaSqM", num);
-                  }}
-                />
-              </div>
+            <div className="col-span-2 space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Maximize2 className="size-4 text-muted-foreground" />
+                <span>Interior Home Area (m²)</span>
+              </Label>
+              <Input
+                type="number"
+                min={1}
+                value={formData.homeAreaSqM || 350}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  handleChange("homeAreaSqM", num);
+                  handleChange(
+                    "size",
+                    `${num} m² (${Math.round(num * 10.764).toLocaleString()} sq ft)`
+                  );
+                  handleSpecChange("homeAreaSqM", num);
+                }}
+              />
+            </div>
 
-              <div className="col-span-2 space-y-1.5">
-                <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-                  <Layers className="size-4 text-muted-foreground" />
-                  <span>Land Parcel Area (m²)</span>
-                </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={formData.landAreaSqM || 1000}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    handleChange("landAreaSqM", num);
-                    handleSpecChange("landAreaSqM", num);
-                  }}
-                />
-              </div>
+            <div className="col-span-2 space-y-1.5">
+              <Label className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                <Layers className="size-4 text-muted-foreground" />
+                <span>Land Parcel Area (m²)</span>
+              </Label>
+              <Input
+                type="number"
+                min={1}
+                value={formData.landAreaSqM || 1000}
+                onChange={(e) => {
+                  const num = Number(e.target.value);
+                  handleChange("landAreaSqM", num);
+                  handleSpecChange("landAreaSqM", num);
+                }}
+              />
+            </div>
 
-              <div className="space-y-1.5 sm:col-span-4">
-                <Label className="text-xs font-medium text-foreground">
-                  Size Summary Label
-                </Label>
-                <Input
-                  value={formData.size || ""}
-                  onChange={(e) => handleChange("size", e.target.value)}
-                  placeholder="e.g. 650 m² (7,000 sq ft)"
-                />
-              </div>
+            <div className="space-y-1.5 sm:col-span-4">
+              <Label className="text-xs font-medium text-foreground">
+                Size Summary Label
+              </Label>
+              <Input
+                value={formData.size || ""}
+                onChange={(e) => handleChange("size", e.target.value)}
+                placeholder="e.g. 650 m² (7,000 sq ft)"
+              />
+            </div>
           </MotionAccordion>
 
           {/* COLLAPSIBLE SECTION: NEARBY HIGHLIGHTS */}
@@ -1638,153 +1641,152 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             }
             bodyClassName="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-3"
           >
-              <div className="space-y-3 sm:col-span-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label className="text-xs font-medium text-foreground">
-                    Nearby Points of Interest (Auto-filled from map pin)
-                  </Label>
+            <div className="space-y-3 sm:col-span-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label className="text-xs font-medium text-foreground">
+                  Nearby Points of Interest (Auto-filled from map pin)
+                </Label>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={isAutoFillingPois}
+                  onClick={() => {
+                    const coords = hasValidCoordinates(
+                      formData.latitude,
+                      formData.longitude
+                    )
+                      ? {
+                          lat: Number(formData.latitude),
+                          lng: Number(formData.longitude),
+                        }
+                      : resolvePropertyCoordinates({
+                          id: propertyId || "new",
+                          location: formData.location || "",
+                        });
+                    schedulePoiAutoFill(
+                      coords.lat,
+                      coords.lng,
+                      formData.location,
+                      { force: true, immediate: true }
+                    );
+                  }}
+                  className="h-7 cursor-pointer text-[11px]"
+                >
+                  {isAutoFillingPois ? (
+                    <>
+                      <Loader2Icon className="mr-1.5 size-3 animate-spin" />
+                      Detecting...
+                    </>
+                  ) : (
+                    <>
+                      <SparklesIcon className="mr-1.5 size-3 text-accent" />
+                      Auto-fill from Map Pin
+                    </>
+                  )}
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
+                <Input
+                  value={newPoiName}
+                  onChange={(e) => setNewPoiName(e.target.value)}
+                  placeholder="e.g. Rodeo Drive Corridor"
+                  className="text-xs sm:col-span-2"
+                />
+                <Select
+                  value={newPoiCategory}
+                  onValueChange={(val) =>
+                    setNewPoiCategory(
+                      val as
+                        | "Parks"
+                        | "Dining"
+                        | "Transit"
+                        | "Schools"
+                        | "Shopping"
+                        | "Healthcare"
+                    )
+                  }
+                >
+                  <SelectTrigger className="text-xs">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Parks">Parks</SelectItem>
+                    <SelectItem value="Dining">Dining</SelectItem>
+                    <SelectItem value="Transit">Transit</SelectItem>
+                    <SelectItem value="Schools">Schools</SelectItem>
+                    <SelectItem value="Shopping">Shopping</SelectItem>
+                    <SelectItem value="Healthcare">Healthcare</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="flex gap-1.5">
+                  <Input
+                    value={newPoiDistance}
+                    onChange={(e) => setNewPoiDistance(e.target.value)}
+                    placeholder="1.2 km"
+                    className="text-xs"
+                  />
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
-                    disabled={isAutoFillingPois}
                     onClick={() => {
-                      const coords = hasValidCoordinates(
-                        formData.latitude,
-                        formData.longitude
-                      )
-                        ? {
-                            lat: Number(formData.latitude),
-                            lng: Number(formData.longitude),
-                          }
-                        : resolvePropertyCoordinates({
-                            id: propertyId || "new",
-                            location: formData.location || "",
-                          });
-                      schedulePoiAutoFill(
-                        coords.lat,
-                        coords.lng,
-                        formData.location,
-                        { force: true, immediate: true }
-                      );
+                      if (!newPoiName.trim() || !newPoiDistance.trim()) return;
+                      hasManuallyEditedPoisRef.current = true;
+                      setFormData((prev) => ({
+                        ...prev,
+                        nearbyPointsOfInterest: [
+                          ...(prev.nearbyPointsOfInterest || []),
+                          {
+                            name: newPoiName.trim(),
+                            category: newPoiCategory,
+                            distance: newPoiDistance.trim(),
+                          },
+                        ],
+                      }));
+                      setNewPoiName("");
+                      setNewPoiDistance("");
                     }}
-                    className="h-7 cursor-pointer text-[11px]"
+                    className="shrink-0 cursor-pointer text-xs"
                   >
-                    {isAutoFillingPois ? (
-                      <>
-                        <Loader2Icon className="mr-1.5 size-3 animate-spin" />
-                        Detecting...
-                      </>
-                    ) : (
-                      <>
-                        <SparklesIcon className="mr-1.5 size-3 text-accent" />
-                        Auto-fill from Map Pin
-                      </>
-                    )}
+                    Add
                   </Button>
                 </div>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
-                  <Input
-                    value={newPoiName}
-                    onChange={(e) => setNewPoiName(e.target.value)}
-                    placeholder="e.g. Rodeo Drive Corridor"
-                    className="text-xs sm:col-span-2"
-                  />
-                  <Select
-                    value={newPoiCategory}
-                    onValueChange={(val) =>
-                      setNewPoiCategory(
-                        val as
-                          | "Parks"
-                          | "Dining"
-                          | "Transit"
-                          | "Schools"
-                          | "Shopping"
-                          | "Healthcare"
-                      )
-                    }
-                  >
-                    <SelectTrigger className="text-xs">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Parks">Parks</SelectItem>
-                      <SelectItem value="Dining">Dining</SelectItem>
-                      <SelectItem value="Transit">Transit</SelectItem>
-                      <SelectItem value="Schools">Schools</SelectItem>
-                      <SelectItem value="Shopping">Shopping</SelectItem>
-                      <SelectItem value="Healthcare">Healthcare</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <div className="flex gap-1.5">
-                    <Input
-                      value={newPoiDistance}
-                      onChange={(e) => setNewPoiDistance(e.target.value)}
-                      placeholder="1.2 km"
-                      className="text-xs"
-                    />
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => {
-                        if (!newPoiName.trim() || !newPoiDistance.trim())
-                          return;
-                        hasManuallyEditedPoisRef.current = true;
-                        setFormData((prev) => ({
-                          ...prev,
-                          nearbyPointsOfInterest: [
-                            ...(prev.nearbyPointsOfInterest || []),
-                            {
-                              name: newPoiName.trim(),
-                              category: newPoiCategory,
-                              distance: newPoiDistance.trim(),
-                            },
-                          ],
-                        }));
-                        setNewPoiName("");
-                        setNewPoiDistance("");
-                      }}
-                      className="shrink-0 cursor-pointer text-xs"
-                    >
-                      Add
-                    </Button>
-                  </div>
-                </div>
-                {formData.nearbyPointsOfInterest &&
-                  formData.nearbyPointsOfInterest.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {formData.nearbyPointsOfInterest.map((poi, idx) => (
-                        <Badge
-                          key={`${poi.name}-${idx}`}
-                          variant="secondary"
-                          className="gap-1.5 py-1 text-[11px]"
-                        >
-                          <span>
-                            {poi.category}: {poi.name} ({poi.distance}
-                            {poi.travelTime ? ` - ${poi.travelTime}` : ""})
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              hasManuallyEditedPoisRef.current = true;
-                              setFormData((prev) => ({
-                                ...prev,
-                                nearbyPointsOfInterest: (
-                                  prev.nearbyPointsOfInterest || []
-                                ).filter((_, i) => i !== idx),
-                              }));
-                            }}
-                            aria-label={`Remove ${poi.name}`}
-                            className="cursor-pointer text-destructive"
-                          >
-                            <XIcon className="size-3" />
-                          </button>
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
               </div>
+              {formData.nearbyPointsOfInterest &&
+                formData.nearbyPointsOfInterest.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {formData.nearbyPointsOfInterest.map((poi, idx) => (
+                      <Badge
+                        key={`${poi.name}-${idx}`}
+                        variant="secondary"
+                        className="gap-1.5 py-1 text-[11px]"
+                      >
+                        <span>
+                          {poi.category}: {poi.name} ({poi.distance}
+                          {poi.travelTime ? ` - ${poi.travelTime}` : ""})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            hasManuallyEditedPoisRef.current = true;
+                            setFormData((prev) => ({
+                              ...prev,
+                              nearbyPointsOfInterest: (
+                                prev.nearbyPointsOfInterest || []
+                              ).filter((_, i) => i !== idx),
+                            }));
+                          }}
+                          aria-label={`Remove ${poi.name}`}
+                          className="cursor-pointer text-destructive"
+                        >
+                          <XIcon className="size-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+            </div>
           </MotionAccordion>
         </div>
 
@@ -1808,46 +1810,46 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             }
             bodyClassName="divide-y divide-border border-t border-border px-6"
           >
-              {AMENITY_CONFIGS.map((item) => {
-                const Icon = item.icon;
-                const rawVal = formData.specs?.[item.key];
-                const isChecked =
-                  typeof rawVal === "boolean"
-                    ? rawVal
-                    : typeof rawVal === "string"
-                      ? rawVal.trim().length > 0 &&
-                        !["false", "no", "none", ""].includes(
-                          rawVal.trim().toLowerCase()
-                        )
-                      : false;
+            {AMENITY_CONFIGS.map((item) => {
+              const Icon = item.icon;
+              const rawVal = formData.specs?.[item.key];
+              const isChecked =
+                typeof rawVal === "boolean"
+                  ? rawVal
+                  : typeof rawVal === "string"
+                    ? rawVal.trim().length > 0 &&
+                      !["false", "no", "none", ""].includes(
+                        rawVal.trim().toLowerCase()
+                      )
+                    : false;
 
-                return (
-                  <div
-                    key={item.key}
-                    className="flex items-center justify-between py-4"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="text-accent">
-                        <Icon className="size-4" />
-                      </div>
-                      <Label
-                        htmlFor={`amenity-${item.key}`}
-                        className="cursor-pointer text-sm font-medium text-foreground"
-                      >
-                        {item.label}
-                      </Label>
+              return (
+                <div
+                  key={item.key}
+                  className="flex items-center justify-between py-4"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="text-accent">
+                      <Icon className="size-4" />
                     </div>
-
-                    <Switch
-                      id={`amenity-${item.key}`}
-                      checked={isChecked}
-                      onCheckedChange={(checked) => {
-                        handleSpecChange(item.key, checked);
-                      }}
-                    />
+                    <Label
+                      htmlFor={`amenity-${item.key}`}
+                      className="cursor-pointer text-sm font-medium text-foreground"
+                    >
+                      {item.label}
+                    </Label>
                   </div>
-                );
-              })}
+
+                  <Switch
+                    id={`amenity-${item.key}`}
+                    checked={isChecked}
+                    onCheckedChange={(checked) => {
+                      handleSpecChange(item.key, checked);
+                    }}
+                  />
+                </div>
+              );
+            })}
           </MotionAccordion>
         </div>
       </div>

@@ -8,7 +8,7 @@ function MapDetailSkeleton() {
   return (
     <div className="space-y-4">
       <div className="h-14 w-full animate-pulse rounded-lg bg-secondary/70" />
-      <div className="h-[340px] w-full animate-pulse rounded-xl border border-border bg-secondary sm:h-[400px]" />
+      <div className="h-85 w-full animate-pulse rounded-xl border border-border bg-secondary sm:h-100" />
     </div>
   );
 }

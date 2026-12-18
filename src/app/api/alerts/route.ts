@@ -38,7 +38,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: false,
-        error: "Too many alert subscription requests. Please wait a few minutes.",
+        error:
+          "Too many alert subscription requests. Please wait a few minutes.",
       },
       { status: 429 }
     );
@@ -94,7 +95,10 @@ export async function POST(request: Request) {
       await markListingAlertDispatched(saved.data.id);
     }
   } catch (err) {
-    console.warn("Alert confirmation email failed (subscription still saved):", err);
+    console.warn(
+      "Alert confirmation email failed (subscription still saved):",
+      err
+    );
   }
 
   return NextResponse.json({

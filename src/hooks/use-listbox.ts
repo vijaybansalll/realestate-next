@@ -32,7 +32,9 @@ export function useListbox({
   const enabled = useMemo(() => rows.filter((row) => !row.disabled), [rows]);
   const { activeIndex, moveTo, moveActive } = useRowCursor(enabled, "");
   useOnOpen(open, () =>
-    moveTo(enabled.some((row) => row.id === selected) ? (selected ?? null) : null)
+    moveTo(
+      enabled.some((row) => row.id === selected) ? (selected ?? null) : null
+    )
   );
   const activeId = enabled[activeIndex]?.id;
   const typed = useRef({ text: "", at: 0 });

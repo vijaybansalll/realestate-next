@@ -318,13 +318,13 @@ export function LeafletMap({
       <div
         ref={containerRef}
         data-map-style={mapStyle}
-        className="h-full min-h-[260px] w-full"
+        className="h-full min-h-65 w-full"
         aria-label="Interactive property map"
       />
 
       {/* Street / Satellite Switcher */}
       {isReady && allowLayerToggle && (
-        <div className="pointer-events-auto absolute top-3 right-3 z-[400] flex overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md">
+        <div className="pointer-events-auto absolute top-3 right-3 z-400 flex overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md">
           <button
             type="button"
             onClick={() => handleSwitchLayer("street")}
@@ -359,7 +359,7 @@ export function LeafletMap({
           onClick={() => setTouchPanUnlocked((prev) => !prev)}
           aria-pressed={touchPanUnlocked}
           className={cn(
-            "pointer-events-auto absolute right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium shadow-md backdrop-blur-md transition-colors md:hidden",
+            "pointer-events-auto absolute right-3 z-400 flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium shadow-md backdrop-blur-md transition-colors md:hidden",
             allowLayerToggle ? "top-12" : "top-3",
             touchPanUnlocked
               ? "border-accent bg-primary text-primary-foreground"
@@ -384,7 +384,7 @@ export function LeafletMap({
       {isReady && (
         <div
           className={cn(
-            "pointer-events-auto absolute right-3 z-[400] flex flex-col overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7",
+            "pointer-events-auto absolute right-3 z-400 flex flex-col overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7",
             allowLayerToggle && !scrollWheelZoom ? "top-22" : "top-14"
           )}
         >

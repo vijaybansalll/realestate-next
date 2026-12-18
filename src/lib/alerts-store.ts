@@ -28,8 +28,8 @@ export const listingAlertCreateSchema = z
     email: z
       .string()
       .trim()
-      .email("Please enter a valid email address.")
-      .max(160),
+      .max(160)
+      .pipe(z.email("Please enter a valid email address.")),
     purpose: z.enum(["all", "buy", "rent"]).default("all"),
     propertyType: z
       .enum([
@@ -261,7 +261,12 @@ export interface AlertDispatchResult {
     alertId: string;
     email: string;
     frequency: ListingAlertSubscription["frequency"];
-    status: "sent" | "skipped_not_due" | "skipped_no_matches" | "smtp_unconfigured" | "error";
+    status:
+      | "sent"
+      | "skipped_not_due"
+      | "skipped_no_matches"
+      | "smtp_unconfigured"
+      | "error";
     matchCount: number;
     error?: string;
   }>;
@@ -301,7 +306,8 @@ export async function dispatchSavedSearchAlerts(options?: {
         email: alert.email,
         frequency: alert.frequency,
         status: "smtp_unconfigured",
-        matchCount: properties.filter((p) => matchesListingAlert(p, alert)).length,
+        matchCount: properties.filter((p) => matchesListingAlert(p, alert))
+          .length,
       })),
     };
   }
@@ -312,7 +318,9 @@ export async function dispatchSavedSearchAlerts(options?: {
 
   for (const alert of alerts) {
     const isDue = forceAll || isAlertDueForDispatch(alert, nowMs);
-    const matching = properties.filter((prop) => matchesListingAlert(prop, alert));
+    const matching = properties.filter((prop) =>
+      matchesListingAlert(prop, alert)
+    );
 
     if (!isDue) {
       skippedCount += 1;
@@ -385,7 +393,8 @@ export async function dispatchSavedSearchAlerts(options?: {
         frequency: alert.frequency,
         status: "error",
         matchCount: matching.length,
-        error: err instanceof Error ? err.message : "Failed to send alert email",
+        error:
+          err instanceof Error ? err.message : "Failed to send alert email",
       });
     }
   }

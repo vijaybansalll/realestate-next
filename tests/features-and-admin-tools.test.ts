@@ -99,12 +99,10 @@ mock.module("nodemailer", () => ({
 }));
 
 const { POST: createInquiry } = await import("@/app/api/inquiries/route");
-const { GET: listAdminInquiries } = await import(
-  "@/app/api/admin/inquiries/route"
-);
-const { PATCH: updateAdminInquiry, DELETE: deleteAdminInquiry } = await import(
-  "@/app/api/admin/inquiries/[id]/route"
-);
+const { GET: listAdminInquiries } =
+  await import("@/app/api/admin/inquiries/route");
+const { PATCH: updateAdminInquiry, DELETE: deleteAdminInquiry } =
+  await import("@/app/api/admin/inquiries/[id]/route");
 
 describe("Visitor recommendations, viewing slots, duplicates, and bulk listings", () => {
   it("recommends similar homes excluding the target property and provides match reasons", () => {
@@ -192,7 +190,10 @@ describe("Visitor recommendations, viewing slots, duplicates, and bulk listings"
     expect(jsonParsed.items).toHaveLength(2);
     expect(jsonParsed.items[1].location).toBe(subset[1].location);
 
-    const invalid = parseImportedProperties("title,location,price\n,Nowhere,-5", "csv");
+    const invalid = parseImportedProperties(
+      "title,location,price\n,Nowhere,-5",
+      "csv"
+    );
     expect(invalid.items).toHaveLength(0);
     expect(invalid.errors.length).toBe(1);
   });
@@ -270,9 +271,9 @@ describe("Admin inquiry management CRUD and authorization", () => {
     const listBody = (await listRes.json()) as {
       data: Array<{ id: string; status: string }>;
     };
-    expect(listBody.data.some((item) => item.id === createdBody.inquiryId)).toBe(
-      true
-    );
+    expect(
+      listBody.data.some((item) => item.id === createdBody.inquiryId)
+    ).toBe(true);
 
     const patchRes = await updateAdminInquiry(
       new Request(
@@ -304,9 +305,7 @@ describe("Admin inquiry management CRUD and authorization", () => {
     };
     expect(patchBody.data.status).toBe("scheduled");
     expect(patchBody.data.assignedTo).toBe("Sophia Laurent");
-    expect(patchBody.data.notes).toBe(
-      "Confirmed private chauffeured arrival."
-    );
+    expect(patchBody.data.notes).toBe("Confirmed private chauffeured arrival.");
     expect(patchBody.data.followUpDate).toBe("2026-08-14");
 
     const delRes = await deleteAdminInquiry(

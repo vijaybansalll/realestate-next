@@ -43,8 +43,7 @@ export function readStoredConsentPreferences(): {
             : true,
         analytics: Boolean(parsed.analytics),
         marketingAlerts: Boolean(parsed.marketingAlerts),
-        updatedAt:
-          typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+        updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
       },
     };
   } catch {

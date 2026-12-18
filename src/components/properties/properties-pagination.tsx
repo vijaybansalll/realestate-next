@@ -118,7 +118,7 @@ export function PropertiesPagination({
           >
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="z-50 min-w-[4.5rem] rounded-xl border border-neutral-200 bg-white p-1 text-xs text-neutral-800 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+          <SelectContent className="z-50 min-w-18 rounded-xl border border-neutral-200 bg-white p-1 text-xs text-neutral-800 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
             {pageSizeOptions.map((opt) => (
               <SelectItem
                 key={opt}

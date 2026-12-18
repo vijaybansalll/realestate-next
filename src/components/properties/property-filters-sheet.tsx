@@ -524,7 +524,7 @@ export function PropertyFiltersSheet({
                         <SelectTrigger className="h-9 rounded-lg border-border bg-background text-xs">
                           <SelectValue placeholder="All Use Types" />
                         </SelectTrigger>
-                        <SelectContent className="z-[90] rounded-lg border-border bg-popover text-xs">
+                        <SelectContent className="z-90 rounded-lg border-border bg-popover text-xs">
                           {COMMERCIAL_USE_TYPES.map((useType) => (
                             <SelectItem key={useType} value={useType}>
                               {useType === "all" ? "All Use Types" : useType}
@@ -547,7 +547,7 @@ export function PropertyFiltersSheet({
                         <SelectTrigger className="h-9 rounded-lg border-border bg-background text-xs">
                           <SelectValue placeholder="Any Term" />
                         </SelectTrigger>
-                        <SelectContent className="z-[90] rounded-lg border-border bg-popover text-xs">
+                        <SelectContent className="z-90 rounded-lg border-border bg-popover text-xs">
                           {COMMERCIAL_LEASE_TERMS.map((term) => (
                             <SelectItem key={term} value={term}>
                               {term === "all" ? "Any Term" : term}

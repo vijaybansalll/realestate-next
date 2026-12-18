@@ -113,7 +113,10 @@ export function findPotentialDuplicates(
         candLocationTokens,
         tokenize(propLocation)
       );
-      if (candLocation === propLocation && (score > 0 || candTitle.length >= 3)) {
+      if (
+        candLocation === propLocation &&
+        (score > 0 || candTitle.length >= 3)
+      ) {
         score += 30;
         reasons.push("Same address / city");
       } else if (locSim >= 0.75 && score > 0) {
@@ -146,7 +149,9 @@ export function findPotentialDuplicates(
         .filter((img): img is string => Boolean(img && img.trim()))
         .map(normalizeImageKey);
 
-      const sharedCount = propImages.filter((img) => candImages.has(img)).length;
+      const sharedCount = propImages.filter((img) =>
+        candImages.has(img)
+      ).length;
       if (sharedCount > 0) {
         score += Math.min(55, sharedCount * 35);
         reasons.push(

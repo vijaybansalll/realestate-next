@@ -240,6 +240,8 @@ describe("Inquiry endpoint validation & rate limiting", () => {
       { isWebPreview: true, theme: "light" }
     );
 
-    expect(emptyMsgRendered.html).not.toContain("Client Request / Specifications");
+    expect(emptyMsgRendered.html).not.toContain(
+      "Client Request / Specifications"
+    );
   });
 });

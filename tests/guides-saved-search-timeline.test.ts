@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { buildListingActivityTimeline, resolveListingStatus } from "@/lib/freshness";
+import {
+  buildListingActivityTimeline,
+  resolveListingStatus,
+} from "@/lib/freshness";
 import {
   buildCatalogHrefForSavedSearch,
   buildSearchSnapshot,
@@ -21,7 +24,10 @@ import {
 } from "@/lib/geo";
 import { renderSavedSearchAlertEmail } from "@/lib/email-templates";
 import { createVisitorInquiryCancelToken } from "@/lib/auth";
-import { createInquiryRecord, resetInquiriesStoreForTests } from "@/lib/inquiries-store";
+import {
+  createInquiryRecord,
+  resetInquiriesStoreForTests,
+} from "@/lib/inquiries-store";
 import { PATCH as cancelInquiryRoute } from "@/app/api/inquiries/route";
 import { mapPropertyToRow, mapRowToProperty } from "@/lib/supabase-mapper";
 import { listingAlertCreateSchema } from "@/lib/alerts-store";
@@ -303,7 +309,9 @@ describe("Currencies, clustering, mapper & alert email template", () => {
     const restored = mapRowToProperty({ id: "prop-test-101", ...row });
     expect(resolveListingStatus(restored)).toBe("under-offer");
     expect(restored.currency).toBe("GBP");
-    expect(resolveListingCurrency({ ...BASE_PROPERTY, currency: "CAD" })).toBe("CAD");
+    expect(resolveListingCurrency({ ...BASE_PROPERTY, currency: "CAD" })).toBe(
+      "CAD"
+    );
     expect(formatShortPrice(5500000, "buy", undefined, "EUR")).toBe("€5.5M");
     expect(restored.activityHistory?.length).toBe(2);
     expect(restored.commercialDetails?.zoning).toBe("C-2");

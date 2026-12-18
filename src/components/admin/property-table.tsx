@@ -451,171 +451,175 @@ export function PropertyTable({
                 }}
                 className="flex flex-col gap-3 p-3.5 transition-colors hover:bg-secondary/35 sm:flex-row sm:items-center sm:justify-between sm:p-4"
               >
-              {/* Left: Checkbox, Thumbnail & Details */}
-              <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
-                {(onBulkUpdate || onBulkDelete || onExportProperties) && (
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.has(property.id)}
-                    onChange={() => toggleSelection(property.id)}
-                    aria-label={`Select ${property.title}`}
-                    className="mt-1 size-4 shrink-0 cursor-pointer accent-accent sm:mt-0"
-                  />
-                )}
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary sm:size-20">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      (Array.isArray(property.images) &&
-                      property.images.length > 0
-                        ? property.images[0]
-                        : property.image) || "/images/canadian-wooden-house.jpg"
-                    }
-                    alt={property.title}
-                    className="h-full w-full object-cover"
-                  />
-                  {Array.isArray(property.images) &&
-                    property.images.length > 1 && (
-                      <span className="absolute right-1 bottom-1 rounded-lg bg-image-overlay/85 px-1 py-0.5 text-[9px] font-semibold text-image-overlay-foreground">
-                        +{property.images.length}
-                      </span>
-                    )}
-                </div>
+                {/* Left: Checkbox, Thumbnail & Details */}
+                <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+                  {(onBulkUpdate || onBulkDelete || onExportProperties) && (
+                    <input
+                      type="checkbox"
+                      checked={selectedIds.has(property.id)}
+                      onChange={() => toggleSelection(property.id)}
+                      aria-label={`Select ${property.title}`}
+                      className="mt-1 size-4 shrink-0 cursor-pointer accent-accent sm:mt-0"
+                    />
+                  )}
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary sm:size-20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        (Array.isArray(property.images) &&
+                        property.images.length > 0
+                          ? property.images[0]
+                          : property.image) ||
+                        "/images/canadian-wooden-house.jpg"
+                      }
+                      alt={property.title}
+                      className="h-full w-full object-cover"
+                    />
+                    {Array.isArray(property.images) &&
+                      property.images.length > 1 && (
+                        <span className="absolute right-1 bottom-1 rounded-lg bg-image-overlay/85 px-1 py-0.5 text-[9px] font-semibold text-image-overlay-foreground">
+                          +{property.images.length}
+                        </span>
+                      )}
+                  </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <h4 className="line-clamp-1 text-sm font-semibold text-foreground">
-                      {property.title}
-                    </h4>
-                    <div className="flex flex-wrap items-center gap-1">
-                      <Badge
-                        variant="secondary"
-                        className="px-1.5 py-0 text-[10px] font-medium tracking-wider uppercase"
-                      >
-                        {property.type}
-                      </Badge>
-                      <Badge
-                        variant="outline"
-                        className="border-border px-1.5 py-0 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
-                      >
-                        {property.purpose === "buy" ? "For Sale" : "For Lease"}
-                      </Badge>
-                      {property.featured && (
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <h4 className="line-clamp-1 text-sm font-semibold text-foreground">
+                        {property.title}
+                      </h4>
+                      <div className="flex flex-wrap items-center gap-1">
+                        <Badge
+                          variant="secondary"
+                          className="px-1.5 py-0 text-[10px] font-medium tracking-wider uppercase"
+                        >
+                          {property.type}
+                        </Badge>
                         <Badge
                           variant="outline"
-                          className="inline-flex items-center gap-1 border-accent/40 bg-accent/10 px-1.5 py-0 text-[10px] font-medium text-accent"
+                          className="border-border px-1.5 py-0 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
                         >
-                          <SparklesIcon className="size-2.5" /> Featured
+                          {property.purpose === "buy"
+                            ? "For Sale"
+                            : "For Lease"}
                         </Badge>
-                      )}
-                      {property.isLuxury && (
-                        <Badge
-                          variant="outline"
-                          className="hidden items-center gap-1 border-border px-1.5 py-0 text-[10px] text-muted-foreground sm:inline-flex"
-                        >
-                          Signature
-                        </Badge>
-                      )}
-                      {property.verified && (
-                        <Badge
-                          variant="outline"
-                          className="inline-flex items-center gap-1 border-success/40 bg-success/10 px-1.5 py-0 text-[10px] font-medium text-success"
-                        >
-                          <ShieldCheck className="size-2.5" /> Verified
-                        </Badge>
-                      )}
-                      {referenceNowMs !== null &&
-                        (() => {
-                          const fresh = evaluateListingFreshness(
-                            property,
-                            referenceNowMs
-                          );
-                          return (
-                            <Badge
-                              variant="outline"
-                              className={`inline-flex items-center gap-1 px-1.5 py-0 text-[10px] font-medium ${
-                                fresh.isStale
-                                  ? "border-accent/50 bg-accent/10 font-semibold text-accent"
-                                  : "border-border text-muted-foreground"
-                              }`}
-                            >
-                              <Clock className="size-2.5" /> {fresh.badgeLabel}
-                            </Badge>
-                          );
-                        })()}
-                      {localOnlyIds?.has(property.id) && (
-                        <Badge
-                          variant="outline"
-                          className="border-destructive/40 bg-destructive/10 px-1.5 py-0 text-[10px] font-semibold text-destructive"
-                        >
-                          Local Only (Unsynced)
-                        </Badge>
-                      )}
+                        {property.featured && (
+                          <Badge
+                            variant="outline"
+                            className="inline-flex items-center gap-1 border-accent/40 bg-accent/10 px-1.5 py-0 text-[10px] font-medium text-accent"
+                          >
+                            <SparklesIcon className="size-2.5" /> Featured
+                          </Badge>
+                        )}
+                        {property.isLuxury && (
+                          <Badge
+                            variant="outline"
+                            className="hidden items-center gap-1 border-border px-1.5 py-0 text-[10px] text-muted-foreground sm:inline-flex"
+                          >
+                            Signature
+                          </Badge>
+                        )}
+                        {property.verified && (
+                          <Badge
+                            variant="outline"
+                            className="inline-flex items-center gap-1 border-success/40 bg-success/10 px-1.5 py-0 text-[10px] font-medium text-success"
+                          >
+                            <ShieldCheck className="size-2.5" /> Verified
+                          </Badge>
+                        )}
+                        {referenceNowMs !== null &&
+                          (() => {
+                            const fresh = evaluateListingFreshness(
+                              property,
+                              referenceNowMs
+                            );
+                            return (
+                              <Badge
+                                variant="outline"
+                                className={`inline-flex items-center gap-1 px-1.5 py-0 text-[10px] font-medium ${
+                                  fresh.isStale
+                                    ? "border-accent/50 bg-accent/10 font-semibold text-accent"
+                                    : "border-border text-muted-foreground"
+                                }`}
+                              >
+                                <Clock className="size-2.5" />{" "}
+                                {fresh.badgeLabel}
+                              </Badge>
+                            );
+                          })()}
+                        {localOnlyIds?.has(property.id) && (
+                          <Badge
+                            variant="outline"
+                            className="border-destructive/40 bg-destructive/10 px-1.5 py-0 text-[10px] font-semibold text-destructive"
+                          >
+                            Local Only (Unsynced)
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                      {property.location}
+                    </p>
+
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground sm:gap-3">
+                      <span className="flex items-center gap-1">
+                        <BedIcon className="size-3" /> {property.bhk} BHK
+                      </span>
+                      <span>-</span>
+                      <span className="flex items-center gap-1">
+                        <Maximize2Icon className="size-3" /> {property.size}
+                      </span>
                     </div>
                   </div>
+                </div>
 
-                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                    {property.location}
-                  </p>
-
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground sm:gap-3">
-                    <span className="flex items-center gap-1">
-                      <BedIcon className="size-3" /> {property.bhk} BHK
-                    </span>
-                    <span>-</span>
-                    <span className="flex items-center gap-1">
-                      <Maximize2Icon className="size-3" /> {property.size}
+                {/* Right: Price & Actions */}
+                <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0">
+                  <div className="text-left sm:text-right">
+                    <div className="text-sm font-semibold text-foreground tabular-nums">
+                      {property.formattedPrice ||
+                        `$${property.price?.toLocaleString()}`}
+                    </div>
+                    <span className="font-mono text-[11px] text-muted-foreground uppercase">
+                      ID: {property.id}
                     </span>
                   </div>
-                </div>
-              </div>
 
-              {/* Right: Price & Actions */}
-              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-border pt-2.5 sm:justify-end sm:border-t-0 sm:pt-0">
-                <div className="text-left sm:text-right">
-                  <div className="text-sm font-semibold text-foreground tabular-nums">
-                    {property.formattedPrice ||
-                      `$${property.price?.toLocaleString()}`}
+                  <div className="flex items-center gap-1 sm:gap-1.5">
+                    <Link
+                      href={`/admin/properties/${property.id}/edit`}
+                      className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
+                      title="Edit Property"
+                      aria-label="Edit Property"
+                    >
+                      <PencilIcon className="size-4 sm:size-3.5" />
+                    </Link>
+
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => handleDelete(property.id, property.title)}
+                      disabled={deletingId === property.id}
+                      className="size-9 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:size-8"
+                      title="Delete Property"
+                      aria-label="Delete Property"
+                    >
+                      <Trash2Icon className="size-4 sm:size-3.5" />
+                    </Button>
+
+                    <Link
+                      href={`/properties/${property.id}`}
+                      target="_blank"
+                      className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
+                      title="View Public Listing"
+                      aria-label="View Public Listing"
+                    >
+                      <ExternalLinkIcon className="size-4 sm:size-3.5" />
+                    </Link>
                   </div>
-                  <span className="font-mono text-[11px] text-muted-foreground uppercase">
-                    ID: {property.id}
-                  </span>
                 </div>
-
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  <Link
-                    href={`/admin/properties/${property.id}/edit`}
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
-                    title="Edit Property"
-                    aria-label="Edit Property"
-                  >
-                    <PencilIcon className="size-4 sm:size-3.5" />
-                  </Link>
-
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => handleDelete(property.id, property.title)}
-                    disabled={deletingId === property.id}
-                    className="size-9 rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:size-8"
-                    title="Delete Property"
-                    aria-label="Delete Property"
-                  >
-                    <Trash2Icon className="size-4 sm:size-3.5" />
-                  </Button>
-
-                  <Link
-                    href={`/properties/${property.id}`}
-                    target="_blank"
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary sm:size-8"
-                    title="View Public Listing"
-                    aria-label="View Public Listing"
-                  >
-                    <ExternalLinkIcon className="size-4 sm:size-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
+              </motion.div>
             ))}
           </AnimatePresence>
         </div>

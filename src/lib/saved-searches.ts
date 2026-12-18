@@ -93,10 +93,7 @@ export function matchesSavedSearch(
   if (search.purpose !== "all" && property.purpose !== search.purpose) {
     return false;
   }
-  if (
-    search.propertyType !== "all" &&
-    property.type !== search.propertyType
-  ) {
+  if (search.propertyType !== "all" && property.type !== search.propertyType) {
     return false;
   }
   const normalizedLocation = (search.location || "").trim().toLowerCase();
@@ -170,19 +167,26 @@ export function matchesSavedSearch(
   if (
     search.commercialUseType &&
     search.commercialUseType !== "all" &&
-    getEffectiveCommercialDetails(property)?.useType !== search.commercialUseType
+    getEffectiveCommercialDetails(property)?.useType !==
+      search.commercialUseType
   ) {
     return false;
   }
   if (search.commercialZoning?.trim()) {
     const zoning = getEffectiveCommercialDetails(property)?.zoning || "";
-    if (!zoning.toLowerCase().includes(search.commercialZoning.trim().toLowerCase())) {
+    if (
+      !zoning
+        .toLowerCase()
+        .includes(search.commercialZoning.trim().toLowerCase())
+    ) {
       return false;
     }
   }
   if (search.commercialLeaseTerm && search.commercialLeaseTerm !== "all") {
     const term = getEffectiveCommercialDetails(property)?.leaseTerm || "";
-    if (!term.toLowerCase().includes(search.commercialLeaseTerm.toLowerCase())) {
+    if (
+      !term.toLowerCase().includes(search.commercialLeaseTerm.toLowerCase())
+    ) {
       return false;
     }
   }
@@ -285,7 +289,9 @@ export function diffSavedSearchMatches(
   };
 }
 
-export function buildCatalogHrefForSavedSearch(savedSearch: SavedSearch): string {
+export function buildCatalogHrefForSavedSearch(
+  savedSearch: SavedSearch
+): string {
   const params = new URLSearchParams();
   if (savedSearch.purpose && savedSearch.purpose !== "all") {
     params.set("purpose", savedSearch.purpose);
@@ -333,7 +339,10 @@ export function buildCatalogHrefForSavedSearch(savedSearch: SavedSearch): string
   if (savedSearch.featuredOnly) params.set("featuredOnly", "1");
   if (savedSearch.hasPool) params.set("hasPool", "1");
   if (savedSearch.waterfrontOnly) params.set("waterfront", "1");
-  if (savedSearch.commercialUseType && savedSearch.commercialUseType !== "all") {
+  if (
+    savedSearch.commercialUseType &&
+    savedSearch.commercialUseType !== "all"
+  ) {
     params.set("commercialUseType", savedSearch.commercialUseType);
   }
   if (savedSearch.commercialZoning?.trim()) {
@@ -403,7 +412,10 @@ export function suggestSavedSearchName(filters: {
 
 export function extractCriteriaFromCatalogFilters(
   filters: PropertyFilters
-): Omit<SavedSearch, "id" | "name" | "frequency" | "createdAt" | "lastCheckedAt" | "snapshot"> {
+): Omit<
+  SavedSearch,
+  "id" | "name" | "frequency" | "createdAt" | "lastCheckedAt" | "snapshot"
+> {
   const defaultMax =
     filters.purpose === "rent" ? 50000 : INITIAL_FILTERS.maxBudget;
   return {

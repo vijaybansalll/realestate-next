@@ -28,7 +28,10 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   keywords: string[];
   coords: Coordinates;
 }> = [
-  { keywords: ["yorkville", "rosedale", "bridle path", "toronto"], coords: { lat: 43.6532, lng: -79.3832 } },
+  {
+    keywords: ["yorkville", "rosedale", "bridle path", "toronto"],
+    coords: { lat: 43.6532, lng: -79.3832 },
+  },
   { keywords: ["oakville"], coords: { lat: 43.4675, lng: -79.6877 } },
   { keywords: ["muskoka"], coords: { lat: 45.0543, lng: -79.3168 } },
   { keywords: ["ottawa"], coords: { lat: 45.4215, lng: -75.6972 } },
@@ -38,16 +41,37 @@ const KNOWN_LOCATION_COORDINATES: Array<{
   { keywords: ["whistler"], coords: { lat: 50.1163, lng: -122.9574 } },
   { keywords: ["victoria"], coords: { lat: 48.4284, lng: -123.3656 } },
   { keywords: ["kelowna", "okanagan"], coords: { lat: 49.888, lng: -119.496 } },
-  { keywords: ["british columbia", "bc"], coords: { lat: 49.2827, lng: -123.1207 } },
-  { keywords: ["westmount", "montreal"], coords: { lat: 45.5017, lng: -73.5673 } },
-  { keywords: ["mont-tremblant", "tremblant"], coords: { lat: 46.1185, lng: -74.5962 } },
-  { keywords: ["quebec city", "quebec"], coords: { lat: 46.8139, lng: -71.208 } },
+  {
+    keywords: ["british columbia", "bc"],
+    coords: { lat: 49.2827, lng: -123.1207 },
+  },
+  {
+    keywords: ["westmount", "montreal"],
+    coords: { lat: 45.5017, lng: -73.5673 },
+  },
+  {
+    keywords: ["mont-tremblant", "tremblant"],
+    coords: { lat: 46.1185, lng: -74.5962 },
+  },
+  {
+    keywords: ["quebec city", "quebec"],
+    coords: { lat: 46.8139, lng: -71.208 },
+  },
   { keywords: ["banff"], coords: { lat: 51.1784, lng: -115.5708 } },
   { keywords: ["canmore"], coords: { lat: 51.0884, lng: -115.3479 } },
   { keywords: ["calgary"], coords: { lat: 51.0447, lng: -114.0719 } },
-  { keywords: ["edmonton", "alberta"], coords: { lat: 53.5461, lng: -113.4938 } },
-  { keywords: ["halifax", "mahone bay", "nova scotia"], coords: { lat: 44.6488, lng: -63.5752 } },
-  { keywords: ["winnipeg", "manitoba"], coords: { lat: 49.8951, lng: -97.1384 } },
+  {
+    keywords: ["edmonton", "alberta"],
+    coords: { lat: 53.5461, lng: -113.4938 },
+  },
+  {
+    keywords: ["halifax", "mahone bay", "nova scotia"],
+    coords: { lat: 44.6488, lng: -63.5752 },
+  },
+  {
+    keywords: ["winnipeg", "manitoba"],
+    coords: { lat: 49.8951, lng: -97.1384 },
+  },
   { keywords: ["canada"], coords: { lat: 56.1304, lng: -106.3468 } },
   { keywords: ["beverly hills"], coords: { lat: 34.0901, lng: -118.4065 } },
   { keywords: ["malibu"], coords: { lat: 34.0259, lng: -118.7798 } },
@@ -725,7 +749,10 @@ export function clusterPropertiesForZoom(
     const cheapest = [...group].sort((a, b) => a.price - b.price)[0];
 
     clusters.push({
-      id: group.length === 1 ? prop.id : `cluster-${group.map((g) => g.id).join("-")}`,
+      id:
+        group.length === 1
+          ? prop.id
+          : `cluster-${group.map((g) => g.id).join("-")}`,
       center: { lat: avgLat, lng: avgLng },
       properties: group,
       minPriceLabel: formatShortPrice(

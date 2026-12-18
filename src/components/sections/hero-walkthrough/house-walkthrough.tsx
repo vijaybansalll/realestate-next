@@ -287,7 +287,9 @@ export function HouseWalkthrough() {
       measureTargetProgress(window.scrollY);
 
       const dt =
-        lastTickTime > 0 ? clamp((now - lastTickTime) / 1000, 0.001, 0.05) : 1 / 60;
+        lastTickTime > 0
+          ? clamp((now - lastTickTime) / 1000, 0.001, 0.05)
+          : 1 / 60;
       lastTickTime = now;
 
       const diff = targetProgress - displayProgress;
@@ -401,7 +403,9 @@ export function HouseWalkthrough() {
       revealCanvasNow();
     };
 
-    const readResponseWithProgress = async (res: Response): Promise<ArrayBuffer> => {
+    const readResponseWithProgress = async (
+      res: Response
+    ): Promise<ArrayBuffer> => {
       const totalBytes = Number(res.headers.get("content-length") || "0");
       if (!res.body || totalBytes <= 0) {
         setLoadProgress((prev) => Math.max(prev, 55));
@@ -418,7 +422,10 @@ export function HouseWalkthrough() {
         if (value) {
           chunks.push(value);
           received += value.byteLength;
-          const pct = Math.min(72, 10 + Math.round((received / totalBytes) * 62));
+          const pct = Math.min(
+            72,
+            10 + Math.round((received / totalBytes) * 62)
+          );
           setLoadProgress(pct);
         }
       }
@@ -487,16 +494,14 @@ export function HouseWalkthrough() {
                 );
                 if (
                   slot === activeSlot ||
-                  Math.abs(slot - activeSlot) < Math.abs(lastDrawnIdx - activeSlot)
+                  Math.abs(slot - activeSlot) <
+                    Math.abs(lastDrawnIdx - activeSlot)
                 ) {
                   drawCanvasAtProgress(displayProgress, true);
                 }
               }
 
-              if (
-                hasCanvasPainted &&
-                bitmapCache.size >= minFramesToStart
-              ) {
+              if (hasCanvasPainted && bitmapCache.size >= minFramesToStart) {
                 markHeroReady();
               }
             },
@@ -566,7 +571,7 @@ export function HouseWalkthrough() {
           aria-live="polite"
           aria-label="Loading"
           className={cn(
-            "fixed inset-0 z-[210] touch-none overscroll-none",
+            "fixed inset-0 z-210 touch-none overscroll-none",
             isHeroReady ? "pointer-events-none" : "pointer-events-auto"
           )}
         >
@@ -604,8 +609,8 @@ export function HouseWalkthrough() {
                       {index < PRELOADER_RUNGS - 1 && (
                         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-border" />
                       )}
-                      <div className="absolute inset-x-0 top-0 h-[2px] bg-accent/70" />
-                      <div className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/40" />
+                      <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
+                      <div className="absolute inset-x-0 bottom-0 h-0.5 bg-accent/40" />
                     </>
                   )}
                 </motion.div>
@@ -623,7 +628,7 @@ export function HouseWalkthrough() {
           >
             <Logo className="h-auto text-[2rem] text-foreground sm:text-[2.5rem]" />
 
-            <div className="mt-8 h-[2px] w-44 overflow-hidden bg-border sm:w-56">
+            <div className="mt-8 h-0.5 w-44 overflow-hidden bg-border sm:w-56">
               <div
                 className="h-full w-full origin-left bg-accent transition-transform duration-200 ease-out"
                 style={{
@@ -641,80 +646,80 @@ export function HouseWalkthrough() {
         ref={sectionRef}
         className="relative h-[240svh] w-full bg-black text-white"
       >
-      <div
-        ref={stickyRef}
-        className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-black"
-      >
-        {/* Walkthrough Animation Background Only */}
-        <motion.div
-          initial={false}
-          animate={
-            prefersReducedMotion
-              ? { opacity: 1 }
-              : {
-                  opacity: isHeroReady ? 1 : 0.65,
-                  scale: isHeroReady ? 1 : 1.03,
-                }
-          }
-          transition={{
-            duration: 0.85,
-            delay: PRELOADER_RUNG_DELAY + 0.08,
-            ease: HERO_OPEN_EASE,
-          }}
-          className="pointer-events-none absolute inset-0 h-full w-full transform-gpu will-change-transform"
+        <div
+          ref={stickyRef}
+          className="sticky top-0 h-svh min-h-136 w-full overflow-hidden bg-black"
         >
-          <video
-            ref={videoRef}
-            muted
-            playsInline
-            preload="metadata"
+          {/* Walkthrough Animation Background Only */}
+          <motion.div
+            initial={false}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: isHeroReady ? 1 : 0.65,
+                    scale: isHeroReady ? 1 : 1.03,
+                  }
+            }
+            transition={{
+              duration: 0.85,
+              delay: PRELOADER_RUNG_DELAY + 0.08,
+              ease: HERO_OPEN_EASE,
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full transform-gpu will-change-transform"
+          >
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
+            />
+
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
+            />
+          </motion.div>
+
+          {/* Top Black Overlay Gradient Behind Transparent Header */}
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center transition-opacity duration-200 will-change-transform"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
           />
 
-          <canvas
-            ref={canvasRef}
+          {/* Subtle Bottom Contrast Scrim Behind Title Only */}
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover object-center opacity-0 transition-opacity duration-200 will-change-transform"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-black/70 to-transparent"
           />
-        </motion.div>
 
-        {/* Top Black Overlay Gradient Behind Transparent Header */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
-        />
-
-        {/* Subtle Bottom Contrast Scrim Behind Title Only */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent"
-        />
-
-        {/* Title Only at Bottom Center */}
-        <motion.div
-          initial={false}
-          animate={
-            prefersReducedMotion
-              ? { opacity: 1 }
-              : {
-                  opacity: isHeroReady ? 1 : 0,
-                  y: isHeroReady ? 0 : 18,
-                }
-          }
-          transition={{
-            duration: 0.72,
-            delay: PRELOADER_RUNG_DELAY + 0.22,
-            ease: HERO_OPEN_EASE,
-          }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
-        >
-          <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-white sm:text-6xl">
-            Custom Home <span className="text-[#F0C446]">Builders</span>
-          </h1>
-        </motion.div>
-      </div>
-    </section>
+          {/* Title Only at Bottom Center */}
+          <motion.div
+            initial={false}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: isHeroReady ? 1 : 0,
+                    y: isHeroReady ? 0 : 18,
+                  }
+            }
+            transition={{
+              duration: 0.72,
+              delay: PRELOADER_RUNG_DELAY + 0.22,
+              ease: HERO_OPEN_EASE,
+            }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
+          >
+            <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-white sm:text-6xl">
+              Custom Home <span className="text-[#F0C446]">Builders</span>
+            </h1>
+          </motion.div>
+        </div>
+      </section>
     </>
   );
 }

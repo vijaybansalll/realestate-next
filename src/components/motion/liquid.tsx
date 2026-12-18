@@ -62,7 +62,7 @@ export const Liquid = forwardRef<HTMLDivElement, LiquidProps>(function Liquid(
     children,
     ...props
   },
-  forwardedRef: Ref<HTMLDivElement>,
+  forwardedRef: Ref<HTMLDivElement>
 ) {
   const rootRef = useRef<HTMLDivElement>(null);
   const portalRef = useRef<SVGGElement>(null);
@@ -77,7 +77,7 @@ export const Liquid = forwardRef<HTMLDivElement, LiquidProps>(function Liquid(
       if (typeof forwardedRef === "function") forwardedRef(node);
       else if (forwardedRef) forwardedRef.current = node;
     },
-    [forwardedRef],
+    [forwardedRef]
   );
 
   useLayoutEffect(() => {
@@ -92,7 +92,7 @@ export const Liquid = forwardRef<HTMLDivElement, LiquidProps>(function Liquid(
       setSize((current) =>
         current.width === next.width && current.height === next.height
           ? current
-          : next,
+          : next
       );
     };
 
@@ -107,7 +107,7 @@ export const Liquid = forwardRef<HTMLDivElement, LiquidProps>(function Liquid(
       getRoot: () => rootRef.current,
       getPortal: () => portalRef.current,
     }),
-    [],
+    []
   );
 
   return (
@@ -205,8 +205,10 @@ type LiquidBox = {
   radius: number;
 };
 
-export interface LiquidItemProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+export interface LiquidItemProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
   children: ReactNode;
   x: number;
   y: number;
@@ -273,10 +275,7 @@ export function LiquidItem({
     const portal = context.getPortal();
     if (!portal) return;
 
-    const blob = document.createElementNS(
-      "http://www.w3.org/2000/svg",
-      "rect",
-    );
+    const blob = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     blob.setAttribute("x", "0");
     blob.setAttribute("y", "0");
     blob.style.transformBox = "fill-box";
@@ -344,7 +343,7 @@ export function LiquidItem({
     <div
       {...props}
       ref={wrapperRef}
-      className={cn("absolute left-0 top-0 z-10", className)}
+      className={cn("absolute top-0 left-0 z-10", className)}
       style={{ ...style, willChange: "transform, width, height" }}
     >
       {children}

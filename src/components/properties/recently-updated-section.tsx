@@ -32,12 +32,8 @@ export function RecentlyUpdatedSection({
         return Number.isNaN(prevMs) ? true : ts >= prevMs;
       })
       .sort((a, b) => {
-        const ta = new Date(
-          getListingTimestamps(a).updatedAt
-        ).getTime();
-        const tb = new Date(
-          getListingTimestamps(b).updatedAt
-        ).getTime();
+        const ta = new Date(getListingTimestamps(a).updatedAt).getTime();
+        const tb = new Date(getListingTimestamps(b).updatedAt).getTime();
         return tb - ta;
       })
       .slice(0, 3);

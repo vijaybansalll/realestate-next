@@ -28,7 +28,11 @@ export function PropertyDetailActions({
   useEffect(() => {
     if (typeof window === "undefined" || window.location.hash) return;
     const scrollTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
       if (lenis) {
         lenis.resize();
         lenis.scrollTo(0, { immediate: true, force: true });

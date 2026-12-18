@@ -7,7 +7,7 @@ export default function PropertyDetailLoading() {
       <div data-page-hero="true" className="relative bg-black">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <PropertyGallerySkeleton />
       </div>
@@ -115,7 +115,7 @@ export default function PropertyDetailLoading() {
                 key={cIdx}
                 className="overflow-hidden rounded-xl border border-border bg-card"
               >
-                <div className="aspect-[4/3] w-full animate-pulse bg-secondary" />
+                <div className="aspect-4/3 w-full animate-pulse bg-secondary" />
                 <div className="space-y-3 p-5">
                   <div className="h-5 w-3/4 animate-pulse rounded-lg bg-secondary" />
                   <div className="h-4 w-1/2 animate-pulse rounded-lg bg-secondary/70" />

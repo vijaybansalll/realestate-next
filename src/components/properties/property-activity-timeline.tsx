@@ -19,7 +19,10 @@ export function PropertyActivityTimeline({ property }: { property: Property }) {
   const status = resolveListingStatus(property);
   const timeline = buildListingActivityTimeline(property);
   const referenceMs = new Date(
-    timeline[0]?.dateIso || property.updatedAt || property.createdAt || "2026-12-01T00:00:00Z"
+    timeline[0]?.dateIso ||
+      property.updatedAt ||
+      property.createdAt ||
+      "2026-12-01T00:00:00Z"
   ).getTime();
   const freshness = evaluateListingFreshness(property, referenceMs);
 
@@ -97,7 +100,7 @@ export function PropertyActivityTimeline({ property }: { property: Property }) {
               <li key={event.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute top-0.5 -left-[27px] flex size-3.5 items-center justify-center rounded-full border border-accent bg-card text-accent"
+                  className="absolute top-0.5 -left-6.75 flex size-3.5 items-center justify-center rounded-full border border-accent bg-card text-accent"
                 >
                   {idx === 0 ? (
                     <CheckCircle2 className="size-2.5" />

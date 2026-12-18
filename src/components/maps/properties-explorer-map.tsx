@@ -384,8 +384,7 @@ export function PropertiesExplorerMap({
         if (cluster.properties.length === 1) {
           const prop = cluster.properties[0];
           const coords = resolvePropertyCoordinates(prop);
-          const isHighlighted =
-            prop.id === hoveredId || prop.id === selectedId;
+          const isHighlighted = prop.id === hoveredId || prop.id === selectedId;
 
           const overlay = createGooglePricePillOverlay(maps, map, {
             position: coords,
@@ -574,36 +573,42 @@ export function PropertiesExplorerMap({
     }
   }, [mapReady, propertyByIdMap, hoveredId, selectedId, useGoogle]);
 
-  const finishDrawnArea = useCallback((points: Array<{ x: number; y: number }>) => {
-    setDrawMode(false);
-    isDrawingRef.current = false;
-    setDrawingScreenPoints([]);
-    if (points.length < 3) return;
+  const finishDrawnArea = useCallback(
+    (points: Array<{ x: number; y: number }>) => {
+      setDrawMode(false);
+      isDrawingRef.current = false;
+      setDrawingScreenPoints([]);
+      if (points.length < 3) return;
 
-    const lMap = lMapRef.current;
-    if (lMap) {
-      const coords = points.map((pt) => {
-        const ll = lMap.containerPointToLatLng([pt.x, pt.y]);
-        return { lat: ll.lat, lng: ll.lng };
-      });
-      setDrawnPolygon(coords);
-      return;
-    }
+      const lMap = lMapRef.current;
+      if (lMap) {
+        const coords = points.map((pt) => {
+          const ll = lMap.containerPointToLatLng([pt.x, pt.y]);
+          return { lat: ll.lat, lng: ll.lng };
+        });
+        setDrawnPolygon(coords);
+        return;
+      }
 
-    const gMap = gMapRef.current;
-    const bounds = gMap?.getBounds();
-    const canvas = drawCanvasRef.current;
-    if (gMap && bounds && canvas) {
-      const rect = canvas.getBoundingClientRect();
-      const ne = bounds.getNorthEast();
-      const sw = bounds.getSouthWest();
-      const coords = points.map((pt) => ({
-        lat: ne.lat() - (pt.y / Math.max(rect.height, 1)) * (ne.lat() - sw.lat()),
-        lng: sw.lng() + (pt.x / Math.max(rect.width, 1)) * (ne.lng() - sw.lng()),
-      }));
-      setDrawnPolygon(coords);
-    }
-  }, []);
+      const gMap = gMapRef.current;
+      const bounds = gMap?.getBounds();
+      const canvas = drawCanvasRef.current;
+      if (gMap && bounds && canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const ne = bounds.getNorthEast();
+        const sw = bounds.getSouthWest();
+        const coords = points.map((pt) => ({
+          lat:
+            ne.lat() -
+            (pt.y / Math.max(rect.height, 1)) * (ne.lat() - sw.lat()),
+          lng:
+            sw.lng() + (pt.x / Math.max(rect.width, 1)) * (ne.lng() - sw.lng()),
+        }));
+        setDrawnPolygon(coords);
+      }
+    },
+    []
+  );
 
   const handleResetLocal = () => {
     setSelectedRegion("all");
@@ -620,8 +625,7 @@ export function PropertiesExplorerMap({
   const handleWidenPrice = () => {
     if (maxMapPrice !== null) {
       const doubled = maxMapPrice * 2;
-      const highestPreset =
-        purposeFilter === "rent" ? 50000 : 25000000;
+      const highestPreset = purposeFilter === "rent" ? 50000 : 25000000;
       setMaxMapPrice(doubled > highestPreset ? null : doubled);
       return;
     }
@@ -663,7 +667,7 @@ export function PropertiesExplorerMap({
       purpose:
         purposeFilter !== "all"
           ? purposeFilter
-          : catalogFilters?.purpose ?? "all",
+          : (catalogFilters?.purpose ?? "all"),
       propertyType: catalogFilters?.propertyType ?? "all",
       location:
         activeRegion !== "all"
@@ -695,7 +699,7 @@ export function PropertiesExplorerMap({
   };
 
   const emptyOverlay = visibleProperties.length === 0 && (
-    <div className="absolute inset-0 z-[450] flex flex-col items-center justify-center bg-background/90 p-6 text-center text-foreground backdrop-blur-sm">
+    <div className="absolute inset-0 z-450 flex flex-col items-center justify-center bg-background/90 p-6 text-center text-foreground backdrop-blur-sm">
       <div className="max-w-md rounded-[6px] border border-border bg-card p-6 shadow-xl">
         <MapPin className="mx-auto mb-2.5 size-6 text-accent" />
         <p className="font-heading text-xl font-normal text-foreground">
@@ -747,7 +751,7 @@ export function PropertiesExplorerMap({
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               {showSearchAndPurpose ? (
                 <div className="flex flex-1 flex-wrap items-center gap-2.5">
-                  <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
+                  <div className="relative min-w-50 flex-1 sm:max-w-xs">
                     <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
                     <input
                       type="text"
@@ -972,7 +976,7 @@ export function PropertiesExplorerMap({
           <aside
             data-lenis-prevent
             aria-label="Pinned property locations"
-            className="custom-scrollbar order-2 max-h-[260px] divide-y divide-border overflow-y-auto border-t border-border bg-background/60 lg:order-1 lg:h-[clamp(26rem,58vh,38rem)] lg:max-h-none lg:border-t-0 lg:border-r"
+            className="custom-scrollbar order-2 max-h-65 divide-y divide-border overflow-y-auto border-t border-border bg-background/60 lg:order-1 lg:h-[clamp(26rem,58vh,38rem)] lg:max-h-none lg:border-t-0 lg:border-r"
           >
             {visibleProperties.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center p-6 text-center">
@@ -1067,7 +1071,7 @@ export function PropertiesExplorerMap({
               scrollWheelZoom={false}
               onMapReady={handleGoogleMapReady}
               onLoadError={() => setGoogleFailed(true)}
-              className="h-[22rem] w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
+              className="h-88 w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
             >
               {emptyOverlay}
             </GoogleMap>
@@ -1078,7 +1082,7 @@ export function PropertiesExplorerMap({
               scrollWheelZoom={false}
               allowLayerToggle={true}
               onMapReady={handleLeafletMapReady}
-              className="h-[22rem] w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
+              className="h-88 w-full rounded-none border-0 sm:h-[clamp(26rem,58vh,38rem)]"
             >
               {emptyOverlay}
             </LeafletMap>
@@ -1106,7 +1110,7 @@ export function PropertiesExplorerMap({
                 setDrawingScreenPoints((prev) => [...prev, pt]);
               }}
               onPointerUp={() => finishDrawnArea(drawingScreenPoints)}
-              className="absolute inset-0 z-[480] cursor-crosshair bg-black/20 select-none"
+              className="absolute inset-0 z-480 cursor-crosshair bg-black/20 select-none"
             >
               <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full border border-white/30 bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
                 Click and drag on the map to outline your search boundary
@@ -1129,7 +1133,7 @@ export function PropertiesExplorerMap({
 
           {/* Clean Floating Pin Navigator in Compact Mode */}
           {compact && visibleProperties.length > 0 && (
-            <div className="pointer-events-auto absolute top-3 left-3 z-[460] flex items-center gap-1.5">
+            <div className="pointer-events-auto absolute top-3 left-3 z-460 flex items-center gap-1.5">
               <div className="inline-flex h-8 items-center overflow-hidden rounded-lg border border-border bg-popover/90 text-popover-foreground shadow-sm backdrop-blur-md">
                 <button
                   type="button"
@@ -1191,7 +1195,7 @@ export function PropertiesExplorerMap({
 
           {/* Selected Residence Floating Card */}
           {selectedProperty && selectedCoords && (
-            <div className="pointer-events-auto absolute right-2.5 bottom-2.5 left-2.5 z-[460] mx-auto max-w-md overflow-hidden rounded-lg border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
+            <div className="pointer-events-auto absolute right-2.5 bottom-2.5 left-2.5 z-460 mx-auto max-w-md overflow-hidden rounded-lg border border-border bg-popover/95 text-popover-foreground shadow-xl backdrop-blur-md sm:right-auto sm:bottom-4 sm:left-4">
               <div className="flex items-stretch gap-2.5 p-2.5 sm:gap-3 sm:p-3">
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary sm:w-24">
                   {selectedProperty.image ? (

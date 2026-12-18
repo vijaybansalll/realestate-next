@@ -21,7 +21,11 @@ export function Footer() {
             stagger={0.07}
             className="grid grid-cols-1 gap-x-10 gap-y-10 py-8 sm:grid-cols-2 sm:py-12 lg:grid-cols-12"
           >
-            <MotionStaggerItem y={14} scale={1} className="sm:col-span-2 lg:col-span-5">
+            <MotionStaggerItem
+              y={14}
+              scale={1}
+              className="sm:col-span-2 lg:col-span-5"
+            >
               <div className="flex flex-col gap-6">
                 {/* Brand Logo */}
                 <Link
@@ -112,7 +116,11 @@ export function Footer() {
               </MotionStaggerItem>
             ))}
 
-            <MotionStaggerItem y={14} scale={1} className="sm:col-span-2 lg:col-span-3">
+            <MotionStaggerItem
+              y={14}
+              scale={1}
+              className="sm:col-span-2 lg:col-span-3"
+            >
               <div className="flex flex-col gap-4">
                 <p className="text-sm font-semibold tracking-wider text-foreground uppercase">
                   Private Advisory
@@ -146,7 +154,8 @@ export function Footer() {
           <Separator orientation="horizontal" />
           <MotionReveal delay={0.12}>
             <p className="text-center text-xs font-normal text-muted-foreground">
-              © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
+              © {siteConfig.copyrightYear} {siteConfig.name}. All Rights
+              Reserved.
             </p>
           </MotionReveal>
         </div>

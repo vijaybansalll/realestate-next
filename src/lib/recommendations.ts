@@ -43,7 +43,9 @@ export function getRecommendedProperties(
       matchReasons.push(`In ${candidate.location.split(",")[0]?.trim()}`);
     } else if (targetRegion && candRegion === targetRegion) {
       score += 30;
-      matchReasons.push(`Same region (${extractRegionLabel(candidate.location)})`);
+      matchReasons.push(
+        `Same region (${extractRegionLabel(candidate.location)})`
+      );
     }
 
     if (target.price > 0 && candidate.price > 0) {
@@ -92,9 +94,7 @@ export function getRecommendedProperties(
     });
   }
 
-  return scored
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
+  return scored.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
 /**

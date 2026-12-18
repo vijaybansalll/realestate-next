@@ -91,26 +91,26 @@ export function NavGroup({
                 <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
               </CollapsibleTrigger>
               <CollapsibleContent>
-                  <SidebarMenuSub>
-                    {item.subItems.map((subItem) => (
-                      <SidebarMenuSubItem key={subItem.title}>
-                        <SidebarMenuSubButton
-                          isActive={subItem.path === pathname}
-                          render={
-                            <Link
-                              href={subItem.path || "#"}
-                              onClick={handleLinkClick}
-                              className="gap-2 text-xs"
-                            />
-                          }
-                        >
-                          {subItem.icon}
-                          <span>{subItem.title}</span>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                </CollapsibleContent>
+                <SidebarMenuSub>
+                  {item.subItems.map((subItem) => (
+                    <SidebarMenuSubItem key={subItem.title}>
+                      <SidebarMenuSubButton
+                        isActive={subItem.path === pathname}
+                        render={
+                          <Link
+                            href={subItem.path || "#"}
+                            onClick={handleLinkClick}
+                            className="gap-2 text-xs"
+                          />
+                        }
+                      >
+                        {subItem.icon}
+                        <span>{subItem.title}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
             </Collapsible>
           );
         })}

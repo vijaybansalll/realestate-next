@@ -26,7 +26,10 @@ export function checkRateLimit(
 
   if (recent.length >= options.maxRequests) {
     const oldestInWindow = recent[0];
-    const retryAfterMs = Math.max(1000, oldestInWindow + options.windowMs - now);
+    const retryAfterMs = Math.max(
+      1000,
+      oldestInWindow + options.windowMs - now
+    );
     buckets.set(key, { timestamps: recent });
     return {
       allowed: false,

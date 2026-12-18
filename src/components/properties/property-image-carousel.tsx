@@ -34,7 +34,7 @@ export interface PropertyImageCarouselProps {
 export function PropertyImageCarousel({
   images = [],
   alt,
-  aspectRatio = "aspect-[16/10]",
+  aspectRatio = "aspect-16/10",
   autoPlay = true,
   autoPlayInterval = 3500,
   pauseOnHover = true,
@@ -199,7 +199,7 @@ export function PropertyImageCarousel({
           draggable={false}
         />
         {/* Vignette Overlay */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-neutral-950/40" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-neutral-950/85 via-neutral-950/10 to-neutral-950/40" />
         {children}
       </div>
     );
@@ -234,8 +234,7 @@ export function PropertyImageCarousel({
       <div ref={emblaRef} className="h-full w-full overflow-hidden">
         <div className="flex h-full touch-pan-y">
           {validImages.map((src, index) => {
-            const shouldRenderSlide =
-              hasInteracted || index === selectedIndex;
+            const shouldRenderSlide = hasInteracted || index === selectedIndex;
 
             return (
               <div
@@ -253,7 +252,9 @@ export function PropertyImageCarousel({
                     sizes={sizes}
                     priority={priority && index === 0}
                     loading={priority && index === 0 ? "eager" : "lazy"}
-                    unoptimized={src.startsWith("data:") || src.startsWith("blob:")}
+                    unoptimized={
+                      src.startsWith("data:") || src.startsWith("blob:")
+                    }
                     className={cn(
                       "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
                       imageClassName

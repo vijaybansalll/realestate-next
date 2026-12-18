@@ -1,6 +1,8 @@
 const siteName = "CN Estates";
 const sitePhone = "+1 (416) 555-0199";
-const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://cnestates.com").trim();
+const rawSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://cnestates.com"
+).trim();
 const siteUrl = rawSiteUrl.replace(/\/+$/, "") || "https://cnestates.com";
 
 export const siteConfig = {
@@ -29,7 +31,8 @@ export const siteConfig = {
     address: "181 Bay Street, Suite 2400, Toronto, ON M5J 2T3, Canada",
     whatsappNumber: sitePhone.replace(/[^0-9]/g, ""),
     whatsappMessage: `Hello ${siteName}, I would like to inquire about a Canadian property listing.`,
-    responseNotice: "We respond to every inquiry within 1 business day (EST/PST).",
+    responseNotice:
+      "We respond to every inquiry within 1 business day (EST/PST).",
   },
   social: {
     twitter: "https://twitter.com",

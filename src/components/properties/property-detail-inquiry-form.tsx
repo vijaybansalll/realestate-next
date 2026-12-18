@@ -71,7 +71,7 @@ export function PropertyDetailInquiryForm({
     setErrors((prev) => ({ ...prev, [field]: nextErr }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const nextErrors = validateContactFields(formData);

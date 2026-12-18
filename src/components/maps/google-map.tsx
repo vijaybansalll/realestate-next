@@ -31,6 +31,60 @@ export interface PricePillOverlayHandle {
   getPosition: () => google.maps.LatLng;
 }
 
+export interface GooglePinMarkerHandle {
+  getPosition: () => google.maps.LatLng | null | undefined;
+  setPosition: (pos: google.maps.LatLngLiteral) => void;
+  setTitle: (title: string) => void;
+  addListener: (
+    eventName: string,
+    handler: () => void
+  ) => google.maps.MapsEventListener;
+  setMap: (map: google.maps.Map | null) => void;
+  asAnchor: () => google.maps.MVCObject;
+}
+
+/** Creates a draggable or static Google Maps pin marker backed by a custom SVG icon. */
+export function createGooglePinMarker(
+  maps: typeof google.maps,
+  map: google.maps.Map,
+  options: {
+    position: google.maps.LatLngLiteral;
+    draggable?: boolean;
+    title?: string;
+    iconUrl: string;
+  }
+): GooglePinMarkerHandle {
+  const MarkerCtor = (
+    maps as unknown as Record<
+      string,
+      new (
+        opts: Record<string, unknown>
+      ) => Omit<GooglePinMarkerHandle, "asAnchor"> & google.maps.MVCObject
+    >
+  )["Marker"];
+  const instance = new MarkerCtor({
+    position: options.position,
+    map,
+    draggable: options.draggable,
+    title: options.title,
+    icon: {
+      url: options.iconUrl,
+      scaledSize: new maps.Size(34, 42),
+      anchor: new maps.Point(17, 40),
+    },
+  });
+
+  return {
+    getPosition: () => instance.getPosition(),
+    setPosition: (pos) => instance.setPosition(pos),
+    setTitle: (title) => instance.setTitle(title),
+    addListener: (eventName, handler) =>
+      instance.addListener(eventName, handler),
+    setMap: (target) => instance.setMap(target),
+    asAnchor: () => instance,
+  };
+}
+
 /**
  * Lightweight Google Maps OverlayView rendering a clickable price pill marker.
  */
@@ -281,7 +335,7 @@ export function GoogleMap({
     >
       <div
         ref={containerRef}
-        className="h-full min-h-[260px] w-full"
+        className="h-full min-h-65 w-full"
         aria-label="Interactive Google Map"
       />
 
@@ -296,14 +350,14 @@ export function GoogleMap({
                 ? "Switch to Satellite View"
                 : "Switch to Map View"
             }
-            className="pointer-events-auto absolute top-3 right-3 z-[400] flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-popover/95 px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md transition-colors hover:bg-secondary"
+            className="pointer-events-auto absolute top-3 right-3 z-400 flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-popover/95 px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground shadow-md backdrop-blur-md transition-colors hover:bg-secondary"
           >
             <Layers className="size-3.5 text-accent" />
             <span>{mapType === "roadmap" ? "Satellite" : "Map"}</span>
           </button>
 
           {/* Custom Theme-Matched Zoom Controls */}
-          <div className="pointer-events-auto absolute top-14 right-3 z-[400] flex flex-col overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
+          <div className="pointer-events-auto absolute top-14 right-3 z-400 flex flex-col overflow-hidden rounded-lg border border-border bg-popover/95 shadow-md backdrop-blur-md sm:top-auto sm:bottom-7">
             <button
               type="button"
               onClick={handleZoomIn}

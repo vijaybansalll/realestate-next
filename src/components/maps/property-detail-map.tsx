@@ -16,7 +16,11 @@ import {
 } from "@/lib/google-maps";
 import { fetchPropertyById, subscribeToProperties } from "@/lib/supabase";
 import type { Property } from "@/types";
-import { GoogleMap } from "./google-map";
+import {
+  GoogleMap,
+  createGooglePinMarker,
+  type GooglePinMarkerHandle,
+} from "./google-map";
 import {
   LeafletMap,
   createPinMarkerIcon,
@@ -68,7 +72,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
   const useGoogleJs = isGoogleMapsConfigured() && !googleFailed;
 
   const gMapRef = useRef<google.maps.Map | null>(null);
-  const gMarkerRef = useRef<google.maps.Marker | null>(null);
+  const gMarkerRef = useRef<GooglePinMarkerHandle | null>(null);
   const gInfoWindowRef = useRef<google.maps.InfoWindow | null>(null);
 
   const lLeafletRef = useRef<LeafletModule | null>(null);
@@ -148,14 +152,9 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
       const currentCoords = latestCoordsRef.current;
       map.setCenter({ lat: currentCoords.lat, lng: currentCoords.lng });
 
-      const marker = new maps.Marker({
+      const marker = createGooglePinMarker(maps, map, {
         position: { lat: currentCoords.lat, lng: currentCoords.lng },
-        map,
-        icon: {
-          url: GOOGLE_PIN_SVG_DATA_URL,
-          scaledSize: new maps.Size(34, 42),
-          anchor: new maps.Point(17, 40),
-        },
+        iconUrl: GOOGLE_PIN_SVG_DATA_URL,
         title: currentProp.title,
       });
 
@@ -168,7 +167,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
       });
 
       const clickListener = marker.addListener("click", () => {
-        infoWindow.open({ anchor: marker, map });
+        infoWindow.open({ anchor: marker.asAnchor(), map });
       });
 
       gMarkerRef.current = marker;
@@ -227,7 +226,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
       gMapRef.current.panTo({ lat: coords.lat, lng: coords.lng });
       gMapRef.current.setZoom(15);
       gInfoWindowRef.current?.open({
-        anchor: gMarkerRef.current,
+        anchor: gMarkerRef.current.asAnchor(),
         map: gMapRef.current,
       });
       return;
@@ -295,11 +294,11 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
           scrollWheelZoom={false}
           onMapReady={handleGoogleMapReady}
           onLoadError={() => setGoogleFailed(true)}
-          className="h-[340px] sm:h-[400px]"
+          className="h-85 sm:h-100"
         >
-          <div className="pointer-events-none absolute top-3 left-3 z-[400] flex items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md">
+          <div className="pointer-events-none absolute top-3 left-3 z-400 flex items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md">
             <span className="size-2 rounded-full bg-accent" />
-            <span className="max-w-[240px] truncate">{liveProperty.title}</span>
+            <span className="max-w-60 truncate">{liveProperty.title}</span>
           </div>
         </GoogleMap>
       ) : (
@@ -309,11 +308,11 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
           scrollWheelZoom={false}
           allowLayerToggle={true}
           onMapReady={handleLeafletMapReady}
-          className="h-[340px] sm:h-[400px]"
+          className="h-85 sm:h-100"
         >
-          <div className="pointer-events-none absolute top-3 left-3 z-[400] flex items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md">
+          <div className="pointer-events-none absolute top-3 left-3 z-400 flex items-center gap-1.5 rounded-full border border-border bg-popover/95 px-3 py-1.5 text-[11px] font-medium text-popover-foreground shadow-sm backdrop-blur-md">
             <span className="size-2 rounded-full bg-accent" />
-            <span className="max-w-[240px] truncate">{liveProperty.title}</span>
+            <span className="max-w-60 truncate">{liveProperty.title}</span>
           </div>
         </LeafletMap>
       )}

@@ -19,11 +19,7 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  EASE_OUT,
-  SPRING_SWAP,
-  SPRING_LAYOUT,
-} from "@/lib/ease";
+import { EASE_OUT, SPRING_SWAP, SPRING_LAYOUT } from "@/lib/ease";
 import { formatNumber, useLocale, useMessages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -51,13 +47,12 @@ type AdaptiveStepperContextValue = {
   t: (key: keyof AdaptiveStepperMessages & string) => string;
   decrement: (restoreFocus?: boolean) => void;
   increment: (restoreFocus?: boolean) => void;
-  decrementRef: React.MutableRefObject<HTMLButtonElement | null>;
-  incrementRef: React.MutableRefObject<HTMLButtonElement | null>;
+  decrementRef: React.RefObject<HTMLButtonElement | null>;
+  incrementRef: React.RefObject<HTMLButtonElement | null>;
 };
 
-const AdaptiveStepperContext = createContext<AdaptiveStepperContextValue | null>(
-  null
-);
+const AdaptiveStepperContext =
+  createContext<AdaptiveStepperContextValue | null>(null);
 
 function useAdaptiveStepperContext(component: string) {
   const context = useContext(AdaptiveStepperContext);
@@ -96,7 +91,7 @@ function mergeRefs<T>(...refs: Array<Ref<T> | undefined>) {
     for (const ref of refs) {
       if (typeof ref === "function") ref(node);
       else if (ref && typeof ref === "object") {
-        (ref as React.MutableRefObject<T | null>).current = node;
+        (ref as React.RefObject<T | null>).current = node;
       }
     }
   };
@@ -276,7 +271,7 @@ export function AdaptiveStepper({
           "border-neutral-200/90 bg-neutral-100/80 p-0.5 shadow-xs",
           // Dark Mode Track
           "dark:border-neutral-800 dark:bg-neutral-900/90 dark:shadow-none",
-          size === "sm" ? "h-[34px] min-w-[136px]" : "h-11 min-w-[190px]",
+          size === "sm" ? "h-8.5 min-w-34" : "h-11 min-w-47.5",
           disabled && "pointer-events-none opacity-50",
           className
         )}
@@ -299,8 +294,10 @@ export function AdaptiveStepper({
   );
 }
 
-export interface AdaptiveStepperActionProps
-  extends Omit<HTMLMotionProps<"button">, "children" | "onClick"> {
+export interface AdaptiveStepperActionProps extends Omit<
+  HTMLMotionProps<"button">,
+  "children" | "onClick"
+> {
   children?: ReactNode;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   ref?: Ref<HTMLButtonElement>;
@@ -359,7 +356,7 @@ function StepperAction({
             // Light Mode
             "border-neutral-200/90 bg-white text-neutral-700 shadow-xs hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 active:bg-neutral-100",
             // Dark Mode
-            "dark:border-neutral-700/80 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-100 dark:active:bg-neutral-750",
+            "dark:active:bg-neutral-750 dark:border-neutral-700/80 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-100",
             // Focus Visible
             "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
             isSm ? "size-7" : "size-9.5",
@@ -393,8 +390,10 @@ export function AdaptiveStepperDecrement(props: AdaptiveStepperActionProps) {
   return <StepperAction {...props} direction={-1} />;
 }
 
-export interface AdaptiveStepperValueProps
-  extends Omit<HTMLMotionProps<"div">, "children"> {
+export interface AdaptiveStepperValueProps extends Omit<
+  HTMLMotionProps<"div">,
+  "children"
+> {
   children?: ReactNode | ((value: number) => ReactNode);
 }
 
@@ -431,7 +430,7 @@ export function AdaptiveStepperValue({
         <span className="sr-only">{context.valueText}</span>
         <span
           aria-hidden="true"
-          className="relative flex items-center justify-center overflow-hidden font-semibold tabular-nums leading-none tracking-tight text-neutral-900 dark:text-neutral-100"
+          className="relative flex items-center justify-center overflow-hidden leading-none font-semibold tracking-tight text-neutral-900 tabular-nums dark:text-neutral-100"
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span

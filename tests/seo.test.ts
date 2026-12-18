@@ -38,7 +38,9 @@ const SAMPLE_PROPERTY: Property = {
 
 describe("SEO utilities, structured data & metadata routes", () => {
   test("resolves relative and absolute URLs safely", () => {
-    expect(toAbsoluteUrl("/properties/1")).toBe(`${siteConfig.url}/properties/1`);
+    expect(toAbsoluteUrl("/properties/1")).toBe(
+      `${siteConfig.url}/properties/1`
+    );
     expect(toAbsoluteUrl("contact-us")).toBe(`${siteConfig.url}/contact-us`);
     expect(toAbsoluteUrl("https://cdn.example.com/photo.jpg")).toBe(
       "https://cdn.example.com/photo.jpg"

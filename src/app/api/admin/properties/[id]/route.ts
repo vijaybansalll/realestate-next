@@ -76,7 +76,9 @@ export async function PATCH(request: Request, context: RouteContext) {
       .eq("id", id)
       .maybeSingle();
     if (existingRes.data) {
-      const current = mapRowToProperty(existingRes.data as Record<string, unknown>);
+      const current = mapRowToProperty(
+        existingRes.data as Record<string, unknown>
+      );
       const nowIso = new Date().toISOString();
       const nextHistory: ListingActivityEvent[] = [
         ...(updates.activityHistory ?? current.activityHistory ?? []),

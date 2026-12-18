@@ -1,8 +1,5 @@
 import Link from "next/link";
-import {
-  MapPin,
-  ArrowLeft,
-} from "lucide-react";
+import { MapPin, ArrowLeft } from "lucide-react";
 import type { Property } from "@/types";
 import { MotionAccordion } from "@/components/motion/reveal";
 import { PropertyGridGallery } from "@/components/properties/property-grid-gallery";
@@ -52,11 +49,7 @@ export function PropertyDetailView({
       />
 
       {/* Property Images Gallery First (serves as top hero stage behind transparent navbar) */}
-      <PropertyGridGallery
-        images={allImages}
-        title={property.title}
-        asHero
-      />
+      <PropertyGridGallery images={allImages} title={property.title} asHero />
 
       <div className="w-full px-5 pt-6 sm:px-8 sm:pt-8 lg:px-14">
         {/* Navigation & Breadcrumb */}
@@ -72,7 +65,10 @@ export function PropertyDetailView({
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-xs text-muted-foreground">
               <li>
-                <Link href="/" className="transition-colors hover:text-foreground">
+                <Link
+                  href="/"
+                  className="transition-colors hover:text-foreground"
+                >
                   Home
                 </Link>
               </li>
@@ -88,7 +84,7 @@ export function PropertyDetailView({
               <li aria-hidden="true">/</li>
               <li
                 aria-current="page"
-                className="max-w-[180px] truncate text-foreground sm:max-w-xs"
+                className="max-w-45 truncate text-foreground sm:max-w-xs"
               >
                 {property.title}
               </li>
@@ -239,7 +235,7 @@ export function PropertyDetailView({
                 href="/properties"
                 className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                View Full Catalog 
+                View Full Catalog
               </Link>
             </div>
 

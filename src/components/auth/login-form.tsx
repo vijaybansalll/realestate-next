@@ -235,7 +235,7 @@ export function LoginForm() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             src="/images/canadian-wooden-house.jpg"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-image-overlay/80 via-image-overlay/25 to-image-overlay/10" />
+          <div className="absolute inset-0 bg-linear-to-t from-image-overlay/80 via-image-overlay/25 to-image-overlay/10" />
         </div>
       </div>
     </div>

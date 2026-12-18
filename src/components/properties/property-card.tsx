@@ -63,7 +63,7 @@ export const PropertyCard = memo(function PropertyCard({
           <PropertyImageCarousel
             images={images}
             alt={property.title}
-            aspectRatio="aspect-[4/3]"
+            aspectRatio="aspect-4/3"
             autoPlay={false}
             showArrows={true}
             showDots={false}

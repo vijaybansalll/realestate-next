@@ -9,7 +9,7 @@ export default function PropertiesLoading() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div className="w-full max-w-3xl space-y-3">
           <div className="h-3.5 w-36 animate-pulse rounded-lg bg-white/15" />
@@ -19,7 +19,6 @@ export default function PropertiesLoading() {
       </section>
 
       <div className="w-full px-5 sm:px-8 lg:px-14">
-
         {/* Control Bar Skeleton */}
         <div className="mb-6 flex flex-col gap-4 border-y border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-center gap-3">

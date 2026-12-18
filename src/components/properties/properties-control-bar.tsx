@@ -119,7 +119,7 @@ export function PropertiesControlBar({
                     onFilterChange("sortBy", val as PropertyFilters["sortBy"])
                   }
                 >
-                  <SelectTrigger className="min-h-10 rounded-lg border-input bg-surface-raised/85 py-1.5 text-xs text-foreground shadow-xs dark:bg-card/90 sm:min-h-9">
+                  <SelectTrigger className="min-h-10 rounded-lg border-input bg-surface-raised/85 py-1.5 text-xs text-foreground shadow-xs sm:min-h-9 dark:bg-card/90">
                     <SelectValue placeholder="Featured First" />
                   </SelectTrigger>
                   <SelectContent className="z-50 rounded-xl border-border/85 bg-popover/95 text-xs text-popover-foreground shadow-xl backdrop-blur-md">

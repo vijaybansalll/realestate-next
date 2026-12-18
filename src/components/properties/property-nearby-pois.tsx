@@ -14,10 +14,7 @@ import {
 import type { NearbyPoi, NearbyPoiCategory, Property } from "@/types";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/reveal";
 import { getEffectiveNearbyPois } from "@/lib/freshness";
-import {
-  fetchNearbyPoisByCoordinates,
-  hasValidCoordinates,
-} from "@/lib/geo";
+import { fetchNearbyPoisByCoordinates, hasValidCoordinates } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_ICON: Record<NearbyPoiCategory, typeof Trees> = {
@@ -69,7 +66,13 @@ export function PropertyNearbyPois({ property }: { property: Property }) {
       });
 
     return () => controller.abort();
-  }, [coordsKey, hasCoords, hasCustomPois, property.latitude, property.longitude]);
+  }, [
+    coordsKey,
+    hasCoords,
+    hasCustomPois,
+    property.latitude,
+    property.longitude,
+  ]);
 
   const livePois =
     !hasCustomPois && hasCoords && liveState?.key === coordsKey

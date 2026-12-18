@@ -28,7 +28,11 @@ export default function NotFound() {
             <ArrowLeft className="mr-1.5 size-3.5" />
             Return Home
           </Button>
-          <Button variant="primary" size="sm" render={<Link href="/properties" />}>
+          <Button
+            variant="primary"
+            size="sm"
+            render={<Link href="/properties" />}
+          >
             Browse Estates
           </Button>
         </div>

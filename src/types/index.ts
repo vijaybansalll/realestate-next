@@ -5,12 +5,7 @@ export interface NavItem {
 
 export type PropertyPurpose = "buy" | "rent";
 export type PropertyType =
-  | "estate"
-  | "villa"
-  | "penthouse"
-  | "townhouse"
-  | "apartment"
-  | "commercial";
+  "estate" | "villa" | "penthouse" | "townhouse" | "apartment" | "commercial";
 
 export interface OpenHouseEvent {
   id: string;
@@ -23,10 +18,7 @@ export interface OpenHouseEvent {
 }
 
 export type VirtualTourFormat =
-  | "3d-tour"
-  | "video-walkthrough"
-  | "floor-plan"
-  | "live-viewing";
+  "3d-tour" | "video-walkthrough" | "floor-plan" | "live-viewing";
 
 export interface CarryingCosts {
   monthlyTax?: number;
@@ -94,10 +86,7 @@ export interface PropertyIssueReport {
   propertyId: string;
   propertyTitle: string;
   issueType:
-    | "incorrect-details"
-    | "broken-photo"
-    | "outdated-availability"
-    | "map-pin";
+    "incorrect-details" | "broken-photo" | "outdated-availability" | "map-pin";
   description: string;
   reporterEmail?: string;
   status: "open" | "resolved";
@@ -120,12 +109,7 @@ export interface PropertySpecs {
 }
 
 export type NearbyPoiCategory =
-  | "Transit"
-  | "Dining"
-  | "Parks"
-  | "Schools"
-  | "Shopping"
-  | "Healthcare";
+  "Transit" | "Dining" | "Parks" | "Schools" | "Shopping" | "Healthcare";
 
 export interface NearbyPoi {
   name: string;
@@ -135,11 +119,7 @@ export interface NearbyPoi {
 }
 
 export type ListingStatus =
-  | "active"
-  | "under-offer"
-  | "sold"
-  | "leased"
-  | "price-reduced";
+  "active" | "under-offer" | "sold" | "leased" | "price-reduced";
 
 export interface ListingActivityEvent {
   id: string;

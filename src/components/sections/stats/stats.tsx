@@ -95,7 +95,9 @@ function AnimatedStatNumber({
       delay,
       ease: COUNT_UP_EASE,
       onUpdate: (latest) => {
-        setDisplay(latest >= 0.999 ? value : formatAnimatedStat(parsed, latest));
+        setDisplay(
+          latest >= 0.999 ? value : formatAnimatedStat(parsed, latest)
+        );
       },
       onComplete: () => {
         hasCompletedRef.current = true;
@@ -165,9 +167,7 @@ export function Stats({ stats }: StatsProps) {
       {
         value: String(signatureCount),
         label:
-          signatureCount === 1
-            ? "Featured Residence"
-            : "Featured Residences",
+          signatureCount === 1 ? "Featured Residence" : "Featured Residences",
       },
     ];
   }, [properties, stats]);

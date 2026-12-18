@@ -25,7 +25,11 @@ export async function sendTestEmailAction(
       };
     }
 
-    if (!recipientEmail || !recipientEmail.trim() || !recipientEmail.includes("@")) {
+    if (
+      !recipientEmail ||
+      !recipientEmail.trim() ||
+      !recipientEmail.includes("@")
+    ) {
       return {
         success: false,
         message: "Please provide a valid recipient email address.",

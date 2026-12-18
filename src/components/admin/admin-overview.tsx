@@ -39,7 +39,10 @@ export function AdminOverview() {
   useEffect(() => {
     let mounted = true;
 
-    fetch("/api/admin/inquiries", { cache: "no-store", credentials: "same-origin" })
+    fetch("/api/admin/inquiries", {
+      cache: "no-store",
+      credentials: "same-origin",
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((json: { data?: InquiryRecord[] } | null) => {
         if (mounted && Array.isArray(json?.data)) {
@@ -214,7 +217,7 @@ export function AdminOverview() {
                             />
                           </div>
                           <div className="flex min-w-0 flex-col">
-                            <span className="max-w-[220px] truncate font-medium text-foreground">
+                            <span className="max-w-55 truncate font-medium text-foreground">
                               {prop.title}
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
@@ -226,7 +229,7 @@ export function AdminOverview() {
                           </div>
                         </div>
                       </td>
-                      <td className="max-w-[160px] truncate px-3 py-3 text-muted-foreground">
+                      <td className="max-w-40 truncate px-3 py-3 text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <MapPin className="size-3 shrink-0 text-muted-foreground" />
                           <span className="truncate">{prop.location}</span>
@@ -353,7 +356,7 @@ export function AdminOverview() {
             href="/admin/properties"
             className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
           >
-            Full Estate Inventory 
+            Full Estate Inventory
           </Link>
         </div>
       </Card>
@@ -366,7 +369,8 @@ export function AdminOverview() {
             Recent Lead Context ({recentLeads.length})
           </CardTitle>
           <CardDescription className="text-xs text-muted-foreground">
-            Which property, search query, or campaign originated recent inquiries.
+            Which property, search query, or campaign originated recent
+            inquiries.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 pt-4 text-xs">

@@ -19,10 +19,7 @@ export function FormProgressSteps({
   const effectiveStep = isCompleted ? steps.length + 1 : currentStep;
 
   return (
-    <div
-      aria-label="Form progress"
-      className={cn("py-2", className)}
-    >
+    <div aria-label="Form progress" className={cn("py-2", className)}>
       <div
         className={cn(
           "grid gap-2",

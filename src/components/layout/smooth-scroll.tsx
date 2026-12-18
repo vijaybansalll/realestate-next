@@ -21,7 +21,11 @@ function LenisRouteScrollReset() {
     if (window.location.hash) return;
 
     const resetToTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
       if (lenis) {
         lenis.resize();
         lenis.scrollTo(0, { immediate: true, force: true });

@@ -29,7 +29,11 @@ export interface VisitorPreferencesSnapshot {
   previousVisitAt: string | null;
 }
 
-function readJson<T>(storage: Storage | undefined, key: string, fallback: T): T {
+function readJson<T>(
+  storage: Storage | undefined,
+  key: string,
+  fallback: T
+): T {
   if (!storage) return fallback;
   try {
     const raw = storage.getItem(key);
@@ -57,7 +61,9 @@ function readIdList(storage: Storage | undefined, key: string): string[] {
 
 function resolvePreviousVisitTimestamp(): string | null {
   if (typeof window === "undefined") return null;
-  const sessionCached = window.sessionStorage.getItem(CURRENT_SESSION_VISIT_KEY);
+  const sessionCached = window.sessionStorage.getItem(
+    CURRENT_SESSION_VISIT_KEY
+  );
   if (sessionCached) return sessionCached;
 
   const stored = window.localStorage.getItem(LAST_VISIT_KEY);
@@ -228,10 +234,7 @@ export function recordRecentlyViewedId(id: string): string[] {
 }
 
 export function saveNamedSearch(
-  input: Omit<
-    SavedSearch,
-    "id" | "createdAt" | "lastCheckedAt" | "snapshot"
-  >,
+  input: Omit<SavedSearch, "id" | "createdAt" | "lastCheckedAt" | "snapshot">,
   properties: Property[] = []
 ): SavedSearch {
   const now = new Date().toISOString();
@@ -374,12 +377,9 @@ export function useVisitorPreferences() {
     []
   );
 
-  const checkSavedSearch = useCallback(
-    (id: string, properties: Property[]) => {
-      markSavedSearchChecked(id, properties);
-    },
-    []
-  );
+  const checkSavedSearch = useCallback((id: string, properties: Property[]) => {
+    markSavedSearchChecked(id, properties);
+  }, []);
 
   const removeSavedSearch = useCallback((id: string) => {
     deleteSavedSearch(id);

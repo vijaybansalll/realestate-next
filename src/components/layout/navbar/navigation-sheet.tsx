@@ -123,7 +123,9 @@ export function NavigationSheet({
                     savedCount > 0 ? "fill-accent text-accent" : ""
                   )}
                 />
-                <span>Saved Items{savedCount > 0 ? ` (${savedCount})` : ""}</span>
+                <span>
+                  Saved Items{savedCount > 0 ? ` (${savedCount})` : ""}
+                </span>
               </span>
               <ArrowUpRight className="size-4 text-muted-foreground" />
             </Link>

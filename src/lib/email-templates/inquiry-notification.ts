@@ -1,6 +1,10 @@
 import { siteConfig } from "@/config/site";
 import { renderEmailBaseLayout } from "./base-layout";
-import type { ContactEmailPayload, EmailRenderOptions, RenderedEmail } from "./types";
+import type {
+  ContactEmailPayload,
+  EmailRenderOptions,
+  RenderedEmail,
+} from "./types";
 
 export function renderInquiryNotificationEmail(
   payload: ContactEmailPayload,
@@ -39,8 +43,8 @@ export function renderInquiryNotificationEmail(
     source === "property-inquiry-modal"
       ? "Private Showing Request"
       : source === "property-detail-page"
-      ? "Estate Listing Inquiry"
-      : "General Contact Inquiry";
+        ? "Estate Listing Inquiry"
+        : "General Contact Inquiry";
 
   // Color tokens
   const textColor = isDark ? "#f5f5f4" : "#18181b";
@@ -130,8 +134,8 @@ export function renderInquiryNotificationEmail(
               source === "property-inquiry-modal"
                 ? "Estate Viewing Modal"
                 : source === "property-detail-page"
-                ? "Property Details Page"
-                : "Website Contact Form"
+                  ? "Property Details Page"
+                  : "Website Contact Form"
             }
           </p>
         </td>

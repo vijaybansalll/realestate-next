@@ -55,22 +55,20 @@ export function getSupabaseAdminClient(): SupabaseClient | null {
   });
 }
 
-const specsSchema = z
-  .object({
-    homeAreaSqM: z.coerce.number().min(1).max(100000).optional(),
-    landAreaSqM: z.coerce.number().min(1).max(1000000).optional(),
-    bedrooms: z.coerce.number().int().min(0).max(50).optional(),
-    bathrooms: z.coerce.number().int().min(0).max(50).optional(),
-    livingRooms: z.union([z.coerce.number(), z.string().max(100)]).optional(),
-    pantry: z.union([z.boolean(), z.string().max(120)]).optional(),
-    alfrescoOutdoor: z.union([z.boolean(), z.string().max(120)]).optional(),
-    garage: z.coerce.number().int().min(0).max(50).optional(),
-    garden: z.union([z.boolean(), z.string().max(120)]).optional(),
-    pool: z.union([z.boolean(), z.string().max(120)]).optional(),
-    wineCellar: z.union([z.boolean(), z.string().max(120)]).optional(),
-    smartHome: z.union([z.boolean(), z.string().max(120)]).optional(),
-  })
-  .passthrough();
+const specsSchema = z.looseObject({
+  homeAreaSqM: z.coerce.number().min(1).max(100000).optional(),
+  landAreaSqM: z.coerce.number().min(1).max(1000000).optional(),
+  bedrooms: z.coerce.number().int().min(0).max(50).optional(),
+  bathrooms: z.coerce.number().int().min(0).max(50).optional(),
+  livingRooms: z.union([z.coerce.number(), z.string().max(100)]).optional(),
+  pantry: z.union([z.boolean(), z.string().max(120)]).optional(),
+  alfrescoOutdoor: z.union([z.boolean(), z.string().max(120)]).optional(),
+  garage: z.coerce.number().int().min(0).max(50).optional(),
+  garden: z.union([z.boolean(), z.string().max(120)]).optional(),
+  pool: z.union([z.boolean(), z.string().max(120)]).optional(),
+  wineCellar: z.union([z.boolean(), z.string().max(120)]).optional(),
+  smartHome: z.union([z.boolean(), z.string().max(120)]).optional(),
+});
 
 export const propertyWriteSchema = z.object({
   title: z.string().trim().min(2).max(160),

@@ -47,16 +47,16 @@ export function PageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/15"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/40 to-black/15"
       />
       {withSideGradient && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/50 via-black/15 to-transparent"
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-black/50 via-black/15 to-transparent"
         />
       )}
 
