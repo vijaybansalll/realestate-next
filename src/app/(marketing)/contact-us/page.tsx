@@ -4,12 +4,16 @@ import { ArrowLeft } from "lucide-react";
 import { PageHero } from "@/components/common";
 import { ContactSection } from "@/components/contact";
 import { siteConfig } from "@/config/site";
+import { buildContactPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: `Contact Us | Private Concierge & Advisory | ${siteConfig.name}`,
+  title: "Contact Us & Private Advisory",
   description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
+  alternates: {
+    canonical: "/contact-us",
+  },
   openGraph: {
-    title: `Contact Us | ${siteConfig.name}`,
+    title: `Contact Us & Private Advisory | ${siteConfig.name}`,
     description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
     url: `${siteConfig.url}/contact-us`,
     siteName: siteConfig.name,
@@ -17,14 +21,22 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Contact Us | ${siteConfig.name}`,
+    title: `Contact Us & Private Advisory | ${siteConfig.name}`,
     description: `Connect with the ${siteConfig.name} private advisory team. Inquire about bespoke acquisitions, private architectural viewings, and off-market residences.`,
   },
 };
 
 export default function ContactUsPage() {
+  const jsonLd = buildContactPageJsonLd();
+
   return (
     <main className="min-h-screen bg-background pb-16 text-foreground transition-colors duration-200 sm:pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(jsonLd),
+        }}
+      />
       <PageHero
         imageSrc="/images/estates/canyon-ridge-estate.jpg"
         imageAlt="A private residence set into a natural landscape"

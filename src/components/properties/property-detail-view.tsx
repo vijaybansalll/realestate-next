@@ -4,7 +4,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import type { Property } from "@/types";
-import { siteConfig } from "@/config/site";
 import { MotionAccordion } from "@/components/motion/reveal";
 import { PropertyGridGallery } from "@/components/properties/property-grid-gallery";
 import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
@@ -21,7 +20,7 @@ import { RecentlyViewedSection } from "@/components/properties/recently-viewed-s
 import { LazyPropertyDetailMap } from "@/components/maps/lazy-property-detail-map";
 import { resolveListingStatus } from "@/lib/freshness";
 import { getRecommendedProperties } from "@/lib/recommendations";
-import { resolveListingCurrency, resolvePropertyCoordinates } from "@/lib/geo";
+import { buildRealEstateListingJsonLd, serializeJsonLd } from "@/lib/seo";
 
 interface PropertyDetailViewProps {
   property: Property;
@@ -37,39 +36,7 @@ export function PropertyDetailView({
       ? property.images
       : [property.image];
 
-  const coords = resolvePropertyCoordinates(property);
-  const currency = resolveListingCurrency(property);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateListing",
-    name: property.title,
-    description:
-      property.description ||
-      `${property.bhk} BHK ${property.type} in ${property.location}`,
-    url: `${siteConfig.url}/properties/${property.id}`,
-    image: allImages.filter((img) => !img.startsWith("data:")),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: property.location,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: coords.lat,
-      longitude: coords.lng,
-    },
-    offers: {
-      "@type": "Offer",
-      price: property.price,
-      priceCurrency: currency,
-      availability: "https://schema.org/InStock",
-    },
-    numberOfRooms: property.bedrooms,
-    floorSize: {
-      "@type": "QuantitativeValue",
-      value: property.homeAreaSqM,
-      unitCode: "MTK",
-    },
-  };
+  const jsonLd = buildRealEstateListingJsonLd(property);
 
   // Personalized recommendations scored by location, budget, type, and features
   const recommendations = getRecommendedProperties(property, allProps, 3);
@@ -80,7 +47,7 @@ export function PropertyDetailView({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(jsonLd),
         }}
       />
 
@@ -102,22 +69,31 @@ export function PropertyDetailView({
             <span>Back to Estates</span>
           </Link>
 
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Link href="/" className="transition-colors hover:text-foreground">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              href="/properties"
-              className="transition-colors hover:text-foreground"
-            >
-              Estates
-            </Link>
-            <span>/</span>
-            <span className="max-w-[180px] truncate text-foreground sm:max-w-xs">
-              {property.title}
-            </span>
-          </div>
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-2 text-xs text-muted-foreground">
+              <li>
+                <Link href="/" className="transition-colors hover:text-foreground">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href="/properties"
+                  className="transition-colors hover:text-foreground"
+                >
+                  Estates
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li
+                aria-current="page"
+                className="max-w-[180px] truncate text-foreground sm:max-w-xs"
+              >
+                {property.title}
+              </li>
+            </ol>
+          </nav>
         </div>
 
         {/* Primary Listing Header: Title, Location, Price, Save Action */}

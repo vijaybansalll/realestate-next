@@ -5,8 +5,12 @@ import { PageTransition } from "@/components/layout/page-transition";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Sign In | ${siteConfig.name}`,
+  title: "Sign In",
   description: `Private office sign-in for ${siteConfig.name}`,
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function LoginPage() {

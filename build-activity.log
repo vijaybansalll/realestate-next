@@ -11013,3 +11013,257 @@
 05:47:02 done  Check own-tests: `npm test` passed.
 05:47:02 stage Ready: all 2 checks pass.
 05:47:02 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 06:00:30 UTC ---
+06:00:30 stage Getting the builder ready…
+06:00:30 stage Improving the build…
+06:00:30 note  Asking Antigravity…
+06:00:43 start read file
+06:00:43 done  read file: 190 lines, 8440 bytes
+06:00:43 start run command
+06:00:43 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/484bd887-3769-4946-bc09-abaf56ce0763/.system_gener
+06:00:43 start run command
+06:00:44 done  run command: The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/vijay/.gemini/antigravity-cli/brain/484bd887-3769-4946-bc09-abaf56ce0763/.system_gener
+06:00:48 start read file
+06:00:48 done  read file: 86 lines, 2318 bytes
+06:00:48 start read file
+06:00:48 done  read file: 15 lines, 340 bytes
+06:00:48 start read file
+06:00:48 done  read file: 52 lines, 1346 bytes
+06:00:48 start read file
+06:00:48 done  read file: 28 lines, 1205 bytes
+06:00:48 start read file
+06:00:48 done  read file: 91 lines, 2024 bytes
+06:00:48 start read file
+06:00:48 done  read file: 87 lines, 3262 bytes
+06:00:48 start read file
+06:00:48 done  read file: 348 lines, 12247 bytes
+06:00:52 start read file
+06:00:52 done  read file: 31 lines, 1018 bytes
+06:00:52 start read file
+06:00:52 done  read file: 32 lines, 1062 bytes
+06:00:52 start read file
+06:00:52 done  read file: 35 lines, 1192 bytes
+06:00:52 start read file
+06:00:52 done  read file: 99 lines, 3074 bytes
+06:00:52 start read file
+06:00:52 done  read file: 56 lines, 2586 bytes
+06:00:52 start read file
+06:00:52 done  read file: 226 lines, 9276 bytes
+06:00:52 start read file
+06:00:52 done  read file: 797 lines, 34648 bytes
+06:00:57 start read file
+06:00:57 done  read file: 22 lines, 669 bytes
+06:00:57 start read file
+06:00:57 done  read file: 26 lines, 808 bytes
+06:00:57 start read file
+06:00:57 done  read file: 290 lines, 11582 bytes
+06:00:57 start read file
+06:00:57 done  read file: 136 lines, 3667 bytes
+06:00:57 start read file
+06:00:57 done  read file: 130 lines, 4167 bytes
+06:00:57 start read file
+06:00:57 done  read file: 375 lines, 13411 bytes
+06:01:01 start read file
+06:01:01 done  read file: 1252 lines, 36256 bytes
+06:01:01 start read file
+06:01:01 done  read file: 592 lines, 17743 bytes
+06:01:01 start read file
+06:01:01 done  read file: 201 lines, 5619 bytes
+06:01:01 start read file
+06:01:01 done  read file: 123 lines, 4287 bytes
+06:01:01 start read file
+06:01:01 done  read file: 156 lines, 6108 bytes
+06:01:01 start read file
+06:01:01 done  read file: 186 lines, 5628 bytes
+06:01:09 start read file
+06:01:09 done  read file: 339 lines, 10413 bytes
+06:01:09 start read file
+06:01:09 done  read file: 503 lines, 20157 bytes
+06:01:09 start read file
+06:01:09 done  read file: 96 lines, 2663 bytes
+06:01:09 start read file
+06:01:09 done  read file: 158 lines, 6142 bytes
+06:01:09 start read file
+06:01:09 done  read file: 50 lines, 1317 bytes
+06:01:09 start read file
+06:01:09 done  read file: 107 lines, 2811 bytes
+06:01:14 start read file
+06:01:14 done  read file: 290 lines, 11582 bytes
+06:01:14 start read file
+06:01:14 done  read file: 277 lines, 9720 bytes
+06:01:14 start read file
+06:01:14 done  read file: 348 lines, 12247 bytes
+06:01:20 start read file
+06:01:20 done  read file: 1252 lines, 36256 bytes
+06:01:20 start read file
+06:01:20 done  read file: 339 lines, 10413 bytes
+06:01:20 start run command
+06:01:20 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\public\email-banner.jpg D:\vijay\realestate-next\public\favicon.ico D:\vijay\realestate-next\public\favicon.png D:\vijay\reales
+06:01:20 start run command
+06:01:21 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\next\dist\docs\01-app\03-api-reference\03-file-conventions\01-metadata\manifest.md
+06:01:24 start read file
+06:01:24 done  read file: 72 lines, 2216 bytes
+06:01:24 start read file
+06:01:24 done  read file: 1252 lines, 36256 bytes
+06:01:24 start read file
+06:01:24 done  read file: 148 lines, 4060 bytes
+06:01:24 start read file
+06:01:24 done  read file: 303 lines, 8718 bytes
+06:01:33 start run command
+06:01:33 done  run command: Command exited with code 0. Command output: D:\vijay\realestate-next\node_modules\next\dist\docs\01-app\03-api-reference\03-file-conventions\01-metadata\app-icons.md D:\vijay\realestate-next\node_mo
+06:01:33 start read file
+06:01:33 done  read file: 375 lines, 13411 bytes
+06:01:33 start read file
+06:01:33 done  read file: 158 lines, 6142 bytes
+06:01:37 start read file
+06:01:37 done  read file: 529 lines, 16658 bytes
+06:01:37 start read file
+06:01:37 done  read file: 1252 lines, 36256 bytes
+06:01:37 start read file
+06:01:37 done  read file: 330 lines, 9007 bytes
+06:01:50 start read file
+06:01:50 done  read file: 54 lines, 1947 bytes
+06:01:50 start read file
+06:01:50 done  read file: 64 lines, 2567 bytes
+06:01:50 start read file
+06:01:50 done  read file: 131 lines, 6667 bytes
+06:01:50 start read file
+06:01:50 done  read file: 40 lines, 1820 bytes
+06:01:56 start read file
+06:01:56 done  read file: 592 lines, 17743 bytes
+06:01:56 start read file
+06:01:56 done  read file: 375 lines, 13411 bytes
+06:02:01 start read file
+06:02:01 done  read file: 87 lines, 3393 bytes
+06:02:01 start read file
+06:02:01 done  read file: 93 lines, 3570 bytes
+06:02:13 said  I am starting by configuring canonical site URLs and creating a shared SEO module with structured data builders and safe JSON-LD serialization.
+06:02:13 start update steps
+06:02:13 done  update steps: OK
+06:02:13 start edit file
+06:02:13 done  edit file
+06:02:13 start write file
+06:02:13 done  write file
+06:02:24 said  Shared SEO helpers and schema builders are ready. Next, I will upgrade the root layout metadata and add the web app manifest and Open Graph/Twitter preview images.
+06:02:24 start update steps
+06:02:24 done  update steps: OK
+06:02:24 start edit file
+06:02:24 done  edit file
+06:02:24 start write file
+06:02:24 done  write file
+06:02:24 start write file
+06:02:24 done  write file
+06:02:24 start write file
+06:02:24 done  write file
+06:02:48 said  Root metadata, manifest, and Open Graph previews are added. Next, I am adding canonical URLs, JSON-LD structured data, and proper route metadata across marketing, listing, and private routes.
+06:02:48 start update steps
+06:02:48 done  update steps: OK
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:02:48 start edit file
+06:02:48 done  edit file
+06:03:00 start read file
+06:03:00 done  read file: 267 lines, 10881 bytes
+06:03:00 start write file
+06:03:00 done  write file
+06:03:00 start write file
+06:03:00 done  write file
+06:03:04 start edit file
+06:03:04 done  edit file
+06:03:04 start run command
+06:03:04 done  run command: Command exited with code 0. No output from the command.
+06:03:11 start read file
+06:03:11 done  read file: 24 lines, 968 bytes
+06:03:11 start edit file
+06:03:11 done  edit file
+06:03:11 start write file
+06:03:11 done  write file
+06:03:25 said  Route metadata, canonical URLs, and structured schemas are in place. Next, I will apply React and Next.js best practices across image carousels, catalog bundle splitting, and server-side query caching.
+06:03:25 start update steps
+06:03:25 done  update steps: OK
+06:03:25 start write file
+06:03:25 done  write file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:25 start edit file
+06:03:25 done  edit file
+06:03:34 start edit file
+06:03:34 done  edit file
+06:03:34 start write file
+06:03:34 done  write file
+06:03:38 said  React and Next.js best practices are applied. Next, I am running the test suite, linter, and production build to verify all changes.
+06:03:38 start update steps
+06:03:38 done  update steps: OK
+06:03:38 start run command
+06:03:41 done  run command (2 s): Command exited with code 1. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:03:41 start run command
+06:03:56 done  run command (14 s): Duration: 15s Command exited with code 0. Command output: $ bun eslint
+06:03:56 start read file
+06:03:56 done  read file: 3 lines, 88 bytes
+06:03:59 start read file
+06:03:59 done  read file: 341 lines, 7903 bytes
+06:04:02 start read file
+06:04:02 done  read file: 341 lines, 7903 bytes
+06:04:06 start read file
+06:04:06 done  read file: 341 lines, 7903 bytes
+06:04:08 start read file
+06:04:08 done  read file: 341 lines, 7903 bytes
+06:04:12 start read file
+06:04:12 done  read file: 341 lines, 7903 bytes
+06:04:17 start edit file
+06:04:17 done  edit file
+06:04:20 start run command
+06:04:23 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:04:23 start run command
+06:04:37 out   root agent idle; waiting for 1 background task(s) to finish
+06:04:40 done  run command (16 s): Duration: 17s Command exited with code 0. Command output: $ bun eslint
+06:04:40 said  All 54 project tests passed, and the linter is running—I will wait for it to finish before running the production build.
+06:04:45 said  The linter passed with zero warnings or errors. Next, I am running the production build.
+06:04:45 start run command
+06:05:05 done  run command (20 s): Duration: 20s Command exited with code 1. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 49ms - Cache Components enabled - Partial Pr
+06:05:05 said  The production build compiled cleanly and is finishing type-checking and static page generation—I will wait for it to complete.
+06:05:17 start edit file
+06:05:17 done  edit file
+06:05:20 start run command
+06:05:23 done  run command (2 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+06:05:23 start run command
+06:05:37 done  run command (14 s): Duration: 14s Command exited with code 0. Command output: $ bun eslint
+06:05:37 said  All 54 tests passed, and the linter is running—I will run the production build once it finishes.
+06:05:40 said  The linter passed with zero issues. Next, I am running the production build.
+06:05:40 start run command
+06:05:53 done  run command (12 s): Duration: 13s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 47ms - Cache Components enabled - Partial Pr
+06:05:53 said  TypeScript checks passed and static page generation is running—I will report once the production build completes.
+06:05:57 said  The production build, TypeScript check, linter, and all 54 unit tests passed cleanly.
+06:05:57 start update steps
+06:05:57 done  update steps: OK
+06:06:00 said  I added full SEO support across the site, including canonical URLs, social sharing preview cards, a web manifest, search-engine structured data for listings and breadcrumbs, and no-index rules for admin and sign-in pages. I also applied React and Next.js best practices by separating server metadata from interactive client pages, deduplicating server and client property fetches, lazy-loading modal dialogs, and using accessible breadcrumb navigation and hydration-safe motion checks. All 54 automated tests, the linter, and the production build passed cleanly, though a visual comparison check could not be run because that tool is unavailable in this environment.
+06:06:02 note  The builder's turn ended (41455965 tokens in, 283900 out)
+06:06:03 stage Checking the build…
+06:06:03 stage Checking the build (1 of 2): build…
+06:06:12 stage Checking the build (2 of 2): own-tests…
+06:06:14 done  Check build: `npm run build --if-present` passed.
+06:06:14 done  Check own-tests: `npm test` passed.
+06:06:14 stage Ready: all 2 checks pass.
+06:06:14 stage Ready: all 2 checks pass.

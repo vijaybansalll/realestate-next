@@ -6,10 +6,21 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { getListingTimestamps } from "@/lib/freshness";
+import type { Property } from "@/types";
 
-export function RecentlyUpdatedSection() {
-  const { properties } = useProperties({ refreshOnFocus: true });
+export interface RecentlyUpdatedSectionProps {
+  properties?: Property[];
+}
+
+export function RecentlyUpdatedSection({
+  properties: externalProperties,
+}: RecentlyUpdatedSectionProps) {
   const { previousVisitAt } = useVisitorPreferences();
+  const { properties } = useProperties({
+    externalProperties,
+    enabled: Boolean(previousVisitAt),
+    refreshOnFocus: true,
+  });
 
   const updatedSinceVisit = useMemo(() => {
     if (!previousVisitAt || properties.length === 0) return [];

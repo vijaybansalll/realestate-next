@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "motion/react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { UseEmblaCarouselType } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
@@ -62,10 +63,8 @@ export function PropertyImageCarousel({
   );
   const hasMultiple = validImages.length > 1;
 
-  // Initialize Autoplay plugin (respects reduced motion)
-  const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Initialize Autoplay plugin (SSR-safe reduced-motion check)
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const plugins = useMemo(() => {
     if (!autoPlay || !hasMultiple || prefersReducedMotion) return [];

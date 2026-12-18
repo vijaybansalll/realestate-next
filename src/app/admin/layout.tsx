@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import { AppShell } from "@/components/admin";
 import { PageTransition } from "@/components/layout/page-transition";
 import { siteConfig } from "@/config/site";
 
-export const metadata = {
-  title: `Private Office | ${siteConfig.name}`,
+export const metadata: Metadata = {
+  title: "Private Office",
   description: `Manage ${siteConfig.name} listings and private office operations.`,
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminLayout({

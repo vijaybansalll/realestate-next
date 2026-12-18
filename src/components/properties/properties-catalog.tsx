@@ -18,12 +18,15 @@ import { RecentlyViewedSection } from "./recently-viewed-section";
 import { RecentlyUpdatedSection } from "./recently-updated-section";
 import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
 import { INITIAL_FILTERS, SEARCH_PRESETS } from "./constants";
-import { SaveSearchDialog } from "./save-search-dialog";
 import { extractCriteriaFromCatalogFilters } from "@/lib/saved-searches";
-import { useProperties } from "@/hooks";
 import { Button } from "@/components/ui/button";
 import { Bell, CheckCircle2, SlidersHorizontal, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const LazySaveSearchDialog = dynamic(
+  () => import("./save-search-dialog").then((mod) => mod.SaveSearchDialog),
+  { ssr: false }
+);
 
 const LazyPropertyQuickViewSheet = dynamic(
   () =>
@@ -49,6 +52,7 @@ function PropertiesCatalogContent({
   onClearQuery: () => void;
 }) {
   const {
+    properties: allProperties,
     filters,
     filterSheetOpen,
     setFilterSheetOpen,
@@ -77,7 +81,6 @@ function PropertiesCatalogContent({
   const [feedbackVote, setFeedbackVote] = useState<"helpful" | "adjust" | null>(
     null
   );
-  const { properties: allProperties } = useProperties({ refreshOnFocus: true });
 
   const applyPreset = useCallback(
     (presetId: string) => {
@@ -314,17 +317,19 @@ function PropertiesCatalogContent({
         }
       />
 
-      <SaveSearchDialog
-        open={saveSearchOpen}
-        onOpenChange={setSaveSearchOpen}
-        defaultCriteria={extractCriteriaFromCatalogFilters(filters)}
-        properties={allProperties}
-      />
+      {saveSearchOpen && (
+        <LazySaveSearchDialog
+          open={saveSearchOpen}
+          onOpenChange={setSaveSearchOpen}
+          defaultCriteria={extractCriteriaFromCatalogFilters(filters)}
+          properties={allProperties}
+        />
+      )}
 
       {/* Returning-Visitor Changes & Recently Viewed Properties */}
       <div className="w-full px-5 sm:px-8 lg:px-14">
-        <RecentlyUpdatedSection />
-        <RecentlyViewedSection />
+        <RecentlyUpdatedSection properties={allProperties} />
+        <RecentlyViewedSection properties={allProperties} />
       </div>
 
       {/* Quick View Panel */}

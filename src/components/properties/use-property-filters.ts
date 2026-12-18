@@ -571,6 +571,7 @@ export function usePropertyFilters(
   }, []);
 
   return {
+    properties: propertiesList,
     filters,
     filterSheetOpen,
     setFilterSheetOpen,

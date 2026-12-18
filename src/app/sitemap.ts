@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { siteConfig } from "@/config/site";
-import { fetchProperties } from "@/lib/supabase";
+import { getCachedProperties } from "@/lib/properties-server";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const res = await fetchProperties();
+    const res = await getCachedProperties();
     const propertyRoutes: MetadataRoute.Sitemap = (res.data || [])
       .filter((p) => p.listingStatus !== "sold")
       .map((property) => ({

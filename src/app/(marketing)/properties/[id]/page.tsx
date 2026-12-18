@@ -1,13 +1,13 @@
-import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchPropertyById, fetchProperties } from "@/lib/supabase";
+import {
+  getCachedProperties,
+  getCachedPropertyById,
+} from "@/lib/properties-server";
 import { siteConfig } from "@/config/site";
+import { toAbsoluteUrl } from "@/lib/seo";
 import { PropertyDetailView } from "@/components/properties/property-detail-view";
 import { LocalPropertyDetailClient } from "@/components/properties/local-property-detail-client";
-
-const getCachedPropertyById = cache((id: string) => fetchPropertyById(id));
-const getCachedProperties = cache(() => fetchProperties());
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   if (!property) {
     return {
-      title: `Estate Not Found | ${siteConfig.name}`,
+      title: "Estate Not Found",
       description:
         "The requested architectural listing could not be found in our portfolio.",
       robots: {
@@ -32,7 +32,8 @@ export async function generateMetadata({
     };
   }
 
-  const pageTitle = `${property.title} - ${property.location} | ${siteConfig.name}`;
+  const pageTitle = `${property.title} — ${property.location}`;
+  const fullTitle = `${pageTitle} | ${siteConfig.name}`;
   const summaryFallback = `${property.bhk} BHK ${property.type} in ${property.location} (${property.homeAreaSqM} m², ${property.formattedPrice}) available ${property.purpose === "buy" ? "for acquisition" : "for luxury lease"}.`;
   const description = property.description?.trim() || summaryFallback;
   const canonicalPath = `/properties/${property.id}`;
@@ -43,7 +44,7 @@ export async function generateMetadata({
   )
     .filter((img): img is string => Boolean(img && !img.startsWith("data:")))
     .map((url) => ({
-      url,
+      url: toAbsoluteUrl(url),
       width: 1200,
       height: 800,
       alt: `${property.title} in ${property.location}`,
@@ -63,16 +64,16 @@ export async function generateMetadata({
       canonical: canonicalPath,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description,
-      url: `${siteConfig.url}${canonicalPath}`,
+      url: toAbsoluteUrl(canonicalPath),
       siteName: siteConfig.name,
       type: "website",
       images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
-      title: pageTitle,
+      title: fullTitle,
       description,
       images: ogImages.map((img) => img.url),
     },

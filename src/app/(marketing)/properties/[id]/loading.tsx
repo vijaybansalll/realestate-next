@@ -4,7 +4,7 @@ export default function PropertyDetailLoading() {
   return (
     <main className="min-h-screen bg-background pb-20 text-foreground transition-colors duration-200">
       {/* Gallery Skeleton First */}
-      <div data-page-hero="true" className="relative bg-[#171716]">
+      <div data-page-hero="true" className="relative bg-black">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-black/70 via-black/35 to-transparent sm:h-40"
