@@ -1,11 +1,14 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -247,5 +250,106 @@ export function MotionAccordion({
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export interface MotionParallaxProps {
+  children: ReactNode;
+  className?: string;
+  innerClassName?: string;
+  yRange?: [number, number];
+  scaleRange?: [number, number];
+  offset?: NonNullable<Parameters<typeof useScroll>[0]>["offset"];
+  clip?: boolean;
+}
+
+/** Scroll-linked GPU parallax container respecting user reduced-motion preferences. */
+export function MotionParallax({
+  children,
+  className,
+  innerClassName,
+  yRange = [-24, 24],
+  scaleRange,
+  offset = ["start end", "end start"],
+  clip = false,
+}: MotionParallaxProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset,
+  });
+  const y = useTransform(scrollYProgress, [0, 1], yRange);
+  const scale = useTransform(scrollYProgress, [0, 1], scaleRange ?? [1, 1]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={cn(clip && "overflow-hidden", className)}
+    >
+      <motion.div
+        style={reducedMotion ? undefined : scaleRange ? { y, scale } : { y }}
+        className={cn(
+          "h-full w-full transform-gpu will-change-transform",
+          innerClassName
+        )}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+export interface MotionHeroParallaxProps {
+  background: ReactNode;
+  overlays?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  "data-page-hero"?: string;
+}
+
+/** Full-bleed hero wrapper applying smooth opposing parallax depth between backdrop media and foreground copy. */
+export function MotionHeroParallax({
+  background,
+  overlays,
+  children,
+  className,
+  contentClassName,
+  "data-page-hero": dataPageHero,
+}: MotionHeroParallaxProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.03]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const contentOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.85, 1],
+    [1, 0.85, 0.68]
+  );
+
+  return (
+    <section ref={heroRef} data-page-hero={dataPageHero} className={className}>
+      <motion.div
+        style={reducedMotion ? undefined : { y: bgY, scale: bgScale }}
+        className="pointer-events-none absolute inset-0 -z-10 transform-gpu will-change-transform"
+      >
+        {background}
+      </motion.div>
+      {overlays}
+      <motion.div
+        style={
+          reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }
+        }
+        className={cn("transform-gpu will-change-transform", contentClassName)}
+      >
+        {children}
+      </motion.div>
+    </section>
   );
 }

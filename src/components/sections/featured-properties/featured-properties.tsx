@@ -14,7 +14,7 @@ import { useProperties } from "@/hooks";
 import type { Property } from "@/types";
 import { PropertyCard } from "@/components/properties";
 import { SectionHeader } from "@/components/common";
-import { MotionReveal } from "@/components/motion/reveal";
+import { MotionParallax, MotionReveal } from "@/components/motion/reveal";
 import { getRecentProperties } from "@/lib/recommendations";
 
 const LazyPropertyInquiryModal = dynamic(
@@ -82,22 +82,41 @@ export function FeaturedProperties({
             opts={{ loop: properties.length > 1, align: "start" }}
           >
             <CarouselContent>
-              {properties.map((property) => (
-                <CarouselItem
-                  className="basis-[88%] sm:basis-1/2 lg:basis-1/3"
-                  key={property.id}
-                >
-                  <div className="h-full p-1 sm:p-2">
-                    <PropertyCard
-                      property={property}
-                      onInquire={(prop) => setSelectedProperty(prop)}
-                      enableImageDrag={false}
-                      priority={false}
-                      className="h-full"
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
+              {properties.map((property, index) => {
+                const columnRange: [number, number] =
+                  index % 3 === 1
+                    ? [28, -24]
+                    : index % 3 === 2
+                      ? [12, -10]
+                      : [18, -14];
+
+                return (
+                  <CarouselItem
+                    className="basis-[88%] sm:basis-1/2 lg:basis-1/3"
+                    key={property.id}
+                  >
+                    <MotionParallax
+                      yRange={columnRange}
+                      className="h-full p-1 sm:p-2"
+                    >
+                      <MotionReveal
+                        delay={Math.min(index, 5) * 0.06}
+                        y={20}
+                        className="h-full"
+                      >
+                        <PropertyCard
+                          property={property}
+                          onInquire={(prop) => setSelectedProperty(prop)}
+                          enableImageDrag={false}
+                          priority={false}
+                          parallax
+                          className="h-full"
+                        />
+                      </MotionReveal>
+                    </MotionParallax>
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
             <div className="mt-6 flex items-center justify-between sm:justify-end">
               <div className="flex items-center justify-end gap-2">

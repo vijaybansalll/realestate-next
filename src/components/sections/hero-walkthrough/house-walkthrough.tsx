@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
 import { EASE_OUT } from "@/lib/ease";
@@ -39,6 +44,16 @@ export function HouseWalkthrough() {
 
   const wakeLoopRef = useRef<((scrollY?: number) => void) | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress: walkthroughProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+  const headlineParallaxY = useTransform(walkthroughProgress, [0, 1], [0, -56]);
+  const headlineParallaxOpacity = useTransform(
+    walkthroughProgress,
+    [0, 0.72, 1],
+    [1, 0.92, 0.25]
+  );
   const [loadProgress, setLoadProgress] = useState(() =>
     hasCompletedInitialHeroEntry ? 100 : 10
   );
@@ -698,25 +713,36 @@ export function HouseWalkthrough() {
 
           {/* Title Only at Bottom Center */}
           <motion.div
-            initial={false}
-            animate={
+            style={
               prefersReducedMotion
-                ? { opacity: 1 }
+                ? undefined
                 : {
-                    opacity: isHeroReady ? 1 : 0,
-                    y: isHeroReady ? 0 : 18,
+                    y: headlineParallaxY,
+                    opacity: headlineParallaxOpacity,
                   }
             }
-            transition={{
-              duration: 0.72,
-              delay: PRELOADER_RUNG_DELAY + 0.22,
-              ease: HERO_OPEN_EASE,
-            }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center will-change-transform sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
           >
-            <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-white sm:text-6xl">
-              Custom Home <span className="text-[#F0C446]">Builders</span>
-            </h1>
+            <motion.div
+              initial={false}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : {
+                      opacity: isHeroReady ? 1 : 0,
+                      y: isHeroReady ? 0 : 18,
+                    }
+              }
+              transition={{
+                duration: 0.72,
+                delay: PRELOADER_RUNG_DELAY + 0.22,
+                ease: HERO_OPEN_EASE,
+              }}
+            >
+              <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-white sm:text-6xl">
+                Custom Home <span className="text-[#F0C446]">Builders</span>
+              </h1>
+            </motion.div>
           </motion.div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useProperties } from "@/hooks";
 import {
+  MotionParallax,
   MotionReveal,
   MotionStagger,
   MotionStaggerItem,
@@ -93,17 +94,23 @@ export function FeaturesBento() {
                 href={`/properties/${item.id}`}
                 className="group relative block h-full w-full overflow-hidden rounded-xl border border-border/80 bg-black shadow-sm transition-all duration-300 hover:border-foreground/50 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
-                <Image
-                  src={coverImage}
-                  alt={item.title}
-                  fill
-                  sizes={slot.sizes}
-                  unoptimized={
-                    coverImage.startsWith("data:") ||
-                    coverImage.startsWith("blob:")
-                  }
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
+                <MotionParallax
+                  yRange={[-22, 22]}
+                  scaleRange={[1.12, 1.12]}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={coverImage}
+                    alt={item.title}
+                    fill
+                    sizes={slot.sizes}
+                    unoptimized={
+                      coverImage.startsWith("data:") ||
+                      coverImage.startsWith("blob:")
+                    }
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </MotionParallax>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent transition-opacity duration-300 group-hover:opacity-90"

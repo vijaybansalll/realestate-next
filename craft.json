@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1797588223288,
+  "updated_ms": 1797590277853,
   "checks": [
     {
       "round": 1,
@@ -2386,6 +2386,42 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1797588223248
+    },
+    {
+      "round": 133,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797590182293
+    },
+    {
+      "round": 133,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797590184985
+    },
+    {
+      "round": 134,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797590275203
+    },
+    {
+      "round": 134,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797590277818
     }
   ],
   "agent_session": "484bd887-3769-4946-bc09-abaf56ce0763",
@@ -2393,7 +2429,7 @@
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "Found the source of the ~100 warnings: 89 Tailwind CSS v4 utility classes across UI components still use non-canonical bracket syntax (like pixel widths, z-index brackets, and variant selectors) that Tailwind IntelliSense flags as warnings in the VS Code Problems tab. I am updating them to Tailwind v4's canonical forms and verifying everything cleanly.\nUpdated all 89 non-canonical Tailwind CSS v4 tokens across 29 files. Next, I am formatting with Prettier and verifying zero Tailwind canonicalization and TypeScript diagnostics.\nZero remaining Tailwind canonicalization warnings found. Next, I am running TypeScript, ESLint, Prettier, unit tests, and the production build.\nTypeScript diagnostics (0 errors and 0 suggestions), strict compiler checks, and all 55 tests passed—waiting for ESLint before running the final production build.\n\nStrict ESLint passed with zero warnings or errors. Next, I am running Prettier verification and the final production build.\nPrettier formatting checks passed and the production build is finishing type-checking and static page generation.\n\nAll checks passed cleanly—zero Tailwind canonicalization warnings, zero TypeScript diagnostics, zero ESLint warnings, Prettier checks, all 55 tests, and the production build succeeded.\nI found and resolved all 89 remaining Tailwind CSS v4 canonical class warnings across 29 UI components (such as arbitrary pixel dimensions, bracketed z-index classes, and legacy variant selectors) that populate the VS Code Problems tab. After the final formatting pass, Tailwind canonicalization checks, TypeScript Language Service diagnostics, strict TypeScript compiler checks, strict ESLint with zero warnings allowed, Prettier checks, all 55 automated tests, and the production build passed with zero remaining warnings or errors, though a visual comparison check could not be run because that tool is unavailable in this environment.",
+  "last_reply": "I am adding inner-frame image parallax to property cards and staggered column parallax to each card in the Featured Residences section.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,

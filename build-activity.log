@@ -11814,3 +11814,121 @@
 10:03:29 note  The builder's turn ended (66667706 tokens in, 378864 out)
 10:03:29 stage Checking the build…
 10:03:29 stage Checking the build (1 of 2): build…
+10:03:40 stage Checking the build (2 of 2): own-tests…
+10:03:43 done  Check build: `npm run build --if-present` passed.
+10:03:43 done  Check own-tests: `npm test` passed.
+10:03:43 stage Ready: all 2 checks pass.
+10:03:43 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 10:32:58 UTC ---
+10:32:58 stage Getting the builder ready…
+10:32:58 stage Improving the build…
+10:32:59 note  Asking Antigravity…
+10:33:14 start read file
+10:33:14 done  read file: 251 lines, 5857 bytes
+10:33:14 start read file
+10:33:14 done  read file: 63 lines, 1486 bytes
+10:33:14 start read file
+10:33:14 done  read file: 96 lines, 2657 bytes
+10:33:25 start read file
+10:33:25 done  read file: 515 lines, 20439 bytes
+10:33:25 start read file
+10:33:25 done  read file: 727 lines, 24561 bytes
+10:33:31 start read file
+10:33:31 done  read file: 515 lines, 20439 bytes
+10:33:31 start read file
+10:33:31 done  read file: 727 lines, 24561 bytes
+10:33:35 start read file
+10:33:35 done  read file: 727 lines, 24561 bytes
+10:33:50 said  I am adding reusable scroll-driven parallax primitives (`MotionParallax` and `MotionHeroParallax`) to the motion system, with automatic reduced-motion support.
+10:33:50 start update steps
+10:33:50 done  update steps: OK
+10:33:50 start edit file
+10:33:50 done  edit file
+10:34:00 start read file
+10:34:00 done  read file: 515 lines, 20439 bytes
+10:34:00 start edit file
+10:34:00 done  edit file
+10:34:00 start update steps
+10:34:00 done  update steps: OK
+10:34:10 start edit file
+10:34:10 done  edit file
+10:34:10 start update steps
+10:34:10 done  update steps: OK
+10:34:23 start read file
+10:34:23 done  read file: 727 lines, 24561 bytes
+10:34:23 start read file
+10:34:23 done  read file: 727 lines, 24561 bytes
+10:34:23 start edit file
+10:34:23 done  edit file
+10:34:23 start edit file
+10:34:23 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 2: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+10:34:23 start edit file
+10:34:23 done  edit file
+10:34:28 start read file
+10:34:28 done  read file: 64 lines, 2634 bytes
+10:34:28 start read file
+10:34:28 done  read file: 727 lines, 24561 bytes
+10:34:40 start edit file
+10:34:40 done  edit file
+10:34:40 start edit file
+10:34:40 done  edit file
+10:34:45 said  Home, hero, and gallery parallax animations are wired up. Next, I am formatting the changed files and running all verification checks.
+10:34:45 start update steps
+10:34:45 done  update steps: OK
+10:34:45 start run command
+10:34:46 done  run command (1 s): Command exited with code 0. Command output: src/components/motion/reveal.tsx 198ms src/components/common/page-hero.tsx 21ms (unchanged) src/components/properties/property-grid-gallery.tsx 133ms src/c
+10:34:51 start run command
+10:35:04 done  run command (12 s): Duration: 13s Command exited with code 0. No output from the command.
+10:35:04 start run command
+10:35:26 done  run command (21 s): Duration: 25s Command exited with code 0. No output from the command.
+10:35:26 start run command
+10:35:26 done  run command: Duration: 10s Command exited with code 0. Command output: Checking formatting... All matched files use Prettier code style!
+10:35:26 start run command
+10:35:26 done  run command: Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+10:35:30 said  Strict TypeScript checks, Prettier formatting checks, and all 55 tests passed—waiting for strict ESLint to finish before running the production build.
+10:35:34 said  Strict ESLint passed with zero warnings or errors. Next, I am running the production build.
+10:35:34 start run command
+10:35:49 out   root agent idle; waiting for 1 background task(s) to finish
+10:35:55 done  run command (20 s): Duration: 21s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 43ms - Cache Components enabled - Partial Pr
+10:35:55 said  The production build compiled cleanly and is finishing type-checking and static page generation.
+10:36:01 said  All checks passed cleanly—strict TypeScript, ESLint, Prettier, all 55 tests, and the production build succeeded with zero errors or warnings.
+10:36:01 start update steps
+10:36:01 done  update steps: OK
+10:36:06 said  I added smooth, GPU-accelerated parallax scroll animations across the client-side pages—including the home page walkthrough headline, featured residences, architectural bento gallery, and advisory banner, the hero banners on the properties, contact, saved, and privacy pages, and the property details photo stage—while automatically respecting reduced-motion settings. Strict TypeScript checks, strict ESLint with zero warnings allowed, Prettier formatting checks, all 55 automated tests, and the production build passed cleanly, though a visual comparison check could not be run because that tool is unavailable in this environment.
+10:36:10 note  The builder's turn ended (73476597 tokens in, 397848 out)
+10:36:10 stage Checking the build…
+10:36:10 stage Checking the build (1 of 2): build…
+10:36:22 stage Checking the build (2 of 2): own-tests…
+10:36:25 done  Check build: `npm run build --if-present` passed.
+10:36:25 done  Check own-tests: `npm test` passed.
+10:36:25 stage Ready: all 2 checks pass.
+10:36:25 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 10:36:53 UTC ---
+10:36:53 stage Getting the builder ready…
+10:36:53 stage Improving the build…
+10:36:54 note  Asking Antigravity…
+10:37:08 start read file
+10:37:08 done  read file: 132 lines, 4329 bytes
+10:37:08 start read file
+10:37:08 done  read file: 156 lines, 6106 bytes
+10:37:21 said  I am adding inner-frame image parallax to property cards and staggered column parallax to each card in the Featured Residences section.
+10:37:21 start update steps
+10:37:21 done  update steps: OK
+10:37:21 start edit file
+10:37:21 done  edit file
+10:37:21 start edit file
+10:37:21 done  edit file
+10:37:31 start edit file
+10:37:31 done  edit file
+10:37:33 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 67h7m23s. (response may be truncated)
+10:37:33 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 67h7m23s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"78c3f25a-2a84-4043-b1b4-b5eed321ec14-1045"}
+10:37:33 note  Antigravity replied, yet still reports an earlier error of the conversation: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 67h7m23s. (response may be truncated)
+10:37:38 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-18-103737-31572-0.log
+10:37:38 note  The builder's turn ended (74726325 tokens in, 403067 out)
+10:37:38 stage Checking the build…
+10:37:38 stage Checking the build (1 of 2): build…
+10:37:55 stage Checking the build (2 of 2): own-tests…
+10:37:57 done  Check build: `npm run build --if-present` passed.
+10:37:57 done  Check own-tests: `npm test` passed.
+10:37:57 stage Ready: all 2 checks pass.
+10:37:57 stage Ready: all 2 checks pass.

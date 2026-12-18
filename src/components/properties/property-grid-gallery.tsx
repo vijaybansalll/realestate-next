@@ -8,7 +8,13 @@ import {
   type TouchEvent,
 } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { Grid3x3, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
@@ -28,11 +34,24 @@ export function PropertyGridGallery({
 }: PropertyGridGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
+  const galleryStageRef = useRef<HTMLDivElement | null>(null);
   const filmstripRef = useRef<HTMLDivElement | null>(null);
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hasMountedThumbSyncRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const didSwipeRef = useRef(false);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: galleryStageRef,
+    offset: ["start start", "end start"],
+  });
+  const primaryParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 48]);
+  const secondaryParallaxY = useTransform(heroScrollProgress, [0, 1], [0, 32]);
+  const heroParallaxScale = useTransform(
+    heroScrollProgress,
+    [0, 1],
+    [1.08, 1.02]
+  );
 
   // Deliberate 3-photo architectural composition on the page; full filmstrip below & inside lightbox
   const displayImages =
@@ -156,8 +175,9 @@ export function PropertyGridGallery({
     >
       {/* Editorial Gallery Stage - swipeable mobile carousel, 3-photo mosaic on desktop */}
       <div
+        ref={galleryStageRef}
         data-page-hero={asHero ? "true" : undefined}
-        className="relative grid grid-cols-1 bg-black md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
+        className="relative grid grid-cols-1 overflow-hidden bg-black md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
       >
         {asHero && (
           <div
@@ -181,21 +201,32 @@ export function PropertyGridGallery({
             mosaicImages.length > 1 ? "md:col-span-2" : "md:col-span-3"
           )}
         >
-          <Image
-            src={displayImages[activeIdx] || mosaicImages[0]}
-            alt={`${title} - Photo ${activeIdx + 1}`}
-            fill
-            priority
-            unoptimized={
-              (displayImages[activeIdx] || mosaicImages[0]).startsWith(
-                "data:"
-              ) ||
-              (displayImages[activeIdx] || mosaicImages[0]).startsWith("blob:")
+          <motion.div
+            style={
+              asHero && !prefersReducedMotion
+                ? { y: primaryParallaxY, scale: heroParallaxScale }
+                : undefined
             }
-            sizes="(max-width: 768px) 100vw, 66vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            draggable={false}
-          />
+            className="relative h-full w-full transform-gpu will-change-transform"
+          >
+            <Image
+              src={displayImages[activeIdx] || mosaicImages[0]}
+              alt={`${title} - Photo ${activeIdx + 1}`}
+              fill
+              priority
+              unoptimized={
+                (displayImages[activeIdx] || mosaicImages[0]).startsWith(
+                  "data:"
+                ) ||
+                (displayImages[activeIdx] || mosaicImages[0]).startsWith(
+                  "blob:"
+                )
+              }
+              sizes="(max-width: 768px) 100vw, 66vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              draggable={false}
+            />
+          </motion.div>
 
           {/* Mobile Carousel Controls & Counter Pill */}
           <div
@@ -280,17 +311,26 @@ export function PropertyGridGallery({
                   onClick={() => openLightbox(actualIndex)}
                   className="group relative h-full w-full cursor-pointer overflow-hidden bg-muted"
                 >
-                  <Image
-                    src={imgUrl}
-                    alt={`${title} - View ${actualIndex + 1}`}
-                    fill
-                    unoptimized={
-                      imgUrl.startsWith("data:") || imgUrl.startsWith("blob:")
+                  <motion.div
+                    style={
+                      asHero && !prefersReducedMotion
+                        ? { y: secondaryParallaxY, scale: heroParallaxScale }
+                        : undefined
                     }
-                    sizes="33vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    draggable={false}
-                  />
+                    className="relative h-full w-full transform-gpu will-change-transform"
+                  >
+                    <Image
+                      src={imgUrl}
+                      alt={`${title} - View ${actualIndex + 1}`}
+                      fill
+                      unoptimized={
+                        imgUrl.startsWith("data:") || imgUrl.startsWith("blob:")
+                      }
+                      sizes="33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      draggable={false}
+                    />
+                  </motion.div>
                 </div>
               );
             })}

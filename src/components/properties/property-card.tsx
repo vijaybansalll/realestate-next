@@ -4,7 +4,7 @@ import { memo, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { MapPin, Bookmark, ShieldCheck, ArrowUpRight } from "lucide-react";
-import { MOTION_SPRING } from "@/components/motion/reveal";
+import { MOTION_SPRING, MotionParallax } from "@/components/motion/reveal";
 import type { Property } from "@/types";
 import { toast } from "@/components/ui/sonner";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
@@ -18,6 +18,7 @@ interface PropertyCardProps {
   className?: string;
   enableImageDrag?: boolean;
   priority?: boolean;
+  parallax?: boolean;
   matchReasons?: string[];
 }
 
@@ -26,6 +27,7 @@ export const PropertyCard = memo(function PropertyCard({
   className,
   enableImageDrag = true,
   priority = false,
+  parallax = false,
   matchReasons,
 }: PropertyCardProps) {
   const { savedIds, toggleSaved } = useVisitorPreferences();
@@ -60,27 +62,47 @@ export const PropertyCard = memo(function PropertyCard({
           href={`/properties/${property.id}`}
           className="block overflow-hidden rounded-xl border border-border/75 bg-muted shadow-xs"
         >
-          <PropertyImageCarousel
-            images={images}
-            alt={property.title}
-            aspectRatio="aspect-4/3"
-            autoPlay={false}
-            showArrows={true}
-            showDots={false}
-            showCounter={false}
-            enableDrag={enableImageDrag}
-            priority={priority}
-          >
-            {property.verified && (
-              <div className="pointer-events-none absolute top-3 left-3 z-10">
-                <span className="inline-flex items-center gap-1 rounded-full border border-image-overlay-foreground/15 bg-image-overlay/85 px-2.5 py-1 text-[10px] font-medium tracking-wide text-image-overlay-foreground shadow-sm backdrop-blur-md">
-                  <ShieldCheck className="size-3 text-accent" />
-                  Verified
-                </span>
-              </div>
-            )}
-          </PropertyImageCarousel>
+          {parallax ? (
+            <MotionParallax
+              yRange={[-16, 16]}
+              scaleRange={[1.1, 1.1]}
+              className="w-full"
+            >
+              <PropertyImageCarousel
+                images={images}
+                alt={property.title}
+                aspectRatio="aspect-4/3"
+                autoPlay={false}
+                showArrows={true}
+                showDots={false}
+                showCounter={false}
+                enableDrag={enableImageDrag}
+                priority={priority}
+              />
+            </MotionParallax>
+          ) : (
+            <PropertyImageCarousel
+              images={images}
+              alt={property.title}
+              aspectRatio="aspect-4/3"
+              autoPlay={false}
+              showArrows={true}
+              showDots={false}
+              showCounter={false}
+              enableDrag={enableImageDrag}
+              priority={priority}
+            />
+          )}
         </Link>
+
+        {property.verified && (
+          <div className="pointer-events-none absolute top-3 left-3 z-20">
+            <span className="inline-flex items-center gap-1 rounded-full border border-image-overlay-foreground/15 bg-image-overlay/85 px-2.5 py-1 text-[10px] font-medium tracking-wide text-image-overlay-foreground shadow-sm backdrop-blur-md">
+              <ShieldCheck className="size-3 text-accent" />
+              Verified
+            </span>
+          </div>
+        )}
 
         <motion.button
           type="button"
