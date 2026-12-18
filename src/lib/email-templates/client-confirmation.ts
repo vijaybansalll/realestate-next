@@ -15,6 +15,7 @@ export function renderClientConfirmationEmail(
     preferredDate,
     message,
   } = payload;
+  const trimmedMessage = message?.trim() || "";
 
   const isDark = options?.theme === "dark";
 
@@ -120,14 +121,12 @@ export function renderClientConfirmationEmail(
                 : ""
             }
             ${
-              message
+              trimmedMessage
                 ? `<tr>
                     <td style="padding: 12px 18px; font-size: 13px; color: ${labelColor}; vertical-align: top;">
                       Client Notes
                     </td>
-                    <td style="padding: 12px 18px; font-size: 13px; color: ${textSecondary}; line-height: 1.5; font-style: italic;">
-                      &ldquo;${message}&rdquo;
-                    </td>
+                    <td style="padding: 12px 18px; font-size: 13px; color: ${textSecondary}; line-height: 1.5; font-style: italic; white-space: pre-wrap;">&ldquo;${trimmedMessage}&rdquo;</td>
                   </tr>`
                 : ""
             }
@@ -191,7 +190,7 @@ ${propertyTitle ? `Estate: ${propertyTitle} (${propertyLocation || ""})\n` : ""}
 ${preferredDate ? `Requested Showing Date: ${preferredDate}\n` : ""}
 Email: ${email}
 ${phone ? `Phone: ${phone}\n` : ""}
-${message ? `Notes: "${message}"\n` : ""}
+${trimmedMessage ? `Notes: "${trimmedMessage}"\n` : ""}
 --------------------------------------------------
 
 DIRECT CONCIERGE ASSISTANCE:

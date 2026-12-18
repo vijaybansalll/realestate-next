@@ -16,6 +16,7 @@ export function renderViewingRequestEmail(
     preferredDate = "To Be Confirmed",
     message,
   } = payload;
+  const trimmedMessage = message?.trim() || "";
 
   const isDark = options?.theme === "dark";
   const firstName = name.trim().split(" ")[0] || "Client";
@@ -144,7 +145,7 @@ export function renderViewingRequestEmail(
     </table>
 
     ${
-      message
+      trimmedMessage
         ? `
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 28px;">
           <tr>
@@ -152,9 +153,7 @@ export function renderViewingRequestEmail(
               <div style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: ${labelColor}; margin-bottom: 8px;">
                 Special Requests
               </div>
-              <div class="inner-box" style="background-color: ${boxBg}; border: 1px solid ${boxBorder}; border-radius: 6px; padding: 14px 18px; font-size: 13px; line-height: 1.6; color: ${textSecondary};">
-                &ldquo;${message}&rdquo;
-              </div>
+              <div class="inner-box" style="background-color: ${boxBg}; border: 1px solid ${boxBorder}; border-radius: 6px; padding: 14px 18px; font-size: 13px; line-height: 1.6; color: ${textSecondary}; white-space: pre-wrap;">&ldquo;${trimmedMessage}&rdquo;</div>
             </td>
           </tr>
         </table>
@@ -202,7 +201,7 @@ Valuation: ${propertyPrice}
 Requested Date: ${preferredDate}
 Client Email: ${email}
 ${phone ? `Client Phone: ${phone}\n` : ""}
-${message ? `Notes: "${message}"\n` : ""}
+${trimmedMessage ? `Notes: "${trimmedMessage}"\n` : ""}
 --------------------------------------------------
 
 Our concierge desk will confirm your scheduled arrival time and gate clearance shortly.

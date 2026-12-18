@@ -11373,3 +11373,61 @@
 09:24:10 done  Check own-tests: `npm test` passed.
 09:24:10 stage Ready: all 2 checks pass.
 09:24:10 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 09:40:25 UTC ---
+09:40:25 stage Getting the builder ready…
+09:40:25 stage Improving the build…
+09:40:25 note  Asking Antigravity…
+09:40:41 start read file
+09:40:41 done  read file: 324 lines, 12342 bytes
+09:40:41 start read file
+09:40:41 done  read file: 275 lines, 11352 bytes
+09:40:41 start read file
+09:40:41 done  read file: 212 lines, 9220 bytes
+09:40:41 start read file
+09:40:41 done  read file: 221 lines, 9585 bytes
+09:40:41 start read file
+09:40:41 done  read file: 164 lines, 6260 bytes
+09:40:41 start read file
+09:40:41 done  read file: 580 lines, 20828 bytes
+09:40:51 start read file
+09:40:51 done  read file: 214 lines, 6424 bytes
+09:40:51 start read file
+09:40:51 done  read file: 580 lines, 20828 bytes
+09:41:06 said  Found the root cause: the client message box in the email templates uses `white-space: pre-wrap` around indented template lines, which renders extra blank space before and after the message text. I am updating the email templates to trim and inline the message cleanly and adding a regression test.
+09:41:06 start update steps
+09:41:06 done  update steps: OK
+09:41:06 start edit file
+09:41:06 done  edit file
+09:41:06 start edit file
+09:41:06 done  edit file
+09:41:06 start edit file
+09:41:06 done  edit file
+09:41:14 said  Email message boxes are updated to remove leading and trailing whitespace padding. Next, I am adding a regression test and running the test suite, linter, and production build.
+09:41:14 start update steps
+09:41:14 done  update steps: OK
+09:41:14 start edit file
+09:41:14 done  edit file
+09:41:19 start update steps
+09:41:19 done  update steps: OK
+09:41:19 start run command
+09:41:24 done  run command (4 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:41:24 start run command
+09:41:38 out   root agent idle; waiting for 1 background task(s) to finish
+09:41:42 done  run command (18 s): Duration: 18s Command exited with code 0. Command output: $ bun eslint
+09:41:42 said  All 55 tests passed, and the linter is running—I will run the production build once it completes.
+09:41:46 said  The linter passed with zero issues. Next, I am running the production build.
+09:41:46 start run command
+09:42:02 done  run command (15 s): Duration: 16s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 62ms - Cache Components enabled - Partial Pr
+09:42:02 said  The production build compiled cleanly and is finishing type-checking and static page generation.
+09:42:09 said  The production build, TypeScript checks, linter, and all 55 tests passed cleanly.
+09:42:09 start update steps
+09:42:09 done  update steps: OK
+09:42:12 said  I removed the unintended leading and trailing empty spacing inside the client message boxes across the email templates by trimming incoming message text, placing it directly inline without template-indentation whitespace, and hiding the box when a message is blank. All 55 automated tests, the linter, and the production build passed cleanly after the changes, though a visual comparison check could not be run because that tool is unavailable in this environment.
+09:42:16 note  The builder's turn ended (46955943 tokens in, 304706 out)
+09:42:16 stage Checking the build…
+09:42:16 stage Checking the build (1 of 2): build…
+09:42:27 stage Checking the build (2 of 2): own-tests…
+09:42:30 done  Check build: `npm run build --if-present` passed.
+09:42:30 done  Check own-tests: `npm test` passed.
+09:42:30 stage Ready: all 2 checks pass.
+09:42:30 stage Ready: all 2 checks pass.

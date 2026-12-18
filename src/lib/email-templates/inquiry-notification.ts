@@ -18,6 +18,7 @@ export function renderInquiryNotificationEmail(
     preferredDate,
     source = "contact-page",
   } = payload;
+  const trimmedMessage = message?.trim() || "";
 
   const isDark = options?.theme === "dark";
 
@@ -202,7 +203,7 @@ export function renderInquiryNotificationEmail(
 
     <!-- Client Message / Notes -->
     ${
-      message
+      trimmedMessage
         ? `
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 32px;">
           <tr>
@@ -210,9 +211,7 @@ export function renderInquiryNotificationEmail(
               <div style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: ${labelColor}; margin-bottom: 8px;">
                 Client Request / Specifications
               </div>
-              <div class="inner-box" style="background-color: ${boxBg}; border: 1px solid ${boxBorder}; border-left: 3px solid ${goldColor}; border-radius: 6px; padding: 18px 20px; font-size: 14px; line-height: 1.65; color: ${textColor}; white-space: pre-wrap;">
-                ${message}
-              </div>
+              <div class="inner-box" style="background-color: ${boxBg}; border: 1px solid ${boxBorder}; border-left: 3px solid ${goldColor}; border-radius: 6px; padding: 18px 20px; font-size: 14px; line-height: 1.65; color: ${textColor}; white-space: pre-wrap;">${trimmedMessage}</div>
             </td>
           </tr>
         </table>
@@ -261,7 +260,7 @@ ${preferredDate ? `Preferred Showing Date: ${preferredDate}` : ""}
 ${propertyTitle ? `Estate of Interest: ${propertyTitle} (${propertyLocation || ""}) - ${propertyPrice || ""}` : ""}
 Channel: ${source}
 
-${message ? `Message / Specifications:\n"${message}"\n` : ""}
+${trimmedMessage ? `Message / Specifications:\n"${trimmedMessage}"\n` : ""}
 ==================================================
 Reply via email: ${email}
 ${siteConfig.name} Concierge Management System

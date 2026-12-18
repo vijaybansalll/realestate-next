@@ -211,4 +211,35 @@ describe("Inquiry endpoint validation & rate limiting", () => {
       }
     }
   });
+
+  it("renders message boxes without leading or trailing whitespace padding", () => {
+    const rendered = renderEmailTemplate(
+      "inquiry-notification",
+      {
+        name: "Claire Moreau",
+        email: "claire@example.com",
+        message: "  \n  Schedule a private walkthrough.  \n ",
+        propertyTitle: "Villa Lumina Estate",
+      },
+      { isWebPreview: true, theme: "light" }
+    );
+
+    expect(rendered.html).toContain(
+      'white-space: pre-wrap;">Schedule a private walkthrough.</div>'
+    );
+    expect(rendered.html).not.toContain('white-space: pre-wrap;">\n');
+
+    const emptyMsgRendered = renderEmailTemplate(
+      "inquiry-notification",
+      {
+        name: "Claire Moreau",
+        email: "claire@example.com",
+        message: "   \n   ",
+        propertyTitle: "Villa Lumina Estate",
+      },
+      { isWebPreview: true, theme: "light" }
+    );
+
+    expect(emptyMsgRendered.html).not.toContain("Client Request / Specifications");
+  });
 });

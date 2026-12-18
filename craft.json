@@ -9,7 +9,7 @@
   "status": "ready",
   "note": "Ready: all 2 checks pass.",
   "created_ms": 1796194022109,
-  "updated_ms": 1797585850444,
+  "updated_ms": 1797586950177,
   "checks": [
     {
       "round": 1,
@@ -2314,6 +2314,24 @@
       "note": "`npm test` passed.",
       "artifacts": [],
       "at_ms": 1797585850410
+    },
+    {
+      "round": 129,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm run build --if-present` passed.",
+      "artifacts": [],
+      "at_ms": 1797586947412
+    },
+    {
+      "round": 129,
+      "check": "own-tests",
+      "passed": true,
+      "similarity": null,
+      "note": "`npm test` passed.",
+      "artifacts": [],
+      "at_ms": 1797586950140
     }
   ],
   "agent_session": "484bd887-3769-4946-bc09-abaf56ce0763",
@@ -2321,7 +2339,7 @@
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "I am updating the currency formatting and property mapping helpers so prices use `$` without the `CA` prefix.\nCurrency and price formatting helpers are updated. Next, I will remove the `CA` prefix from filter presets, labels, placeholders, sample emails, and tests.\nAll 54 tests passed, and the linter is running—I will run the production build once it completes.\nThe linter passed with zero issues. Next, I am running the production build.\nThe production build compiled cleanly and is finishing type-checking and static page generation.\nThe production build, TypeScript checks, linter, and all 54 tests passed cleanly.\nI removed the CA prefix in front of dollar signs across property prices, budget filters, map price options, search placeholders, admin currency inputs, and email previews so amounts display cleanly with a single dollar sign, and added normalization so older stored listings also show without the prefix. All 54 automated tests, the linter, and the production build passed cleanly, though a live visual comparison check could not be run because that tool is unavailable in this environment.",
+  "last_reply": "Found the root cause: the client message box in the email templates uses `white-space: pre-wrap` around indented template lines, which renders extra blank space before and after the message text. I am updating the email templates to trim and inline the message cleanly and adding a regression test.\nEmail message boxes are updated to remove leading and trailing whitespace padding. Next, I am adding a regression test and running the test suite, linter, and production build.\nAll 55 tests passed, and the linter is running—I will run the production build once it completes.\nThe linter passed with zero issues. Next, I am running the production build.\nThe production build compiled cleanly and is finishing type-checking and static page generation.\nThe production build, TypeScript checks, linter, and all 55 tests passed cleanly.\nI removed the unintended leading and trailing empty spacing inside the client message boxes across the email templates by trimming incoming message text, placing it directly inline without template-indentation whitespace, and hiding the box when a message is blank. All 55 automated tests, the linter, and the production build passed cleanly after the changes, though a visual comparison check could not be run because that tool is unavailable in this environment.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "app_in_root": true,
