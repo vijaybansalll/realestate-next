@@ -110,7 +110,7 @@ function AnimatedStatNumber({
 
   if (reducedMotion) {
     return (
-      <span className="font-heading text-4xl font-normal tracking-tight text-foreground tabular-nums sm:text-5xl">
+      <span className="font-heading text-4xl font-normal tracking-tight text-accent tabular-nums sm:text-5xl">
         {value}
       </span>
     );
@@ -121,7 +121,7 @@ function AnimatedStatNumber({
       initial={{ opacity: 0.65, y: 8 }}
       animate={active ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 8 }}
       transition={{ duration: 0.65, delay, ease: COUNT_UP_EASE }}
-      className="inline-block font-heading text-4xl font-normal tracking-tight text-foreground tabular-nums sm:text-5xl"
+      className="inline-block font-heading text-4xl font-normal tracking-tight text-accent tabular-nums sm:text-5xl"
     >
       {display}
     </motion.span>

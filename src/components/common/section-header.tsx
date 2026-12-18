@@ -46,7 +46,7 @@ export function SectionBadge({
       {...props}
     >
       {pulse && (
-        <span className="size-1.5 animate-pulse rounded-full bg-amber-500 dark:bg-amber-400" />
+        <span className="size-1.5 animate-pulse rounded-full bg-accent" />
       )}
       {icon}
       {children}

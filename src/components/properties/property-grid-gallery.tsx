@@ -147,7 +147,7 @@ export function PropertyGridGallery({
       {/* Editorial Gallery Stage - swipeable mobile carousel, 3-photo mosaic on desktop */}
       <div
         data-page-hero={asHero ? "true" : undefined}
-        className="relative grid grid-cols-1 bg-[#171716] md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
+        className="relative grid grid-cols-1 bg-black md:h-[min(66vw,760px)] md:grid-cols-3 md:gap-px"
       >
         {asHero && (
           <div

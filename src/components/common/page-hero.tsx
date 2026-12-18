@@ -33,7 +33,7 @@ export function PageHero({
     <section
       data-page-hero="true"
       className={cn(
-        "relative isolate flex min-h-[38svh] items-end overflow-hidden bg-[#171716] text-white sm:min-h-[44svh]",
+        "relative isolate flex min-h-[38svh] items-end overflow-hidden bg-black text-white sm:min-h-[44svh]",
         className
       )}
     >

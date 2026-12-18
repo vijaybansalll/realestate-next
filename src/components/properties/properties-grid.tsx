@@ -109,7 +109,7 @@ function PropertiesTable({
 
               <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-xs">
                 <div>
-                  <span className="block font-semibold text-foreground">
+                  <span className="block font-semibold text-accent">
                     {property.formattedPrice}
                   </span>
                   <span className="text-[11px] text-muted-foreground">
@@ -227,7 +227,7 @@ function PropertiesTable({
                 </td>
 
                 <td className="px-4 py-3.5 whitespace-nowrap">
-                  <span className="text-base font-semibold tracking-tight text-foreground">
+                  <span className="text-base font-semibold tracking-tight text-accent">
                     {property.formattedPrice}
                   </span>
                 </td>

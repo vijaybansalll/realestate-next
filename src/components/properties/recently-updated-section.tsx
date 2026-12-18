@@ -41,7 +41,7 @@ export function RecentlyUpdatedSection() {
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="size-4 text-accent" />
+          <Sparkles className="size-4 text-foreground" />
           <h2 className="font-heading text-lg font-normal text-foreground sm:text-xl">
             Recently Added &amp; Updated
           </h2>
@@ -70,14 +70,14 @@ export function RecentlyUpdatedSection() {
                     {prop.location}
                   </span>
                 </div>
-                <p className="mt-1 truncate text-xs font-medium text-foreground group-hover:text-accent">
+                <p className="mt-1 truncate text-xs font-medium text-foreground group-hover:underline">
                   {prop.title}
                 </p>
-                <p className="text-[11px] font-semibold text-foreground">
+                <p className="text-[11px] font-semibold text-accent">
                   {prop.formattedPrice}
                 </p>
               </div>
-              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" />
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
             </Link>
           );
         })}

@@ -71,7 +71,7 @@ export function NavigationSheet({
                     "size-9 rounded-lg border",
                     isScrolled
                       ? "border-border bg-card text-foreground hover:bg-secondary"
-                      : "border-white/40 bg-[#171716]/40 text-white backdrop-blur-md hover:bg-[#171716]/60"
+                      : "border-white/40 bg-black/40 text-white backdrop-blur-md hover:bg-black/60"
                   )
             )}
           />

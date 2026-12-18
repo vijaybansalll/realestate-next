@@ -162,7 +162,7 @@ export function PropertyDetailView({
               <span className="block text-xs text-muted-foreground md:text-right">
                 Offering Price
               </span>
-              <span className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <span className="text-2xl font-semibold tracking-tight text-accent sm:text-4xl">
                 {property.formattedPrice}
               </span>
             </div>

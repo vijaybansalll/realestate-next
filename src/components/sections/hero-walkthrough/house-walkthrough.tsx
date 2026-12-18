@@ -639,11 +639,11 @@ export function HouseWalkthrough() {
         id="walkthrough"
         data-page-hero="true"
         ref={sectionRef}
-        className="relative h-[240svh] w-full bg-[#171716] text-[#F1EEE8]"
+        className="relative h-[240svh] w-full bg-black text-white"
       >
       <div
         ref={stickyRef}
-        className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-[#171716]"
+        className="sticky top-0 h-svh min-h-[34rem] w-full overflow-hidden bg-black"
       >
         {/* Walkthrough Animation Background Only */}
         <motion.div
@@ -688,7 +688,7 @@ export function HouseWalkthrough() {
         {/* Subtle Bottom Contrast Scrim Behind Title Only */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#171716]/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent"
         />
 
         {/* Title Only at Bottom Center */}
@@ -709,8 +709,8 @@ export function HouseWalkthrough() {
           }}
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex transform-gpu justify-center px-6 pb-10 text-center sm:px-10 sm:pb-14 lg:px-16 lg:pb-16"
         >
-          <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-[#F1EEE8] sm:text-6xl">
-            Custom Home Builders
+          <h1 className="font-heading text-3xl leading-none font-normal tracking-tight text-white sm:text-6xl">
+            Custom Home <span className="text-[#F0C446]">Builders</span>
           </h1>
         </motion.div>
       </div>

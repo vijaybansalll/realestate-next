@@ -249,22 +249,22 @@ function ContactForm() {
           currentStep={3}
           isCompleted={true}
         />
-        <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6 text-center">
-          <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+        <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center">
+          <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-secondary text-accent">
             <CheckCircle2 className="size-7" />
           </div>
-          <h3 className="font-heading text-xl font-medium text-neutral-900 dark:text-neutral-100">
+          <h3 className="font-heading text-xl font-medium text-foreground">
             Thank You, {formData.fullName.split(" ")[0]}
           </h3>
           {confirmationRef && (
-            <span className="mt-1.5 rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-0.5 font-mono text-xs font-semibold text-amber-700 dark:text-amber-300">
+            <span className="mt-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-0.5 font-mono text-xs font-semibold text-accent">
               Ref: {confirmationRef}
             </span>
           )}
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             Your inquiry has been routed to our concierge team. We will be in
             touch shortly at{" "}
-            <span className="font-medium text-neutral-900 dark:text-neutral-200">
+            <span className="font-medium text-foreground">
               {formData.email}
             </span>
             .
@@ -433,7 +433,7 @@ function ContactInfo({
         </p>
       </div>
       {href && (
-        <ArrowRight className="mr-1 size-4 text-neutral-400 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-amber-500 group-hover:opacity-100" />
+        <ArrowRight className="mr-1 size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-foreground group-hover:opacity-100" />
       )}
     </div>
   );
@@ -442,7 +442,7 @@ function ContactInfo({
     return (
       <a
         href={href}
-        className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {content}
       </a>

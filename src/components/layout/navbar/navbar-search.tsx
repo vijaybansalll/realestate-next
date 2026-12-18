@@ -79,8 +79,8 @@ export function NavbarSearchTrigger({
         sizeClassName,
         hiddenForModal && "pointer-events-none opacity-0",
         isTransparent
-          ? "border-white/40 bg-[#171716]/45 text-white hover:border-white/70 hover:bg-[#171716]/60 md:backdrop-blur-md"
-          : "border-border bg-card text-foreground hover:border-accent/60 hover:bg-secondary/60",
+          ? "border-white/40 bg-black/45 text-white hover:border-white/70 hover:bg-black/60 md:backdrop-blur-md"
+          : "border-border bg-card text-foreground hover:border-foreground/50 hover:bg-secondary/60",
         className
       )}
     >
@@ -88,7 +88,7 @@ export function NavbarSearchTrigger({
         <Search
           className={cn(
             "size-3.5 shrink-0",
-            isTransparent ? "text-white/90" : "text-accent"
+            isTransparent ? "text-white/90" : "text-foreground"
           )}
         />
         <span

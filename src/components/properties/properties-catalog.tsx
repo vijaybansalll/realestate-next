@@ -176,7 +176,7 @@ function PropertiesCatalogContent({
         {/* Quick Search Presets */}
         <div className="mb-6 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            <Sparkles className="size-3 text-accent" />
+            <Sparkles className="size-3 text-foreground" />
             Presets:
           </span>
           {SEARCH_PRESETS.map((preset) => {
@@ -248,7 +248,7 @@ function PropertiesCatalogContent({
                     }}
                     className="h-9 w-full cursor-pointer gap-1.5 text-xs sm:h-8 sm:w-auto"
                   >
-                    <CheckCircle2 className="size-3.5 text-accent" />
+                    <CheckCircle2 className="size-3.5" />
                     Yes - Save Preferences
                   </Button>
                   <Button
@@ -261,7 +261,7 @@ function PropertiesCatalogContent({
                     }}
                     className="h-9 w-full cursor-pointer gap-1.5 text-xs sm:h-8 sm:w-auto"
                   >
-                    <SlidersHorizontal className="size-3.5 text-accent" />
+                    <SlidersHorizontal className="size-3.5" />
                     Adjust Filters
                   </Button>
                   <Button
@@ -269,7 +269,7 @@ function PropertiesCatalogContent({
                     size="sm"
                     variant="ghost"
                     onClick={() => setSaveSearchOpen(true)}
-                    className="h-9 w-full cursor-pointer gap-1 text-xs text-accent sm:h-8 sm:w-auto"
+                    className="h-9 w-full cursor-pointer gap-1 text-xs text-foreground sm:h-8 sm:w-auto"
                   >
                     <Bell className="size-3.5" />
                     Notify Me

@@ -5,7 +5,7 @@ export default function PropertiesLoading() {
     <main className="min-h-screen bg-background pb-20 text-foreground transition-colors duration-200">
       <section
         data-page-hero="true"
-        className="relative mb-10 flex min-h-[56svh] items-end bg-[#171716] px-5 pt-36 pb-12 sm:min-h-[62svh] sm:px-8 sm:pb-16 lg:px-14 lg:pb-20"
+        className="relative mb-10 flex min-h-[56svh] items-end bg-black px-5 pt-36 pb-12 sm:min-h-[62svh] sm:px-8 sm:pb-16 lg:px-14 lg:pb-20"
       >
         <div
           aria-hidden="true"

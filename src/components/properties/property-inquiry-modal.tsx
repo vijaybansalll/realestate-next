@@ -254,8 +254,10 @@ export function PropertyInquiryModal({
                   {property.location}
                 </p>
                 <p className="mt-1 text-xs font-medium text-foreground">
-                  {property.formattedPrice} - {property.bhk} BHK (
-                  {property.homeAreaSqM} m²)
+                  <span className="font-semibold text-accent">
+                    {property.formattedPrice}
+                  </span>{" "}
+                  - {property.bhk} BHK ({property.homeAreaSqM} m²)
                 </p>
               </div>
             </div>

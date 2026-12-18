@@ -110,7 +110,7 @@ export const PropertyCard = memo(function PropertyCard({
               {property.purpose === "buy" ? "For acquisition" : "Private lease"}
               {property.type ? ` - ${property.type}` : ""}
             </span>
-            <span className="shrink-0 text-base font-semibold tracking-tight text-foreground normal-case sm:text-lg">
+            <span className="shrink-0 text-base font-semibold tracking-tight text-accent normal-case sm:text-lg">
               {property.formattedPrice}
             </span>
           </div>
@@ -127,7 +127,7 @@ export const PropertyCard = memo(function PropertyCard({
               <span className="truncate">{property.location}</span>
             </p>
             {matchReasons && matchReasons.length > 0 && (
-              <p className="truncate pt-1 text-[11px] text-accent">
+              <p className="truncate pt-1 text-[11px] text-muted-foreground">
                 {matchReasons[0]}
               </p>
             )}

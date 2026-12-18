@@ -97,27 +97,27 @@ export function loadGoogleMapsApi(): Promise<typeof google.maps> {
 export const GOOGLE_PIN_SVG_DATA_URL =
   "data:image/svg+xml;charset=UTF-8," +
   encodeURIComponent(
-    `<svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#F59E0B" stroke="#171717" stroke-width="2"/><circle cx="17" cy="16" r="5.5" fill="#171717"/><circle cx="17" cy="16" r="2.2" fill="#FBBF24"/></svg>`
+    `<svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#F0C446" stroke="#000000" stroke-width="2"/><circle cx="17" cy="16" r="5.5" fill="#000000"/><circle cx="17" cy="16" r="2.2" fill="#FFFFFF"/></svg>`
   );
 
 export const GOOGLE_MAPS_LIGHT_STYLE: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#f5f5f4" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#525252" }] },
+  { elementType: "geometry", stylers: [{ color: "#ffffff" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#262626" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#ffffff" }] },
   {
     featureType: "poi.park",
     elementType: "geometry",
-    stylers: [{ color: "#e7efe8" }],
+    stylers: [{ color: "#f4f4f4" }],
   },
   {
     featureType: "road",
     elementType: "geometry",
-    stylers: [{ color: "#ffffff" }],
+    stylers: [{ color: "#f5f5f5" }],
   },
   {
     featureType: "road.arterial",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#737373" }],
+    stylers: [{ color: "#525252" }],
   },
   {
     featureType: "road.highway",
@@ -127,33 +127,33 @@ export const GOOGLE_MAPS_LIGHT_STYLE: google.maps.MapTypeStyle[] = [
   {
     featureType: "water",
     elementType: "geometry",
-    stylers: [{ color: "#dbeafe" }],
+    stylers: [{ color: "#e5e5e5" }],
   },
 ];
 
 export const GOOGLE_MAPS_DARK_STYLE: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#1c1a17" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#a59f96" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#131210" }] },
+  { elementType: "geometry", stylers: [{ color: "#0a0a0a" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#a3a3a3" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#000000" }] },
   {
     featureType: "poi.park",
     elementType: "geometry",
-    stylers: [{ color: "#1f2b22" }],
+    stylers: [{ color: "#141414" }],
   },
   {
     featureType: "road",
     elementType: "geometry",
-    stylers: [{ color: "#2b2823" }],
+    stylers: [{ color: "#1c1c1c" }],
   },
   {
     featureType: "road.highway",
     elementType: "geometry",
-    stylers: [{ color: "#3a352e" }],
+    stylers: [{ color: "#262626" }],
   },
   {
     featureType: "water",
     elementType: "geometry",
-    stylers: [{ color: "#16212e" }],
+    stylers: [{ color: "#000000" }],
   },
 ];
 

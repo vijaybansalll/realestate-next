@@ -361,7 +361,7 @@ function StepperAction({
             // Dark Mode
             "dark:border-neutral-700/80 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-100 dark:active:bg-neutral-750",
             // Focus Visible
-            "focus-visible:border-amber-500 focus-visible:ring-2 focus-visible:ring-amber-500/50",
+            "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
             isSm ? "size-7" : "size-9.5",
             className
           )}

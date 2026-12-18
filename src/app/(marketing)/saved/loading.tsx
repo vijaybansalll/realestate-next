@@ -5,7 +5,7 @@ export default function SavedLoading() {
     <main className="min-h-screen bg-background pb-24">
       <section
         data-page-hero="true"
-        className="relative flex min-h-[38svh] items-end bg-[#171716] px-5 pt-32 pb-10 sm:min-h-[44svh] sm:px-8 sm:pt-36 sm:pb-12 lg:px-14"
+        className="relative flex min-h-[38svh] items-end bg-black px-5 pt-32 pb-10 sm:min-h-[44svh] sm:px-8 sm:pt-36 sm:pb-12 lg:px-14"
       >
         <div
           aria-hidden="true"

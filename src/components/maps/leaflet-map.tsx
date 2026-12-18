@@ -61,7 +61,7 @@ export function createPinMarkerIcon(
       <div style="position:relative;width:36px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;">
         ${
           pulsing
-            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(181,154,112,0.35);animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span>`
+            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(240,196,70,0.4);animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span>`
             : ""
         }
         ${
@@ -70,9 +70,9 @@ export function createPinMarkerIcon(
             : ""
         }
         <svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.4));">
-          <path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#8A704B" stroke="#242321" stroke-width="2"/>
-          <circle cx="17" cy="16" r="5.5" fill="#242321"/>
-          <circle cx="17" cy="16" r="2.2" fill="#FBFAF7"/>
+          <path d="M17 1C8.71573 1 2 7.71573 2 16C2 26.5 17 40.5 17 40.5C17 40.5 32 26.5 32 16C32 7.71573 25.2843 1 17 1Z" fill="#F0C446" stroke="#000000" stroke-width="2"/>
+          <circle cx="17" cy="16" r="5.5" fill="#000000"/>
+          <circle cx="17" cy="16" r="2.2" fill="#FFFFFF"/>
         </svg>
       </div>
     `,

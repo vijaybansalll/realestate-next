@@ -429,10 +429,10 @@ export function PropertiesExplorerMap({
         L.polygon(
           drawnPolygon.map((pt) => [pt.lat, pt.lng] as [number, number]),
           {
-            color: "#8a704b",
+            color: "#F0C446",
             weight: 2,
-            fillColor: "#8a704b",
-            fillOpacity: 0.14,
+            fillColor: "#F0C446",
+            fillOpacity: 0.16,
           }
         ).addTo(layer);
       }
@@ -1039,7 +1039,7 @@ export function PropertiesExplorerMap({
                         </span>
                       </div>
                       <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
-                        <MapPin className="size-3 shrink-0 text-accent" />
+                        <MapPin className="size-3 shrink-0" />
                         <span className="truncate">{prop.location}</span>
                       </p>
                       <p className="text-[10px] text-muted-foreground">
@@ -1117,8 +1117,8 @@ export function PropertiesExplorerMap({
                     points={drawingScreenPoints
                       .map((p) => `${p.x},${p.y}`)
                       .join(" ")}
-                    fill="rgba(138, 112, 75, 0.25)"
-                    stroke="#c8a26a"
+                    fill="rgba(240, 196, 70, 0.22)"
+                    stroke="#F0C446"
                     strokeWidth="2.5"
                     strokeDasharray="6 4"
                   />
@@ -1230,7 +1230,7 @@ export function PropertiesExplorerMap({
                       {selectedProperty.title}
                     </h3>
                     <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
-                      <MapPin className="size-3 shrink-0 text-accent" />
+                      <MapPin className="size-3 shrink-0" />
                       <span className="truncate">
                         {selectedProperty.location}
                       </span>
@@ -1238,7 +1238,7 @@ export function PropertiesExplorerMap({
                   </div>
 
                   <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/70 pt-2">
-                    <span className="text-xs font-semibold text-foreground">
+                    <span className="text-xs font-semibold text-accent">
                       {selectedProperty.formattedPrice}
                     </span>
 

@@ -246,12 +246,12 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="flex items-center gap-2 font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
-              <MapPin className="size-4 text-accent" />
+              <MapPin className="size-4 text-foreground" />
               Exact Property Location
             </h2>
             <Badge
               variant="outline"
-              className="border-border font-mono text-[11px] text-muted-foreground"
+              className="border-accent/50 font-mono text-[11px] font-semibold text-accent"
             >
               {formatCoordinates(coords.lat, coords.lng)}
             </Badge>
@@ -272,7 +272,7 @@ export function PropertyDetailMap({ property }: PropertyDetailMapProps) {
             onClick={handleRecenter}
             className="h-8 cursor-pointer text-xs"
           >
-            <Compass className="mr-1.5 size-3.5 text-accent" />
+            <Compass className="mr-1.5 size-3.5" />
             Recenter Pin
           </Button>
           <a

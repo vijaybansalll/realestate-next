@@ -222,7 +222,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
             className={cn(
               "hidden rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-[#171716] hover:[text-shadow:none]"
+                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-black hover:[text-shadow:none]"
                 : "bg-primary text-primary-foreground hover:opacity-90"
             )}
           >
