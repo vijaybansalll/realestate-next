@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { stripCaCurrencyPrefix } from "@/lib/geo";
 import {
   isMissingCoordinateColumnError,
   mapPropertyToRow,
@@ -382,8 +383,16 @@ export function getInitialProperties(): Property[] {
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          inMemoryProperties = parsed;
-          return parsed;
+          const normalized = (parsed as Property[]).map((item) =>
+            item.formattedPrice
+              ? {
+                  ...item,
+                  formattedPrice: stripCaCurrencyPrefix(item.formattedPrice),
+                }
+              : item
+          );
+          inMemoryProperties = normalized;
+          return normalized;
         }
       }
     } catch {

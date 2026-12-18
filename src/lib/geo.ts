@@ -232,12 +232,17 @@ export function resolveListingCurrency(
   return inferListingCurrency(property?.formattedPrice);
 }
 
+export function stripCaCurrencyPrefix(value?: string): string {
+  if (!value) return "";
+  return value.trim().replace(/^CA\s*\$/i, "$");
+}
+
 export function getCurrencySymbol(currency: CurrencyCode): string {
   switch (currency) {
     case "GBP":
       return "£";
     case "CAD":
-      return "CA$";
+      return "$";
     case "EUR":
       return "€";
     default:

@@ -26,7 +26,7 @@ const SAMPLE_PROPERTY: Property = {
   garage: 3,
   price: 6850000,
   currency: "CAD",
-  formattedPrice: "CA$6,850,000",
+  formattedPrice: "$6,850,000",
   isLuxury: true,
   homeAreaSqM: 540,
   landAreaSqM: 4200,

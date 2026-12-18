@@ -227,7 +227,8 @@ describe("Currencies, clustering, mapper & alert email template", () => {
     expect(inferListingCurrency("$12,000,000")).toBe("CAD");
     expect(inferListingCurrency("US$12,000,000")).toBe("USD");
     expect(formatShortPrice(4200000, "buy", "£4,200,000")).toBe("£4.2M");
-    expect(formatShortPrice(3500000, "buy", "CA$3,500,000")).toBe("CA$3.5M");
+    expect(formatShortPrice(3500000, "buy", "CA$3,500,000")).toBe("$3.5M");
+    expect(formatShortPrice(3500000, "buy", "$3,500,000")).toBe("$3.5M");
   });
 
   it("clusters nearby properties at distant zoom and checks polygon containment", () => {

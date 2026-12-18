@@ -1131,7 +1131,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     <SelectValue placeholder="Currency" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="CAD">CAD (CA$)</SelectItem>
+                    <SelectItem value="CAD">CAD ($)</SelectItem>
                     <SelectItem value="USD">USD ($)</SelectItem>
                     <SelectItem value="GBP">GBP (£)</SelectItem>
                     <SelectItem value="EUR">EUR (€)</SelectItem>
@@ -1171,7 +1171,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                   onChange={(e) =>
                     handleChange("formattedPrice", e.target.value)
                   }
-                  placeholder="e.g. CA$14,500,000"
+                  placeholder="e.g. $14,500,000"
                 />
               </div>
 

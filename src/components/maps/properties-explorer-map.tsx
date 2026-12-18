@@ -139,16 +139,16 @@ export function PropertiesExplorerMap({
       purposeFilter === "rent"
         ? [
             { label: "Any Price", value: null },
-            { label: "Up to CA$15k/mo", value: 15000 },
-            { label: "Up to CA$30k/mo", value: 30000 },
-            { label: "Up to CA$50k/mo", value: 50000 },
+            { label: "Up to $15k/mo", value: 15000 },
+            { label: "Up to $30k/mo", value: 30000 },
+            { label: "Up to $50k/mo", value: 50000 },
           ]
         : [
             { label: "Any Price", value: null },
-            { label: "Up to CA$3M", value: 3000000 },
-            { label: "Up to CA$8M", value: 8000000 },
-            { label: "Up to CA$15M", value: 15000000 },
-            { label: "Up to CA$25M", value: 25000000 },
+            { label: "Up to $3M", value: 3000000 },
+            { label: "Up to $8M", value: 8000000 },
+            { label: "Up to $15M", value: 15000000 },
+            { label: "Up to $25M", value: 25000000 },
           ],
     [purposeFilter]
   );

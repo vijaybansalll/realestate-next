@@ -11267,3 +11267,109 @@
 06:06:14 done  Check own-tests: `npm test` passed.
 06:06:14 stage Ready: all 2 checks pass.
 06:06:14 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 09:21:37 UTC ---
+09:21:37 stage Getting the builder ready…
+09:21:37 stage Improving the build…
+09:21:38 note  Asking Antigravity…
+09:21:52 start run command
+09:21:53 done  run command: Command exited with code 1. Command output: Path LineNumber Line ----
+09:21:57 start run command
+09:21:57 done  run command: Command exited with code 0. Command output: Path LineNumber Line ----
+09:22:06 start read file
+09:22:06 done  read file: 736 lines, 21960 bytes
+09:22:06 start read file
+09:22:06 done  read file: 91 lines, 2685 bytes
+09:22:06 start read file
+09:22:06 done  read file: 630 lines, 24629 bytes
+09:22:06 start read file
+09:22:06 done  read file: 336 lines, 12958 bytes
+09:22:06 start read file
+09:22:06 done  read file: 1270 lines, 49258 bytes
+09:22:06 start read file
+09:22:06 done  read file: 1884 lines, 72628 bytes
+09:22:11 start read file
+09:22:11 done  read file: 320 lines, 12306 bytes
+09:22:11 start read file
+09:22:11 done  read file: 580 lines, 20830 bytes
+09:22:11 start read file
+09:22:11 done  read file: 258 lines, 7516 bytes
+09:22:11 start read file
+09:22:11 done  read file: 407 lines, 14308 bytes
+09:22:11 start read file
+09:22:11 done  read file: 336 lines, 11232 bytes
+09:22:11 start read file
+09:22:11 done  read file: 336 lines, 11232 bytes
+09:22:20 start read file
+09:22:20 done  read file: 1884 lines, 72628 bytes
+09:22:20 start read file
+09:22:20 done  read file: 1884 lines, 72628 bytes
+09:22:24 start read file
+09:22:24 done  read file: 1252 lines, 36256 bytes
+09:22:31 said  I am updating the currency formatting and property mapping helpers so prices use `$` without the `CA` prefix.
+09:22:31 start update steps
+09:22:31 done  update steps: OK
+09:22:31 start edit file
+09:22:31 done  edit file
+09:22:31 start edit file
+09:22:31 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 1: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+09:22:31 start edit file
+09:22:31 done  edit file
+09:22:36 start read file
+09:22:36 done  read file: 320 lines, 12306 bytes
+09:22:49 said  Currency and price formatting helpers are updated. Next, I will remove the `CA` prefix from filter presets, labels, placeholders, sample emails, and tests.
+09:22:49 start update steps
+09:22:49 done  update steps: OK
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:49 done  edit file
+09:22:49 start edit file
+09:22:50 done  edit file
+09:22:50 start edit file
+09:22:50 done  edit file
+09:22:50 start edit file
+09:22:50 done  edit file
+09:22:55 start run command
+09:22:56 done  run command: Command exited with code 0. Command output: Path LineNumber Line ---- ---------- ----
+09:22:56 start edit file
+09:22:56 FAIL  edit file: {"message":"no edits were applied; fix these and send all the edits again:\n- edit 1: target content not found in the file; the Target must exactly match existing file text, including whitespace","typ
+09:22:56 start update steps
+09:22:56 done  update steps: OK
+09:23:00 start read file
+09:23:00 done  read file: 407 lines, 14304 bytes
+09:23:05 start edit file
+09:23:05 done  edit file
+09:23:05 start run command
+09:23:08 done  run command (3 s): Command exited with code 0. Command output: bun test v1.4.4 (38afee6c8) tests\auth-security.test.ts: (pass) Admin session security & login protection > verifies valid credentials and rejects invalid
+09:23:08 start run command
+09:23:20 done  run command (12 s): Duration: 12s Command exited with code 0. Command output: $ bun eslint
+09:23:22 said  All 54 tests passed, and the linter is running—I will run the production build once it completes.
+09:23:25 said  The linter passed with zero issues. Next, I am running the production build.
+09:23:25 start run command
+09:23:39 out   root agent idle; waiting for 1 background task(s) to finish
+09:23:40 done  run command (14 s): Duration: 15s Command exited with code 0. Command output: $ bun next build ▲ Next.js 16.4.6 (Turbopack) - Environments: .env ✓ Running next.config.ts took 40ms - Cache Components enabled - Partial Pr
+09:23:40 said  The production build compiled cleanly and is finishing type-checking and static page generation.
+09:23:47 said  The production build, TypeScript checks, linter, and all 54 tests passed cleanly.
+09:23:47 start update steps
+09:23:47 done  update steps: OK
+09:23:51 said  I removed the CA prefix in front of dollar signs across property prices, budget filters, map price options, search placeholders, admin currency inputs, and email previews so amounts display cleanly with a single dollar sign, and added normalization so older stored listings also show without the prefix. All 54 automated tests, the linter, and the production build passed cleanly, though a live visual comparison check could not be run because that tool is unavailable in this environment.
+09:23:54 note  The builder's turn ended (44690554 tokens in, 296195 out)
+09:23:54 stage Checking the build…
+09:23:54 stage Checking the build (1 of 2): build…
+09:24:07 stage Checking the build (2 of 2): own-tests…
+09:24:10 done  Check build: `npm run build --if-present` passed.
+09:24:10 done  Check own-tests: `npm test` passed.
+09:24:10 stage Ready: all 2 checks pass.
+09:24:10 stage Ready: all 2 checks pass.

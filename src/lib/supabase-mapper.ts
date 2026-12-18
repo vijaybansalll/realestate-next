@@ -3,6 +3,7 @@ import {
   hasValidCoordinates,
   inferListingCurrency,
   resolvePropertyCoordinates,
+  stripCaCurrencyPrefix,
 } from "@/lib/geo";
 import type { CurrencyCode, Property } from "@/types";
 
@@ -139,7 +140,7 @@ export function mapRowToProperty(row: Record<string, unknown>): Property {
     price: Number(row.price) || 0,
     currency: rawCurrency,
     formattedPrice:
-      (row.formatted_price as string) ||
+      stripCaCurrencyPrefix(row.formatted_price as string) ||
       `${getCurrencySymbol(rawCurrency)}${Number(row.price || 0).toLocaleString()}`,
     isLuxury: Boolean(row.is_luxury),
     homeAreaSqM: Number(row.home_area_sqm) || 200,

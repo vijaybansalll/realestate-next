@@ -129,11 +129,11 @@ export function PropertyFiltersSheet({
   // Formatted Budget string for display
   const formattedBudgetDisplay = useMemo(() => {
     if (isRent) {
-      return `CA$${filters.minBudget.toLocaleString()} - CA$${filters.maxBudget.toLocaleString()} / mo`;
+      return `$${filters.minBudget.toLocaleString()} - $${filters.maxBudget.toLocaleString()} / mo`;
     }
     const minM = (filters.minBudget / 1000000).toFixed(1);
     const maxM = (filters.maxBudget / 1000000).toFixed(1);
-    return `CA$${minM}M - CA$${maxM}M`;
+    return `$${minM}M - $${maxM}M`;
   }, [filters.minBudget, filters.maxBudget, isRent]);
 
   const handlePurpose = (mode: "all" | "buy" | "rent") => {

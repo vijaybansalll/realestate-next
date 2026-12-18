@@ -197,7 +197,7 @@ export async function sendTestEmail(
     phone: "+1 (604) 555-0148",
     propertyTitle: "Villa Lumina Estate",
     propertyLocation: "West Vancouver, British Columbia, Canada",
-    propertyPrice: "CA$14,500,000",
+    propertyPrice: "$14,500,000",
     preferredDate: "Thursday, December 10 at 2:00 PM PST",
     source: "property-inquiry-modal",
     message:

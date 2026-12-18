@@ -15,6 +15,7 @@ import {
   inferKnownLocationLabel,
   isGenericPoiName,
   resolvePropertyCoordinates,
+  stripCaCurrencyPrefix,
 } from "@/lib/geo";
 import {
   buildGoogleMapsLaunchUrl,
@@ -92,9 +93,10 @@ describe("Property geo & map pin utilities", () => {
     expect(formatCoordinates(34.0901, -118.4065)).toBe(
       "34.0901° N, 118.4065° W"
     );
-    expect(formatShortPrice(14500000, "buy")).toBe("CA$14.5M");
+    expect(formatShortPrice(14500000, "buy")).toBe("$14.5M");
     expect(formatShortPrice(14500000, "buy", undefined, "USD")).toBe("$14.5M");
-    expect(formatShortPrice(42000, "rent")).toBe("CA$42K/mo");
+    expect(formatShortPrice(42000, "rent")).toBe("$42K/mo");
+    expect(stripCaCurrencyPrefix("CA$14,500,000")).toBe("$14,500,000");
     expect(extractRegionLabel("West Vancouver, British Columbia")).toBe(
       "British Columbia"
     );
