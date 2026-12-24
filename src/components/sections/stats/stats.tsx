@@ -7,7 +7,10 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
+  useScroll,
+  useTransform,
 } from "motion/react";
+import { HairlineRule } from "@/components/motion/scroll-choreography";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import type { StatItem } from "@/types";
@@ -119,22 +122,39 @@ function AnimatedStatNumber({
   }
 
   return (
-    <motion.span
-      initial={{ opacity: 0.65, y: 8 }}
-      animate={active ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 8 }}
-      transition={{ duration: 0.65, delay, ease: COUNT_UP_EASE }}
-      className="inline-block font-heading text-4xl font-normal tracking-tight text-accent tabular-nums sm:text-5xl"
-    >
-      {display}
-    </motion.span>
+    <span className="inline-block overflow-clip">
+      <motion.span
+        initial={{ opacity: 0.2, y: "100%" }}
+        animate={active ? { opacity: 1, y: "0%" } : { opacity: 0.2, y: "100%" }}
+        transition={{ duration: 0.78, delay, ease: COUNT_UP_EASE }}
+        className="inline-block font-heading text-[clamp(4rem,9vw,8.25rem)] leading-[0.86] font-light tracking-[-0.03em] text-foreground tabular-nums will-change-transform"
+      >
+        {display}
+      </motion.span>
+    </span>
   );
 }
 
 export function Stats({ stats }: StatsProps) {
   const { properties } = useProperties({ refreshOnFocus: true });
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const isInView = useInView(sectionRef, { once: true, amount: "some" });
   const reducedMotion = Boolean(useReducedMotion());
+  const [isDesktop, setIsDesktop] = useState(false);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "start 68%"],
+  });
+  const colOuterY = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const colCenterY = useTransform(scrollYProgress, [0, 1], [-12, 0]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const resolvedStats = useMemo<StatItem[]>(() => {
     if (Array.isArray(stats) && stats.length > 0) {
@@ -151,6 +171,8 @@ export function Stats({ stats }: StatsProps) {
     const signatureCount = properties.filter(
       (p) => p.featured || p.isLuxury
     ).length;
+    const showcaseCount =
+      signatureCount > 0 ? signatureCount : Math.min(6, properties.length);
 
     return [
       {
@@ -165,9 +187,15 @@ export function Stats({ stats }: StatsProps) {
         label: regionCount === 1 ? "Canadian Market" : "Canadian Markets",
       },
       {
-        value: String(signatureCount),
+        value: String(showcaseCount),
         label:
-          signatureCount === 1 ? "Featured Residence" : "Featured Residences",
+          signatureCount > 0
+            ? showcaseCount === 1
+              ? "Featured Residence"
+              : "Featured Residences"
+            : showcaseCount === 1
+              ? "Selected Residence"
+              : "Selected Residences",
       },
     ];
   }, [properties, stats]);
@@ -179,21 +207,79 @@ export function Stats({ stats }: StatsProps) {
   return (
     <section
       ref={sectionRef}
-      className="w-full border-y border-border/70 bg-card/70 px-5 py-12 sm:px-8 sm:py-16 lg:px-14"
+      aria-label="Portfolio summary"
+      className="relative w-full bg-background px-5 sm:px-8 lg:px-14"
     >
-      <div className="grid w-full grid-cols-1 divide-y divide-border/70 md:grid-cols-3 md:divide-x md:divide-y-0">
+      <HairlineRule
+        orientation="horizontal"
+        origin="left"
+        duration={0.95}
+        className="w-full"
+      />
+      <div className="grid w-full grid-cols-1 md:grid-cols-12">
         {resolvedStats.map((item, index) => (
-          <div key={item.label} className="py-6 text-center md:px-8 md:py-2">
+          <motion.div
+            key={item.label}
+            style={
+              reducedMotion || !isDesktop
+                ? undefined
+                : { y: index === 1 ? colCenterY : colOuterY }
+            }
+            className="relative flex flex-col justify-between py-8 text-left will-change-transform md:col-span-4 md:px-8 md:py-12 md:first:pl-0 md:last:pr-0"
+          >
+            {index > 0 && (
+              <>
+                <HairlineRule
+                  orientation="horizontal"
+                  origin="left"
+                  delay={index * 0.08}
+                  className="absolute inset-x-0 top-0 md:hidden"
+                />
+                <HairlineRule
+                  orientation="vertical"
+                  origin="top"
+                  delay={index * 0.12}
+                  duration={0.75}
+                  className="absolute inset-y-6 left-0 hidden md:block"
+                />
+              </>
+            )}
             <AnimatedStatNumber
               value={item.value}
               active={isInView}
               reducedMotion={reducedMotion}
-              delay={index * 0.12}
+              delay={index * 0.1}
             />
-            <p className="mt-3 text-sm text-muted-foreground">{item.label}</p>
-          </div>
+            <div className="mt-4 overflow-clip">
+              <motion.p
+                initial={reducedMotion ? false : { y: "100%", opacity: 0 }}
+                animate={
+                  reducedMotion
+                    ? undefined
+                    : isInView
+                      ? { y: "0%", opacity: 1 }
+                      : { y: "100%", opacity: 0 }
+                }
+                transition={{
+                  duration: 0.62,
+                  delay: 0.16 + index * 0.1,
+                  ease: COUNT_UP_EASE,
+                }}
+                className="text-sm text-muted-foreground will-change-transform"
+              >
+                {item.label}
+              </motion.p>
+            </div>
+          </motion.div>
         ))}
       </div>
+      <HairlineRule
+        orientation="horizontal"
+        origin="right"
+        duration={0.95}
+        delay={0.12}
+        className="w-full"
+      />
     </section>
   );
 }

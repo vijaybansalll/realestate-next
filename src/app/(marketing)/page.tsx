@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { HouseWalkthrough } from "@/components/sections/hero-walkthrough/house-walkthrough";
+import { StudioManifesto } from "@/components/sections/studio-manifesto/studio-manifesto";
 import { Stats } from "@/components/sections/stats/stats";
 import { FeaturedProperties } from "@/components/sections/featured-properties/featured-properties";
+import { ResidenceIndex } from "@/components/sections/residence-index/residence-index";
 import { FeaturesBento } from "@/components/sections/features-bento/features-bento";
 import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
+import { MaterialCraft } from "@/components/sections/material-craft/material-craft";
 import { CTA } from "@/components/sections/cta/cta";
 import { siteConfig } from "@/config/site";
 import { buildHomeGraphJsonLd, serializeJsonLd } from "@/lib/seo";
@@ -43,11 +46,13 @@ export default function Home() {
       />
       <HouseWalkthrough />
 
+      <StudioManifesto />
+
       <Stats />
 
-      <div className="bg-background">
-        <FeaturedProperties />
-      </div>
+      <FeaturedProperties />
+
+      <ResidenceIndex />
 
       <FeaturesBento />
 
@@ -56,8 +61,10 @@ export default function Home() {
         compact={true}
         showSearchAndPurpose={false}
         showPropertyList={false}
-        className="py-16 sm:py-24"
+        className="py-20 sm:py-28 lg:py-32"
       />
+
+      <MaterialCraft />
 
       <CTA />
     </main>

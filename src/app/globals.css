@@ -65,8 +65,7 @@
 }
 
 html,
-body,
-* {
+body {
   font-family:
     var(--font-instrument-sans),
     -apple-system,
@@ -74,6 +73,7 @@ body,
     "Segoe UI",
     Roboto,
     sans-serif;
+  font-weight: 300;
 }
 
 h1,
@@ -82,7 +82,9 @@ h2,
 .font-luxury,
 .font-cinzel {
   font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  letter-spacing: -0.015em;
+  font-weight: 300;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
 
 :root {
@@ -101,11 +103,11 @@ h2,
   --secondary: #f4f4f4;
   --secondary-foreground: #000000;
   --muted: #f4f4f4;
-  --muted-foreground: #525252;
-  --accent: #d4a017;
+  --muted-foreground: #52524e;
+  --accent: #b88914;
   --accent-foreground: #000000;
   --destructive: oklch(0.54 0.18 25);
-  --border: #e5e5e5;
+  --border: #e5e5e2;
   --border-strong: #a3a3a3;
   --input: #e5e5e5;
   --ring: #d4a017;
@@ -350,4 +352,261 @@ html[data-hide-header="true"]
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+/* Architectural micro-interactions (hover gated + reduced-motion safe) */
+.arch-link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: linear-gradient(currentColor 0 0) left bottom / 0% 1px no-repeat;
+  transition:
+    background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.arch-link-draw--rest {
+  background: linear-gradient(var(--accent) 0 0) left bottom / 100% 1px
+    no-repeat;
+  padding-bottom: 0.2rem;
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 0.25s ease,
+    color 0.25s ease;
+}
+
+.arch-arrow-icon {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-btn-wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.arch-btn-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(102%);
+  transition: transform 0.38s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-link-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  .arch-link-draw--rest:hover {
+    background: linear-gradient(var(--foreground) 0 0) left bottom / 100% 1px
+      no-repeat;
+  }
+
+  .arch-arrow-trigger:hover .arch-arrow-icon,
+  .group:hover .arch-arrow-icon {
+    transform: translate(3px, -3px);
+  }
+
+  .arch-btn-wipe:hover {
+    color: var(--accent-foreground);
+  }
+
+  .arch-btn-wipe:hover::before {
+    transform: translateY(0%);
+  }
+
+  .arch-media-zoom {
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .arch-media-zoom {
+    transform: scale(1.045);
+  }
+}
+
+.arch-link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+.arch-link-draw--rest:focus-visible {
+  background: linear-gradient(var(--foreground) 0 0) left bottom / 100% 1px
+    no-repeat;
+}
+
+.arch-arrow-trigger:focus-visible .arch-arrow-icon {
+  transform: translate(3px, -3px);
+}
+
+.arch-btn-wipe:focus-visible {
+  color: var(--accent-foreground);
+}
+
+.arch-btn-wipe:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.arch-btn-wipe:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-link-draw,
+  .arch-link-draw--rest,
+  .arch-arrow-icon,
+  .arch-btn-wipe,
+  .arch-btn-wipe::before,
+  .arch-media-zoom {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .arch-btn-wipe::before {
+    display: none;
+  }
+
+  .arch-btn-wipe:hover,
+  .arch-btn-wipe:focus-visible {
+    color: var(--primary-foreground);
+    opacity: 0.88;
+  }
+}
+
+/* Monograph dark gallery chapter tokens (consistent across light & dark modes) */
+.monograph-dark {
+  --mg-bg: #0b0b0a;
+  --mg-fg: #f5f4f0;
+  --mg-muted: #a8a69e;
+  --mg-line: rgb(245 244 240 / 0.16);
+  --mg-accent: #f0c446;
+  background-color: var(--mg-bg);
+  color: var(--mg-fg);
+}
+
+/* Editorial clipped text-roll micro-interaction */
+.arch-roll {
+  display: inline-grid;
+  overflow: clip;
+  line-height: 1.2;
+}
+
+.arch-roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-roll > span + span {
+  transform: translateY(108%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arch-roll-trigger:hover .arch-roll > span:first-child,
+  .arch-roll:hover > span:first-child {
+    transform: translateY(-108%);
+  }
+
+  .arch-roll-trigger:hover .arch-roll > span + span,
+  .arch-roll:hover > span + span {
+    transform: translateY(0%);
+  }
+}
+
+.arch-roll-trigger:focus-visible .arch-roll > span:first-child,
+.arch-roll:focus-visible > span:first-child {
+  transform: translateY(-108%);
+}
+
+.arch-roll-trigger:focus-visible .arch-roll > span + span,
+.arch-roll:focus-visible > span + span {
+  transform: translateY(0%);
+}
+
+/* Ledger row subtle hover reveal */
+.ledger-row {
+  position: relative;
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-inline 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-row:hover {
+    background-color: color-mix(in srgb, var(--foreground) 3%, transparent);
+    padding-inline: 0.75rem;
+  }
+
+  .ledger-row:hover .ledger-title {
+    transform: translateX(6px);
+  }
+}
+
+.ledger-title {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s ease;
+}
+
+.ledger-row:focus-visible {
+  background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.ledger-row:focus-visible .ledger-title {
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-roll > span,
+  .ledger-row,
+  .ledger-title {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .arch-roll > span + span {
+    display: none;
+  }
+}
+
+/* Footer staggered monumental wordmark hover wave */
+.footer-wordmark-hover {
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--glyph-i, 0) * 26ms);
+}
+
+.footer-wordmark-rule {
+  transform: scaleX(0.18);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-wordmark-link:hover .footer-wordmark-hover {
+    transform: translateY(-0.045em);
+  }
+
+  .footer-wordmark-link:hover .footer-wordmark-rule {
+    transform: scaleX(1);
+  }
+}
+
+.footer-wordmark-link:focus-visible .footer-wordmark-rule {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark-hover,
+  .footer-wordmark-rule {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .footer-wordmark-rule {
+    opacity: 0.4;
+  }
 }

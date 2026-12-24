@@ -56,7 +56,7 @@ export function PropertyDetailView({
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="arch-link-draw inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             <span>Back to Estates</span>
@@ -114,18 +114,16 @@ export function PropertyDetailView({
               />
             </div>
 
-            <h1 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-heading text-[clamp(2.65rem,5.4vw,5rem)] leading-[0.92] font-light tracking-[-0.025em] text-foreground">
               {property.title}
             </h1>
 
             <a
               href="#property-location-map"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="arch-link-draw inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <MapPin className="size-4 shrink-0 text-accent" />
-              <span className="underline-offset-4 hover:underline">
-                {property.location}
-              </span>
+              <span>{property.location}</span>
             </a>
           </div>
 
@@ -134,7 +132,7 @@ export function PropertyDetailView({
               <span className="block text-xs text-muted-foreground md:text-right">
                 Offering Price
               </span>
-              <span className="text-2xl font-semibold tracking-tight text-accent sm:text-4xl">
+              <span className="font-heading text-3xl font-light tracking-[-0.02em] text-accent tabular-nums sm:text-5xl">
                 {property.formattedPrice}
               </span>
             </div>
@@ -146,7 +144,7 @@ export function PropertyDetailView({
               />
               <a
                 href="#inquire-privately"
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground shadow-xs transition-all hover:opacity-92 active:scale-[0.98] lg:hidden"
+                className="arch-btn-wipe inline-flex h-9 items-center justify-center rounded-xs bg-primary px-4 text-xs font-medium text-primary-foreground lg:hidden"
               >
                 Inquire Privately
               </a>

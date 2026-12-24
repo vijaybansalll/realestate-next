@@ -1,12 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-export type LadderPhaseState = "idle" | "covering" | "revealing";
-
 const activeChromeLocks = new Set<string>();
-let currentLadderPhase: LadderPhaseState = "idle";
-const phaseListeners = new Set<(phase: LadderPhaseState) => void>();
 let ladderNavigationHandler: ((href: string) => boolean) | null = null;
 
 export function registerLadderNavigationHandler(
@@ -47,29 +41,4 @@ export function setChromeHidden(lockKey: string, hidden: boolean) {
   } else {
     delete document.documentElement.dataset.hideHeader;
   }
-}
-
-export function publishLadderPhase(phase: LadderPhaseState) {
-  if (currentLadderPhase === phase) return;
-  currentLadderPhase = phase;
-  phaseListeners.forEach((listener) => {
-    try {
-      listener(phase);
-    } catch {
-      // Ignore subscriber errors
-    }
-  });
-}
-
-export function useLadderPhase(): LadderPhaseState {
-  const [phase, setPhase] = useState<LadderPhaseState>(currentLadderPhase);
-
-  useEffect(() => {
-    phaseListeners.add(setPhase);
-    return () => {
-      phaseListeners.delete(setPhase);
-    };
-  }, []);
-
-  return phase;
 }

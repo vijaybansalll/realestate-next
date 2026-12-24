@@ -193,7 +193,7 @@ export function PropertyImageCarousel({
             validImages[0]?.startsWith("blob:")
           }
           className={cn(
-            "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
+            "object-cover transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105",
             imageClassName
           )}
           draggable={false}
@@ -256,7 +256,7 @@ export function PropertyImageCarousel({
                       src.startsWith("data:") || src.startsWith("blob:")
                     }
                     className={cn(
-                      "object-cover transition-transform duration-500 ease-out group-hover:scale-105",
+                      "object-cover transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105",
                       imageClassName
                     )}
                     draggable={false}

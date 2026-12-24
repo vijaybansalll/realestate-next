@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
+import { ScrollProgressRule } from "@/components/motion/scroll-choreography";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavigationSheet } from "./navigation-sheet";
@@ -220,10 +221,10 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <Link
             href="/contact-us"
             className={cn(
-              "hidden rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
+              "hidden rounded-xs px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
                 ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-black hover:text-shadow-none"
-                : "bg-primary text-primary-foreground hover:opacity-90"
+                : "arch-btn-wipe bg-primary text-primary-foreground"
             )}
           >
             Private Inquiry
@@ -246,6 +247,8 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
         bindShortcut={false}
         sourceVariant={searchVariant}
       />
+
+      <ScrollProgressRule visible={!isTransparent} />
     </header>
   );
 }

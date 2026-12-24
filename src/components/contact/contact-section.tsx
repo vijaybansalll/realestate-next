@@ -249,7 +249,7 @@ function ContactForm() {
           currentStep={3}
           isCompleted={true}
         />
-        <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-border bg-card p-6 text-center">
+        <div className="flex w-full flex-col items-center justify-center rounded-xs border border-border bg-card p-8 text-center">
           <div className="mb-3 flex size-14 items-center justify-center rounded-full bg-secondary text-accent">
             <CheckCircle2 className="size-7" />
           </div>
@@ -384,7 +384,7 @@ function ContactForm() {
         </Field>
       </FieldGroup>
       <Button
-        className="mt-6 min-h-11 w-full cursor-pointer rounded-lg font-medium"
+        className="arch-btn-wipe mt-6 min-h-11 w-full cursor-pointer rounded-xs font-medium"
         variant="primary"
         type="submit"
         disabled={isSubmitting}
@@ -442,7 +442,7 @@ function ContactInfo({
     return (
       <a
         href={href}
-        className="block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="block rounded-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {content}
       </a>

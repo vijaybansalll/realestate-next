@@ -193,7 +193,7 @@ function PropertiesCatalogContent({
                 type="button"
                 onClick={() => applyPreset(preset.id)}
                 className={cn(
-                  "min-h-9 shrink-0 cursor-pointer rounded-full border px-3.5 py-1 text-xs font-medium transition-colors sm:min-h-0",
+                  "min-h-9 shrink-0 cursor-pointer rounded-xs border px-3.5 py-1 text-xs font-medium transition-colors sm:min-h-0",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-muted-foreground hover:border-accent hover:text-foreground"
@@ -233,7 +233,7 @@ function PropertiesCatalogContent({
               />
 
               {/* Feedback on Search Results (#22) */}
-              <div className="flex flex-col items-stretch justify-between gap-4 rounded-[6px] border border-border bg-card p-4 sm:flex-row sm:items-center sm:p-5">
+              <div className="flex flex-col items-stretch justify-between gap-4 rounded-xs border border-border bg-card p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="text-xs font-semibold text-foreground">
                     Are these results matching what you are looking for?

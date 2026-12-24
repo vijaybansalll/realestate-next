@@ -25,39 +25,44 @@ export function PrivacyPreferencesClient() {
       <PageHero
         imageSrc="/images/canadian-wooden-house.jpg"
         imageAlt="Modern architectural residence exterior"
-        className="min-h-[36svh] sm:min-h-[42svh]"
+        className="min-h-[46svh] sm:min-h-[54svh]"
         eyebrow={
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-white" />
-            Privacy &amp; Consent Center
+            <ShieldCheck className="size-3.5 text-[#F0C446]" />
+            Privacy &amp; consent
           </span>
         }
-        title="Consent & Privacy Preferences"
+        title={
+          <>
+            <span className="block">Consent &amp;</span>
+            <span className="block text-[#F0C446]">Privacy</span>
+          </>
+        }
         description={`Understand what information ${siteConfig.name} collects and customize optional browsing, analytics, and alert preferences at any time.`}
       />
 
-      <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
+      <div className="w-full space-y-12 px-5 pt-12 sm:px-8 sm:pt-16 lg:px-14">
         {/* Plain-English Data Collection Overview */}
-        <section className="mb-8 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-base font-semibold text-foreground">
+        <section className="border-y border-border/80 py-8 sm:py-10">
+          <h2 className="font-heading text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
             How We Handle Your Information
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 text-xs leading-relaxed text-muted-foreground sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-secondary/40 p-4">
-              <p className="font-semibold text-foreground">
-                1. Strictly Essential Storage
+          <div className="mt-6 grid grid-cols-1 gap-6 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
+            <div className="border-l border-accent/60 pl-5">
+              <p className="font-medium text-foreground">
+                Strictly Essential Storage
               </p>
-              <p className="mt-1">
+              <p className="mt-1.5">
                 Signed security cookies protect administrative sessions, while
                 local browser storage keeps your bookmarked properties available
                 across visits.
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-secondary/40 p-4">
-              <p className="font-semibold text-foreground">
-                2. Inquiries &amp; Listing Alerts
+            <div className="border-l border-border pl-5">
+              <p className="font-medium text-foreground">
+                Inquiries &amp; Listing Alerts
               </p>
-              <p className="mt-1">
+              <p className="mt-1.5">
                 Contact requests, scheduled viewing appointments, and listing
                 alert criteria you explicitly submit are stored securely so our
                 advisory team can respond to your request.
@@ -67,13 +72,13 @@ export function PrivacyPreferencesClient() {
         </section>
 
         {/* Interactive Toggle Controls */}
-        <section className="space-y-4 rounded-xl border border-border bg-card p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <section className="space-y-4 border-b border-border/80 pb-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
             <div>
-              <h2 className="text-base font-semibold text-foreground">
-                Manage Tracking &amp; Feature Preferences
+              <h2 className="font-heading text-2xl font-normal tracking-[-0.02em] text-foreground sm:text-3xl">
+                Manage Preferences
               </h2>
-              <p className="text-xs text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Changes take effect immediately in your browser.
               </p>
             </div>
@@ -87,7 +92,7 @@ export function PrivacyPreferencesClient() {
                   acceptEssentialOnly();
                   toast.success("Saved Essential-Only Preferences");
                 }}
-                className="cursor-pointer text-xs"
+                className="cursor-pointer rounded-xs text-xs"
               >
                 Essential Only
               </Button>
@@ -99,7 +104,7 @@ export function PrivacyPreferencesClient() {
                   acceptAll();
                   toast.success("Accepted All Preferences");
                 }}
-                className="cursor-pointer text-xs font-semibold"
+                className="arch-btn-wipe cursor-pointer rounded-xs text-xs font-medium"
               >
                 Accept All
               </Button>

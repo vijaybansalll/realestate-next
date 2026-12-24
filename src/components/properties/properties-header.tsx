@@ -12,12 +12,11 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
     <PageHero
       imageSrc="/images/estates/limestone-living-gallery.jpg"
       imageAlt="A sunlit limestone estate interior"
-      className="min-h-[56svh] sm:min-h-[62svh]"
-      contentClassName="pt-36 pb-12 sm:pb-16 lg:pb-20 gap-8"
+      className="min-h-[58svh] sm:min-h-[64svh]"
       topSlot={
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-2 text-xs text-white/75"
+          className="flex items-center gap-2 text-xs font-light tracking-[0.06em] text-white/75"
         >
           <Link
             href="/"
@@ -30,17 +29,25 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
           <span className="text-white">Estates</span>
         </nav>
       }
-      eyebrow={`The ${siteConfig.name} portfolio`}
-      title={<>Residences &amp; private estates</>}
-      headingClassName="max-w-4xl sm:text-6xl lg:text-7xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]"
-      description="Architecturally considered homes, selected for their material craft, natural light, and relationship to place."
+      eyebrow={`The ${siteConfig.name} collection`}
+      title={
+        <>
+          <span className="block">Residences &amp;</span>
+          <span className="block text-[#F0C446]">Private Estates</span>
+        </>
+      }
+      description="Architecturally considered homes across Canada, selected for material craft, natural light, and enduring setting."
       rightSlot={
-        <div className="hidden shrink-0 items-end gap-2 pb-1 text-right sm:flex">
-          <span className="font-heading text-3xl font-normal tabular-nums">
-            {String(totalCount).padStart(2, "0")}
-          </span>
-          <span className="pb-1 text-xs text-white/75">residences</span>
-          <ArrowUpRight className="mb-2 ml-2 size-4 text-white/75" />
+        <div className="flex items-end gap-3 text-left">
+          <div>
+            <span className="block font-heading text-5xl leading-none font-light text-[#FAF8F3] tabular-nums sm:text-6xl">
+              {String(totalCount).padStart(2, "0")}
+            </span>
+            <span className="mt-1.5 block text-[11px] font-light tracking-[0.16em] text-white/70 uppercase">
+              {totalCount === 1 ? "active residence" : "active residences"}
+            </span>
+          </div>
+          <ArrowUpRight className="mb-1.5 size-4 text-[#F0C446]" />
         </div>
       }
     />

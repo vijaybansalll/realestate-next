@@ -21,14 +21,19 @@ function LenisRouteScrollReset() {
     if (window.location.hash) return;
 
     const resetToTop = () => {
+      if (lenis) {
+        // Stop kills any in-flight wheel inertia so the new page stays at y=0
+        lenis.stop();
+        lenis.resize();
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
       window.scrollTo({
         top: 0,
         left: 0,
         behavior: "instant" as ScrollBehavior,
       });
       if (lenis) {
-        lenis.resize();
-        lenis.scrollTo(0, { immediate: true, force: true });
+        lenis.start();
       }
     };
 

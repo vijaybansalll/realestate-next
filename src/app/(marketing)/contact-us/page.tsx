@@ -40,22 +40,25 @@ export default function ContactUsPage() {
       <PageHero
         imageSrc="/images/estates/canyon-ridge-estate.jpg"
         imageAlt="A private residence set into a natural landscape"
-        className="min-h-[42svh] sm:min-h-[48svh]"
-        contentClassName="pb-12 sm:pb-16"
+        className="min-h-[48svh] sm:min-h-[56svh]"
         withSideGradient
         topSlot={
           <Link
             href="/"
-            className="group mb-7 inline-flex items-center gap-2 text-xs font-medium text-white/80 transition-colors hover:text-white"
+            className="arch-link-draw inline-flex items-center gap-2 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
           >
-            <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
+            <ArrowLeft className="size-3.5" />
             <span>Return to Portfolio</span>
           </Link>
         }
         eyebrow="Private advisory"
-        title="A more considered way to find home."
-        headingClassName="sm:text-6xl"
-        description="Speak with an advisor about a private showing, an off-market acquisition, or the right property for your next chapter."
+        title={
+          <>
+            <span className="block">A considered way</span>
+            <span className="block text-[#F0C446]">to find home.</span>
+          </>
+        }
+        description="Speak with a principal advisor about a private showing, an off-market acquisition, or the right site for your next chapter."
       />
 
       <ContactSection

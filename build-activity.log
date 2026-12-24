@@ -11932,3 +11932,40 @@
 10:37:57 done  Check own-tests: `npm test` passed.
 10:37:57 stage Ready: all 2 checks pass.
 10:37:57 stage Ready: all 2 checks pass.
+--- Craft Anything 0.7.0: a run started 2026-12-18 11:13:17 UTC ---
+11:13:17 stage Getting the builder ready…
+11:13:17 stage Improving the build…
+11:13:18 note  Asking Antigravity…
+11:13:27 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h31m28s.
+11:13:27 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h31m28s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"78c3f25a-2a84-4043-b1b4-b5eed321ec14-1048"}
+11:13:27 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h31m28s.
+11:13:30 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-18-111330-31572-1.log
+11:13:30 note  The builder's turn ended (74726325 tokens in, 403067 out)
+11:13:30 stage Waiting 30 seconds before retrying the builder (retry 1 of 3).
+11:14:00 note  Asking Antigravity…
+11:14:08 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h30m47s.
+11:14:08 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h30m47s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"78c3f25a-2a84-4043-b1b4-b5eed321ec14-1051"}
+11:14:08 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h30m47s.
+11:14:10 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-18-111410-31572-2.log
+11:14:10 note  The builder's turn ended (74726325 tokens in, 403067 out)
+11:14:10 stage Waiting 60 seconds before retrying the builder (retry 2 of 3).
+11:15:11 note  Asking Antigravity…
+11:15:19 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h29m36s.
+11:15:19 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h29m36s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"78c3f25a-2a84-4043-b1b4-b5eed321ec14-1054"}
+11:15:19 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h29m36s.
+11:15:24 note  The builder's turn ended (74726325 tokens in, 403067 out)
+11:15:24 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h29m36s.
+--- Craft Anything 0.7.0: a run started 2026-12-18 11:16:11 UTC ---
+11:16:11 stage Getting the builder ready…
+11:16:11 stage Improving the build…
+11:16:11 note  Asking Antigravity…
+11:16:19 out   error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h28m36s.
+11:16:19 out   AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h28m36s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"78c3f25a-2a84-4043-b1b4-b5eed321ec14-1057"}
+11:16:19 ERROR Antigravity: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 66h28m36s.
+11:16:21 note  The details are in C:\Users\vijay\AppData\Roaming\craft-anything\logs\agent-2026-12-18-111621-31572-3.log
+11:16:21 note  The builder's turn ended (74726325 tokens in, 403067 out)
+11:16:21 stage Waiting 30 seconds before retrying the builder (retry 1 of 3).
+11:16:51 note  Asking Antigravity…
+11:16:55 note  Stopped.
+11:16:55 note  The builder's turn ended (0 tokens in, 0 out)
+11:16:55 stage Paused.

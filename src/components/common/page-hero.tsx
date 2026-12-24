@@ -30,15 +30,17 @@ export function PageHero({
   headingClassName,
   withSideGradient = false,
 }: PageHeroProps) {
+  const hasRightColumn = Boolean(description || rightSlot);
+
   return (
     <MotionHeroParallax
       data-page-hero="true"
       className={cn(
-        "relative isolate flex min-h-[38svh] items-end overflow-hidden bg-black text-white sm:min-h-[44svh]",
+        "relative isolate flex min-h-[42svh] items-stretch overflow-hidden bg-black text-white sm:min-h-[54svh]",
         className
       )}
       contentClassName={cn(
-        "relative z-20 flex w-full flex-col justify-between gap-4 px-5 pt-32 pb-10 sm:flex-row sm:items-end sm:px-8 sm:pt-36 sm:pb-12 lg:px-14",
+        "relative z-20 flex w-full flex-col justify-between gap-7 px-5 pt-24 pb-9 sm:gap-10 sm:px-8 sm:pt-28 sm:pb-14 lg:px-14 lg:pb-16",
         contentClassName
       )}
       background={
@@ -55,45 +57,57 @@ export function PageHero({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+            className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-linear-to-b from-black/85 via-black/48 to-transparent sm:h-52"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/40 to-black/15"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/84 via-black/38 to-black/14"
           />
           {withSideGradient && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-black/50 via-black/15 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-linear-to-r from-black/52 via-black/18 to-transparent"
             />
           )}
         </>
       }
     >
-      <div className="max-w-3xl">
-        {topSlot}
-        {eyebrow && (
-          <div className="text-[11px] font-medium tracking-[0.2em] text-white/80 uppercase">
-            {eyebrow}
+      {/* Upper Navigation Anchor Row */}
+      <div className="min-h-4">{topSlot}</div>
+
+      {/* Lower 12-Column Couture Masthead */}
+      <div className="grid w-full grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-8">
+        <div className={hasRightColumn ? "md:col-span-8" : "md:col-span-10"}>
+          <div
+            aria-hidden="true"
+            className="mb-5 h-px w-12 bg-[#F0C446]/80 sm:mb-6 sm:w-14"
+          />
+          {eyebrow && (
+            <div className="mb-2.5 text-[11px] font-light tracking-[0.22em] text-white/75 uppercase">
+              {eyebrow}
+            </div>
+          )}
+          <h1
+            className={cn(
+              "font-heading text-[clamp(2.85rem,6.4vw,6.1rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#FAF8F3]",
+              headingClassName
+            )}
+          >
+            {title}
+          </h1>
+        </div>
+
+        {hasRightColumn && (
+          <div className="flex flex-col items-start gap-5 md:col-span-4 md:border-l md:border-white/20 md:pb-1 md:pl-8">
+            {rightSlot}
+            {description && (
+              <p className="max-w-[32ch] text-[13.5px] leading-[1.68] font-light tracking-[0.015em] text-white/82 sm:text-[14.5px]">
+                {description}
+              </p>
+            )}
           </div>
         )}
-        <h1
-          className={cn(
-            "font-heading text-3xl leading-[1.08] font-normal tracking-tight text-white sm:text-5xl",
-            eyebrow ? "mt-2" : "",
-            headingClassName
-          )}
-        >
-          {title}
-        </h1>
-        {description && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            {description}
-          </p>
-        )}
       </div>
-
-      {rightSlot}
     </MotionHeroParallax>
   );
 }

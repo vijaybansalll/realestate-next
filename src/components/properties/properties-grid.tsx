@@ -131,10 +131,10 @@ function PropertiesTable({
       </div>
 
       {/* Desktop Structured Table */}
-      <div className="hidden overflow-x-auto rounded-xl border border-border bg-card md:block">
+      <div className="hidden overflow-x-auto border-y border-border bg-background md:block">
         <table className="w-full min-w-205 border-collapse text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-border bg-secondary/40 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+            <tr className="border-b border-border text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
               <th className="px-4 py-3.5">Property</th>
               <th className="px-4 py-3.5">Location</th>
               <th className="px-4 py-3.5">Type</th>
@@ -168,7 +168,7 @@ function PropertiesTable({
                     <div className="flex items-center gap-3.5">
                       <Link
                         href={`/properties/${property.id}`}
-                        className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary"
+                        className="relative size-14 shrink-0 overflow-hidden rounded-xs border border-border bg-secondary"
                       >
                         {coverImage ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -176,7 +176,7 @@ function PropertiesTable({
                             src={coverImage}
                             alt={property.title}
                             loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="arch-media-zoom h-full w-full object-cover"
                           />
                         ) : null}
                       </Link>

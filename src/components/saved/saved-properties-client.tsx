@@ -11,7 +11,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Bell,
-  Bookmark,
   CheckCheck,
   Clock,
   MapPin,
@@ -206,22 +205,34 @@ function SavedPropertiesContent() {
       <PageHero
         imageSrc="/images/estates/alpine-timber-retreat.jpg"
         imageAlt="Saved residences portfolio backdrop"
+        className="min-h-[48svh] sm:min-h-[56svh]"
         topSlot={
           <Link
             href="/properties"
-            className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors hover:text-white"
+            className="arch-link-draw inline-flex items-center gap-1.5 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
           >
             <ArrowLeft className="size-3.5" />
             Back to Estates Catalog
           </Link>
         }
+        eyebrow={sharedPayload ? "Shared shortlist" : "Client portfolio"}
         title={
-          <span className="flex items-center gap-2.5">
-            <Bookmark className="size-6 text-white/90 sm:size-7" />
-            {sharedPayload
-              ? `${sharedPayload.title} (${sharedProperties.length})`
-              : `Saved Hub (${savedProperties.length})`}
-          </span>
+          sharedPayload ? (
+            <>
+              <span className="block">{sharedPayload.title}</span>
+              <span className="block text-[#F0C446]">
+                {sharedProperties.length}{" "}
+                {sharedProperties.length === 1 ? "Residence" : "Residences"}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="block">Saved</span>
+              <span className="block text-[#F0C446]">
+                Collection ({savedProperties.length})
+              </span>
+            </>
+          )
         }
         description={
           sharedPayload
@@ -236,30 +247,30 @@ function SavedPropertiesContent() {
                   size="sm"
                   variant="outline"
                   onClick={handleCopyShareLink}
-                  className="cursor-pointer gap-1.5 border-white/30 bg-black/40 text-xs text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
+                  className="cursor-pointer gap-1.5 rounded-xs border-white/30 bg-black/40 text-xs font-light text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
                 >
                   <Share2 className="size-3.5" />
-                  Share Shortlist Link
+                  Share Shortlist
                 </Button>
               )}
               <Button
                 size="sm"
                 variant="outline"
                 onClick={() => setSaveDialogOpen(true)}
-                className="cursor-pointer gap-1.5 border-white/30 bg-black/40 text-xs text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
+                className="cursor-pointer gap-1.5 rounded-xs border-white/30 bg-black/40 text-xs font-light text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
               >
                 <Plus className="size-3.5" />
-                New Saved Search
+                New Alert
               </Button>
               {savedProperties.length > 0 && (
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={clearSaved}
-                  className="cursor-pointer gap-1.5 border-white/30 bg-black/40 text-xs text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
+                  className="cursor-pointer gap-1.5 rounded-xs border-white/30 bg-black/40 text-xs font-light text-white backdrop-blur-sm hover:bg-white/15 hover:text-white"
                 >
                   <Trash2 className="size-3.5" />
-                  Clear Saved
+                  Clear
                 </Button>
               )}
             </div>
@@ -270,7 +281,7 @@ function SavedPropertiesContent() {
       <div className="w-full space-y-16 px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
         {/* #13 Read-Only Shared Shortlist Banner when ?shared=... is visited */}
         {sharedPayload && (
-          <section className="space-y-6 rounded-[6px] border border-accent/40 bg-card p-6">
+          <section className="space-y-6 rounded-xs border border-accent/40 bg-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
               <div>
                 <span className="text-[11px] font-medium tracking-[0.16em] text-accent uppercase">

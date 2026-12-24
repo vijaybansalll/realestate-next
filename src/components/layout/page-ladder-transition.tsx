@@ -3,49 +3,78 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  publishLadderPhase,
-  registerLadderNavigationHandler,
-} from "@/lib/transition-chrome";
+import { registerLadderNavigationHandler } from "@/lib/transition-chrome";
 
 const LADDER_RUNGS = 5;
-const RUNG_STAGGER = 0.055;
-const COVER_DURATION = 0.42;
-const REVEAL_DURATION = 0.62;
+const RUNG_STAGGER = 0.038;
+const COVER_DURATION = 0.34;
+const REVEAL_DURATION = 0.42;
 const LADDER_EASE = [0.76, 0, 0.24, 1] as const;
 
-type LadderPhase = "idle" | "covering" | "revealing";
+const TOTAL_COVER_MS = Math.round(
+  (COVER_DURATION + (LADDER_RUNGS - 1) * RUNG_STAGGER) * 1000
+);
+const TOTAL_REVEAL_MS = Math.round(
+  (REVEAL_DURATION + (LADDER_RUNGS - 1) * RUNG_STAGGER) * 1000
+);
+const ROUTE_WAIT_FALLBACK_MS = 4000;
+
+type LadderPhase = "idle" | "covering" | "waiting" | "revealing";
 
 /**
- * Multi-column architectural ladder page transition rendered once per route change
- * via motion/react without disturbing persistent navbars or scroll wrappers.
+ * Synchronized 5-column architectural ladder transition.
+ *
+ * Lifecycle (strictly locked, no render-time setState, no key-remount jitter):
+ *   1. Click intercepts internal navigation -> prefetches immediately -> "covering"
+ *   2. Once all 5 columns reach y: 0% -> calls router.push(href) -> "waiting"
+ *      (curtain holds seamlessly closed while the new route loads)
+ *   3. When usePathname() matches the destination -> scrolls to top behind the
+ *      closed curtain -> waits 2 RAFs for paint -> "revealing"
+ *   4. Once all 5 columns exit y: -100% -> "idle"
  */
 export function PageLadderTransition() {
   const pathname = usePathname();
   const router = useRouter();
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = Boolean(useReducedMotion());
 
-  const [trackedPath, setTrackedPath] = useState(pathname);
   const [phase, setPhase] = useState<LadderPhase>("idle");
-  const [entryMode, setEntryMode] = useState<"from-bottom" | "from-cover">(
-    "from-cover"
-  );
-  const [routeArrived, setRouteArrived] = useState(true);
-  const [coverFinished, setCoverFinished] = useState(false);
-  const [safetyTriggered, setSafetyTriggered] = useState(false);
-  const [cycleId, setCycleId] = useState(0);
 
-  const safetyTimerRef = useRef<number | null>(null);
-  const postPushTimerRef = useRef<number | null>(null);
-  const pendingHrefRef = useRef<string | null>(null);
-  const hasPushedPendingRef = useRef(false);
   const phaseRef = useRef<LadderPhase>("idle");
-  const routeArrivedRef = useRef(true);
-  const lastScrolledPathRef = useRef(pathname);
+  const targetHrefRef = useRef<string | null>(null);
+  const targetPathRef = useRef<string | null>(null);
+  const hasPushedRef = useRef(false);
+  const coverTimerRef = useRef<number | null>(null);
+  const revealTimerRef = useRef<number | null>(null);
+  const waitFallbackTimerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const currentPathnameRef = useRef(pathname);
 
-  useEffect(() => {
-    if (lastScrolledPathRef.current === pathname) return;
-    lastScrolledPathRef.current = pathname;
+  const setPhaseSync = useCallback((next: LadderPhase) => {
+    phaseRef.current = next;
+    setPhase(next);
+  }, []);
+
+  const clearAllTimers = useCallback(() => {
+    if (coverTimerRef.current !== null) {
+      window.clearTimeout(coverTimerRef.current);
+      coverTimerRef.current = null;
+    }
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+    if (waitFallbackTimerRef.current !== null) {
+      window.clearTimeout(waitFallbackTimerRef.current);
+      waitFallbackTimerRef.current = null;
+    }
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const startReveal = useCallback(() => {
+    clearAllTimers();
     if (!window.location.hash) {
       window.scrollTo({
         top: 0,
@@ -53,112 +82,132 @@ export function PageLadderTransition() {
         behavior: "instant" as ScrollBehavior,
       });
     }
-  }, [pathname]);
 
-  if (pathname !== trackedPath) {
-    setTrackedPath(pathname);
-    if (reducedMotion) {
-      setPhase("idle");
-      setRouteArrived(true);
-      setCoverFinished(false);
-      setSafetyTriggered(false);
-    } else if (phase === "covering") {
-      setRouteArrived(true);
-      if (coverFinished) {
-        setPhase("revealing");
+    // Wait 2 animation frames behind the closed curtain so the new page paints cleanly
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = window.requestAnimationFrame(() => {
+        setPhaseSync("revealing");
+        revealTimerRef.current = window.setTimeout(() => {
+          targetHrefRef.current = null;
+          targetPathRef.current = null;
+          hasPushedRef.current = false;
+          setPhaseSync("idle");
+        }, TOTAL_REVEAL_MS + 40);
+      });
+    });
+  }, [clearAllTimers, setPhaseSync]);
+
+  const navigateWithLadder = useCallback(
+    (href: string) => {
+      if (reducedMotion) return false;
+
+      let parsed: URL;
+      try {
+        parsed = new URL(href, window.location.href);
+      } catch {
+        return false;
       }
-    } else if (phase === "revealing") {
-      // Reveal is already in flight (e.g. from safety timer); do not start a second cycle.
-      setRouteArrived(true);
-    } else if (safetyTriggered) {
-      // Late route completion right after safety unlock already revealed; skip duplicate animation.
-      setSafetyTriggered(false);
-      setRouteArrived(true);
-    } else {
-      setEntryMode("from-cover");
-      setRouteArrived(true);
-      setCoverFinished(true);
-      setPhase("revealing");
-      setCycleId((id) => id + 1);
-    }
-  } else if (phase === "covering" && coverFinished && routeArrived) {
-    setPhase("revealing");
-  }
 
-  const clearTimers = useCallback(() => {
-    if (safetyTimerRef.current !== null) {
-      window.clearTimeout(safetyTimerRef.current);
-      safetyTimerRef.current = null;
-    }
-    if (postPushTimerRef.current !== null) {
-      window.clearTimeout(postPushTimerRef.current);
-      postPushTimerRef.current = null;
-    }
-  }, []);
+      if (
+        parsed.origin !== window.location.origin ||
+        parsed.pathname === window.location.pathname
+      ) {
+        return false;
+      }
 
-  const startCoveringNavigation = useCallback(
-    (targetHref: string) => {
-      if (reducedMotion || phaseRef.current !== "idle") return false;
+      const nextHref = parsed.pathname + parsed.search + parsed.hash;
+      router.prefetch(nextHref);
 
-      clearTimers();
-      pendingHrefRef.current = targetHref;
-      hasPushedPendingRef.current = false;
-      router.prefetch(targetHref);
+      targetHrefRef.current = nextHref;
+      targetPathRef.current = parsed.pathname;
 
-      setSafetyTriggered(false);
-      setEntryMode("from-bottom");
-      setRouteArrived(false);
-      setCoverFinished(false);
-      setPhase("covering");
-      setCycleId((id) => id + 1);
+      // Interruptible: if curtain is already covering or closed, update target and push immediately
+      if (phaseRef.current === "waiting") {
+        clearAllTimers();
+        hasPushedRef.current = true;
+        router.push(nextHref);
+        waitFallbackTimerRef.current = window.setTimeout(() => {
+          if (phaseRef.current === "waiting") startReveal();
+        }, ROUTE_WAIT_FALLBACK_MS);
+        return true;
+      }
 
-      safetyTimerRef.current = window.setTimeout(() => {
-        if (pendingHrefRef.current && !hasPushedPendingRef.current) {
-          const fallbackHref = pendingHrefRef.current;
-          hasPushedPendingRef.current = true;
-          router.push(fallbackHref);
+      if (phaseRef.current === "covering") {
+        // Let the in-flight cover finish cleanly; the cover timer will push the latest targetHrefRef.
+        return true;
+      }
+
+      if (phaseRef.current === "revealing") {
+        // Curtain is already clearing — navigate directly without jumping or stacking a second wipe
+        clearAllTimers();
+        hasPushedRef.current = true;
+        router.push(nextHref);
+        setPhaseSync("idle");
+        return true;
+      }
+
+      clearAllTimers();
+      hasPushedRef.current = false;
+      setPhaseSync("covering");
+
+      coverTimerRef.current = window.setTimeout(() => {
+        const finalHref = targetHrefRef.current;
+        if (!finalHref) {
+          setPhaseSync("idle");
+          return;
         }
-        setSafetyTriggered(true);
-        setRouteArrived(true);
-        setCoverFinished(true);
-        setPhase((curr) => (curr === "covering" ? "revealing" : curr));
-      }, 2200);
+
+        setPhaseSync("waiting");
+        if (!hasPushedRef.current) {
+          hasPushedRef.current = true;
+          router.push(finalHref);
+        }
+
+        // If the pathname already changed during cover (rare fast cache), reveal immediately
+        if (currentPathnameRef.current === targetPathRef.current) {
+          startReveal();
+          return;
+        }
+
+        // Otherwise hold the curtain closed until pathname commits (with safe timeout)
+        waitFallbackTimerRef.current = window.setTimeout(() => {
+          if (phaseRef.current === "waiting") {
+            startReveal();
+          }
+        }, ROUTE_WAIT_FALLBACK_MS);
+      }, TOTAL_COVER_MS + 20);
 
       return true;
     },
-    [clearTimers, reducedMotion, router]
+    [clearAllTimers, reducedMotion, router, setPhaseSync, startReveal]
   );
 
+  // Sync when Next.js finishes committing a route change
   useEffect(() => {
-    phaseRef.current = phase;
-  }, [phase]);
+    currentPathnameRef.current = pathname;
 
-  useEffect(() => {
-    routeArrivedRef.current = routeArrived;
-  }, [routeArrived]);
+    if (reducedMotion) {
+      clearAllTimers();
+      if (phaseRef.current !== "idle") setPhaseSync("idle");
+      return;
+    }
 
+    if (phaseRef.current === "waiting") {
+      // Reveal strictly AFTER the new route has committed into the DOM
+      if (!targetPathRef.current || pathname === targetPathRef.current) {
+        startReveal();
+      }
+    }
+  }, [clearAllTimers, pathname, reducedMotion, setPhaseSync, startReveal]);
+
+  // Register global link interceptor and programmatic navigation handler
   useEffect(() => {
     if (reducedMotion) {
       registerLadderNavigationHandler(null);
       return;
     }
 
-    registerLadderNavigationHandler((href: string) => {
-      try {
-        const nextUrl = new URL(href, window.location.href);
-        if (
-          nextUrl.origin === window.location.origin &&
-          nextUrl.pathname !== window.location.pathname
-        ) {
-          return startCoveringNavigation(
-            nextUrl.pathname + nextUrl.search + nextUrl.hash
-          );
-        }
-      } catch {
-        // Ignore malformed URLs
-      }
-      return false;
-    });
+    registerLadderNavigationHandler((href: string) => navigateWithLadder(href));
 
     const handleClick = (event: MouseEvent) => {
       if (
@@ -187,23 +236,8 @@ export function PageLadderTransition() {
         return;
       }
 
-      try {
-        const nextUrl = new URL(anchor.href, window.location.href);
-        if (
-          nextUrl.origin === window.location.origin &&
-          nextUrl.pathname !== window.location.pathname
-        ) {
-          // Prevent immediate Next.js <Link> route swap so the upcoming page
-          // does not appear until the ladder curtain has completely covered the screen.
-          event.preventDefault();
-          if (phaseRef.current === "idle") {
-            startCoveringNavigation(
-              nextUrl.pathname + nextUrl.search + nextUrl.hash
-            );
-          }
-        }
-      } catch {
-        // Ignore malformed URLs
+      if (navigateWithLadder(anchor.href)) {
+        event.preventDefault();
       }
     };
 
@@ -211,84 +245,40 @@ export function PageLadderTransition() {
     return () => {
       document.removeEventListener("click", handleClick, true);
       registerLadderNavigationHandler(null);
-      clearTimers();
+      clearAllTimers();
     };
-  }, [clearTimers, reducedMotion, startCoveringNavigation]);
-
-  useEffect(() => {
-    const activePhase = reducedMotion ? "idle" : phase;
-    publishLadderPhase(activePhase);
-    if (phase === "revealing" || phase === "idle") {
-      clearTimers();
-      pendingHrefRef.current = null;
-      hasPushedPendingRef.current = false;
-    }
-    return () => {
-      publishLadderPhase("idle");
-    };
-  }, [clearTimers, phase, reducedMotion]);
+  }, [clearAllTimers, navigateWithLadder, reducedMotion]);
 
   if (phase === "idle" || reducedMotion) {
     return null;
   }
 
-  const isRevealing = phase === "revealing";
+  const targetY = phase === "revealing" ? "-100%" : "0%";
+  const isAnimated = phase === "covering" || phase === "revealing";
 
   return (
     <div
-      key={cycleId}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-200 grid grid-cols-5 overflow-hidden"
     >
       {Array.from({ length: LADDER_RUNGS }, (_, index) => {
-        const isLastRung = index === LADDER_RUNGS - 1;
-        const delay = index * RUNG_STAGGER;
+        const delay = isAnimated ? index * RUNG_STAGGER : 0;
+        const duration =
+          phase === "revealing"
+            ? REVEAL_DURATION
+            : phase === "covering"
+              ? COVER_DURATION
+              : 0;
 
         return (
           <motion.div
             key={index}
-            initial={{ y: entryMode === "from-bottom" ? "100%" : "0%" }}
-            animate={{ y: isRevealing ? "-100%" : "0%" }}
+            initial={{ y: "100%" }}
+            animate={{ y: targetY }}
             transition={{
-              duration: isRevealing ? REVEAL_DURATION : COVER_DURATION,
+              duration,
               delay,
               ease: LADDER_EASE,
-            }}
-            onAnimationComplete={(definition) => {
-              if (!isLastRung) return;
-              const targetY =
-                typeof definition === "object" &&
-                definition !== null &&
-                "y" in definition
-                  ? (definition as { y?: string }).y
-                  : undefined;
-
-              if (targetY === "0%" && phaseRef.current === "covering") {
-                setCoverFinished(true);
-                if (pendingHrefRef.current && !hasPushedPendingRef.current) {
-                  const targetHref = pendingHrefRef.current;
-                  hasPushedPendingRef.current = true;
-                  router.push(targetHref);
-
-                  // Safety reveal if route redirects back onto the same pathname.
-                  postPushTimerRef.current = window.setTimeout(() => {
-                    setRouteArrived(true);
-                    setPhase((curr) =>
-                      curr === "covering" ? "revealing" : curr
-                    );
-                  }, 700);
-                } else if (routeArrivedRef.current) {
-                  setPhase("revealing");
-                }
-              } else if (
-                targetY === "-100%" &&
-                phaseRef.current === "revealing"
-              ) {
-                pendingHrefRef.current = null;
-                hasPushedPendingRef.current = false;
-                setPhase("idle");
-                setCoverFinished(false);
-              }
             }}
             className="relative h-full w-full transform-gpu bg-card will-change-transform"
           >

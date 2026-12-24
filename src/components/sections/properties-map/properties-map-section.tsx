@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/common";
-import { MotionReveal } from "@/components/motion/reveal";
+import {
+  HairlineRule,
+  MaskLineReveal,
+  ScrollApertureFrame,
+  TextRollLabel,
+} from "@/components/motion/scroll-choreography";
 import { cn } from "@/lib/utils";
 import type { Property, PropertyFilters } from "@/types";
 
@@ -120,45 +125,62 @@ export function PropertiesMapSection({
         className
       )}
     >
-      <MotionReveal className="w-full px-5 sm:px-8 lg:px-14">
+      <div className="w-full px-5 sm:px-8 lg:px-14">
         {compact ? (
-          <div className="mb-8 flex items-baseline justify-between gap-4">
-            <h2 className="font-heading text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
-              Locations
-            </h2>
-            {showViewAllButton && (
-              <Link
-                href="/properties"
-                className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent"
-              >
-                Explore all
-              </Link>
-            )}
+          <div className="mb-10 space-y-6">
+            <div className="grid grid-cols-1 items-end gap-5 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <MaskLineReveal>
+                  <h2 className="font-heading text-[clamp(2.75rem,5.2vw,5rem)] leading-[0.9] font-light tracking-[-0.025em] text-foreground">
+                    Locations Atlas
+                  </h2>
+                </MaskLineReveal>
+              </div>
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:col-span-5 lg:col-start-8">
+                <p className="max-w-[34ch] text-[15px] leading-relaxed text-muted-foreground">
+                  Select any pinned residence to inspect its architectural
+                  dossier, setting, and local context.
+                </p>
+                {showViewAllButton && (
+                  <Link
+                    href="/properties"
+                    className="arch-link-draw--rest arch-arrow-trigger arch-roll-trigger inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent"
+                  >
+                    <TextRollLabel>Explore all</TextRollLabel>
+                    <ArrowUpRight className="arch-arrow-icon size-3.5" />
+                  </Link>
+                )}
+              </div>
+            </div>
+            <HairlineRule orientation="horizontal" origin="left" />
           </div>
         ) : (
-          <SectionHeader
-            align="between"
-            badge="Locations"
-            badgeIcon={<MapPin className="size-3.5" />}
-            title="Explore by Setting &amp; Site"
-            description="Select a pinned site on the map to open the residence dossier."
-            action={
-              showViewAllButton ? (
-                <Link
-                  href="/properties"
-                  className="hidden text-xs font-medium text-foreground underline underline-offset-4 hover:text-accent sm:inline-block"
-                >
-                  View Full Catalog
-                </Link>
-              ) : undefined
-            }
-            className="mb-10"
-          />
+          <div className="mb-10 space-y-6">
+            <SectionHeader
+              align="between"
+              badge="Locations"
+              badgeIcon={<MapPin className="size-3.5" />}
+              title="Explore by Setting &amp; Site"
+              description="Select a pinned site on the map to open the residence dossier."
+              action={
+                showViewAllButton ? (
+                  <Link
+                    href="/properties"
+                    className="arch-link-draw--rest arch-arrow-trigger arch-roll-trigger hidden items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent sm:inline-flex"
+                  >
+                    <TextRollLabel>View Full Catalog</TextRollLabel>
+                    <ArrowUpRight className="arch-arrow-icon size-3.5" />
+                  </Link>
+                ) : undefined
+              }
+            />
+            <HairlineRule orientation="horizontal" origin="left" />
+          </div>
         )}
-      </MotionReveal>
+      </div>
 
-      <MotionReveal
-        delay={0.08}
+      <ScrollApertureFrame
+        radiusPx={compact ? 4 : 0}
         className={compact ? "w-full px-5 sm:px-8 lg:px-14" : "w-full"}
       >
         {eager || shouldLoadMap ? (
@@ -178,7 +200,7 @@ export function PropertiesMapSection({
         ) : (
           <MapSectionSkeleton compact={compact} />
         )}
-      </MotionReveal>
+      </ScrollApertureFrame>
     </section>
   );
 }

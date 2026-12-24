@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
+import { Cormorant, Jost } from "next/font/google";
 import { PageLoader } from "@/components/layout/page-loader";
 import { PageLadderTransition } from "@/components/layout/page-ladder-transition";
 import { MotionRoot } from "@/components/motion/reveal";
@@ -13,16 +13,17 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+const bodySans = Jost({
   variable: "--font-instrument-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const displaySerif = Cormorant({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -96,8 +97,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        instrumentSans.variable,
-        cormorant.variable,
+        bodySans.variable,
+        displaySerif.variable,
         "font-sans"
       )}
     >

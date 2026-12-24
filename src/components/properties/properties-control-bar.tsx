@@ -73,7 +73,7 @@ export function PropertiesControlBar({
           <div
             role="group"
             aria-label="Catalog view mode"
-            className="grid w-full grid-cols-3 rounded-lg border border-border/80 bg-secondary/45 p-0.5 shadow-2xs sm:inline-flex sm:w-auto"
+            className="grid w-full grid-cols-3 rounded-xs border border-border/80 bg-secondary/45 p-0.5 sm:inline-flex sm:w-auto"
           >
             {(
               [
@@ -90,7 +90,7 @@ export function PropertiesControlBar({
                   onClick={() => onViewModeChange(id)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-8",
+                    "relative inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xs px-3 py-1 text-xs font-medium transition-colors sm:min-h-8",
                     isSelected
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -99,7 +99,7 @@ export function PropertiesControlBar({
                   {isSelected && (
                     <MotionLayoutPill
                       layoutId="catalog-view-mode-pill"
-                      className="bg-card shadow-xs"
+                      className="rounded-xs bg-card shadow-xs"
                     />
                   )}
                   <Icon className="relative z-10 size-3.5" />
@@ -148,7 +148,7 @@ export function PropertiesControlBar({
               <button
                 type="button"
                 onClick={onOpenSaveSearch}
-                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-primary bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground shadow-xs transition-all hover:opacity-92 active:scale-[0.98] sm:min-h-9 sm:w-auto"
+                className="arch-btn-wipe inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xs bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground sm:min-h-9 sm:w-auto"
               >
                 <Bell className="size-3.5" />
                 <span>Save Search</span>

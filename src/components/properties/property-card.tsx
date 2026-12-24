@@ -48,9 +48,7 @@ export const PropertyCard = memo(function PropertyCard({
   }, [property.images, property.image]);
 
   return (
-    <motion.article
-      whileHover={{ y: -3 }}
-      transition={MOTION_SPRING}
+    <article
       className={cn(
         "group flex h-full flex-col transition-colors duration-200",
         className
@@ -60,11 +58,11 @@ export const PropertyCard = memo(function PropertyCard({
       <div className="relative">
         <Link
           href={`/properties/${property.id}`}
-          className="block overflow-hidden rounded-xl border border-border/75 bg-muted shadow-xs"
+          className="block overflow-hidden rounded-xs border border-border/75 bg-muted transition-colors duration-300 group-hover:border-foreground/35 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
         >
           {parallax ? (
             <MotionParallax
-              yRange={[-16, 16]}
+              yRange={[-18, 18]}
               scaleRange={[1.1, 1.1]}
               className="w-full"
             >
@@ -78,6 +76,7 @@ export const PropertyCard = memo(function PropertyCard({
                 showCounter={false}
                 enableDrag={enableImageDrag}
                 priority={priority}
+                imageClassName="arch-media-zoom"
               />
             </MotionParallax>
           ) : (
@@ -91,6 +90,7 @@ export const PropertyCard = memo(function PropertyCard({
               showCounter={false}
               enableDrag={enableImageDrag}
               priority={priority}
+              imageClassName="arch-media-zoom"
             />
           )}
         </Link>
@@ -132,7 +132,7 @@ export const PropertyCard = memo(function PropertyCard({
               {property.purpose === "buy" ? "For acquisition" : "Private lease"}
               {property.type ? ` - ${property.type}` : ""}
             </span>
-            <span className="shrink-0 text-base font-semibold tracking-tight text-accent normal-case sm:text-lg">
+            <span className="shrink-0 font-heading text-lg font-normal tracking-[-0.015em] text-accent normal-case tabular-nums sm:text-xl">
               {property.formattedPrice}
             </span>
           </div>
@@ -164,14 +164,14 @@ export const PropertyCard = memo(function PropertyCard({
         <div className="mt-5">
           <Link
             href={`/properties/${property.id}`}
-            className="inline-flex items-center gap-2 border-b border-accent/70 pb-1.5 text-xs font-medium tracking-wide text-foreground transition-colors hover:border-foreground hover:text-accent"
+            className="arch-link-draw--rest arch-arrow-trigger inline-flex items-center gap-2 text-xs font-medium tracking-wide text-foreground hover:text-accent"
           >
-            View Residence
-            <ArrowUpRight className="size-3.5" />
+            <span>View Residence</span>
+            <ArrowUpRight className="arch-arrow-icon size-3.5" />
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 });
 

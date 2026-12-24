@@ -57,7 +57,7 @@ export function MotionReveal({
       {...(trigger === "view"
         ? {
             whileInView: target,
-            viewport: { once: true, amount: 0.12 },
+            viewport: { once: true, amount: "some" },
           }
         : {
             animate: target,
@@ -94,7 +94,7 @@ export function MotionStagger({
       {...(trigger === "view"
         ? {
             whileInView: "visible",
-            viewport: { once: true, amount: 0.1 },
+            viewport: { once: true, amount: "some" },
           }
         : {
             animate: "visible",
@@ -337,16 +337,27 @@ export function MotionHeroParallax({
     <section ref={heroRef} data-page-hero={dataPageHero} className={className}>
       <motion.div
         style={reducedMotion ? undefined : { y: bgY, scale: bgScale }}
-        className="pointer-events-none absolute inset-0 -z-10 transform-gpu will-change-transform"
+        className="pointer-events-none absolute inset-0 z-0 transform-gpu will-change-transform"
       >
         {background}
       </motion.div>
-      {overlays}
+      {overlays && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10"
+        >
+          {overlays}
+        </div>
+      )}
       <motion.div
         style={
           reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }
         }
-        className={cn("transform-gpu will-change-transform", contentClassName)}
+        className={cn(
+          "transform-gpu will-change-transform",
+          contentClassName,
+          "relative z-20"
+        )}
       >
         {children}
       </motion.div>
