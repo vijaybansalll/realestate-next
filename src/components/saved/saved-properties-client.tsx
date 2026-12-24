@@ -216,23 +216,24 @@ function SavedPropertiesContent() {
           </Link>
         }
         eyebrow={sharedPayload ? "Shared shortlist" : "Client portfolio"}
-        title={
-          sharedPayload ? (
-            <>
-              <span className="block">{sharedPayload.title}</span>
-              <span className="block text-[#F0C446]">
-                {sharedProperties.length}{" "}
-                {sharedProperties.length === 1 ? "Residence" : "Residences"}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="block">Saved</span>
-              <span className="block text-[#F0C446]">
-                Collection ({savedProperties.length})
-              </span>
-            </>
-          )
+        staggerLines={
+          sharedPayload
+            ? [
+                { text: sharedPayload.title },
+                {
+                  text: `${sharedProperties.length} ${
+                    sharedProperties.length === 1 ? "Residence" : "Residences"
+                  }`,
+                  className: "text-[#F0C446]",
+                },
+              ]
+            : [
+                { text: "Saved" },
+                {
+                  text: `Collection (${savedProperties.length})`,
+                  className: "text-[#F0C446]",
+                },
+              ]
         }
         description={
           sharedPayload

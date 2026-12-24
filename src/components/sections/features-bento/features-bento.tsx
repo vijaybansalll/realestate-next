@@ -7,11 +7,8 @@ import { ArrowUpRight } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { MotionParallax } from "@/components/motion/reveal";
-import {
-  ClipWipeFrame,
-  MaskLineReveal,
-  SectionScrollRail,
-} from "@/components/motion/scroll-choreography";
+import { SectionMasthead } from "@/components/common/section-masthead";
+import { ClipWipeFrame } from "@/components/motion/clip-wipe-frame";
 import { getRecentProperties } from "@/lib/recommendations";
 import { cn } from "@/lib/utils";
 
@@ -88,25 +85,12 @@ export function FeaturesBento() {
       aria-labelledby="bento-features-heading"
       className="relative w-full bg-background px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-28"
     >
-      <div className="mb-10 space-y-5 sm:mb-12 lg:mb-14">
-        <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <MaskLineReveal>
-              <h2
-                id="bento-features-heading"
-                className="font-heading text-[clamp(2.5rem,5vw,4.85rem)] leading-[0.9] font-light tracking-[-0.025em] text-foreground"
-              >
-                Signature Spaces
-              </h2>
-            </MaskLineReveal>
-          </div>
-          <p className="max-w-[38ch] text-sm leading-relaxed text-muted-foreground sm:text-[15px] lg:col-span-4 lg:col-start-9">
-            Six recent architectural studies presented at varied scales and
-            proportions.
-          </p>
-        </div>
-        <SectionScrollRail targetRef={sectionRef} />
-      </div>
+      <SectionMasthead
+        id="bento-features-heading"
+        title="Signature Spaces"
+        description="Six recent architectural studies presented at varied scales and proportions."
+        railRef={sectionRef}
+      />
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
         {galleryProperties.map((item, index) => {
@@ -136,9 +120,8 @@ export function FeaturesBento() {
                     className="relative block h-full w-full focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
                     <MotionParallax
-                      yRange={[slot.yRange[0], slot.yRange[1]]}
-                      scaleRange={[1.14, 1.14]}
-                      className="relative h-full w-full"
+                      yRange={[slot.yRange[0] * 0.65, slot.yRange[1] * 0.65]}
+                      className="relative h-full w-full scale-[1.08]"
                     >
                       <Image
                         src={coverImage}

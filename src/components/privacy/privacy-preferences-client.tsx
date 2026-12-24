@@ -32,12 +32,10 @@ export function PrivacyPreferencesClient() {
             Privacy &amp; consent
           </span>
         }
-        title={
-          <>
-            <span className="block">Consent &amp;</span>
-            <span className="block text-[#F0C446]">Privacy</span>
-          </>
-        }
+        staggerLines={[
+          { text: "Consent &" },
+          { text: "Privacy", className: "text-[#F0C446]" },
+        ]}
         description={`Understand what information ${siteConfig.name} collects and customize optional browsing, analytics, and alert preferences at any time.`}
       />
 

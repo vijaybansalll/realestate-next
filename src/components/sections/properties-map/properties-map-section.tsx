@@ -2,15 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/common";
-import {
-  HairlineRule,
-  MaskLineReveal,
-  ScrollApertureFrame,
-  TextRollLabel,
-} from "@/components/motion/scroll-choreography";
+import { EditorialLink } from "@/components/common/editorial-links";
+import { SectionMasthead } from "@/components/common/section-masthead";
+import { HairlineRule } from "@/components/motion/hairline-rule";
+import { ScrollApertureFrame } from "@/components/motion/clip-wipe-frame";
 import { cn } from "@/lib/utils";
 import type { Property, PropertyFilters } from "@/types";
 
@@ -127,33 +124,16 @@ export function PropertiesMapSection({
     >
       <div className="w-full px-5 sm:px-8 lg:px-14">
         {compact ? (
-          <div className="mb-10 space-y-6">
-            <div className="grid grid-cols-1 items-end gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                <MaskLineReveal>
-                  <h2 className="font-heading text-[clamp(2.75rem,5.2vw,5rem)] leading-[0.9] font-light tracking-[-0.025em] text-foreground">
-                    Locations Atlas
-                  </h2>
-                </MaskLineReveal>
-              </div>
-              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:col-span-5 lg:col-start-8">
-                <p className="max-w-[34ch] text-[15px] leading-relaxed text-muted-foreground">
-                  Select any pinned residence to inspect its architectural
-                  dossier, setting, and local context.
-                </p>
-                {showViewAllButton && (
-                  <Link
-                    href="/properties"
-                    className="arch-link-draw--rest arch-arrow-trigger arch-roll-trigger inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent"
-                  >
-                    <TextRollLabel>Explore all</TextRollLabel>
-                    <ArrowUpRight className="arch-arrow-icon size-3.5" />
-                  </Link>
-                )}
-              </div>
-            </div>
-            <HairlineRule orientation="horizontal" origin="left" />
-          </div>
+          <SectionMasthead
+            title="Locations Atlas"
+            description="Select any pinned residence to inspect its architectural dossier, setting, and local context."
+            action={
+              showViewAllButton ? (
+                <EditorialLink href="/properties">Explore all</EditorialLink>
+              ) : undefined
+            }
+            className="mb-10 sm:mb-10 lg:mb-10"
+          />
         ) : (
           <div className="mb-10 space-y-6">
             <SectionHeader
@@ -164,13 +144,12 @@ export function PropertiesMapSection({
               description="Select a pinned site on the map to open the residence dossier."
               action={
                 showViewAllButton ? (
-                  <Link
+                  <EditorialLink
                     href="/properties"
-                    className="arch-link-draw--rest arch-arrow-trigger arch-roll-trigger hidden items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent sm:inline-flex"
+                    className="hidden sm:inline-flex"
                   >
-                    <TextRollLabel>View Full Catalog</TextRollLabel>
-                    <ArrowUpRight className="arch-arrow-icon size-3.5" />
-                  </Link>
+                    View Full Catalog
+                  </EditorialLink>
                 ) : undefined
               }
             />

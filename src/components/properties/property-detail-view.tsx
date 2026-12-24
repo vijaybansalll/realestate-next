@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, ArrowLeft } from "lucide-react";
 import type { Property } from "@/types";
 import { MotionAccordion } from "@/components/motion/reveal";
+import { StaggerTitle } from "@/components/motion/scroll-choreography";
 import { PropertyGridGallery } from "@/components/properties/property-grid-gallery";
 import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
 import { PropertyCard } from "@/components/properties/property-card";
@@ -114,9 +115,13 @@ export function PropertyDetailView({
               />
             </div>
 
-            <h1 className="font-heading text-[clamp(2.65rem,5.4vw,5rem)] leading-[0.92] font-light tracking-[-0.025em] text-foreground">
-              {property.title}
-            </h1>
+            <StaggerTitle
+              as="h1"
+              active={true}
+              delay={0.08}
+              text={property.title}
+              className="font-heading text-[clamp(2.65rem,5.4vw,5rem)] leading-[0.92] font-light tracking-[-0.025em] text-foreground"
+            />
 
             <a
               href="#property-location-map"

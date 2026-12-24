@@ -30,12 +30,10 @@ export function PropertiesHeader({ totalCount }: PropertiesHeaderProps) {
         </nav>
       }
       eyebrow={`The ${siteConfig.name} collection`}
-      title={
-        <>
-          <span className="block">Residences &amp;</span>
-          <span className="block text-[#F0C446]">Private Estates</span>
-        </>
-      }
+      staggerLines={[
+        { text: "Residences &" },
+        { text: "Private Estates", className: "text-[#F0C446]" },
+      ]}
       description="Architecturally considered homes across Canada, selected for material craft, natural light, and enduring setting."
       rightSlot={
         <div className="flex items-end gap-3 text-left">

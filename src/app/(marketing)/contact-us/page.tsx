@@ -52,12 +52,10 @@ export default function ContactUsPage() {
           </Link>
         }
         eyebrow="Private advisory"
-        title={
-          <>
-            <span className="block">A considered way</span>
-            <span className="block text-[#F0C446]">to find home.</span>
-          </>
-        }
+        staggerLines={[
+          { text: "A considered way" },
+          { text: "to find home.", className: "text-[#F0C446]" },
+        ]}
         description="Speak with a principal advisor about a private showing, an off-market acquisition, or the right site for your next chapter."
       />
 

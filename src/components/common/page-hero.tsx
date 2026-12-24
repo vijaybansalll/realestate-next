@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { MotionHeroParallax } from "@/components/motion/reveal";
+import {
+  StaggerTitle,
+  type StaggerTitleLine,
+} from "@/components/motion/scroll-choreography";
 import { cn } from "@/lib/utils";
 
 export interface PageHeroProps {
@@ -8,7 +12,8 @@ export interface PageHeroProps {
   imageAlt: string;
   topSlot?: ReactNode;
   eyebrow?: ReactNode;
-  title: ReactNode;
+  title?: ReactNode;
+  staggerLines?: StaggerTitleLine[];
   description?: ReactNode;
   rightSlot?: ReactNode;
   className?: string;
@@ -23,6 +28,7 @@ export function PageHero({
   topSlot,
   eyebrow,
   title,
+  staggerLines,
   description,
   rightSlot,
   className,
@@ -87,14 +93,44 @@ export function PageHero({
               {eyebrow}
             </div>
           )}
-          <h1
-            className={cn(
-              "font-heading text-[clamp(2.85rem,6.4vw,6.1rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#FAF8F3]",
-              headingClassName
-            )}
-          >
-            {title}
-          </h1>
+          {staggerLines && staggerLines.length > 0 ? (
+            <StaggerTitle
+              as="h1"
+              mode="chars"
+              active={true}
+              delay={0.08}
+              stagger={0.026}
+              duration={0.8}
+              lines={staggerLines}
+              className={cn(
+                "text-left font-heading text-[clamp(2.85rem,6.4vw,6.1rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#FAF8F3]",
+                headingClassName
+              )}
+            />
+          ) : typeof title === "string" ? (
+            <StaggerTitle
+              as="h1"
+              mode="words"
+              active={true}
+              delay={0.08}
+              stagger={0.055}
+              duration={0.82}
+              text={title}
+              className={cn(
+                "text-left font-heading text-[clamp(2.85rem,6.4vw,6.1rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#FAF8F3]",
+                headingClassName
+              )}
+            />
+          ) : (
+            <h1
+              className={cn(
+                "text-left font-heading text-[clamp(2.85rem,6.4vw,6.1rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#FAF8F3]",
+                headingClassName
+              )}
+            >
+              {title}
+            </h1>
+          )}
         </div>
 
         {hasRightColumn && (

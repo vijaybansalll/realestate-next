@@ -1,15 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { EditorialLink } from "@/components/common/editorial-links";
 import {
   ClipWipeFrame,
-  HairlineRule,
   ScrollDepthLayer,
-  ScrollWordReveal,
-  TextRollLabel,
-} from "@/components/motion/scroll-choreography";
+} from "@/components/motion/clip-wipe-frame";
+import { HairlineRule } from "@/components/motion/hairline-rule";
+import { ScrollWordReveal } from "@/components/motion/scroll-word-reveal";
 
 export function StudioManifesto() {
   return (
@@ -44,13 +42,9 @@ export function StudioManifesto() {
                 private site commissions with discretion and direct principal
                 access.
               </p>
-              <Link
-                href="/properties"
-                className="arch-link-draw--rest arch-arrow-trigger arch-roll-trigger inline-flex items-center gap-2 text-xs font-medium tracking-wide text-foreground hover:text-accent"
-              >
-                <TextRollLabel>Browse the monograph</TextRollLabel>
-                <ArrowUpRight className="arch-arrow-icon size-3.5" />
-              </Link>
+              <EditorialLink href="/properties">
+                Browse the monograph
+              </EditorialLink>
             </div>
           </div>
         </div>

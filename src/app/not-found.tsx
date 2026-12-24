@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { HairlineRule } from "@/components/motion/scroll-choreography";
+import {
+  HairlineRule,
+  StaggerTitle,
+} from "@/components/motion/scroll-choreography";
 
 export default function NotFound() {
   return (
@@ -11,9 +14,15 @@ export default function NotFound() {
       </div>
 
       <div className="my-16 max-w-4xl">
-        <p className="font-heading text-[clamp(6rem,19vw,15rem)] leading-[0.82] font-light tracking-[-0.03em] text-[#f0c446] tabular-nums">
-          404
-        </p>
+        <StaggerTitle
+          as="p"
+          mode="chars"
+          active={true}
+          stagger={0.075}
+          duration={0.9}
+          text="404"
+          className="font-heading text-[clamp(6rem,19vw,15rem)] leading-[0.82] font-light tracking-[-0.03em] text-[#f0c446] tabular-nums"
+        />
 
         <HairlineRule
           orientation="horizontal"
@@ -22,9 +31,14 @@ export default function NotFound() {
           className="mt-8 max-w-xl"
         />
 
-        <h1 className="mt-8 font-heading text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.96] font-light tracking-[-0.025em] text-[#f5f4f0]">
-          This residence page could not be found.
-        </h1>
+        <StaggerTitle
+          as="h1"
+          active={true}
+          delay={0.22}
+          stagger={0.055}
+          text="This residence page could not be found."
+          className="mt-8 font-heading text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.96] font-light tracking-[-0.025em] text-[#f5f4f0]"
+        />
 
         <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-[#a8a69e]">
           The architectural listing or route you requested may have been moved

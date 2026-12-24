@@ -289,10 +289,7 @@ export function MotionParallax({
     >
       <motion.div
         style={reducedMotion ? undefined : scaleRange ? { y, scale } : { y }}
-        className={cn(
-          "h-full w-full transform-gpu will-change-transform",
-          innerClassName
-        )}
+        className={cn("h-full w-full", innerClassName)}
       >
         {children}
       </motion.div>
@@ -337,7 +334,7 @@ export function MotionHeroParallax({
     <section ref={heroRef} data-page-hero={dataPageHero} className={className}>
       <motion.div
         style={reducedMotion ? undefined : { y: bgY, scale: bgScale }}
-        className="pointer-events-none absolute inset-0 z-0 transform-gpu will-change-transform"
+        className="pointer-events-none absolute inset-0 z-0"
       >
         {background}
       </motion.div>
@@ -353,11 +350,7 @@ export function MotionHeroParallax({
         style={
           reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }
         }
-        className={cn(
-          "transform-gpu will-change-transform",
-          contentClassName,
-          "relative z-20"
-        )}
+        className={cn(contentClassName, "relative z-20")}
       >
         {children}
       </motion.div>

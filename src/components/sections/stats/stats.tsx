@@ -127,7 +127,7 @@ function AnimatedStatNumber({
         initial={{ opacity: 0.2, y: "100%" }}
         animate={active ? { opacity: 1, y: "0%" } : { opacity: 0.2, y: "100%" }}
         transition={{ duration: 0.78, delay, ease: COUNT_UP_EASE }}
-        className="inline-block font-heading text-[clamp(4rem,9vw,8.25rem)] leading-[0.86] font-light tracking-[-0.03em] text-foreground tabular-nums will-change-transform"
+        className="inline-block font-heading text-[clamp(4rem,9vw,8.25rem)] leading-[0.86] font-light tracking-[-0.03em] text-foreground tabular-nums"
       >
         {display}
       </motion.span>
@@ -225,7 +225,7 @@ export function Stats({ stats }: StatsProps) {
                 ? undefined
                 : { y: index === 1 ? colCenterY : colOuterY }
             }
-            className="relative flex flex-col justify-between py-8 text-left will-change-transform md:col-span-4 md:px-8 md:py-12 md:first:pl-0 md:last:pr-0"
+            className="relative flex flex-col justify-between py-8 text-left md:col-span-4 md:px-8 md:py-12 md:first:pl-0 md:last:pr-0"
           >
             {index > 0 && (
               <>

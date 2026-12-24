@@ -1,28 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Logo } from "@/components/layout/logo";
-import { EASE_OUT } from "@/lib/ease";
 import { streamMp4BitmapsInWorker } from "@/lib/mp4-frames";
 import { setChromeHidden } from "@/lib/transition-chrome";
-import { cn } from "@/lib/utils";
+import {
+  PRELOADER_RUNG_DELAY,
+  WalkthroughPreloader,
+} from "./walkthrough-preloader";
+import { WalkthroughMasthead } from "./walkthrough-masthead";
 
 const WALKTHROUGH_VIDEO = "/video/home-walkthrough.mp4";
 const MAX_BITMAP_CACHE_DESKTOP = 240;
 const MAX_BITMAP_CACHE_MOBILE = 72;
 const SCROLL_SMOOTHING_RATE = 45; // Time-based exponential rate (1/s) used when native scroll runs without Lenis
-const PRELOADER_RUNGS = 5;
-const PRELOADER_RUNG_DELAY = 0.1;
-const PRELOADER_RUNG_STAGGER = 0.055;
-const PRELOADER_RUNG_DURATION = 0.64;
-const PRELOADER_LADDER_EASE = [0.76, 0, 0.24, 1] as const;
 const HERO_OPEN_EASE = [0.22, 1, 0.36, 1] as const;
 
 let hasCompletedInitialHeroEntry = false;
@@ -48,20 +40,6 @@ export function HouseWalkthrough() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const headlineParallaxY = useTransform(walkthroughProgress, [0, 1], [0, -68]);
-  const headlineScale = useTransform(
-    walkthroughProgress,
-    [0, 0.85, 1],
-    [1, 0.96, 0.92]
-  );
-  const headlineParallaxOpacity = useTransform(
-    walkthroughProgress,
-    [0, 0.72, 1],
-    [1, 0.92, 0.18]
-  );
-  const frameExitDim = useTransform(walkthroughProgress, [0.78, 1], [0, 0.35]);
-  const scrollCueOpacity = useTransform(walkthroughProgress, [0, 0.09], [1, 0]);
-  const scrollCueY = useTransform(walkthroughProgress, [0, 0.09], [0, 10]);
   const [loadProgress, setLoadProgress] = useState(() =>
     hasCompletedInitialHeroEntry ? 100 : 10
   );
@@ -589,78 +567,12 @@ export function HouseWalkthrough() {
   return (
     <>
       {!preloaderDismissed && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-label="Loading"
-          className={cn(
-            "fixed inset-0 z-210 touch-none overscroll-none",
-            isHeroReady ? "pointer-events-none" : "pointer-events-auto"
-          )}
-        >
-          {/* 5 architectural ladder columns that open upward sequentially when loaded */}
-          <div className="grid h-full w-full grid-cols-5 overflow-hidden">
-            {Array.from({ length: PRELOADER_RUNGS }, (_, index) => {
-              const isLastRung = index === PRELOADER_RUNGS - 1;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ y: "0%" }}
-                  animate={{ y: isHeroReady ? "-100%" : "0%" }}
-                  transition={{
-                    duration: prefersReducedMotion
-                      ? 0.14
-                      : PRELOADER_RUNG_DURATION,
-                    delay:
-                      isHeroReady && !prefersReducedMotion
-                        ? PRELOADER_RUNG_DELAY + index * PRELOADER_RUNG_STAGGER
-                        : 0,
-                    ease: PRELOADER_LADDER_EASE,
-                  }}
-                  onAnimationComplete={() => {
-                    if (isHeroReady && isLastRung) {
-                      setPreloaderDismissed(true);
-                    }
-                  }}
-                  className="relative h-full w-full transform-gpu bg-card will-change-transform"
-                >
-                  {isHeroReady && (
-                    <>
-                      {index > 0 && (
-                        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-px bg-border" />
-                      )}
-                      {index < PRELOADER_RUNGS - 1 && (
-                        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-border" />
-                      )}
-                      <div className="absolute inset-x-0 top-0 h-0.5 bg-accent/70" />
-                      <div className="absolute inset-x-0 bottom-0 h-0.5 bg-accent/40" />
-                    </>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Minimal Initial Preloader: Website Logo + Progress Bar Only */}
-          <motion.div
-            aria-hidden={isHeroReady}
-            initial={false}
-            animate={{ opacity: isHeroReady ? 0 : 1 }}
-            transition={{ duration: 0.14, ease: EASE_OUT }}
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6"
-          >
-            <Logo className="h-auto text-[2rem] text-foreground sm:text-[2.5rem]" />
-
-            <div className="mt-8 h-0.5 w-44 overflow-hidden bg-border sm:w-56">
-              <div
-                className="h-full w-full origin-left bg-accent transition-transform duration-200 ease-out"
-                style={{
-                  transform: `scaleX(${Math.max(0.08, loadProgress / 100)})`,
-                }}
-              />
-            </div>
-          </motion.div>
-        </div>
+        <WalkthroughPreloader
+          isHeroReady={isHeroReady}
+          loadProgress={loadProgress}
+          prefersReducedMotion={Boolean(prefersReducedMotion)}
+          onComplete={() => setPreloaderDismissed(true)}
+        />
       )}
 
       <section
@@ -707,121 +619,11 @@ export function HouseWalkthrough() {
             />
           </motion.div>
 
-          {/* Top Black Overlay Gradient Behind Transparent Header */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
+          <WalkthroughMasthead
+            walkthroughProgress={walkthroughProgress}
+            isHeroReady={isHeroReady}
+            prefersReducedMotion={Boolean(prefersReducedMotion)}
           />
-
-          {/* Subtle Bottom Contrast Scrim Behind Editorial Masthead */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[54%] bg-linear-to-t from-black/84 via-black/34 to-transparent"
-          />
-
-          {/* Scroll-linked aperture fade easing hero into the monograph (always below z-20 content) */}
-          {!prefersReducedMotion && (
-            <motion.div
-              aria-hidden="true"
-              style={{ opacity: frameExitDim }}
-              className="will-change-opacity pointer-events-none absolute inset-0 z-10 bg-black"
-            />
-          )}
-
-          {/* Sleek Luxury Editorial Title Block (Preserves Walkthrough Scrub & Parallax) */}
-          <motion.div
-            style={
-              prefersReducedMotion
-                ? undefined
-                : {
-                    y: headlineParallaxY,
-                    scale: headlineScale,
-                    opacity: headlineParallaxOpacity,
-                  }
-            }
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 grid transform-gpu grid-cols-1 items-end gap-4 px-5 pb-8 will-change-transform sm:gap-6 sm:px-8 sm:pb-14 md:grid-cols-12 md:gap-8 lg:px-14 lg:pb-16"
-          >
-            <motion.div
-              initial={false}
-              animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : {
-                      opacity: isHeroReady ? 1 : 0,
-                      y: isHeroReady ? 0 : 28,
-                    }
-              }
-              transition={{
-                duration: 0.9,
-                delay: PRELOADER_RUNG_DELAY + 0.16,
-                ease: HERO_OPEN_EASE,
-              }}
-              className="md:col-span-8"
-            >
-              <div
-                aria-hidden="true"
-                className="mb-5 h-px w-12 bg-[#F0C446]/80 sm:mb-6 sm:w-16"
-              />
-              <h1 className="text-left font-heading text-[clamp(3.15rem,7.6vw,7.4rem)] leading-[0.88] font-light tracking-[-0.025em] text-[#FAF8F3]">
-                <span className="block">Custom Home</span>
-                <span className="block text-[#F0C446]">Builders</span>
-              </h1>
-            </motion.div>
-
-            <motion.div
-              initial={false}
-              animate={
-                prefersReducedMotion
-                  ? { opacity: 1 }
-                  : {
-                      opacity: isHeroReady ? 1 : 0,
-                      y: isHeroReady ? 0 : 18,
-                    }
-              }
-              transition={{
-                duration: 0.78,
-                delay: PRELOADER_RUNG_DELAY + 0.3,
-                ease: HERO_OPEN_EASE,
-              }}
-              className="flex flex-col items-start gap-5 md:col-span-4 md:border-l md:border-white/20 md:pb-1 md:pl-8"
-            >
-              <p className="max-w-[29ch] text-[13.5px] leading-[1.68] font-light tracking-[0.015em] text-white/82 sm:text-[15px]">
-                Canadian architectural residences crafted for natural light,
-                honest timber, and enduring setting.
-              </p>
-
-              {/* Quiet horizontal scroll cue that fades as walkthrough begins */}
-              {!prefersReducedMotion && (
-                <motion.div
-                  aria-hidden="true"
-                  style={{ opacity: scrollCueOpacity, y: scrollCueY }}
-                  className="hidden items-center gap-3 text-[11px] font-light tracking-[0.22em] text-white/75 uppercase sm:flex"
-                >
-                  <span>Scroll to explore</span>
-                  <span className="relative block h-px w-12 overflow-hidden bg-white/25">
-                    <motion.span
-                      animate={{ x: ["-100%", "100%"] }}
-                      transition={{
-                        duration: 1.9,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      className="block h-full w-1/2 bg-[#F0C446]"
-                    />
-                  </span>
-                </motion.div>
-              )}
-            </motion.div>
-          </motion.div>
-
-          {/* Walkthrough scroll progress hairline */}
-          {!prefersReducedMotion && (
-            <motion.div
-              aria-hidden="true"
-              style={{ scaleX: walkthroughProgress }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[2px] origin-left bg-[#F0C446]/85 will-change-transform"
-            />
-          )}
         </div>
       </section>
     </>

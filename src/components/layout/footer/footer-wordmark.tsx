@@ -115,18 +115,18 @@ export function FooterWordmark() {
                       </span>
                     ) : (
                       <motion.span
-                        initial={{ y: "112%", rotate: 3, opacity: 0.001 }}
+                        initial={{ y: "112%", opacity: 0.001 }}
                         animate={
                           inView
-                            ? { y: "0%", rotate: 0, opacity: 1 }
-                            : { y: "112%", rotate: 3, opacity: 0.001 }
+                            ? { y: "0%", opacity: 1 }
+                            : { y: "112%", opacity: 0.001 }
                         }
                         transition={{
-                          duration: 0.92,
-                          delay: glyph.index * 0.048,
+                          duration: 0.78,
+                          delay: glyph.index * 0.042,
                           ease: ARCH_EASE,
                         }}
-                        className={`inline-block will-change-transform ${
+                        className={`inline-block ${
                           glyph.accent ? "text-accent" : "text-foreground"
                         }`}
                       >
