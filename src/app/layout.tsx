@@ -9,6 +9,7 @@ import {
   THEME_INIT_SCRIPT,
 } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { Agentation } from "agentation";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -117,6 +118,7 @@ export default function RootLayout({
             </Suspense>
             {children}
             <Toaster />
+            {process.env.NODE_ENV === "development" && <Agentation />}
           </MotionRoot>
         </ThemeProvider>
       </body>

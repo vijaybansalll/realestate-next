@@ -4,9 +4,8 @@ import { StudioManifesto } from "@/components/sections/studio-manifesto/studio-m
 import { Stats } from "@/components/sections/stats/stats";
 import { FeaturedProperties } from "@/components/sections/featured-properties/featured-properties";
 import { ResidenceIndex } from "@/components/sections/residence-index/residence-index";
-import { FeaturesBento } from "@/components/sections/features-bento/features-bento";
+import { PlatformShowcase } from "@/components/stageshow/platform-showcase";
 import { PropertiesMapSection } from "@/components/sections/properties-map/properties-map-section";
-import { MaterialCraft } from "@/components/sections/material-craft/material-craft";
 import { CTA } from "@/components/sections/cta/cta";
 import { siteConfig } from "@/config/site";
 import { buildHomeGraphJsonLd, serializeJsonLd } from "@/lib/seo";
@@ -54,7 +53,7 @@ export default function Home() {
 
       <ResidenceIndex />
 
-      <FeaturesBento />
+      <PlatformShowcase />
 
       <PropertiesMapSection
         id="locations-map"
@@ -63,8 +62,6 @@ export default function Home() {
         showPropertyList={false}
         className="py-20 sm:py-28 lg:py-32"
       />
-
-      <MaterialCraft />
 
       <CTA />
     </main>

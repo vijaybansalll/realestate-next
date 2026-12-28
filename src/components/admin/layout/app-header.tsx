@@ -1,12 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { AppBreadcrumbs } from "./app-breadcrumbs";
 import { CustomSidebarTrigger } from "./custom-sidebar-trigger";
 import { navLinks } from "./app-shared";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { LayoutGridIcon, BuildingIcon } from "lucide-react";
+import {
+  LayoutGridIcon,
+  BuildingIcon,
+  ExternalLink,
+  Plus,
+} from "lucide-react";
 
 export function AppHeader({ pathname }: { pathname?: string }) {
   let activeItem = navLinks.find((item) => item.path === pathname);
@@ -29,7 +35,7 @@ export function AppHeader({ pathname }: { pathname?: string }) {
   return (
     <header
       className={cn(
-        "flex items-center justify-between gap-2 border-b border-border/60 pb-3"
+        "sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border/80 bg-background/90 pb-0 backdrop-blur-xl"
       )}
     >
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -40,7 +46,27 @@ export function AppHeader({ pathname }: { pathname?: string }) {
         />
         <AppBreadcrumbs page={activeItem} />
       </div>
-      <ThemeToggle />
+
+      <div className="flex shrink-0 items-center gap-2">
+        <Link
+          href="/"
+          target="_blank"
+          className="hidden h-8 items-center gap-1.5 rounded-[5px] border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
+        >
+          <span>Live site</span>
+          <ExternalLink className="size-3" />
+        </Link>
+
+        <Link
+          href="/admin/properties/new"
+          className="hidden h-8 items-center gap-1.5 rounded-[5px] bg-foreground px-3 text-xs font-medium text-background transition-colors hover:bg-accent hover:text-accent-foreground md:inline-flex"
+        >
+          <Plus className="size-3.5" />
+          <span>New listing</span>
+        </Link>
+
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

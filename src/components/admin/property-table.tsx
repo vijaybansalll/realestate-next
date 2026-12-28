@@ -194,24 +194,26 @@ export function PropertyTable({
   };
 
   return (
-    // <Card className="border-transparent! bg-transparent! p-0! md:border-neutral-200 md:bg-white md:p-4 md:shadow-md md:dark:border-neutral-800 md:dark:bg-neutral-900/60 md:dark:shadow-xl">
-    //   <CardContent className="space-y-4 border-transparent! bg-transparent! p-0!">
-    <>
+    <div className="space-y-4">
       {/* Filters and Search Bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[8px] border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
           <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by title, address, or location..."
-            className="pl-9 text-xs sm:text-sm"
+            className="h-9 rounded-[5px] pl-9 text-xs sm:text-sm"
           />
         </div>
 
-        <div className="flex max-w-full flex-wrap items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
+          <span className="hidden text-xs text-muted-foreground tabular-nums md:inline">
+            {filteredProperties.length} result
+            {filteredProperties.length === 1 ? "" : "s"}
+          </span>
           {/* Purpose Filter Pills */}
-          <div className="inline-flex rounded-lg border border-border bg-secondary/50 p-1">
+          <div className="inline-flex rounded-[6px] border border-border bg-secondary/50 p-0.5">
             {["all", "buy", "rent"].map((purpose) => {
               const isSelected = purposeFilter === purpose;
               return (
@@ -624,8 +626,6 @@ export function PropertyTable({
           </AnimatePresence>
         </div>
       )}
-    </>
-    //    </CardContent>
-    // </Card>
+    </div>
   );
 }

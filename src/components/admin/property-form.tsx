@@ -775,25 +775,25 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 pb-12">
+    <form onSubmit={handleSubmit} className="space-y-6 pb-20">
       <AdminPageHeader
         backHref="/admin/properties"
-        backLabel="Back to Properties Directory"
+        backLabel="Back to Properties"
         icon={<BuildingIcon className="size-4" />}
         title={
           mode === "edit"
-            ? `Edit Listing: ${formData.title || "Estate"}`
-            : "Add New Estate Listing"
+            ? `Edit: ${formData.title || "Estate"}`
+            : "Add New Listing"
         }
-        badge={mode === "edit" ? "Edit Mode" : "New Listing"}
-        description="Set core details, pricing, location pin, and gallery media."
+        badge={mode === "edit" ? "Edit Mode" : "Draft"}
+        description="Complete details, pricing, location pin, and gallery media."
         actions={
           <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
             <Link
               href="/admin/properties"
               className={cn(
                 buttonVariants({ variant: "outline", size: "sm" }),
-                "h-9 justify-center text-xs"
+                "h-9 justify-center rounded-[5px] text-xs"
               )}
             >
               Cancel
@@ -803,22 +803,67 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
               type="submit"
               variant="primary"
               disabled={isSubmitting || isUploading}
-              className="h-9 cursor-pointer justify-center gap-1.5 text-xs font-semibold"
+              className="h-9 cursor-pointer justify-center gap-1.5 rounded-[5px] px-4 text-xs font-medium"
             >
               {isSubmitting ? (
                 <>
                   <Loader2Icon className="size-3.5 animate-spin" />
-                  Saving...
+                  Saving…
                 </>
               ) : mode === "edit" ? (
                 "Save Changes"
               ) : (
-                "Publish Property"
+                "Publish Listing"
               )}
             </Button>
           </div>
         }
       />
+
+      {/* Live Listing Readiness Strip */}
+      <div className="flex flex-col justify-between gap-3 rounded-[8px] border border-border bg-card px-4 py-3 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          {[
+            { label: "Title", done: Boolean(formData.title?.trim()) },
+            { label: "Location", done: Boolean(formData.location?.trim()) },
+            { label: "Price", done: Number(formData.price) > 0 },
+            {
+              label: `Photos (${Array.isArray(formData.images) ? formData.images.length : formData.image ? 1 : 0})`,
+              done:
+                (Array.isArray(formData.images) &&
+                  formData.images.length > 0) ||
+                Boolean(formData.image),
+            },
+          ].map((item) => (
+            <span
+              key={item.label}
+              className={cn(
+                "inline-flex items-center gap-1.5 font-medium",
+                item.done ? "text-foreground" : "text-muted-foreground"
+              )}
+            >
+              <span
+                className={cn(
+                  "size-2 rounded-full transition-colors",
+                  item.done ? "bg-accent" : "bg-border"
+                )}
+              />
+              {item.label}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2.5 text-xs">
+          <span className="rounded-full border border-border bg-secondary/60 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+            {formData.purpose === "rent" ? "For Lease" : "For Sale"}
+          </span>
+          <span className="font-semibold text-foreground tabular-nums">
+            {Number(formData.price) > 0
+              ? `${getCurrencySymbol(formData.currency ?? "CAD")}${Number(formData.price).toLocaleString()}`
+              : "No price set"}
+          </span>
+        </div>
+      </div>
 
       {/* Database Save Failure Alert Banner */}
       {saveErrorBanner && (
@@ -1000,12 +1045,17 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         {/* LEFT TWO COLUMNS: Essentials, Media & Location */}
         <div className="space-y-6 lg:col-span-2">
           {/* SECTION 1: ESSENTIALS, PRICE & OVERVIEW */}
-          <Card className="border-border bg-card shadow-none">
+          <Card className="rounded-[8px] border-border bg-card shadow-none">
             <CardHeader className="border-b border-border pb-3">
-              <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
-                <BuildingIcon className="size-4 text-accent" />
-                Essentials &amp; Pricing
-              </CardTitle>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
+                  <BuildingIcon className="size-4 text-accent" />
+                  Essentials &amp; Pricing
+                </CardTitle>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  01
+                </span>
+              </div>
               <CardDescription className="text-xs text-muted-foreground">
                 Property name, address, category, asking price, and overview.
               </CardDescription>
@@ -1195,7 +1245,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           </Card>
 
           {/* SECTION 2: MEDIA GALLERY & COVER SELECTION */}
-          <Card className="border-border bg-card shadow-none">
+          <Card className="rounded-[8px] border-border bg-card shadow-none">
             <CardHeader className="border-b border-border pb-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -1208,13 +1258,18 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                     thumbnails; the first frame is the public cover image.
                   </CardDescription>
                 </div>
-                <Badge
-                  variant="outline"
-                  className="self-start border-border text-xs text-muted-foreground sm:self-auto"
-                >
-                  {currentImages.length}{" "}
-                  {currentImages.length === 1 ? "Image" : "Images"}
-                </Badge>
+                <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <Badge
+                    variant="outline"
+                    className="border-border text-xs text-muted-foreground"
+                  >
+                    {currentImages.length}{" "}
+                    {currentImages.length === 1 ? "Image" : "Images"}
+                  </Badge>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    02
+                  </span>
+                </div>
               </div>
             </CardHeader>
 
@@ -1790,8 +1845,87 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
           </MotionAccordion>
         </div>
 
-        {/* RIGHT COLUMN: Amenities */}
+        {/* RIGHT COLUMN: Live Preview Card & Amenities */}
         <div className="space-y-6">
+          {/* LIVE PUBLIC LISTING PREVIEW */}
+          <div className="overflow-hidden rounded-[8px] border border-border bg-card lg:sticky lg:top-20">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+              <span className="text-[11px] font-medium tracking-[0.06em] text-muted-foreground uppercase">
+                Live Card Preview
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-accent">
+                <span className="size-1.5 rounded-full bg-accent" />
+                Auto-sync
+              </span>
+            </div>
+
+            <div className="p-3.5">
+              <div className="overflow-hidden rounded-[6px] border border-border bg-background">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
+                  {currentImages[0] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={currentImages[0]}
+                      alt={formData.title || "Listing cover preview"}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-muted-foreground">
+                      <ImageIcon className="size-6 opacity-40" />
+                      <span className="text-[11px]">Cover photo preview</span>
+                    </div>
+                  )}
+                  <div className="pointer-events-none absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase backdrop-blur-sm">
+                      {formData.purpose === "rent" ? "For Lease" : "For Sale"}
+                    </span>
+                    {formData.featured && (
+                      <span className="rounded-full bg-[#f0c446] px-2 py-0.5 text-[10px] font-medium text-[#0b0b0a]">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="truncate font-heading text-lg leading-tight text-foreground">
+                      {formData.title?.trim() || "Untitled Residence"}
+                    </p>
+                    <span className="shrink-0 text-xs font-semibold text-foreground tabular-nums">
+                      {formData.formattedPrice?.trim() ||
+                        (Number(formData.price) > 0
+                          ? `${getCurrencySymbol(formData.currency ?? "CAD")}${Number(formData.price).toLocaleString()}`
+                          : "—")}
+                    </span>
+                  </div>
+                  <p className="mt-1 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                    <MapPin className="size-3 shrink-0 text-accent" />
+                    <span className="truncate">
+                      {formData.location?.trim() || "Location not set"}
+                    </span>
+                  </p>
+                  <div className="mt-3 flex items-center gap-3.5 border-t border-border/70 pt-2.5 text-[11px] text-muted-foreground tabular-nums">
+                    <span className="inline-flex items-center gap-1">
+                      <Bed className="size-3" />
+                      {formData.bedrooms || formData.bhk || 1} Beds
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Bath className="size-3" />
+                      {formData.bathrooms || 1} Baths
+                    </span>
+                    {Number(formData.homeAreaSqM) > 0 && (
+                      <span className="inline-flex items-center gap-1">
+                        <Maximize2 className="size-3" />
+                        {formData.homeAreaSqM} m²
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* COLLAPSIBLE AMENITIES CHECKLIST */}
           <MotionAccordion
             defaultOpen
@@ -1854,29 +1988,39 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         </div>
       </div>
 
-      {/* Bottom Action Footer */}
-      <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href="/admin/properties"
-          className={cn(
-            buttonVariants({ variant: "outline", size: "sm" }),
-            "h-10 w-full justify-center text-xs sm:h-9 sm:w-auto"
-          )}
-        >
-          Cancel and Return
-        </Link>
+      {/* Sticky Bottom Publish Bar */}
+      <div className="sticky bottom-3 z-20 flex flex-col-reverse gap-2.5 rounded-[8px] border border-border/90 bg-card/95 px-4 py-3 shadow-[0_14px_38px_-14px_rgba(11,11,10,0.28)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground sm:justify-start">
+          <Link
+            href="/admin/properties"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "h-9 rounded-[5px] px-3.5 text-xs"
+            )}
+          >
+            Cancel
+          </Link>
+          <span className="hidden truncate sm:inline">
+            {formData.title?.trim() || "Untitled listing"}
+          </span>
+        </div>
 
         <Button
           type="submit"
           variant="primary"
           disabled={isSubmitting || isUploading}
-          className="h-10 w-full cursor-pointer justify-center px-6 text-xs font-semibold sm:h-9 sm:w-auto"
+          className="h-9 w-full cursor-pointer justify-center rounded-[5px] px-6 text-xs font-medium sm:w-auto"
         >
-          {isSubmitting
-            ? "Saving to Supabase..."
-            : mode === "edit"
-              ? "Save Property Updates"
-              : "Publish Property to Catalog"}
+          {isSubmitting ? (
+            <>
+              <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+              Saving…
+            </>
+          ) : mode === "edit" ? (
+            "Save Changes"
+          ) : (
+            "Publish Listing"
+          )}
         </Button>
       </div>
     </form>

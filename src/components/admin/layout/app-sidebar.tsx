@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/sidebar";
 import { NavGroup } from "./nav-group";
 import { navGroups } from "./app-shared";
-import { LogOut } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { logoutAction } from "@/app/(auth)/login/actions";
 
 interface AppSidebarProps {
@@ -51,7 +51,7 @@ export function AppSidebar({ pathname }: AppSidebarProps) {
 
   return (
     <Sidebar collapsible="icon" variant="floating">
-      <SidebarHeader className="h-14 justify-center">
+      <SidebarHeader className="h-16 justify-center border-b border-sidebar-border/70">
         <SidebarMenuButton
           render={
             <Link
@@ -61,18 +61,36 @@ export function AppSidebar({ pathname }: AppSidebarProps) {
             />
           }
         >
-          <Logo className="text-[1.35rem] text-sidebar-foreground" />
+          <Logo className="text-[1.3rem] text-sidebar-foreground" />
         </SidebarMenuButton>
+        <p className="px-2 text-[10px] font-medium tracking-[0.12em] text-muted-foreground uppercase group-data-[collapsible=icon]:hidden">
+          Admin Console
+        </p>
       </SidebarHeader>
 
-      <SidebarContent className="gap-2">
+      <SidebarContent className="gap-2 py-2">
         {navGroups.map((group) => (
           <NavGroup key={group.label} pathname={pathname} {...group} />
         ))}
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-sidebar-border/70 pt-2">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              render={
+                <Link
+                  href="/"
+                  target="_blank"
+                  onClick={handleLinkClick}
+                  className="text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <ExternalLink className="size-4" />
+              <span>View Website</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleLogout}

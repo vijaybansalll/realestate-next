@@ -1,18 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
-import { HairlineRule } from "@/components/motion/scroll-choreography";
-import { useProperties } from "@/hooks";
-import { extractRegionLabel } from "@/lib/geo";
+import { useMemo, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
 import type { StatItem } from "@/types";
 
 interface StatsProps {
@@ -69,217 +59,196 @@ export function formatAnimatedStat(
   return `${parsed.prefix}${formattedNumber}${parsed.suffix}`;
 }
 
-const COUNT_UP_EASE = [0.22, 1, 0.36, 1] as const;
+const MORPH_EASE = [0.22, 1, 0.36, 1] as const;
+const DIGIT_STRIP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-function AnimatedStatNumber({
-  value,
+function MorphDigit({
+  digit,
   active,
+  delay,
   reducedMotion,
-  delay = 0,
 }: {
-  value: string;
+  digit: number;
   active: boolean;
+  delay: number;
   reducedMotion: boolean;
-  delay?: number;
 }) {
-  const [display, setDisplay] = useState(value);
-  const progress = useMotionValue(0);
-  const hasCompletedRef = useRef(false);
-
-  useEffect(() => {
-    const parsed = parseStatValue(value);
-    if (!parsed || !active || reducedMotion || hasCompletedRef.current) {
-      return;
-    }
-
-    progress.set(0);
-    const controls = animate(progress, 1, {
-      duration: 2.2,
-      delay,
-      ease: COUNT_UP_EASE,
-      onUpdate: (latest) => {
-        setDisplay(
-          latest >= 0.999 ? value : formatAnimatedStat(parsed, latest)
-        );
-      },
-      onComplete: () => {
-        hasCompletedRef.current = true;
-        setDisplay(value);
-      },
-    });
-
-    return () => {
-      controls.stop();
-    };
-  }, [active, delay, progress, reducedMotion, value]);
-
   if (reducedMotion) {
-    return (
-      <span className="font-heading text-4xl font-normal tracking-tight text-accent tabular-nums sm:text-5xl">
-        {value}
-      </span>
-    );
+    return <span className="inline-block">{digit}</span>;
   }
 
+  // Roll through one full cycle into the target digit for a rich odometer morph
+  const targetIndex = 10 + digit;
+
   return (
-    <span className="inline-block overflow-clip">
+    <span
+      aria-hidden="true"
+      className="relative inline-block h-[1.2em] overflow-clip align-top"
+    >
       <motion.span
-        initial={{ opacity: 0.2, y: "100%" }}
-        animate={active ? { opacity: 1, y: "0%" } : { opacity: 0.2, y: "100%" }}
-        transition={{ duration: 0.78, delay, ease: COUNT_UP_EASE }}
-        className="inline-block font-heading text-[clamp(4rem,9vw,8.25rem)] leading-[0.86] font-light tracking-[-0.03em] text-foreground tabular-nums"
+        initial={{ y: "0%" }}
+        animate={active ? { y: `-${targetIndex * 5}%` } : { y: "0%" }}
+        transition={{
+          duration: 1.35,
+          delay,
+          ease: MORPH_EASE,
+        }}
+        className="flex flex-col will-change-transform"
       >
-        {display}
+        {DIGIT_STRIP.map((n, i) => (
+          <span
+            key={i}
+            className="flex h-[1.2em] items-center justify-center leading-none tabular-nums"
+          >
+            {n}
+          </span>
+        ))}
       </motion.span>
     </span>
   );
 }
 
+function MorphStatNumber({
+  value,
+  active,
+  reducedMotion,
+  baseDelay = 0,
+}: {
+  value: string;
+  active: boolean;
+  reducedMotion: boolean;
+  baseDelay?: number;
+}) {
+  const chars = value.split("");
+  let digitIdx = 0;
+
+  return (
+    <span
+      aria-label={value}
+      className="inline-flex items-center font-heading text-4xl leading-[1.2em] font-light tracking-[-0.03em] text-foreground tabular-nums sm:text-5xl lg:text-[5rem]"
+    >
+      {chars.map((char, idx) => {
+        if (char >= "0" && char <= "9") {
+          const currentDigitIdx = digitIdx++;
+          return (
+            <MorphDigit
+              key={`${idx}-${char}`}
+              digit={Number(char)}
+              active={active}
+              delay={baseDelay + currentDigitIdx * 0.08}
+              reducedMotion={reducedMotion}
+            />
+          );
+        }
+        return (
+          <motion.span
+            key={`${idx}-${char}`}
+            aria-hidden="true"
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={
+              reducedMotion
+                ? undefined
+                : active
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 8 }
+            }
+            transition={{
+              duration: 0.55,
+              delay: baseDelay + digitIdx * 0.07 + 0.25,
+              ease: MORPH_EASE,
+            }}
+            className={cn(
+              "inline-flex h-[1.2em] items-center leading-none",
+              char === "+" && "ml-0.5 text-accent"
+            )}
+          >
+            {char}
+          </motion.span>
+        );
+      })}
+    </span>
+  );
+}
+
+interface DetailedStatItem extends StatItem {
+  detail?: string;
+}
+
+const DEFAULT_STATS: DetailedStatItem[] = [
+  {
+    value: "1,250+",
+    label: "Trusted Customers",
+    detail: "Private buyers & families served",
+  },
+  {
+    value: "180+",
+    label: "Projects Delivered",
+    detail: "Architectural homes & estates",
+  },
+  {
+    value: "24+",
+    label: "Network in Canada",
+    detail: "Cities & regional advisor hubs",
+  },
+];
+
 export function Stats({ stats }: StatsProps) {
-  const { properties } = useProperties({ refreshOnFocus: true });
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: "some" });
   const reducedMotion = Boolean(useReducedMotion());
-  const [isDesktop, setIsDesktop] = useState(false);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "start 68%"],
-  });
-  const colOuterY = useTransform(scrollYProgress, [0, 1], [12, 0]);
-  const colCenterY = useTransform(scrollYProgress, [0, 1], [-12, 0]);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setIsDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  const resolvedStats = useMemo<StatItem[]>(() => {
+  const resolvedStats = useMemo<DetailedStatItem[]>(() => {
     if (Array.isArray(stats) && stats.length > 0) {
       return stats;
     }
-    if (properties.length === 0) {
-      return [];
-    }
-    const regionCount = new Set(
-      properties
-        .map((p) => extractRegionLabel(p.location))
-        .filter((label) => label && label !== "Other")
-    ).size;
-    const signatureCount = properties.filter(
-      (p) => p.featured || p.isLuxury
-    ).length;
-    const showcaseCount =
-      signatureCount > 0 ? signatureCount : Math.min(6, properties.length);
-
-    return [
-      {
-        value: String(properties.length),
-        label:
-          properties.length === 1
-            ? "Active Listed Residence"
-            : "Active Listed Residences",
-      },
-      {
-        value: String(regionCount || 1),
-        label: regionCount === 1 ? "Canadian Market" : "Canadian Markets",
-      },
-      {
-        value: String(showcaseCount),
-        label:
-          signatureCount > 0
-            ? showcaseCount === 1
-              ? "Featured Residence"
-              : "Featured Residences"
-            : showcaseCount === 1
-              ? "Selected Residence"
-              : "Selected Residences",
-      },
-    ];
-  }, [properties, stats]);
-
-  if (resolvedStats.length === 0) {
-    return null;
-  }
+    return DEFAULT_STATS;
+  }, [stats]);
 
   return (
     <section
       ref={sectionRef}
       aria-label="Portfolio summary"
-      className="relative w-full bg-background px-5 sm:px-8 lg:px-14"
+      className="relative w-full border-y border-border bg-background px-5 sm:px-8 lg:px-14"
     >
-      <HairlineRule
-        orientation="horizontal"
-        origin="left"
-        duration={0.95}
-        className="w-full"
-      />
-      <div className="grid w-full grid-cols-1 md:grid-cols-12">
-        {resolvedStats.map((item, index) => (
-          <motion.div
-            key={item.label}
-            style={
-              reducedMotion || !isDesktop
-                ? undefined
-                : { y: index === 1 ? colCenterY : colOuterY }
-            }
-            className="relative flex flex-col justify-between py-8 text-left md:col-span-4 md:px-8 md:py-12 md:first:pl-0 md:last:pr-0"
-          >
-            {index > 0 && (
-              <>
-                <HairlineRule
-                  orientation="horizontal"
-                  origin="left"
-                  delay={index * 0.08}
-                  className="absolute inset-x-0 top-0 md:hidden"
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid w-full grid-cols-1 md:grid-cols-3">
+          {resolvedStats.map((item, index) => (
+            <div
+              key={item.label}
+              className={cn(
+                "group relative flex flex-col justify-between py-8 sm:py-10 lg:py-12",
+                index > 0 &&
+                  "border-t border-border md:border-t-0 md:border-l md:pl-10",
+                index < resolvedStats.length - 1 && "md:pr-10"
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="h-[2px] w-7 bg-accent/80 transition-all duration-300 group-hover:w-11" />
+                <span className="text-[11px] font-medium text-muted-foreground/70 tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="mt-6">
+                <MorphStatNumber
+                  value={item.value}
+                  active={isInView}
+                  reducedMotion={reducedMotion}
+                  baseDelay={index * 0.12}
                 />
-                <HairlineRule
-                  orientation="vertical"
-                  origin="top"
-                  delay={index * 0.12}
-                  duration={0.75}
-                  className="absolute inset-y-6 left-0 hidden md:block"
-                />
-              </>
-            )}
-            <AnimatedStatNumber
-              value={item.value}
-              active={isInView}
-              reducedMotion={reducedMotion}
-              delay={index * 0.1}
-            />
-            <div className="mt-4 overflow-clip">
-              <motion.p
-                initial={reducedMotion ? false : { y: "100%", opacity: 0 }}
-                animate={
-                  reducedMotion
-                    ? undefined
-                    : isInView
-                      ? { y: "0%", opacity: 1 }
-                      : { y: "100%", opacity: 0 }
-                }
-                transition={{
-                  duration: 0.62,
-                  delay: 0.16 + index * 0.1,
-                  ease: COUNT_UP_EASE,
-                }}
-                className="text-sm text-muted-foreground will-change-transform"
-              >
-                {item.label}
-              </motion.p>
+                <p className="mt-3 text-sm font-medium text-foreground">
+                  {item.label}
+                </p>
+                {item.detail && (
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {item.detail}
+                  </p>
+                )}
+              </div>
             </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
-      <HairlineRule
-        orientation="horizontal"
-        origin="right"
-        duration={0.95}
-        delay={0.12}
-        className="w-full"
-      />
     </section>
   );
 }

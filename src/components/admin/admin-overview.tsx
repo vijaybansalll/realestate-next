@@ -4,27 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DashboardStats } from "./dashboard-stats";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { useProperties } from "@/hooks";
 import { siteConfig } from "@/config/site";
 import type { InquiryRecord } from "@/types";
 import { cn } from "@/lib/utils";
 import {
   Building2,
+  ExternalLink,
   LayoutGrid,
   Mail,
   Plus,
   ArrowRight,
   Layers,
   MapPin,
-  TrendingUp,
+  MessageSquare,
+  Pencil,
 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { AdminPageHeader } from "./layout";
@@ -46,7 +40,7 @@ export function AdminOverview() {
       .then((res) => (res.ok ? res.json() : null))
       .then((json: { data?: InquiryRecord[] } | null) => {
         if (mounted && Array.isArray(json?.data)) {
-          setRecentLeads(json.data.slice(0, 5));
+          setRecentLeads(json.data.slice(0, 6));
         }
       })
       .catch(() => {});
@@ -96,11 +90,11 @@ export function AdminOverview() {
   const recentProperties = allProperties.slice(0, 6);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-6">
       <AdminPageHeader
         title="Portfolio Overview"
         icon={<LayoutGrid className="size-4" />}
-        description={`Active residences, valuations, and recent updates across ${siteConfig.name}.`}
+        description={`Active inventory, valuation metrics, and incoming inquiries for ${siteConfig.name}.`}
         actions={
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
             <Button
@@ -109,296 +103,227 @@ export function AdminOverview() {
               size="sm"
               disabled={isDispatchingAlerts}
               onClick={handleDispatchAlerts}
-              className="h-9 w-full cursor-pointer gap-1.5 text-xs font-semibold sm:w-auto"
+              className="h-9 w-full cursor-pointer gap-1.5 rounded-[5px] text-xs font-medium sm:w-auto"
             >
               <Mail className="size-3.5" />
-              {isDispatchingAlerts ? "Dispatching..." : "Dispatch Alerts"}
+              {isDispatchingAlerts ? "Dispatching…" : "Dispatch Alerts"}
             </Button>
             <Link
               href="/admin/properties/new"
               className={cn(
                 buttonVariants({ variant: "primary", size: "sm" }),
-                "h-9 w-full gap-1.5 text-xs font-semibold sm:w-auto"
+                "h-9 w-full gap-1.5 rounded-[5px] text-xs font-medium sm:w-auto"
               )}
             >
               <Plus className="size-4" />
-              Add New Estate
+              Add Listing
             </Link>
           </div>
         }
       />
 
-      {/* Compact Metrics Grid */}
+      {/* Executive 4-column KPI strip */}
       <DashboardStats properties={allProperties} />
 
-      {/* Recent Portfolio Ledger */}
-      <Card className="flex flex-col justify-between border-border bg-card shadow-none">
-        <CardHeader className="flex flex-col gap-3 border-b border-border pb-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <CardTitle className="flex items-center gap-2 font-sans text-base font-semibold text-foreground">
-              <Layers className="size-4 text-accent" />
-              Recent Portfolio Additions
-            </CardTitle>
-            <CardDescription className="mt-0.5 text-xs text-muted-foreground">
-              Latest architectural listings in the private collection.
-            </CardDescription>
-          </div>
-          <Link
-            href="/admin/properties"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "gap-1 self-start text-xs text-muted-foreground hover:text-foreground sm:self-auto"
-            )}
-          >
-            View Directory ({allProperties.length})
-            <ArrowRight className="size-3.5" />
-          </Link>
-        </CardHeader>
+      {/* Main Split: Recent Listings (8 cols) + Recent Inquiries (4 cols) */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        {/* Recent Portfolio Ledger */}
+        <section className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card xl:col-span-8">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-7 items-center justify-center rounded-[5px] bg-accent/12 text-accent">
+                <Layers className="size-3.5" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">
+                  Recent Listings
+                </h2>
+                <p className="text-[11px] text-muted-foreground">
+                  Latest additions in the active portfolio
+                </p>
+              </div>
+            </div>
 
-        <CardContent className="flex-1 p-0">
-          {/* Desktop Table View */}
-          <div className="hidden overflow-x-auto md:block">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-border bg-secondary/40 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-                <tr>
-                  <th className="px-4 py-3">Estate</th>
-                  <th className="px-3 py-3">Location</th>
-                  <th className="px-3 py-3">Price</th>
-                  <th className="px-3 py-3">Category</th>
-                  <th className="px-4 py-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/70 text-xs">
-                {recentProperties.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="py-14 text-center">
-                      <div className="mx-auto flex max-w-sm flex-col items-center justify-center gap-2">
-                        <div className="flex size-12 items-center justify-center rounded-lg border border-border bg-secondary/60 text-accent">
-                          <Building2 className="size-6" />
-                        </div>
-                        <p className="mt-1 text-sm font-semibold text-foreground">
-                          Portfolio Currently Empty
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Create your first property listing to begin managing
-                          inventory.
-                        </p>
-                        <Link
-                          href="/admin/properties/new"
-                          className={cn(
-                            buttonVariants({ variant: "primary", size: "sm" }),
-                            "mt-3 gap-1.5 text-xs font-semibold"
-                          )}
-                        >
-                          <Plus className="size-3.5" /> Add First Estate
-                        </Link>
-                      </div>
-                    </td>
-                  </tr>
-                ) : (
-                  recentProperties.map((prop) => (
-                    <tr
-                      key={prop.id}
-                      className="group transition-colors hover:bg-secondary/35"
-                    >
-                      <td className="px-4 py-3 font-medium text-foreground">
-                        <div className="flex items-center gap-3">
-                          <div className="relative h-10 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={
-                                (Array.isArray(prop.images) &&
-                                  prop.images[0]) ||
-                                prop.image ||
-                                "/images/canadian-wooden-house.jpg"
-                              }
-                              alt={prop.title}
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                          <div className="flex min-w-0 flex-col">
-                            <span className="max-w-55 truncate font-medium text-foreground">
-                              {prop.title}
-                            </span>
-                            <span className="truncate text-[11px] text-muted-foreground">
-                              {prop.bhk ? `${prop.bhk} BHK - ` : ""}
-                              {prop.homeAreaSqM
-                                ? `${prop.homeAreaSqM} m²`
-                                : prop.size || "Estate"}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="max-w-40 truncate px-3 py-3 text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="size-3 shrink-0 text-muted-foreground" />
-                          <span className="truncate">{prop.location}</span>
-                        </span>
-                      </td>
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap text-foreground tabular-nums">
-                        {prop.formattedPrice ||
-                          `$${Number(prop.price).toLocaleString()}`}
-                      </td>
-                      <td className="px-3 py-3">
-                        <Badge
-                          variant="outline"
-                          className="border-border bg-secondary/50 text-[10px] font-medium tracking-wider text-muted-foreground uppercase"
-                        >
-                          {prop.purpose === "buy" ? "For Sale" : "For Lease"}
-                        </Badge>
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/admin/properties/${prop.id}/edit`}
-                          className={cn(
-                            buttonVariants({ variant: "outline", size: "xs" }),
-                            "text-xs"
-                          )}
-                        >
-                          Edit
-                        </Link>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+            <Link
+              href="/admin/properties"
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-accent"
+            >
+              <span>All ({allProperties.length})</span>
+              <ArrowRight className="size-3.5" />
+            </Link>
           </div>
 
-          {/* Mobile Card List View (<md) */}
-          <div className="block divide-y divide-border md:hidden">
+          <div className="flex-1">
             {recentProperties.length === 0 ? (
-              <div className="p-6 text-center">
-                <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-lg border border-border bg-secondary/60 text-accent">
-                  <Building2 className="size-6" />
-                </div>
-                <p className="text-sm font-semibold text-foreground">
-                  No Estates in Portfolio
+              <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+                <span className="flex size-12 items-center justify-center rounded-[8px] border border-border bg-secondary/50 text-accent">
+                  <Building2 className="size-5" />
+                </span>
+                <p className="mt-3 text-sm font-medium text-foreground">
+                  No listings yet
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Add your first residence to start managing inventory.
                 </p>
                 <Link
                   href="/admin/properties/new"
                   className={cn(
                     buttonVariants({ variant: "primary", size: "sm" }),
-                    "mt-3 gap-1.5 text-xs font-semibold"
+                    "mt-4 gap-1.5 rounded-[5px] text-xs"
                   )}
                 >
-                  <Plus className="size-3.5" /> Add First Estate
+                  <Plus className="size-3.5" /> Add First Listing
                 </Link>
               </div>
             ) : (
-              recentProperties.map((prop) => (
-                <div key={prop.id} className="space-y-3 p-3.5">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={
-                          (Array.isArray(prop.images) && prop.images[0]) ||
-                          prop.image ||
-                          "/images/canadian-wooden-house.jpg"
-                        }
-                        alt={prop.title}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-foreground">
-                        {prop.title}
-                      </span>
-                      <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
-                        <MapPin className="size-3 shrink-0" />
-                        <span className="truncate">{prop.location}</span>
-                      </p>
-                      <div className="mt-1 flex items-center gap-2">
-                        <Badge
-                          variant="outline"
-                          className="border-border px-1.5 py-0 text-[10px] font-medium text-muted-foreground uppercase"
-                        >
-                          {prop.purpose === "buy" ? "For Sale" : "For Lease"}
-                        </Badge>
-                        <span className="text-xs font-semibold text-foreground tabular-nums">
-                          {prop.formattedPrice ||
-                            `$${Number(prop.price).toLocaleString()}`}
-                        </span>
+              <div className="divide-y divide-border/70">
+                {recentProperties.map((prop) => {
+                  const thumb =
+                    (Array.isArray(prop.images) && prop.images[0]) ||
+                    prop.image ||
+                    "/images/canadian-wooden-house.jpg";
+                  return (
+                    <div
+                      key={prop.id}
+                      className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-secondary/30 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-[6px] border border-border bg-secondary">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={thumb}
+                            alt={prop.title}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="truncate text-sm font-medium text-foreground">
+                              {prop.title}
+                            </span>
+                            {prop.featured && (
+                              <span className="size-1.5 shrink-0 rounded-full bg-accent" />
+                            )}
+                          </div>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-muted-foreground">
+                            <span className="inline-flex items-center gap-1 truncate">
+                              <MapPin className="size-3 shrink-0" />
+                              {prop.location}
+                            </span>
+                            <span className="hidden sm:inline">·</span>
+                            <span className="hidden tabular-nums sm:inline">
+                              {prop.bhk ? `${prop.bhk} BHK` : ""}
+                              {prop.homeAreaSqM
+                                ? ` · ${prop.homeAreaSqM} m²`
+                                : ""}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+                        <div className="flex items-center gap-2.5">
+                          <span className="rounded-full border border-border bg-secondary/60 px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+                            {prop.purpose === "buy" ? "Sale" : "Lease"}
+                          </span>
+                          <span className="text-sm font-semibold text-foreground tabular-nums">
+                            {prop.formattedPrice ||
+                              `$${Number(prop.price).toLocaleString()}`}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <Link
+                            href={`/admin/properties/${prop.id}/edit`}
+                            aria-label={`Edit ${prop.title}`}
+                            className="inline-flex size-8 items-center justify-center rounded-[5px] border border-border bg-background text-foreground transition-colors hover:border-accent hover:text-accent"
+                          >
+                            <Pencil className="size-3.5" />
+                          </Link>
+                          <Link
+                            href={`/properties/${prop.id}`}
+                            target="_blank"
+                            aria-label={`View ${prop.title}`}
+                            className="inline-flex size-8 items-center justify-center rounded-[5px] border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
+                          >
+                            <ExternalLink className="size-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-border/60 pt-2">
-                    <span className="text-[11px] text-muted-foreground">
-                      {prop.bhk ? `${prop.bhk} BHK - ` : ""}
-                      {prop.homeAreaSqM
-                        ? `${prop.homeAreaSqM} m²`
-                        : prop.size || "Estate"}
-                    </span>
-                    <Link
-                      href={`/admin/properties/${prop.id}/edit`}
-                      className={cn(
-                        buttonVariants({ variant: "outline", size: "xs" }),
-                        "h-8 px-3 text-xs"
-                      )}
-                    >
-                      Edit Listing
-                    </Link>
-                  </div>
-                </div>
-              ))
+                  );
+                })}
+              </div>
             )}
           </div>
-        </CardContent>
+        </section>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-border bg-secondary/30 p-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:p-3.5">
-          <span>
-            Showing {recentProperties.length} of {allProperties.length}{" "}
-            residences in portfolio
-          </span>
-          <Link
-            href="/admin/properties"
-            className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
-          >
-            Full Estate Inventory
-          </Link>
-        </div>
-      </Card>
-
-      {/* Lead Source Context */}
-      <Card className="border-border bg-card shadow-none">
-        <CardHeader className="border-b border-border pb-3">
-          <CardTitle className="flex items-center gap-2 font-sans text-sm font-semibold text-foreground">
-            <TrendingUp className="size-4 text-accent" />
-            Recent Lead Context ({recentLeads.length})
-          </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground">
-            Which property, search query, or campaign originated recent
-            inquiries.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3 pt-4 text-xs">
-          {recentLeads.length === 0 ? (
-            <p className="text-muted-foreground">
-              Incoming lead context will appear here as visitors submit
-              inquiries.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {recentLeads.map((lead) => (
-                <div
-                  key={lead.id}
-                  className="rounded-lg border border-border/80 bg-background p-3"
-                >
-                  <p className="truncate font-medium text-foreground">
-                    {lead.name} - {lead.propertyTitle || "General Inquiry"}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
-                    Source: {lead.source || "website"}
-                    {lead.notes ? ` - ${lead.notes}` : ""}
-                  </p>
-                </div>
-              ))}
+        {/* Right: Incoming Inquiries Feed */}
+        <section className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card xl:col-span-4">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-7 items-center justify-center rounded-[5px] bg-secondary text-foreground">
+                <MessageSquare className="size-3.5" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">
+                  Recent Inquiries
+                </h2>
+                <p className="text-[11px] text-muted-foreground">
+                  {recentLeads.length} latest lead
+                  {recentLeads.length === 1 ? "" : "s"}
+                </p>
+              </div>
             </div>
-          )}
-        </CardContent>
-      </Card>
+            <Link
+              href="/admin/emails"
+              className="text-xs font-medium text-muted-foreground transition-colors hover:text-accent"
+            >
+              Emails →
+            </Link>
+          </div>
+
+          <div className="flex-1 p-4">
+            {recentLeads.length === 0 ? (
+              <div className="flex h-full min-h-[180px] flex-col items-center justify-center rounded-[6px] border border-dashed border-border p-6 text-center">
+                <MessageSquare className="size-5 text-muted-foreground/50" />
+                <p className="mt-2 text-xs font-medium text-foreground">
+                  No recent inquiries
+                </p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  New leads will appear here automatically.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {recentLeads.map((lead) => (
+                  <div
+                    key={lead.id}
+                    className="rounded-[6px] border border-border/80 bg-background p-3 transition-colors hover:border-accent/50"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-xs font-semibold text-foreground">
+                        {lead.name}
+                      </p>
+                      <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[9.5px] font-medium text-muted-foreground uppercase">
+                        {lead.source || "web"}
+                      </span>
+                    </div>
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground">
+                      {lead.propertyTitle || "General Inquiry"}
+                    </p>
+                    {lead.notes && (
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-foreground/80">
+                        {lead.notes}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

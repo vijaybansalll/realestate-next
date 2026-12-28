@@ -8,9 +8,12 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
+  BedDouble,
   Building2,
   CornerDownLeft,
   MapPin,
+  Maximize2,
   Search,
   X,
 } from "lucide-react";
@@ -151,7 +154,6 @@ export function NavbarSearchModal({
 
   const { properties } = useProperties({ enabled: open });
 
-  // Global Cmd+K / Ctrl+K shortcut to toggle search modal
   useEffect(() => {
     if (!bindShortcut) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -164,7 +166,6 @@ export function NavbarSearchModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [bindShortcut, onOpenChange, open]);
 
-  // Auto-focus search input after initial mobile open settles so keyboard resize does not stutter animation
   useEffect(() => {
     if (!open) return;
     const delayMs = sourceVariant === "mobile" ? 240 : 30;
@@ -222,6 +223,13 @@ export function NavbarSearchModal({
 
   const clampedActiveIndex =
     actionItems.length > 0 ? Math.min(activeIndex, actionItems.length - 1) : 0;
+
+  // Featured property for the right-hand live preview pane
+  const previewProperty = useMemo<Property | null>(() => {
+    const current = actionItems[clampedActiveIndex];
+    if (current?.kind === "property") return current.property;
+    return matchingProperties[0] ?? null;
+  }, [actionItems, clampedActiveIndex, matchingProperties]);
 
   const navigateAndClose = useCallback(
     (href: string) => {
@@ -298,15 +306,15 @@ export function NavbarSearchModal({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18, ease: MOTION_EASE }}
+                  transition={{ duration: 0.2, ease: MOTION_EASE }}
                 />
               }
-              className="fixed inset-0 z-50 bg-black/65 dark:bg-black/80"
+              className="fixed inset-0 z-50 bg-black/55 backdrop-blur-md dark:bg-black/75"
             />
             <DialogPrimitive.Popup
               data-lenis-prevent
               aria-label="Search real estate"
-              className="pointer-events-none fixed inset-0 z-50 flex items-start justify-center px-3 pt-4 outline-none sm:pt-[12vh]"
+              className="pointer-events-none fixed inset-0 z-50 flex items-start justify-center px-3 pt-4 outline-none sm:px-6 sm:pt-[10vh]"
             >
               <motion.div
                 layoutId={
@@ -337,13 +345,13 @@ export function NavbarSearchModal({
                   mass: 0.8,
                 }}
                 style={{
-                  borderRadius: 10,
+                  borderRadius: 12,
                   transformOrigin: "top center",
                 }}
-                className="pointer-events-auto flex h-[min(34rem,calc(100dvh-2rem))] w-full max-w-xl transform-gpu flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-xl will-change-transform"
+                className="pointer-events-auto flex h-[min(36rem,calc(100dvh-1.5rem))] w-full max-w-3xl transform-gpu flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-[0_32px_90px_-24px_rgba(0,0,0,0.45)] will-change-transform"
               >
-                {/* Modal Header: Search Input */}
-                <div className="flex shrink-0 items-center gap-2.5 border-b border-border px-4 py-3">
+                {/* Top Command Search Bar */}
+                <div className="flex shrink-0 items-center gap-2 border-b border-border px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
                   <Search className="size-4 shrink-0 text-accent" />
                   <input
                     ref={inputRef}
@@ -354,9 +362,9 @@ export function NavbarSearchModal({
                       setActiveIndex(0);
                     }}
                     onKeyDown={handleInputKeyDown}
-                    placeholder="Search address, listing ID, neighbourhood, or estate..."
+                    placeholder="Search residence or city…"
                     aria-label="Search real estate by address, listing ID, neighbourhood, or estate"
-                    className="h-7 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                    className="h-7 min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-[15px]"
                   />
                   {query && (
                     <button
@@ -367,14 +375,14 @@ export function NavbarSearchModal({
                         inputRef.current?.focus();
                       }}
                       aria-label="Clear search"
-                      className="cursor-pointer rounded-sm p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                     >
-                      <X className="size-3.5" />
+                      <X className="size-4" />
                     </button>
                   )}
                   <DialogPrimitive.Close
                     aria-label="Close search modal"
-                    className="cursor-pointer rounded-sm p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    className="cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     <Kbd className="border border-border bg-secondary px-1.5 text-[10px]">
                       Esc
@@ -386,15 +394,15 @@ export function NavbarSearchModal({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.14, ease: MOTION_EASE }}
+                  transition={{ duration: 0.16, ease: MOTION_EASE }}
                   className="flex min-h-0 flex-1 flex-col overflow-hidden"
                 >
-                  {/* Purpose Quick Filters */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-secondary/35 px-4 py-2.5">
+                  {/* Filter Bar */}
+                  <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-secondary/30 px-4 py-2.5 sm:px-5">
                     <div
                       role="group"
                       aria-label="Listing purpose"
-                      className="inline-flex rounded-lg border border-border bg-background p-0.5"
+                      className="inline-flex rounded-full border border-border bg-background p-0.5"
                     >
                       {PURPOSE_OPTIONS.map((opt) => {
                         const isSelected = purpose === opt.value;
@@ -408,16 +416,16 @@ export function NavbarSearchModal({
                               setActiveIndex(0);
                             }}
                             className={cn(
-                              "relative cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-colors",
+                              "relative cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors",
                               isSelected
-                                ? "text-primary-foreground"
+                                ? "text-accent-foreground"
                                 : "text-muted-foreground hover:text-foreground"
                             )}
                           >
                             {isSelected && (
                               <MotionLayoutPill
                                 layoutId="navbar-search-purpose-pill"
-                                className="bg-primary"
+                                className="rounded-full bg-accent"
                               />
                             )}
                             <span className="relative z-10">{opt.label}</span>
@@ -425,192 +433,284 @@ export function NavbarSearchModal({
                         );
                       })}
                     </div>
+
+                    <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
+                      {matchingProperties.length}{" "}
+                      {matchingProperties.length === 1
+                        ? "residence"
+                        : "residences"}
+                    </span>
                   </div>
 
-                  {/* Categorized Results List */}
-                  <div
-                    data-lenis-prevent
-                    className="custom-scrollbar flex-1 overflow-y-auto p-2"
-                  >
-                    {/* Primary Action: Redirect to /properties with applied filters */}
-                    <div className="mb-2">
+                  {/* Split Body: Left results + Right live preview */}
+                  <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-12">
+                    {/* Left: Interactive Results List */}
+                    <div
+                      data-lenis-prevent
+                      className="custom-scrollbar overflow-y-auto p-2.5 md:col-span-7 md:border-r md:border-border/70"
+                    >
+                      {/* Primary Search Row */}
                       <button
                         type="button"
                         onMouseEnter={() => setActiveIndex(0)}
                         onClick={submitCatalogSearch}
                         className={cn(
-                          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left transition-colors",
+                          "relative mb-2 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
                           clampedActiveIndex === 0
                             ? "bg-secondary text-foreground"
                             : "hover:bg-secondary/60"
                         )}
                       >
+                        {clampedActiveIndex === 0 && (
+                          <motion.span
+                            layoutId="navbar-search-active-rail"
+                            className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-accent"
+                          />
+                        )}
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
                             <Search className="size-3.5" />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-xs font-semibold text-foreground sm:text-sm">
+                            <p className="truncate text-xs font-medium text-foreground sm:text-[13px]">
                               {query.trim()
-                                ? `Search "${query.trim()}" in Properties`
-                                : "Browse Matching Properties"}
+                                ? `Search “${query.trim()}”`
+                                : "Browse all residences"}
                             </p>
                             <p className="truncate text-[11px] text-muted-foreground">
-                              {matchingProperties.length}{" "}
-                              {matchingProperties.length === 1
-                                ? "residence"
-                                : "residences"}{" "}
-                              {purpose === "buy"
-                                ? "for sale"
-                                : purpose === "rent"
-                                  ? "for rent"
-                                  : "available"}
+                              Open full catalog view
                             </p>
                           </div>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent">
-                          <span>View all</span>
-                          <ArrowRight className="size-3.5" />
-                        </span>
+                        <ArrowRight className="size-3.5 shrink-0 text-accent" />
                       </button>
-                    </div>
 
-                    {/* Matching Residences */}
-                    {matchingProperties.length > 0 && (
-                      <div className="mb-2">
-                        <p className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                          Residences
-                        </p>
-                        <div className="space-y-0.5">
-                          {matchingProperties.slice(0, 5).map((prop, idx) => {
-                            const itemIndex = 1 + idx;
-                            const isActive = clampedActiveIndex === itemIndex;
-                            return (
-                              <button
-                                key={prop.id}
-                                type="button"
-                                onMouseEnter={() => setActiveIndex(itemIndex)}
-                                onClick={() =>
-                                  navigateAndClose(`/properties/${prop.id}`)
-                                }
-                                className={cn(
-                                  "flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors",
-                                  isActive
-                                    ? "bg-secondary text-foreground"
-                                    : "hover:bg-secondary/60"
-                                )}
-                              >
-                                <div className="flex min-w-0 items-center gap-3">
-                                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-secondary">
-                                    {prop.image ? (
-                                      // eslint-disable-next-line @next/next/no-img-element
-                                      <img
-                                        src={prop.image}
-                                        alt={prop.title}
-                                        loading="lazy"
-                                        decoding="async"
-                                        className="h-full w-full object-cover"
-                                      />
-                                    ) : (
-                                      <Building2 className="size-4 text-muted-foreground" />
-                                    )}
+                      {/* Residences */}
+                      {matchingProperties.length > 0 && (
+                        <div className="mb-3">
+                          <p className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                            Residences
+                          </p>
+                          <div className="space-y-0.5">
+                            {matchingProperties.slice(0, 5).map((prop, idx) => {
+                              const itemIndex = 1 + idx;
+                              const isActive = clampedActiveIndex === itemIndex;
+                              return (
+                                <button
+                                  key={prop.id}
+                                  type="button"
+                                  onMouseEnter={() => setActiveIndex(itemIndex)}
+                                  onClick={() =>
+                                    navigateAndClose(`/properties/${prop.id}`)
+                                  }
+                                  className={cn(
+                                    "relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors",
+                                    isActive
+                                      ? "bg-secondary text-foreground"
+                                      : "hover:bg-secondary/50"
+                                  )}
+                                >
+                                  {isActive && (
+                                    <motion.span
+                                      layoutId="navbar-search-active-rail"
+                                      className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-accent"
+                                    />
+                                  )}
+                                  <div className="flex min-w-0 items-center gap-3">
+                                    <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-secondary">
+                                      {prop.image ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                          src={prop.image}
+                                          alt={prop.title}
+                                          loading="lazy"
+                                          decoding="async"
+                                          className="h-full w-full object-cover"
+                                        />
+                                      ) : (
+                                        <Building2 className="size-4 text-muted-foreground" />
+                                      )}
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="truncate text-[13px] font-medium text-foreground">
+                                        {prop.title}
+                                      </p>
+                                      <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                                        <MapPin className="size-3 shrink-0 text-accent" />
+                                        <span className="truncate">
+                                          {prop.location}
+                                        </span>
+                                      </p>
+                                    </div>
                                   </div>
-                                  <div className="min-w-0">
-                                    <p className="truncate text-xs font-medium text-foreground sm:text-sm">
-                                      {prop.title}
+
+                                  <div className="shrink-0 text-right">
+                                    <p className="text-xs font-medium text-foreground tabular-nums">
+                                      {formatShortPrice(
+                                        prop.price,
+                                        prop.purpose,
+                                        prop.formattedPrice,
+                                        prop.currency
+                                      )}
                                     </p>
-                                    <p className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
-                                      <MapPin className="size-3 shrink-0 text-accent" />
-                                      <span className="truncate">
-                                        {prop.location}
-                                      </span>
+                                    <p className="text-[10px] text-muted-foreground uppercase">
+                                      {prop.purpose === "buy" ? "Sale" : "Lease"}
                                     </p>
                                   </div>
-                                </div>
-
-                                <div className="shrink-0 text-right">
-                                  <p className="font-mono text-xs font-semibold text-foreground">
-                                    {formatShortPrice(
-                                      prop.price,
-                                      prop.purpose,
-                                      prop.formattedPrice,
-                                      prop.currency
-                                    )}
-                                  </p>
-                                  <p className="text-[10px] text-muted-foreground uppercase">
-                                    {prop.purpose === "buy" ? "Buy" : "Rent"}
-                                  </p>
-                                </div>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Locations / Areas */}
-                    {matchingAreas.length > 0 && (
-                      <div>
-                        <p className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                          Areas &amp; Regions
-                        </p>
-                        <div className="space-y-0.5">
-                          {matchingAreas.map((area, idx) => {
-                            const itemIndex =
-                              1 + Math.min(matchingProperties.length, 5) + idx;
-                            const isActive = clampedActiveIndex === itemIndex;
-                            return (
-                              <button
-                                key={area.value}
-                                type="button"
-                                onMouseEnter={() => setActiveIndex(itemIndex)}
-                                onClick={() =>
-                                  navigateAndClose(
-                                    buildPropertiesSearchHref({
-                                      purpose,
-                                      location: area.value,
-                                    })
-                                  )
-                                }
-                                className={cn(
-                                  "flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors",
-                                  isActive
-                                    ? "bg-secondary text-foreground"
-                                    : "hover:bg-secondary/60"
-                                )}
-                              >
-                                <span className="flex min-w-0 items-center gap-2.5">
-                                  <MapPin className="size-3.5 shrink-0 text-accent" />
-                                  <span className="truncate text-xs font-medium text-foreground sm:text-sm">
-                                    {area.label}
-                                  </span>
-                                </span>
-                                <span className="shrink-0 text-[11px] text-muted-foreground">
-                                  Filter area
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {matchingProperties.length === 0 &&
-                      matchingAreas.length === 0 && (
-                        <div className="px-4 py-6 text-center text-xs text-muted-foreground">
-                          Press{" "}
-                          <strong className="font-medium text-foreground">
-                            Enter
-                          </strong>{" "}
-                          to search &ldquo;{query.trim()}&rdquo; across the
-                          properties catalog.
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       )}
+
+                      {/* Quick Areas */}
+                      {matchingAreas.length > 0 && (
+                        <div>
+                          <p className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                            Regions
+                          </p>
+                          <div className="flex flex-wrap gap-1.5 px-2.5 pt-0.5 pb-1">
+                            {matchingAreas.map((area, idx) => {
+                              const itemIndex =
+                                1 +
+                                Math.min(matchingProperties.length, 5) +
+                                idx;
+                              const isActive = clampedActiveIndex === itemIndex;
+                              return (
+                                <button
+                                  key={area.value}
+                                  type="button"
+                                  onMouseEnter={() => setActiveIndex(itemIndex)}
+                                  onClick={() =>
+                                    navigateAndClose(
+                                      buildPropertiesSearchHref({
+                                        purpose,
+                                        location: area.value,
+                                      })
+                                    )
+                                  }
+                                  className={cn(
+                                    "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                                    isActive
+                                      ? "border-accent bg-accent/15 text-foreground"
+                                      : "border-border bg-background text-muted-foreground hover:border-accent/60 hover:text-foreground"
+                                  )}
+                                >
+                                  <MapPin className="size-3 text-accent" />
+                                  {area.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {matchingProperties.length === 0 &&
+                        matchingAreas.length === 0 && (
+                          <div className="px-4 py-10 text-center text-xs text-muted-foreground">
+                            Press{" "}
+                            <strong className="font-medium text-foreground">
+                              Enter
+                            </strong>{" "}
+                            to search &ldquo;{query.trim()}&rdquo; across all
+                            residences.
+                          </div>
+                        )}
+                    </div>
+
+                    {/* Right: Live Stageshow Preview Pane (desktop) */}
+                    <div className="hidden flex-col justify-between bg-secondary/20 p-4 md:col-span-5 md:flex">
+                      <AnimatePresence mode="wait" initial={false}>
+                        {previewProperty ? (
+                          <motion.div
+                            key={previewProperty.id}
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2, ease: MOTION_EASE }}
+                            className="flex h-full flex-col justify-between"
+                          >
+                            <div>
+                              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-muted">
+                                {previewProperty.image ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    src={previewProperty.image}
+                                    alt={previewProperty.title}
+                                    className="h-full w-full object-cover"
+                                  />
+                                ) : (
+                                  <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                                    <Building2 className="size-8 opacity-40" />
+                                  </div>
+                                )}
+                                <span className="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-black/50 px-2 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase backdrop-blur-sm">
+                                  {previewProperty.purpose === "rent"
+                                    ? "For Lease"
+                                    : "For Sale"}
+                                </span>
+                              </div>
+
+                              <h3 className="mt-3.5 truncate font-heading text-xl leading-tight font-normal tracking-[-0.015em] text-foreground">
+                                {previewProperty.title}
+                              </h3>
+                              <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">
+                                <MapPin className="size-3 shrink-0 text-accent" />
+                                {previewProperty.location}
+                              </p>
+
+                              <div className="mt-3 flex items-center gap-4 border-t border-border/80 pt-3 text-xs text-muted-foreground tabular-nums">
+                                <span className="inline-flex items-center gap-1.5">
+                                  <BedDouble className="size-3.5 text-foreground/60" />
+                                  {previewProperty.bhk} BHK
+                                </span>
+                                <span className="inline-flex items-center gap-1.5">
+                                  <Maximize2 className="size-3.5 text-foreground/60" />
+                                  {previewProperty.homeAreaSqM} m²
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="mt-4 flex items-center justify-between gap-2 pt-3">
+                              <span className="text-base font-medium text-foreground tabular-nums">
+                                {previewProperty.formattedPrice}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  navigateAndClose(
+                                    `/properties/${previewProperty.id}`
+                                  )
+                                }
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-colors hover:bg-accent hover:text-accent-foreground"
+                              >
+                                <span>View</span>
+                                <ArrowUpRight className="size-3.5" />
+                              </button>
+                            </div>
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="empty-preview"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="flex h-full flex-col items-center justify-center text-center text-muted-foreground"
+                          >
+                            <Search className="size-6 opacity-35" />
+                            <p className="mt-2 text-xs">
+                              No matching preview
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </div>
 
-                  {/* Modal Footer */}
-                  <div className="flex items-center justify-between border-t border-border bg-secondary/35 px-4 py-2.5 text-[11px] text-muted-foreground">
-                    <div className="hidden items-center gap-3 sm:flex">
+                  {/* Clean Keyboard Footer */}
+                  <div className="flex shrink-0 items-center justify-between border-t border-border bg-secondary/30 px-4 py-2.5 text-[11px] text-muted-foreground sm:px-5">
+                    <div className="hidden items-center gap-3.5 sm:flex">
                       <span className="inline-flex items-center gap-1">
                         <Kbd className="border border-border bg-background px-1 text-[10px]">
                           <ArrowUp className="size-2.5" />
@@ -631,9 +731,9 @@ export function NavbarSearchModal({
                     <button
                       type="button"
                       onClick={submitCatalogSearch}
-                      className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-medium text-foreground hover:text-accent"
+                      className="ml-auto inline-flex cursor-pointer items-center gap-1.5 font-medium text-foreground transition-colors hover:text-accent"
                     >
-                      <span>Open filtered results</span>
+                      <span>View all results</span>
                       <ArrowRight className="size-3.5" />
                     </button>
                   </div>

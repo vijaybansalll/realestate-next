@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { EditorialLink } from "@/components/common/editorial-links";
 import {
   ClipWipeFrame,
@@ -9,13 +10,17 @@ import {
 import { HairlineRule } from "@/components/motion/hairline-rule";
 import { ScrollWordReveal } from "@/components/motion/scroll-word-reveal";
 
+const MANIFESTO_EASE = [0.22, 1, 0.36, 1] as const;
+
 export function StudioManifesto() {
+  const reducedMotion = Boolean(useReducedMotion());
+
   return (
     <section
       aria-label="Architectural approach"
       className="relative w-full bg-background px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-28"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-8">
           <ScrollWordReveal
             text="Private Canadian residences chosen for material honesty, daylight orientation, and the quiet permanence of stone, cedar, and glass."
@@ -25,18 +30,31 @@ export function StudioManifesto() {
           <HairlineRule
             orientation="horizontal"
             origin="left"
-            duration={0.9}
-            delay={0.1}
+            duration={0.95}
+            delay={0.08}
             className="mt-10 max-w-2xl"
           />
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:max-w-2xl">
-            <p className="text-[15px] leading-relaxed text-muted-foreground">
+            <motion.p
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.65, delay: 0.08, ease: MANIFESTO_EASE }}
+              className="text-[15px] leading-relaxed text-muted-foreground"
+            >
               Each residence in the collection is documented directly with its
               site geometry, natural light exposure, and regional market context
               across Ontario, British Columbia, Quebec, and Alberta.
-            </p>
-            <div className="flex flex-col items-start justify-between gap-5">
+            </motion.p>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.65, delay: 0.18, ease: MANIFESTO_EASE }}
+              className="flex flex-col items-start justify-between gap-5"
+            >
               <p className="text-[15px] leading-relaxed text-muted-foreground">
                 We advise buyers and families seeking architectural homes or
                 private site commissions with discretion and direct principal
@@ -45,11 +63,17 @@ export function StudioManifesto() {
               <EditorialLink href="/properties">
                 Browse the monograph
               </EditorialLink>
-            </div>
+            </motion.div>
           </div>
         </div>
 
-        <div className="lg:col-span-4">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.78, delay: 0.12, ease: MANIFESTO_EASE }}
+          className="lg:col-span-4"
+        >
           <ClipWipeFrame
             direction="bottom"
             duration={0.95}
@@ -59,7 +83,7 @@ export function StudioManifesto() {
           >
             <ScrollDepthLayer
               yRange={[-24, 24]}
-              scaleRange={[1.12, 1.06]}
+              scaleRange={[1.12, 1.05]}
               clip
               className="relative h-full w-full"
             >
@@ -72,10 +96,20 @@ export function StudioManifesto() {
               />
             </ScrollDepthLayer>
           </ClipWipeFrame>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Limestone, walnut millwork, and steel-framed garden apertures.
-          </p>
-        </div>
+
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.55, delay: 0.24, ease: MANIFESTO_EASE }}
+            className="mt-3.5 flex items-center gap-3"
+          >
+            <span className="h-px w-6 shrink-0 bg-accent" aria-hidden="true" />
+            <p className="text-xs text-muted-foreground">
+              Limestone, walnut millwork, and steel-framed garden apertures.
+            </p>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

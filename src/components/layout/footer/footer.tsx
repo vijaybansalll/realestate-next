@@ -10,7 +10,7 @@ import { FooterWordmark } from "./footer-wordmark";
 
 export function Footer() {
   return (
-    <footer className="relative bg-background px-5 pt-12 pb-20 sm:px-8 sm:pt-20 sm:pb-10 lg:px-14">
+    <footer className="relative overflow-x-clip bg-background px-5 pt-12 pb-0 sm:px-8 sm:pt-20 lg:px-14">
       <HairlineRule
         orientation="horizontal"
         origin="left"
@@ -144,19 +144,8 @@ export function Footer() {
           </MotionStaggerItem>
         </MotionStagger>
 
-        {/* Monumental Staggered Architectural Wordmark Finale */}
+        {/* Monumental TasteSkill-inspired Sunrise Wordmark Finale */}
         <FooterWordmark />
-
-        <HairlineRule orientation="horizontal" origin="center" delay={0.1} />
-
-        <div className="flex flex-col items-center justify-between gap-2 pt-6 pb-2 text-center text-xs text-muted-foreground sm:flex-row sm:pr-20 sm:pb-0 sm:text-left">
-          <p>
-            © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
-          </p>
-          <p className="max-w-[calc(100%-6rem)] sm:max-w-none">
-            Ontario · British Columbia · Quebec · Alberta
-          </p>
-        </div>
       </div>
     </footer>
   );

@@ -17,6 +17,12 @@ interface NavbarProps {
   initialAuthenticated?: boolean;
 }
 
+const PRIMARY_LINKS = [
+  { label: "Residences", href: "/properties" },
+  { label: "Map", href: "/#locations-map" },
+  { label: "How it works", href: "/#platform-showcase" },
+] as const;
+
 function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -55,15 +61,13 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     }
 
     setHasHero(true);
-    const headerHeight = headerRef.current?.offsetHeight ?? 80;
+    const headerHeight = headerRef.current?.offsetHeight ?? 72;
     const next = hero.getBoundingClientRect().bottom <= headerHeight;
     setHasScrolledPastHero((prev) => (prev === next ? prev : next));
   }, []);
 
-  // Hook into Lenis for real-time 60fps scroll detection
   useLenis(updateScrollState);
 
-  // Native resize fallback and initial state sync on route changes
   useEffect(() => {
     const sync = () => updateScrollState();
     const rafId = window.requestAnimationFrame(sync);
@@ -127,31 +131,67 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
     <header
       ref={headerRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-20",
+        "fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter,color,opacity] duration-300 sm:h-[72px]",
         isTransparent
-          ? "border-b border-transparent bg-transparent [text-shadow:0_1px_10px_rgb(0_0_0/0.5)]"
-          : "border-b border-border bg-background/95 backdrop-blur-md"
+          ? "border-b border-white/10 bg-gradient-to-b from-black/50 to-transparent [text-shadow:0_1px_10px_rgb(0_0_0/0.45)]"
+          : "border-b border-border/80 bg-background/90 backdrop-blur-xl"
       )}
     >
-      <div className="flex h-full w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8 lg:px-14">
-        {/* Brand / Logo */}
-        <div className="flex shrink-0 items-center">
+      <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:gap-5 sm:px-8 lg:px-14">
+        {/* Left: Brand + Quiet Primary Navigation */}
+        <div className="flex shrink-0 items-center gap-7 lg:gap-9">
           <Link
             href="/"
-            className="group flex items-center gap-2 transition-opacity hover:opacity-90"
+            className="group flex items-center gap-2 transition-opacity hover:opacity-85"
             aria-label="Home"
           >
             <Logo
               className={cn(
-                "h-8 w-auto text-[1.35rem] transition-colors sm:h-9 sm:text-[1.65rem]",
+                "h-6 w-auto text-[1.15rem] transition-colors sm:h-8 sm:text-[1.5rem]",
                 isTransparent ? "text-white" : "text-foreground"
               )}
             />
           </Link>
+
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-6 xl:flex"
+          >
+            {PRIMARY_LINKS.map((item) => {
+              const isActive =
+                item.href === "/properties"
+                  ? pathname?.startsWith("/properties")
+                  : false;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "relative text-[13px] font-medium whitespace-nowrap transition-colors",
+                    isTransparent
+                      ? isActive
+                        ? "text-white"
+                        : "text-white/80 hover:text-white"
+                      : isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-1 h-px bg-accent"
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Mobile Center Search Bar */}
-        <div className="flex min-w-0 flex-1 justify-center px-1 md:hidden">
+        {/* Center: Compact Search Trigger */}
+        <div className="flex min-w-0 flex-1 items-center justify-center px-1 md:hidden">
           <NavbarSearchTrigger
             variant="mobile"
             isTransparent={isTransparent}
@@ -160,28 +200,28 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           />
         </div>
 
-        {/* Desktop Centered Wide Search Bar */}
-        <div className="hidden min-w-0 flex-1 items-center justify-center px-4 md:flex">
+        <div className="hidden min-w-0 flex-1 items-center justify-center px-2 md:flex">
           <NavbarSearchTrigger
             variant="desktop"
             isTransparent={isTransparent}
             hiddenForModal={searchOpen && searchVariant === "desktop"}
             onClick={() => openSearchModal("desktop")}
+            className="h-9 max-w-sm lg:max-w-md"
           />
         </div>
 
-        {/* Right Quiet Actions & Hamburger Navigation Trigger */}
-        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+        {/* Right: Actions Cluster */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           {isLoggedIn && (
             <Link
               href="/admin"
               aria-label="Admin Portal"
               title="Admin Portal"
               className={cn(
-                "hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex",
+                "hidden size-9 cursor-pointer items-center justify-center rounded-full border border-transparent transition-colors sm:inline-flex",
                 isTransparent
-                  ? "text-white hover:text-white/75"
-                  : "text-foreground hover:text-accent"
+                  ? "text-white hover:border-white/25 hover:bg-white/10"
+                  : "text-foreground hover:border-border hover:bg-secondary"
               )}
             >
               <User className="size-4 shrink-0" />
@@ -196,7 +236,12 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                 ? `Saved Residences (${savedIds.length})`
                 : "Saved Residences"
             }
-            className="hidden size-8 cursor-pointer items-center justify-center border-0 bg-transparent p-1 transition-colors sm:inline-flex"
+            className={cn(
+              "relative hidden size-9 cursor-pointer items-center justify-center rounded-full border border-transparent transition-colors sm:inline-flex",
+              isTransparent
+                ? "text-white hover:border-white/25 hover:bg-white/10"
+                : "text-foreground hover:border-border hover:bg-secondary"
+            )}
           >
             <Bookmark
               className={cn(
@@ -205,11 +250,21 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                   ? isTransparent
                     ? "fill-white text-white"
                     : "fill-accent text-accent"
-                  : isTransparent
-                    ? "text-white hover:text-white/75"
-                    : "text-foreground hover:text-accent"
+                  : undefined
               )}
             />
+            {savedIds.length > 0 && (
+              <span
+                className={cn(
+                  "absolute top-1 right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] font-semibold tabular-nums",
+                  isTransparent
+                    ? "bg-[#f0c446] text-[#0b0b0a]"
+                    : "bg-accent text-accent-foreground"
+                )}
+              >
+                {savedIds.length}
+              </span>
+            )}
           </Link>
 
           <ThemeToggle
@@ -221,16 +276,15 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
           <Link
             href="/contact-us"
             className={cn(
-              "hidden rounded-xs px-4 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
+              "hidden h-9 items-center rounded-full px-4 text-xs font-medium whitespace-nowrap transition-colors sm:inline-flex",
               isTransparent
-                ? "border border-white/80 bg-transparent text-white hover:bg-white hover:text-black hover:text-shadow-none"
-                : "arch-btn-wipe bg-primary text-primary-foreground"
+                ? "border border-white/70 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-black hover:text-shadow-none"
+                : "bg-foreground text-background hover:bg-accent hover:text-accent-foreground"
             )}
           >
             Private Inquiry
           </Link>
 
-          {/* Hamburger Menu at the End of the Navbar */}
           <NavigationSheet
             isScrolled={!isTransparent}
             isLoggedIn={isLoggedIn}
@@ -257,17 +311,15 @@ export function Navbar({ initialAuthenticated = false }: NavbarProps) {
   return (
     <Suspense
       fallback={
-        <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border/70 bg-background/95 backdrop-blur-md sm:h-20">
-          <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-14">
-            <div className="flex items-center gap-8">
-              <Link
-                href="/"
-                className="group flex items-center gap-2"
-                aria-label="Home"
-              >
-                <Logo className="h-8 w-auto text-foreground sm:h-9" />
-              </Link>
-            </div>
+        <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border/70 bg-background/95 backdrop-blur-md sm:h-[72px]">
+          <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+            <Link
+              href="/"
+              className="group flex items-center gap-2"
+              aria-label="Home"
+            >
+              <Logo className="h-7 w-auto text-foreground sm:h-8" />
+            </Link>
           </div>
         </header>
       }

@@ -1,151 +1,145 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/config/site";
-import {
-  ARCH_EASE,
-  HairlineRule,
-} from "@/components/motion/scroll-choreography";
+import { ARCH_EASE } from "@/components/motion/scroll-choreography";
 
-interface GlyphSpec {
-  char: string;
-  accent: boolean;
-  index: number;
-}
-
-function buildGlyphs(prefix: string, suffix: string): GlyphSpec[] {
-  const result: GlyphSpec[] = [];
-  let idx = 0;
-
-  for (const char of prefix) {
-    result.push({ char, accent: false, index: idx++ });
-  }
-  result.push({ char: " ", accent: false, index: idx++ });
-  for (const char of suffix) {
-    result.push({ char, accent: true, index: idx++ });
-  }
-
-  return result;
-}
-
-const GLYPHS = buildGlyphs(siteConfig.brandPrefix, siteConfig.brandSuffix);
+const WORDMARK_CHARS = `${siteConfig.brandPrefix} ${siteConfig.brandSuffix}`.split("");
 
 /**
- * Monumental container-sized footer wordmark with per-character masked stagger
- * reveal, gentle scroll-settled parallax, and fine-pointer hover wave.
- * Keeps accessible single-string naming via sr-only + aria-hidden glyph spans.
+ * Light & dark mode compatible sunrise horizon wordmark:
+ * - Light mode: gallery plaster (#f6f4ef) with soft warm brass glow and carbon-to-brass type.
+ * - Dark mode: deep carbon (#0b0b0a) with rich brass glow and ivory-to-brass type.
  */
 export function FooterWordmark() {
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef, { once: true, amount: "some" });
   const reducedMotion = Boolean(useReducedMotion());
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end end"],
-  });
-  const settleY = useTransform(scrollYProgress, [0, 1], [22, 0]);
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  };
 
   return (
     <div
       ref={containerRef}
-      className="relative pt-10 pb-8 sm:pt-14 sm:pb-10"
-      style={{ containerType: "inline-size" }}
+      className="relative isolate -mx-5 mt-4 overflow-clip bg-background pt-10 sm:-mx-8 sm:pt-14 lg:-mx-14 lg:pt-16"
     >
-      <HairlineRule
-        orientation="horizontal"
-        origin="left"
-        duration={1.0}
-        className="absolute inset-x-0 top-0"
+      {/* Light-mode ambient brass sunrise glow */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          reducedMotion
+            ? undefined
+            : {
+                scale: [0.92, 1.08, 0.92],
+                opacity: [0.75, 1, 0.75],
+              }
+        }
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -inset-x-[22%] -bottom-[110px] z-0 h-[260px] will-change-transform sm:-bottom-[160px] sm:h-[360px] lg:-bottom-[210px] lg:h-[460px] dark:hidden"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgb(240 196 70 / 0.36) 0%, rgb(201 151 26 / 0.18) 32%, rgb(201 151 26 / 0.06) 62%, transparent 100%)",
+        }}
       />
 
+      {/* Dark-mode ambient brass sunrise glow */}
       <motion.div
-        style={reducedMotion ? undefined : { y: settleY }}
-        className="will-change-transform"
+        aria-hidden="true"
+        animate={
+          reducedMotion
+            ? undefined
+            : {
+                scale: [0.92, 1.08, 0.92],
+                opacity: [0.76, 1, 0.76],
+              }
+        }
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -inset-x-[22%] -bottom-[110px] z-0 hidden h-[260px] will-change-transform sm:-bottom-[160px] sm:h-[360px] lg:-bottom-[210px] lg:h-[460px] dark:block"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgb(240 196 70 / 0.5) 0%, rgb(201 151 26 / 0.3) 26%, rgb(148 110 18 / 0.15) 50%, rgb(56 42 10 / 0.08) 74%, transparent 100%)",
+        }}
+      />
+
+      {/* Soft top edge fade into the footer ground */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-20 bg-gradient-to-b from-background to-transparent"
+      />
+
+      {/* Quiet copyright & regions row */}
+      <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-5 pb-10 text-center text-xs text-muted-foreground sm:flex-row sm:px-8 sm:pb-12 sm:text-left lg:px-14 lg:pb-14 dark:text-[#f5f4f0]/65">
+        <p>
+          © {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.
+        </p>
+        <p className="text-muted-foreground/80 dark:text-[#f5f4f0]/55">
+          Ontario · British Columbia · Quebec · Alberta
+        </p>
+      </div>
+
+      {/* Bottom-cropped oversized gradient wordmark */}
+      <div
+        className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10"
+        style={{ containerType: "inline-size" }}
       >
-        <Link
-          href="/"
-          aria-label={siteConfig.name}
-          className="footer-wordmark-link group relative block w-full py-2 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+        <button
+          type="button"
+          onClick={handleScrollTop}
+          aria-label={`${siteConfig.name}, back to top`}
+          className="group block w-full cursor-pointer overflow-clip text-center focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
         >
           <span className="sr-only">{siteConfig.name}</span>
 
           <span
             aria-hidden="true"
-            className="flex w-full items-baseline justify-start font-heading text-[clamp(3.35rem,17.2cqi,16rem)] leading-[0.86] font-light tracking-[-0.03em] whitespace-nowrap select-none"
+            className="flex h-[0.72em] w-full items-start justify-center font-heading text-[calc(100cqw/5.4)] leading-[0.88] font-medium tracking-[-0.035em] whitespace-nowrap select-none"
           >
-            {GLYPHS.map((glyph) => {
-              if (glyph.char === " ") {
+            {WORDMARK_CHARS.map((char, idx) => {
+              if (char === " ") {
                 return (
                   <span
-                    key={`space-${glyph.index}`}
-                    className="inline-block w-[0.22em] shrink-0"
+                    key={`sp-${idx}`}
+                    className="inline-block w-[0.2em] shrink-0"
                   />
                 );
               }
 
               return (
-                <span
-                  key={`${glyph.char}-${glyph.index}`}
-                  className="-mb-[0.08em] inline-flex overflow-clip pb-[0.08em]"
+                <motion.span
+                  key={`${char}-${idx}`}
+                  initial={reducedMotion ? false : { y: "38%", opacity: 0 }}
+                  animate={
+                    reducedMotion
+                      ? undefined
+                      : inView
+                        ? { y: "0%", opacity: 1 }
+                        : { y: "38%", opacity: 0 }
+                  }
+                  transition={{
+                    duration: 0.72,
+                    delay: idx * 0.035,
+                    ease: ARCH_EASE,
+                  }}
+                  className="inline-block bg-gradient-to-b from-[#0b0b0a] via-[#4a3912] to-[#b88914] bg-clip-text text-transparent transition-opacity duration-300 group-hover:opacity-90 dark:from-[#f5f4f0] dark:via-[#efe3be] dark:to-[#c9971a]"
                 >
-                  <span
-                    className="footer-wordmark-hover inline-block"
-                    style={
-                      {
-                        "--glyph-i": glyph.index,
-                      } as React.CSSProperties
-                    }
-                  >
-                    {reducedMotion ? (
-                      <span
-                        className={
-                          glyph.accent ? "text-accent" : "text-foreground"
-                        }
-                      >
-                        {glyph.char}
-                      </span>
-                    ) : (
-                      <motion.span
-                        initial={{ y: "112%", opacity: 0.001 }}
-                        animate={
-                          inView
-                            ? { y: "0%", opacity: 1 }
-                            : { y: "112%", opacity: 0.001 }
-                        }
-                        transition={{
-                          duration: 0.78,
-                          delay: glyph.index * 0.042,
-                          ease: ARCH_EASE,
-                        }}
-                        className={`inline-block ${
-                          glyph.accent ? "text-accent" : "text-foreground"
-                        }`}
-                      >
-                        {glyph.char}
-                      </motion.span>
-                    )}
-                  </span>
-                </span>
+                  {char}
+                </motion.span>
               );
             })}
           </span>
-
-          {/* Subtle brass datum rule that expands beneath the wordmark on hover/focus */}
-          <span
-            aria-hidden="true"
-            className="footer-wordmark-rule mt-4 block h-px w-full origin-left bg-accent/70"
-          />
-        </Link>
-      </motion.div>
+        </button>
+      </div>
     </div>
   );
 }

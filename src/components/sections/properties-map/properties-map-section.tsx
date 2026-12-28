@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { MapPin } from "lucide-react";
-import { SectionHeader } from "@/components/common";
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { EditorialLink } from "@/components/common/editorial-links";
-import { SectionMasthead } from "@/components/common/section-masthead";
-import { HairlineRule } from "@/components/motion/hairline-rule";
-import { ScrollApertureFrame } from "@/components/motion/clip-wipe-frame";
 import { cn } from "@/lib/utils";
 import type { Property, PropertyFilters } from "@/types";
 
@@ -22,24 +20,31 @@ const LazyPropertiesExplorerMap = dynamic(
   }
 );
 
+const MAP_EASE = [0.22, 1, 0.36, 1] as const;
+
+const REGION_SHORTCUTS = [
+  { label: "Ontario", href: "/properties?location=ontario" },
+  { label: "British Columbia", href: "/properties?location=british-columbia" },
+  { label: "Quebec", href: "/properties?location=quebec" },
+  { label: "Alberta", href: "/properties?location=alberta" },
+] as const;
+
 function MapSectionSkeleton({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn(
         "w-full overflow-hidden bg-card",
-        compact
-          ? "rounded-lg border border-border/80"
-          : "border-y border-border"
+        compact ? "border-t border-border" : "border-y border-border"
       )}
     >
       {!compact && (
-        <div className="w-full border-b border-border px-5 py-5 sm:px-8 lg:px-14">
-          <div className="h-9 w-64 animate-pulse rounded-lg bg-secondary" />
+        <div className="w-full border-b border-border px-5 py-4 sm:px-8">
+          <div className="h-8 w-56 animate-pulse rounded-[4px] bg-secondary" />
         </div>
       )}
-      <div className="flex h-[clamp(26rem,58vh,38rem)] w-full animate-pulse items-center justify-center bg-secondary">
+      <div className="flex h-[clamp(24rem,56vh,34rem)] w-full animate-pulse items-center justify-center bg-secondary">
         <span className="text-xs text-muted-foreground">
-          Loading interactive map...
+          Loading interactive map…
         </span>
       </div>
     </div>
@@ -82,6 +87,7 @@ export function PropertiesMapSection({
   className,
 }: PropertiesMapSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
   const [shouldLoadMap, setShouldLoadMap] = useState(eager);
 
   useEffect(() => {
@@ -118,68 +124,91 @@ export function PropertiesMapSection({
       ref={sectionRef}
       id={id}
       className={cn(
-        "relative isolate z-0 w-full scroll-mt-24 py-20 sm:py-28",
+        "relative isolate z-0 w-full scroll-mt-20 border-t border-border bg-background py-14 sm:py-16 lg:py-20",
         className
       )}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-14">
-        {compact ? (
-          <SectionMasthead
-            title="Locations Atlas"
-            description="Select any pinned residence to inspect its architectural dossier, setting, and local context."
-            action={
-              showViewAllButton ? (
-                <EditorialLink href="/properties">Explore all</EditorialLink>
-              ) : undefined
-            }
-            className="mb-10 sm:mb-10 lg:mb-10"
-          />
-        ) : (
-          <div className="mb-10 space-y-6">
-            <SectionHeader
-              align="between"
-              badge="Locations"
-              badgeIcon={<MapPin className="size-3.5" />}
-              title="Explore by Setting &amp; Site"
-              description="Select a pinned site on the map to open the residence dossier."
-              action={
-                showViewAllButton ? (
-                  <EditorialLink
-                    href="/properties"
-                    className="hidden sm:inline-flex"
-                  >
-                    View Full Catalog
-                  </EditorialLink>
-                ) : undefined
-              }
-            />
-            <HairlineRule orientation="horizontal" origin="left" />
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        {/* Clean Architectural Header */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.6, ease: MAP_EASE }}
+          className="flex flex-col justify-between gap-5 pb-6 lg:flex-row lg:items-end lg:pb-8"
+        >
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.12em] text-accent uppercase">
+              <MapPin className="size-3.5" />
+              <span>Locations Atlas</span>
+            </div>
+            <h2 className="mt-2.5 font-heading text-3xl leading-[0.98] font-light tracking-[-0.025em] text-foreground sm:text-4xl lg:text-[3rem]">
+              Explore by setting &amp; site
+            </h2>
           </div>
-        )}
-      </div>
 
-      <ScrollApertureFrame
-        radiusPx={compact ? 4 : 0}
-        className={compact ? "w-full px-5 sm:px-8 lg:px-14" : "w-full"}
-      >
-        {eager || shouldLoadMap ? (
-          <LazyPropertiesExplorerMap
-            properties={properties}
-            catalogFilters={catalogFilters}
-            onResetFilters={onResetFilters}
-            onWidenBudget={onWidenBudget}
-            onExpandArea={onExpandArea}
-            onRelaxFilters={onRelaxFilters}
-            canWidenBudget={canWidenBudget}
-            canExpandArea={canExpandArea}
-            showSearchAndPurpose={showSearchAndPurpose}
-            showPropertyList={showPropertyList}
-            compact={compact}
-          />
-        ) : (
-          <MapSectionSkeleton compact={compact} />
-        )}
-      </ScrollApertureFrame>
+          <div className="flex flex-wrap items-center gap-4">
+            {compact && (
+              <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
+                {REGION_SHORTCUTS.map((region) => (
+                  <Link
+                    key={region.label}
+                    href={region.href}
+                    className="inline-flex h-8 items-center gap-1 rounded-[4px] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+                  >
+                    <span>{region.label}</span>
+                    <ArrowUpRight className="size-3 opacity-60" />
+                  </Link>
+                ))}
+              </div>
+            )}
+            {showViewAllButton && (
+              <EditorialLink href="/properties">Explore all</EditorialLink>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Framed Interactive Map Plate */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.99 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.72, delay: 0.08, ease: MAP_EASE }}
+          className="overflow-hidden rounded-[8px] border border-border bg-card shadow-[0_18px_48px_-24px_rgba(11,11,10,0.16)] dark:shadow-[0_22px_56px_-22px_rgba(0,0,0,0.65)]"
+        >
+          {/* Minimal status header strip */}
+          <div className="flex items-center justify-between border-b border-border/80 bg-secondary/35 px-4 py-2.5 text-[11px] text-muted-foreground sm:px-5">
+            <span className="inline-flex items-center gap-2 font-medium text-foreground">
+              <span className="relative flex size-2">
+                {!reducedMotion && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
+                )}
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              </span>
+              Interactive Site Map
+            </span>
+            <span>Select any pin to open its dossier</span>
+          </div>
+
+          {eager || shouldLoadMap ? (
+            <LazyPropertiesExplorerMap
+              properties={properties}
+              catalogFilters={catalogFilters}
+              onResetFilters={onResetFilters}
+              onWidenBudget={onWidenBudget}
+              onExpandArea={onExpandArea}
+              onRelaxFilters={onRelaxFilters}
+              canWidenBudget={canWidenBudget}
+              canExpandArea={canExpandArea}
+              showSearchAndPurpose={showSearchAndPurpose}
+              showPropertyList={showPropertyList}
+              compact={compact}
+            />
+          ) : (
+            <MapSectionSkeleton compact={compact} />
+          )}
+        </motion.div>
+      </div>
     </section>
   );
 }

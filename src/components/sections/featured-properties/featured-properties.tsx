@@ -14,7 +14,6 @@ import { useProperties } from "@/hooks";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { getRecentProperties } from "@/lib/recommendations";
 import { EditorialLink } from "@/components/common/editorial-links";
-import { SectionScrollRail } from "@/components/motion/scroll-progress";
 import { StaggerTitle } from "@/components/motion/stagger-title";
 import { FeaturedPropertySlide } from "./featured-property-slide";
 import type { Property } from "@/types";
@@ -37,7 +36,6 @@ export function FeaturedProperties({
   );
 
   const { savedIds, toggleSaved } = useVisitorPreferences();
-  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const isTrackInView = useInView(trackRef, { once: true, amount: "some" });
   const [api, setApi] = useState<CarouselApi>();
@@ -64,76 +62,76 @@ export function FeaturedProperties({
 
   return (
     <section
-      ref={sectionRef}
       id="residences"
       aria-labelledby="featured-residences-heading"
-      className="monograph-dark relative w-full overflow-x-clip px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-28"
+      className="monograph-dark relative w-full scroll-mt-20 overflow-x-clip px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-12"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Sticky Left Monograph Column */}
-        <div className="flex flex-col justify-between gap-10 lg:col-span-4 lg:pr-4">
-          <div className="space-y-6 lg:sticky lg:top-32">
+      <div className="mx-auto max-w-[1440px]">
+        {/* Clean Full-Width Architectural Header Bar */}
+        <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-4 lg:flex-row lg:items-end">
+          <div>
             <StaggerTitle
               as="h2"
               id="featured-residences-heading"
               mode="chars"
-              stagger={0.032}
-              lines={[{ text: "Featured" }, { text: "Residences" }]}
-              className="font-heading text-[clamp(2.75rem,5vw,4.85rem)] leading-[0.9] font-light tracking-[-0.025em] text-[#f5f4f0]"
+              stagger={0.028}
+              lines={[{ text: "Featured Residences" }]}
+              className="font-heading text-[clamp(2rem,3.6vw,3rem)] leading-[0.96] font-light tracking-[-0.025em] text-[#f5f4f0]"
             />
+          </div>
 
-            <p className="max-w-[32ch] text-[15px] leading-relaxed text-[#a8a69e]">
-              Private homes open for acquisition and seasonal lease across
-              Canada, selected for proportion, timber craft, and light.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6 pt-2">
-              <EditorialLink href="/properties" tone="light">
-                View all residences
-              </EditorialLink>
-            </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <EditorialLink href="/properties" tone="light">
+              View all residences
+            </EditorialLink>
 
             {properties.length > 0 && (
-              <div className="space-y-4 pt-6">
-                <SectionScrollRail
-                  targetRef={sectionRef}
-                  className="bg-white/15"
-                />
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => api?.scrollPrev()}
-                      aria-label="Previous residence"
-                      className="flex size-10 cursor-pointer items-center justify-center rounded-xs border border-white/20 text-[#f5f4f0] transition-colors hover:border-[#f0c446] hover:text-[#f0c446] focus-visible:ring-2 focus-visible:ring-[#f0c446] focus-visible:outline-none active:scale-95"
-                    >
-                      <ArrowLeft className="size-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => api?.scrollNext()}
-                      aria-label="Next residence"
-                      className="flex size-10 cursor-pointer items-center justify-center rounded-xs border border-white/20 text-[#f5f4f0] transition-colors hover:border-[#f0c446] hover:text-[#f0c446] focus-visible:ring-2 focus-visible:ring-[#f0c446] focus-visible:outline-none active:scale-95"
-                    >
-                      <ArrowRight className="size-4" />
-                    </button>
-                  </div>
-
-                  <span className="text-sm font-medium text-[#f5f4f0] tabular-nums">
-                    {activeIndex + 1}
-                    <span className="text-[#a8a69e]">
-                      {" "}
-                      / {properties.length}
-                    </span>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-medium text-[#f5f4f0] tabular-nums">
+                  {String(activeIndex + 1).padStart(2, "0")}
+                  <span className="text-[#a8a69e]">
+                    {" "}
+                    / {String(properties.length).padStart(2, "0")}
                   </span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => api?.scrollPrev()}
+                    aria-label="Previous residence"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-[#f5f4f0] transition-colors hover:border-[#f0c446] hover:bg-[#f0c446] hover:text-[#0b0b0a] focus-visible:ring-2 focus-visible:ring-[#f0c446] focus-visible:outline-none active:scale-95"
+                  >
+                    <ArrowLeft className="size-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => api?.scrollNext()}
+                    aria-label="Next residence"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-[#f5f4f0] transition-colors hover:border-[#f0c446] hover:bg-[#f0c446] hover:text-[#0b0b0a] focus-visible:ring-2 focus-visible:ring-[#f0c446] focus-visible:outline-none active:scale-95"
+                  >
+                    <ArrowRight className="size-4" />
+                  </button>
                 </div>
               </div>
             )}
           </div>
         </div>
 
-        {/* Right Oversized Filmstrip Showcase */}
-        <div ref={trackRef} className="min-w-0 lg:col-span-8">
+        {/* Full-Width Brass Progress Indicator */}
+        {properties.length > 0 && (
+          <div className="mb-5 h-px w-full overflow-hidden bg-white/10">
+            <div
+              className="h-full bg-[#f0c446] transition-transform duration-500 ease-out"
+              style={{
+                transformOrigin: "left center",
+                transform: `scaleX(${(activeIndex + 1) / properties.length})`,
+              }}
+            />
+          </div>
+        )}
+
+        {/* Spacious 3-Column Gallery Track */}
+        <div ref={trackRef} className="w-full">
           {properties.length === 0 ? (
             <div className="border-y border-white/15 py-16 text-center">
               <p className="text-sm text-[#a8a69e]">
@@ -146,17 +144,17 @@ export function FeaturedProperties({
               opts={{ loop: properties.length > 1, align: "start" }}
               className="w-full"
             >
-              <CarouselContent className="-ml-4 sm:-ml-6">
+              <CarouselContent className="-ml-5">
                 {properties.map((property, index) => (
                   <CarouselItem
                     key={property.id}
-                    className="basis-full pl-4 sm:basis-1/2 sm:pl-6"
+                    className="basis-full pl-5 sm:basis-1/2 lg:basis-1/3"
                   >
                     <FeaturedPropertySlide
                       property={property}
                       isSaved={savedIds.includes(property.id)}
                       isVisible={isTrackInView}
-                      delay={index < 2 ? index * 0.09 : 0}
+                      delay={index < 3 ? index * 0.08 : 0}
                       onToggleSave={handleToggleSave}
                     />
                   </CarouselItem>
