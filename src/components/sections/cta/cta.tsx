@@ -114,7 +114,7 @@ export function CTA() {
         <motion.div
           aria-hidden="true"
           style={{ opacity: floodOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[#c9971a] will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 bg-[#f59e0b] will-change-[opacity]"
         />
 
         {/* Act 3: Theme-Aware Ground Curtain (white in light mode, black in dark mode) */}

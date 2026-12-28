@@ -127,11 +127,11 @@ export function FooterWordmark() {
                         : { y: "38%", opacity: 0 }
                   }
                   transition={{
-                    duration: 0.72,
-                    delay: idx * 0.035,
+                    duration: 0.32,
+                    delay: idx * 0.018,
                     ease: ARCH_EASE,
                   }}
-                  className="inline-block bg-gradient-to-b from-[#0b0b0a] via-[#4a3912] to-[#b88914] bg-clip-text text-transparent transition-opacity duration-300 group-hover:opacity-90 dark:from-[#f5f4f0] dark:via-[#efe3be] dark:to-[#c9971a]"
+                  className="inline-block bg-gradient-to-b from-[#0b0b0a] via-[#4a3912] to-[#f59e0b] bg-clip-text text-transparent transition-opacity duration-300 group-hover:opacity-90 dark:from-[#f5f4f0] dark:via-[#efe3be] dark:to-[#f59e0b]"
                 >
                   {char}
                 </motion.span>

@@ -47,12 +47,12 @@ export function renderEmailBaseLayout({
         divider: "#292524",
         innerBoxBg: "#1f1c19",
         innerBoxBorder: "#342f2b",
-        goldPrimary: "#d4a359",
-        goldBadgeBg: "rgba(212, 163, 89, 0.12)",
-        goldBadgeBorder: "rgba(212, 163, 89, 0.3)",
-        goldBadgeText: "#e5b86e",
-        buttonBg: "#f5f5f4",
-        buttonText: "#0c0a09",
+        goldPrimary: "#fbbf24",
+        goldBadgeBg: "rgba(251, 191, 36, 0.14)",
+        goldBadgeBorder: "rgba(251, 191, 36, 0.35)",
+        goldBadgeText: "#fcd34d",
+        buttonBg: "#fbbf24",
+        buttonText: "#09090b",
         footerBg: "#12100e",
       }
     : {
@@ -65,11 +65,11 @@ export function renderEmailBaseLayout({
         divider: "#ebebe8",
         innerBoxBg: "#fafaf8",
         innerBoxBorder: "#eaeae6",
-        goldPrimary: "#b38343",
-        goldBadgeBg: "#fbf6ec",
-        goldBadgeBorder: "#edd9b3",
-        goldBadgeText: "#8c6527",
-        buttonBg: "#18181b",
+        goldPrimary: "#f59e0b",
+        goldBadgeBg: "#fffbeb",
+        goldBadgeBorder: "#fde68a",
+        goldBadgeText: "#fbbf24",
+        buttonBg: "#f59e0b",
         buttonText: "#ffffff",
         footerBg: "#fafaf8",
       };
@@ -247,7 +247,7 @@ export function renderEmailBaseLayout({
 
           <!-- Accent Gold Hairline Divider -->
           <tr>
-            <td style="height: 3px; background: linear-gradient(90deg, #b38343 0%, #e5c378 50%, #b38343 100%); line-height: 3px; font-size: 3px;">&nbsp;</td>
+            <td style="height: 3px; background: linear-gradient(90deg, #f59e0b 0%, #e5c378 50%, #f59e0b 100%); line-height: 3px; font-size: 3px;">&nbsp;</td>
           </tr>
 
           <!-- Header with Website Wordmark Logo -->

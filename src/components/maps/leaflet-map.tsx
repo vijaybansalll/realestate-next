@@ -88,9 +88,9 @@ export function createPricePillMarkerIcon(
 ) {
   const { priceLabel, active = false } = options;
   const safePrice = escapeHtml(priceLabel);
-  const bg = active ? "var(--primary)" : "var(--card)";
-  const fg = active ? "var(--primary-foreground)" : "var(--card-foreground)";
-  const border = active ? "var(--accent)" : "var(--border)";
+  const bg = active ? "var(--foreground)" : "var(--card)";
+  const fg = active ? "var(--background)" : "var(--card-foreground)";
+  const border = active ? "var(--foreground)" : "var(--border)";
   const scale = active ? "scale(1.12)" : "scale(1)";
 
   return L.divIcon({
@@ -331,7 +331,7 @@ export function LeafletMap({
             className={cn(
               "cursor-pointer px-2.5 py-1 text-[11px] font-medium transition-colors",
               mapStyle === "street"
-                ? "bg-primary text-primary-foreground"
+                ? "bg-foreground text-background"
                 : "text-popover-foreground hover:bg-secondary"
             )}
           >
@@ -343,7 +343,7 @@ export function LeafletMap({
             className={cn(
               "cursor-pointer border-l border-border px-2.5 py-1 text-[11px] font-medium transition-colors",
               mapStyle === "satellite"
-                ? "bg-primary text-primary-foreground"
+                ? "bg-foreground text-background"
                 : "text-popover-foreground hover:bg-secondary"
             )}
           >

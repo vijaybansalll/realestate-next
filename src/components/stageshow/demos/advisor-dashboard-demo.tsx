@@ -100,17 +100,17 @@ export function AdvisorDashboardDemo() {
   return (
     <div
       aria-label="Animated side-by-side saved home comparison with one-click shortlist sharing"
-      className="relative h-full min-h-[340px] w-full overflow-hidden bg-[#0b0b0a] px-4 pt-4 sm:px-5 sm:pt-5"
+      className="relative h-full min-h-[340px] w-full overflow-hidden bg-secondary/55 px-4 pt-4 sm:px-5 sm:pt-5 dark:bg-muted/35"
     >
-      <div className="flex h-full flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-white/12 bg-[#141412] shadow-[0_28px_64px_-20px_rgba(0,0,0,0.7)]">
+      <div className="flex h-full flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-border bg-card shadow-[0_20px_48px_-20px_rgba(11,11,10,0.18)] dark:shadow-[0_28px_64px_-20px_rgba(0,0,0,0.65)]">
         {/* Chrome */}
-        <div className="flex h-[34px] shrink-0 items-center gap-2 border-b border-white/10 bg-[#10100e] px-3">
+        <div className="flex h-[34px] shrink-0 items-center gap-2 border-b border-border bg-secondary/70 px-3">
           <div className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-white/18" />
-            <span className="size-2.5 rounded-full bg-white/18" />
-            <span className="size-2.5 rounded-full bg-white/18" />
+            <span className="size-2.5 rounded-full bg-foreground/15" />
+            <span className="size-2.5 rounded-full bg-foreground/15" />
+            <span className="size-2.5 rounded-full bg-foreground/15" />
           </div>
-          <div className="mx-auto flex h-5 items-center justify-center rounded-full bg-white/7 px-3 text-[10.5px] font-medium text-[#a8a69e]">
+          <div className="mx-auto flex h-5 items-center justify-center rounded-full bg-background/85 px-3 text-[10.5px] font-medium text-muted-foreground">
             cnestates.ca/saved
           </div>
           <div className="w-9" />
@@ -120,8 +120,8 @@ export function AdvisorDashboardDemo() {
           {/* Header + Share Button */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="size-2 rounded-full bg-[#f0c446]" />
-              <span className="text-xs font-medium tracking-[0.04em] text-[#f5f4f0] uppercase">
+              <span className="size-2 rounded-full bg-accent" />
+              <span className="text-xs font-medium tracking-[0.04em] text-foreground uppercase">
                 Shortlist Compare
               </span>
             </div>
@@ -134,8 +134,8 @@ export function AdvisorDashboardDemo() {
               className={cn(
                 "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[5px] px-3 text-[11.5px] font-medium transition-colors duration-200",
                 shared
-                  ? "bg-[#f0c446] text-[#0b0b0a]"
-                  : "border border-white/15 bg-white/5 text-[#f5f4f0] hover:border-[#f0c446]/60"
+                  ? "bg-accent text-accent-foreground"
+                  : "border border-border bg-background text-foreground hover:border-accent"
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -169,18 +169,18 @@ export function AdvisorDashboardDemo() {
           </div>
 
           {/* Animated Comparison Table */}
-          <div className="mt-3 overflow-hidden rounded-[6px] border border-white/10">
-            <div className="grid grid-cols-12 gap-2 border-b border-white/10 bg-white/[0.04] px-2.5 py-2 text-[10px] font-medium sm:px-3 sm:text-[11px]">
-              <span className="col-span-3 text-[#98968e]">Spec</span>
-              <span className="col-span-4.5 min-w-0 truncate text-[#f0c446]">
+          <div className="mt-3 overflow-hidden rounded-[6px] border border-border bg-background">
+            <div className="grid grid-cols-12 gap-2 border-b border-border bg-secondary/50 px-2.5 py-2 text-[10px] font-medium sm:px-3 sm:text-[11px]">
+              <span className="col-span-3 text-muted-foreground">Spec</span>
+              <span className="col-span-4.5 min-w-0 truncate text-foreground">
                 {compared[0].title}
               </span>
-              <span className="col-span-4.5 min-w-0 truncate text-[#f5f4f0]">
+              <span className="col-span-4.5 min-w-0 truncate text-muted-foreground">
                 {compared[1].title}
               </span>
             </div>
 
-            <div className="relative divide-y divide-white/8">
+            <div className="relative divide-y divide-border/70">
               {rows.map((row, idx) => {
                 const isActive = activeRow === idx;
                 return (
@@ -196,7 +196,7 @@ export function AdvisorDashboardDemo() {
                         }
                         transition={{ duration: 0.36, ease: STAGE_EASE }}
                         aria-hidden="true"
-                        className="absolute inset-0 bg-[#f0c446]/[0.08]"
+                        className="absolute inset-0 bg-accent/12"
                       />
                     )}
                     {isActive && (
@@ -206,40 +206,39 @@ export function AdvisorDashboardDemo() {
                         }
                         transition={{ duration: 0.36, ease: STAGE_EASE }}
                         aria-hidden="true"
-                        className="absolute inset-y-1 left-0 w-[2px] bg-[#f0c446]"
+                        className="absolute inset-y-1 left-0 w-[2px] bg-accent"
                       />
                     )}
 
                     <span
                       className={cn(
                         "relative z-10 col-span-3 text-[11px] transition-colors",
-                        isActive ? "text-[#f0c446]" : "text-[#98968e]"
+                        isActive
+                          ? "font-medium text-foreground"
+                          : "text-muted-foreground"
                       )}
                     >
                       {row.label}
                     </span>
 
-                    <span
-                      className={cn(
-                        "relative z-10 col-span-4.5 flex items-center gap-1.5 truncate font-medium tabular-nums transition-colors",
-                        isActive ? "text-white" : "text-[#f5f4f0]"
-                      )}
-                    >
+                    <span className="relative z-10 col-span-4.5 flex items-center gap-1.5 truncate font-medium text-foreground tabular-nums">
                       <span className="truncate">{row.a}</span>
                       {isActive && row.highlight === 0 && (
-                        <Sparkles className="size-3 shrink-0 text-[#f0c446]" />
+                        <Sparkles className="size-3 shrink-0 text-accent" />
                       )}
                     </span>
 
                     <span
                       className={cn(
                         "relative z-10 col-span-4.5 flex items-center gap-1.5 truncate tabular-nums transition-colors",
-                        isActive ? "text-white" : "text-[#d6d4cb]"
+                        isActive
+                          ? "font-medium text-foreground"
+                          : "text-muted-foreground"
                       )}
                     >
                       <span className="truncate">{row.b}</span>
                       {isActive && row.highlight === 1 && (
-                        <Sparkles className="size-3 shrink-0 text-[#f0c446]" />
+                        <Sparkles className="size-3 shrink-0 text-accent" />
                       )}
                     </span>
                   </div>
@@ -258,7 +257,7 @@ export function AdvisorDashboardDemo() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.28, ease: STAGE_EASE }}
-            className="pointer-events-none absolute right-7 bottom-7 flex items-center gap-2 rounded-full bg-[#f0c446] px-3.5 py-1.5 text-[11px] font-medium text-[#0b0b0a] shadow-lg"
+            className="pointer-events-none absolute right-7 bottom-7 flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-medium text-accent-foreground shadow-lg"
           >
             <Check className="size-3" />
             <span>Shortlist link ready to share</span>

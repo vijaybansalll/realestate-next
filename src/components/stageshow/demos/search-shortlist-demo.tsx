@@ -123,7 +123,7 @@ export function SearchShortlistDemo() {
   return (
     <div
       aria-label="Client search and filter demo with multiple property cards"
-      className="relative flex h-full min-h-[290px] w-full flex-col overflow-hidden bg-[#f2f1ec] p-3.5 sm:p-4 dark:bg-[#0d0d0c]"
+      className="relative flex h-full min-h-[290px] w-full flex-col overflow-hidden bg-secondary/55 p-3.5 sm:p-4 dark:bg-muted/35"
     >
       {/* Interactive Search Input */}
       <div

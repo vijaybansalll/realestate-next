@@ -92,7 +92,7 @@ export function ViewingBookingDemo() {
   return (
     <div
       aria-label="Demonstration of sending a property inquiry directly from a residence detail page with instant phone confirmation"
-      className="relative flex h-full min-h-[320px] w-full items-stretch gap-3 overflow-hidden bg-[#f2f1ec] px-3.5 pt-3.5 sm:gap-4 sm:px-5 sm:pt-5 dark:bg-[#0d0d0c]"
+      className="relative flex h-full min-h-[320px] w-full items-stretch gap-3 overflow-hidden bg-secondary/55 px-3.5 pt-3.5 sm:gap-4 sm:px-5 sm:pt-5 dark:bg-muted/35"
     >
       {/* Left: Fully visible Property Inquiry Form Window */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-border bg-card shadow-[0_20px_48px_-20px_rgba(11,11,10,0.18)]">

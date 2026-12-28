@@ -89,7 +89,7 @@ function MorphDigit({
         initial={{ y: "0%" }}
         animate={active ? { y: `-${targetIndex * 5}%` } : { y: "0%" }}
         transition={{
-          duration: 1.35,
+          duration: 0.65,
           delay,
           ease: MORPH_EASE,
         }}
@@ -135,7 +135,7 @@ function MorphStatNumber({
               key={`${idx}-${char}`}
               digit={Number(char)}
               active={active}
-              delay={baseDelay + currentDigitIdx * 0.08}
+              delay={baseDelay + currentDigitIdx * 0.035}
               reducedMotion={reducedMotion}
             />
           );
@@ -153,8 +153,8 @@ function MorphStatNumber({
                   : { opacity: 0, y: 8 }
             }
             transition={{
-              duration: 0.55,
-              delay: baseDelay + digitIdx * 0.07 + 0.25,
+              duration: 0.25,
+              delay: baseDelay + digitIdx * 0.03 + 0.1,
               ease: MORPH_EASE,
             }}
             className={cn(

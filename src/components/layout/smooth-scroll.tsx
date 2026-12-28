@@ -50,10 +50,14 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+        lerp: 0.14,
+        duration: 0.65,
         smoothWheel: true,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1.2,
+        wheelMultiplier: 1.05,
+        touchMultiplier: 1.25,
+        syncTouch: true,
+        syncTouchLerp: 0.14,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
       }}
     >
       <Suspense fallback={null}>

@@ -34,7 +34,7 @@ export function renderViewingRequestEmail(
   const boxBg = isDark ? "#1f1c19" : "#fafaf8";
   const boxBorder = isDark ? "#342f2b" : "#eaeae6";
   const dividerColor = isDark ? "#292524" : "#f0f0ed";
-  const goldColor = isDark ? "#d4a359" : "#9a7332";
+  const goldColor = isDark ? "#d4a359" : "#f59e0b";
   const btnBg = isDark ? "#f5f5f4" : "#18181b";
   const btnText = isDark ? "#0c0a09" : "#ffffff";
 

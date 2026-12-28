@@ -78,7 +78,7 @@ function LiveMapTile() {
   const pin = MAP_PINS[active];
 
   return (
-    <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-[#eae8e1] p-4 dark:bg-[#111110]">
+    <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-secondary/55 p-4 dark:bg-muted/35">
       {/* Architectural SVG Map Background (waterway + roads + parks) */}
       <svg
         viewBox="0 0 400 280"
@@ -120,7 +120,7 @@ function LiveMapTile() {
         <path
           d="M112,92 L272,112"
           fill="none"
-          stroke="#c9971a"
+          stroke="#f59e0b"
           strokeWidth="1.5"
           strokeDasharray="4 4"
           opacity="0.6"
@@ -207,7 +207,7 @@ function LiveAlertsTile() {
   }, [reducedMotion]);
 
   return (
-    <div className="relative flex flex-1 flex-col justify-between bg-[#f2f1ec] p-4 dark:bg-[#0d0d0c]">
+    <div className="relative flex flex-1 flex-col justify-between bg-secondary/55 p-4 dark:bg-muted/35">
       <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
         <span>Active alert feed</span>
         <span className="inline-flex items-center gap-1.5 text-accent">
@@ -408,13 +408,13 @@ export function PlatformShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.5, delay: 0.1, ease: BENTO_EASE }}
-            className="monograph-dark flex flex-col overflow-hidden rounded-[8px] border border-white/12 lg:col-span-6 lg:h-[420px]"
+            className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card lg:col-span-6 lg:h-[420px]"
           >
-            <div className="shrink-0 border-b border-white/10 px-5 py-4 sm:px-6">
-              <h3 className="text-[15px] font-medium text-[#f5f4f0]">
+            <div className="shrink-0 border-b border-border/80 px-5 py-4 sm:px-6">
+              <h3 className="text-[15px] font-medium text-foreground">
                 Compare &amp; share shortlist
               </h3>
-              <p className="mt-0.5 text-xs text-[#a8a69e]">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Review saved homes side-by-side and send your curated shortlist
                 in one click.
               </p>

@@ -17,17 +17,24 @@ export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
 
 export const MOTION_SPRING: Transition = {
   type: "spring",
-  stiffness: 420,
-  damping: 34,
-  mass: 0.9,
+  stiffness: 620,
+  damping: 38,
+  mass: 0.7,
 };
 
 /**
  * Global MotionConfig wrapper honoring user reduced-motion preferences across
- * public marketing, auth, and admin routes.
+ * public marketing, auth, and admin routes with crisp, snappy timing.
  */
 export function MotionRoot({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.24, ease: MOTION_EASE }}
+    >
+      {children}
+    </MotionConfig>
+  );
 }
 
 export interface MotionRevealProps {
@@ -44,8 +51,8 @@ export function MotionReveal({
   children,
   className,
   delay = 0,
-  duration = 0.55,
-  y = 18,
+  duration = 0.28,
+  y = 12,
   trigger = "view",
   layout = false,
 }: MotionRevealProps) {
@@ -82,8 +89,8 @@ export interface MotionStaggerProps {
 export function MotionStagger({
   children,
   className,
-  stagger = 0.06,
-  delayChildren = 0.04,
+  stagger = 0.03,
+  delayChildren = 0.01,
   trigger = "view",
   layout = false,
 }: MotionStaggerProps) {
