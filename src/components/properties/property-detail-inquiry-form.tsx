@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import Link from "next/link";
+import { MotionSpin } from "@/components/motion/primitives";
 import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
@@ -454,7 +455,7 @@ export function PropertyDetailInquiryForm({
       >
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 size-4 animate-spin" />
+            <MotionSpin className="mr-2"><Loader2 className="size-4" /></MotionSpin>
             <span>Sending Inquiry...</span>
           </>
         ) : (

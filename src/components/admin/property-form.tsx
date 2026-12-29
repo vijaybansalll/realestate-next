@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { MotionSpin } from "@/components/motion/primitives";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -768,7 +769,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
   if (isLoadingProperty) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-center text-sm text-muted-foreground">
-        <Loader2Icon className="size-6 animate-spin text-accent" />
+        <MotionSpin><Loader2Icon className="size-6 text-accent" /></MotionSpin>
         <span>Loading property details...</span>
       </div>
     );
@@ -807,7 +808,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
             >
               {isSubmitting ? (
                 <>
-                  <Loader2Icon className="size-3.5 animate-spin" />
+                  <MotionSpin><Loader2Icon className="size-3.5" /></MotionSpin>
                   Saving…
                 </>
               ) : mode === "edit" ? (
@@ -1298,7 +1299,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
 
                 {isUploading ? (
                   <div className="flex flex-col items-center gap-2 py-3 text-accent">
-                    <Loader2Icon className="size-8 animate-spin" />
+                    <MotionSpin><Loader2Icon className="size-8" /></MotionSpin>
                     <p className="text-xs font-medium">
                       Optimizing &amp; uploading images to storage...
                     </p>
@@ -1730,7 +1731,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
                 >
                   {isAutoFillingPois ? (
                     <>
-                      <Loader2Icon className="mr-1.5 size-3 animate-spin" />
+                      <MotionSpin className="mr-1.5"><Loader2Icon className="size-3" /></MotionSpin>
                       Detecting...
                     </>
                   ) : (
@@ -2013,7 +2014,7 @@ export function PropertyForm({ mode, propertyId }: PropertyFormProps) {
         >
           {isSubmitting ? (
             <>
-              <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+              <MotionSpin className="mr-1.5"><Loader2Icon className="size-3.5" /></MotionSpin>
               Saving…
             </>
           ) : mode === "edit" ? (

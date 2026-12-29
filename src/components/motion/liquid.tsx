@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { animate, useReducedMotion } from "motion/react";
 import {
   createContext,
   forwardRef,
@@ -222,34 +222,6 @@ function mix(from: number, to: number, progress: number) {
   return from + (to - from) * progress;
 }
 
-function cubicBezier([x1, y1, x2, y2]: LiquidEase) {
-  return (progress: number) => {
-    if (progress <= 0) return 0;
-    if (progress >= 1) return 1;
-
-    let lower = 0;
-    let upper = 1;
-    for (let index = 0; index < 20; index++) {
-      const time = (lower + upper) / 2;
-      const inverse = 1 - time;
-      const x =
-        3 * inverse * inverse * time * x1 +
-        3 * inverse * time * time * x2 +
-        time ** 3;
-      if (x < progress) lower = time;
-      else upper = time;
-    }
-
-    const time = (lower + upper) / 2;
-    const inverse = 1 - time;
-    return (
-      3 * inverse * inverse * time * y1 +
-      3 * inverse * time * time * y2 +
-      time ** 3
-    );
-  };
-}
-
 export function LiquidItem({
   children,
   x,
@@ -316,27 +288,23 @@ export function LiquidItem({
       return;
     }
 
-    const easing = cubicBezier([x1, y1, x2, y2]);
-    const startedAt = performance.now();
-    let frame = 0;
+    const controls = animate(0, 1, {
+      duration: duration / 1000,
+      ease: [x1, y1, x2, y2],
+      onUpdate: (eased) => {
+        const current = {
+          x: mix(from.x, target.x, eased),
+          y: mix(from.y, target.y, eased),
+          width: mix(from.width, target.width, eased),
+          height: mix(from.height, target.height, eased),
+          radius: mix(from.radius, target.radius, eased),
+        };
+        currentRef.current = current;
+        write(current);
+      },
+    });
 
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = easing(progress);
-      const current = {
-        x: mix(from.x, target.x, eased),
-        y: mix(from.y, target.y, eased),
-        width: mix(from.width, target.width, eased),
-        height: mix(from.height, target.height, eased),
-        radius: mix(from.radius, target.radius, eased),
-      };
-      currentRef.current = current;
-      write(current);
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => controls.stop();
   }, [context, duration, height, radius, width, x, x1, x2, y, y1, y2]);
 
   return (

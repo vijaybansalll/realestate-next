@@ -1,4 +1,5 @@
 import { PropertyCardSkeletonGrid } from "@/components/properties/property-skeletons";
+import { MotionPulse } from "@/components/motion/primitives";
 
 export default function PropertiesLoading() {
   return (
@@ -12,9 +13,9 @@ export default function PropertiesLoading() {
           className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div className="w-full max-w-3xl space-y-3">
-          <div className="h-3.5 w-36 animate-pulse rounded-lg bg-white/15" />
-          <div className="h-10 w-80 animate-pulse rounded-lg bg-white/20 sm:w-96" />
-          <div className="h-4 max-w-xl animate-pulse rounded-lg bg-white/10" />
+          <MotionPulse className="h-3.5 w-36 rounded-lg bg-white/15" />
+          <MotionPulse className="h-10 w-80 rounded-lg bg-white/20 sm:w-96" />
+          <MotionPulse className="h-4 max-w-xl rounded-lg bg-white/10" />
         </div>
       </section>
 
@@ -22,12 +23,12 @@ export default function PropertiesLoading() {
         {/* Control Bar Skeleton */}
         <div className="mb-6 flex flex-col gap-4 border-y border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-center gap-3">
-            <div className="h-9 w-64 animate-pulse rounded-lg bg-secondary" />
-            <div className="h-9 w-24 animate-pulse rounded-lg bg-secondary" />
+            <MotionPulse className="h-9 w-64 rounded-lg bg-secondary" />
+            <MotionPulse className="h-9 w-24 rounded-lg bg-secondary" />
           </div>
           <div className="flex items-center gap-4">
-            <div className="h-4 w-28 animate-pulse rounded-lg bg-secondary" />
-            <div className="h-8 w-36 animate-pulse rounded-lg bg-secondary" />
+            <MotionPulse className="h-4 w-28 rounded-lg bg-secondary" />
+            <MotionPulse className="h-8 w-36 rounded-lg bg-secondary" />
           </div>
         </div>
 

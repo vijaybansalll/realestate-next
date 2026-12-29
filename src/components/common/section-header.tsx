@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { MotionPulseDot } from "@/components/motion/primitives";
 
 // ---------------------------------------------------------------------------
 // SectionBadge (Eyebrow Tag)
@@ -46,7 +47,7 @@ export function SectionBadge({
       {...props}
     >
       {pulse && (
-        <span className="size-1.5 animate-pulse rounded-full bg-accent" />
+        <MotionPulseDot className="size-1.5 rounded-full bg-accent" />
       )}
       {icon}
       {children}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArchArrow, ArchLink } from "@/components/motion/arch-interactions";
 import { ArrowUpRight, Bell, Check, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SearchShortlistDemo } from "./demos/search-shortlist-demo";
@@ -305,13 +306,16 @@ export function PlatformShowcase() {
           >
             How it works
           </h2>
-          <Link
+          <ArchLink
             href="/properties"
-            className="arch-link-draw arch-link-draw--rest arch-arrow-trigger gap-1.5 text-sm font-medium text-foreground"
+            variant="rest"
+            className="gap-1.5 text-sm font-medium text-foreground hover:text-accent"
           >
             <span>Explore residences</span>
-            <ArrowUpRight className="arch-arrow-icon size-4" />
-          </Link>
+            <ArchArrow>
+              <ArrowUpRight className="size-4" />
+            </ArchArrow>
+          </ArchLink>
         </div>
 
         {/* Row 1: 1 col mobile, 2+1 balanced tablet, 3 cols desktop */}

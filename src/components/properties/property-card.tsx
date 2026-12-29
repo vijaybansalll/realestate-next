@@ -60,12 +60,30 @@ export const PropertyCard = memo(function PropertyCard({
           href={`/properties/${property.id}`}
           className="block overflow-hidden rounded-xs border border-border/75 bg-muted transition-colors duration-300 group-hover:border-foreground/35 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
         >
-          {parallax ? (
-            <MotionParallax
-              yRange={[-18, 18]}
-              scaleRange={[1.1, 1.1]}
-              className="w-full"
-            >
+          <motion.div
+            whileHover={{ scale: 1.045 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full"
+          >
+            {parallax ? (
+              <MotionParallax
+                yRange={[-18, 18]}
+                scaleRange={[1.1, 1.1]}
+                className="w-full"
+              >
+                <PropertyImageCarousel
+                  images={images}
+                  alt={property.title}
+                  aspectRatio="aspect-4/3"
+                  autoPlay={false}
+                  showArrows={true}
+                  showDots={false}
+                  showCounter={false}
+                  enableDrag={enableImageDrag}
+                  priority={priority}
+                />
+              </MotionParallax>
+            ) : (
               <PropertyImageCarousel
                 images={images}
                 alt={property.title}
@@ -76,23 +94,9 @@ export const PropertyCard = memo(function PropertyCard({
                 showCounter={false}
                 enableDrag={enableImageDrag}
                 priority={priority}
-                imageClassName="arch-media-zoom"
               />
-            </MotionParallax>
-          ) : (
-            <PropertyImageCarousel
-              images={images}
-              alt={property.title}
-              aspectRatio="aspect-4/3"
-              autoPlay={false}
-              showArrows={true}
-              showDots={false}
-              showCounter={false}
-              enableDrag={enableImageDrag}
-              priority={priority}
-              imageClassName="arch-media-zoom"
-            />
-          )}
+            )}
+          </motion.div>
         </Link>
 
         {property.verified && (
@@ -164,10 +168,33 @@ export const PropertyCard = memo(function PropertyCard({
         <div className="mt-5">
           <Link
             href={`/properties/${property.id}`}
-            className="arch-link-draw--rest arch-arrow-trigger inline-flex items-center gap-2 text-xs font-medium tracking-wide text-foreground hover:text-accent"
+            className="inline-flex"
           >
-            <span>View Residence</span>
-            <ArrowUpRight className="arch-arrow-icon size-3.5" />
+            <motion.span
+              initial="rest"
+              whileHover="hover"
+              whileFocus="hover"
+              className="relative inline-flex items-center gap-2 pb-1 text-xs font-medium tracking-wide text-foreground hover:text-accent"
+            >
+              <span>View Residence</span>
+              <motion.span
+                variants={{
+                  rest: { x: 0, y: 0 },
+                  hover: { x: 3, y: -3, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } },
+                }}
+                className="inline-flex"
+              >
+                <ArrowUpRight className="size-3.5" />
+              </motion.span>
+              <motion.span
+                aria-hidden="true"
+                variants={{
+                  rest: { backgroundColor: "var(--accent)" },
+                  hover: { backgroundColor: "currentColor", transition: { duration: 0.18 } },
+                }}
+                className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-accent"
+              />
+            </motion.span>
           </Link>
         </div>
       </div>

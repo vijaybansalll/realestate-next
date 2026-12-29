@@ -2,10 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { ClipWipeFrame } from "@/components/motion/clip-wipe-frame";
+import {
+  ArchArrow,
+  ARCH_MEDIA_ZOOM_VARIANTS,
+} from "@/components/motion/arch-interactions";
 import { SaveResidenceButton } from "@/components/common/editorial-links";
 import type { Property } from "@/types";
+
+const MotionLink = motion.create(Link);
 
 /**
  * Single sharp-cornered monograph carousel plate for the dark gallery showcase.
@@ -40,25 +47,33 @@ export function FeaturedPropertySlide({
     >
       <article className="group flex h-full flex-col">
         <div className="relative overflow-hidden rounded-xs bg-white/5">
-          <Link
+          <MotionLink
             href={`/properties/${property.id}`}
+            initial="rest"
+            whileHover="hover"
+            whileFocus="hover"
             className="relative block aspect-[16/10] w-full overflow-hidden focus-visible:ring-2 focus-visible:ring-[#f0c446] focus-visible:outline-none"
           >
-            <Image
-              src={coverImage}
-              alt={property.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 35vw"
-              unoptimized={
-                coverImage.startsWith("data:") || coverImage.startsWith("blob:")
-              }
-              className="arch-media-zoom object-cover object-center"
-            />
+            <motion.div
+              variants={ARCH_MEDIA_ZOOM_VARIANTS}
+              className="relative h-full w-full"
+            >
+              <Image
+                src={coverImage}
+                alt={property.title}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 35vw"
+                unoptimized={
+                  coverImage.startsWith("data:") || coverImage.startsWith("blob:")
+                }
+                className="object-cover object-center"
+              />
+            </motion.div>
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent"
             />
-          </Link>
+          </MotionLink>
 
           <SaveResidenceButton
             title={property.title}
@@ -93,13 +108,18 @@ export function FeaturedPropertySlide({
             <span className="tabular-nums">
               {property.bhk} BHK · {property.homeAreaSqM} m²
             </span>
-            <Link
+            <MotionLink
               href={`/properties/${property.id}`}
-              className="arch-arrow-trigger inline-flex items-center gap-1.5 font-medium text-[#f5f4f0] transition-colors hover:text-[#f0c446]"
+              initial="rest"
+              whileHover="hover"
+              whileFocus="hover"
+              className="inline-flex items-center gap-1.5 font-medium text-[#f5f4f0] hover:text-[#f0c446]"
             >
               <span>View residence</span>
-              <ArrowUpRight className="arch-arrow-icon size-3.5" />
-            </Link>
+              <ArchArrow>
+                <ArrowUpRight className="size-3.5" />
+              </ArchArrow>
+            </MotionLink>
           </div>
         </div>
       </article>

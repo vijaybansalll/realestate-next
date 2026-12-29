@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useProperties } from "@/hooks";
+import { MotionPulse } from "@/components/motion/primitives";
 import { PropertyDetailView } from "@/components/properties/property-detail-view";
 
 interface LocalPropertyDetailClientProps {
@@ -22,11 +23,11 @@ export function LocalPropertyDetailClient({
   if (!isLoaded) {
     return (
       <main className="min-h-screen bg-background px-5 pt-28 pb-24 sm:px-8 lg:px-14">
-        <div className="animate-pulse space-y-6">
+        <MotionPulse className="space-y-6">
           <div className="h-8 w-36 rounded bg-muted" />
           <div className="h-12 w-2/3 rounded bg-muted" />
           <div className="h-90 w-full rounded bg-muted" />
-        </div>
+        </MotionPulse>
       </main>
     );
   }

@@ -61,7 +61,7 @@ export function createPinMarkerIcon(
       <div style="position:relative;width:36px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;">
         ${
           pulsing
-            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(240,196,70,0.4);animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;"></span>`
+            ? `<span style="position:absolute;bottom:2px;width:28px;height:28px;border-radius:9999px;background:rgba(240,196,70,0.32);"></span>`
             : ""
         }
         ${

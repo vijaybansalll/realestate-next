@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { PageHero } from "@/components/common";
+import { ArchLink } from "@/components/motion/arch-interactions";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import {
   ArrowLeft,
@@ -207,13 +208,13 @@ function SavedPropertiesContent() {
         imageAlt="Saved residences portfolio backdrop"
         className="min-h-[48svh] sm:min-h-[56svh]"
         topSlot={
-          <Link
+          <ArchLink
             href="/properties"
-            className="arch-link-draw inline-flex items-center gap-1.5 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
+            className="gap-1.5 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
           >
             <ArrowLeft className="size-3.5" />
             Back to Estates Catalog
-          </Link>
+          </ArchLink>
         }
         eyebrow={sharedPayload ? "Shared shortlist" : "Client portfolio"}
         staggerLines={

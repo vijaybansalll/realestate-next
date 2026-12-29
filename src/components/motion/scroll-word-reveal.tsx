@@ -4,11 +4,23 @@ import { type ReactNode, useRef } from "react";
 import {
   motion,
   type MotionValue,
+  type Variants,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { ARCH_EASE } from "./motion-constants";
+
+const ROLL_PRIMARY_VARIANTS: Variants = {
+  rest: { y: "0%" },
+  hover: { y: "-108%", transition: { duration: 0.44, ease: ARCH_EASE } },
+};
+
+const ROLL_SECONDARY_VARIANTS: Variants = {
+  rest: { y: "108%" },
+  hover: { y: "0%", transition: { duration: 0.44, ease: ARCH_EASE } },
+};
 
 function ScrubWord({
   word,
@@ -82,10 +94,29 @@ export function TextRollLabel({
   children: ReactNode;
   className?: string;
 }) {
+  const reducedMotion = Boolean(useReducedMotion());
+
+  if (reducedMotion) {
+    return <span className={cn("inline-block leading-[1.2]", className)}>{children}</span>;
+  }
+
   return (
-    <span className={cn("arch-roll", className)}>
-      <span>{children}</span>
-      <span aria-hidden="true">{children}</span>
-    </span>
+    <motion.span
+      className={cn("inline-grid overflow-clip leading-[1.2]", className)}
+    >
+      <motion.span
+        variants={ROLL_PRIMARY_VARIANTS}
+        className="[grid-area:1/1]"
+      >
+        {children}
+      </motion.span>
+      <motion.span
+        aria-hidden="true"
+        variants={ROLL_SECONDARY_VARIANTS}
+        className="[grid-area:1/1]"
+      >
+        {children}
+      </motion.span>
+    </motion.span>
   );
 }

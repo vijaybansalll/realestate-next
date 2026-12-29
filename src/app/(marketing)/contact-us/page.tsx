@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { PageHero } from "@/components/common";
 import { ContactSection } from "@/components/contact";
+import { ArchLink } from "@/components/motion/arch-interactions";
 import { siteConfig } from "@/config/site";
 import { buildContactPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
@@ -43,13 +43,13 @@ export default function ContactUsPage() {
         className="min-h-[48svh] sm:min-h-[56svh]"
         withSideGradient
         topSlot={
-          <Link
+          <ArchLink
             href="/"
-            className="arch-link-draw inline-flex items-center gap-2 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
+            className="gap-2 text-xs font-light tracking-[0.06em] text-white/80 hover:text-white"
           >
             <ArrowLeft className="size-3.5" />
             <span>Return to Portfolio</span>
-          </Link>
+          </ArchLink>
         }
         eyebrow="Private advisory"
         staggerLines={[

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { MotionSpin } from "@/components/motion/primitives";
 import {
   Mail,
   Send,
@@ -184,7 +185,9 @@ export function EmailPreviewClient() {
             >
               {isSendingTest ? (
                 <>
-                  <Loader2 className="size-3.5 animate-spin" />
+                  <MotionSpin>
+                  <Loader2 className="size-3.5" />
+                </MotionSpin>
                   <span>Sending...</span>
                 </>
               ) : (

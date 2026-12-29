@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { MotionSpinner } from "@/components/motion/primitives";
 import { AppHeader } from "./app-header";
 import { AppSidebar } from "./app-sidebar";
 
@@ -41,7 +42,7 @@ export function AppShell({
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-background p-8 text-foreground">
           <div className="flex items-center gap-3 text-muted-foreground">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+            <MotionSpinner className="size-5 rounded-full border-2 border-accent border-t-transparent" />
             <span className="text-xs">Loading private office...</span>
           </div>
         </div>

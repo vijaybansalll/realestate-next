@@ -3,6 +3,7 @@ import { MapPin, ArrowLeft } from "lucide-react";
 import type { Property } from "@/types";
 import { MotionAccordion } from "@/components/motion/reveal";
 import { StaggerTitle } from "@/components/motion/scroll-choreography";
+import { ArchAnchor, ArchLink } from "@/components/motion/arch-interactions";
 import { PropertyGridGallery } from "@/components/properties/property-grid-gallery";
 import { PropertySpecsGrid } from "@/components/properties/property-specs-grid";
 import { PropertyCard } from "@/components/properties/property-card";
@@ -55,13 +56,13 @@ export function PropertyDetailView({
       <div className="w-full px-5 pt-6 sm:px-8 sm:pt-8 lg:px-14">
         {/* Navigation & Breadcrumb */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Link
+          <ArchLink
             href="/properties"
-            className="arch-link-draw inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
+            className="gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             <span>Back to Estates</span>
-          </Link>
+          </ArchLink>
 
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -123,13 +124,13 @@ export function PropertyDetailView({
               className="font-heading text-[clamp(2.65rem,5.4vw,5rem)] leading-[0.92] font-light tracking-[-0.025em] text-foreground"
             />
 
-            <a
+            <ArchAnchor
               href="#property-location-map"
-              className="arch-link-draw inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+              className="gap-1.5 text-sm text-muted-foreground hover:text-foreground"
             >
               <MapPin className="size-4 shrink-0 text-accent" />
               <span>{property.location}</span>
-            </a>
+            </ArchAnchor>
           </div>
 
           <div className="flex flex-col gap-3 md:items-end">
@@ -149,7 +150,7 @@ export function PropertyDetailView({
               />
               <a
                 href="#inquire-privately"
-                className="arch-btn-wipe inline-flex h-9 items-center justify-center rounded-xs bg-primary px-4 text-xs font-medium text-primary-foreground lg:hidden"
+                className="inline-flex h-9 items-center justify-center rounded-xs bg-primary px-4 text-xs font-medium text-primary-foreground hover:bg-accent lg:hidden"
               >
                 Inquire Privately
               </a>

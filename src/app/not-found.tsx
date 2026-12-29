@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { EditorialButton } from "@/components/common/editorial-links";
+import { ArchLink } from "@/components/motion/arch-interactions";
 import {
   HairlineRule,
   StaggerTitle,
@@ -46,20 +47,17 @@ export default function NotFound() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-6">
-          <Link
-            href="/properties"
-            className="arch-btn-wipe arch-arrow-trigger inline-flex min-h-11 items-center gap-2 rounded-xs bg-[#f5f4f0] px-6 py-2.5 text-xs font-medium tracking-wide text-[#0b0b0a]"
-          >
-            <span>Browse Residences</span>
-            <ArrowUpRight className="arch-arrow-icon size-4" />
-          </Link>
-          <Link
+          <EditorialButton href="/properties" tone="light">
+            Browse Residences
+          </EditorialButton>
+          <ArchLink
             href="/"
-            className="arch-link-draw--rest inline-flex items-center gap-2 text-xs font-medium text-[#f5f4f0] hover:text-[#f0c446]"
+            variant="rest"
+            className="gap-2 text-xs font-medium text-[#f5f4f0] hover:text-[#f0c446]"
           >
             <ArrowLeft className="size-3.5" />
             <span>Return Home</span>
-          </Link>
+          </ArchLink>
         </div>
       </div>
 

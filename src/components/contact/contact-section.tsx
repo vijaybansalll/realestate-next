@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { toast } from "sonner";
+import { MotionSpin } from "@/components/motion/primitives";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -384,14 +385,14 @@ function ContactForm() {
         </Field>
       </FieldGroup>
       <Button
-        className="arch-btn-wipe mt-6 min-h-11 w-full cursor-pointer rounded-xs font-medium"
+        className="mt-6 min-h-11 w-full cursor-pointer rounded-xs font-medium"
         variant="primary"
         type="submit"
         disabled={isSubmitting}
       >
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 size-4 animate-spin" />
+            <MotionSpin className="mr-2"><Loader2 className="size-4" /></MotionSpin>
             <span>Sending...</span>
           </>
         ) : (

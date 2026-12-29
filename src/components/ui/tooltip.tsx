@@ -1,7 +1,9 @@
 "use client";
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
+import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/utils";
+import { ARCH_EASE } from "@/components/motion/motion-constants";
 
 function TooltipProvider({
   delay = 0,
@@ -37,6 +39,15 @@ function TooltipContent({
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const initialOffset =
+    side === "bottom"
+      ? { y: -4 }
+      : side === "left"
+        ? { x: 4 }
+        : side === "right"
+          ? { x: -4 }
+          : { y: 4 };
+
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -48,8 +59,16 @@ function TooltipContent({
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
+          render={(popupProps) => (
+            <motion.div
+              {...(popupProps as HTMLMotionProps<"div">)}
+              initial={{ opacity: 0, scale: 0.95, ...initialOffset }}
+              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+              transition={{ duration: 0.14, ease: ARCH_EASE }}
+            />
+          )}
           className={cn(
-            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-lg border border-foreground/10 bg-foreground/95 px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg backdrop-blur-sm has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-lg border border-foreground/10 bg-foreground/95 px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg backdrop-blur-sm has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
             className
           )}
           {...props}

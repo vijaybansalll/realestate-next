@@ -171,12 +171,13 @@ function PropertiesTable({
                         className="relative size-14 shrink-0 overflow-hidden rounded-xs border border-border bg-secondary"
                       >
                         {coverImage ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
+                          <motion.img
                             src={coverImage}
                             alt={property.title}
                             loading="lazy"
-                            className="arch-media-zoom h-full w-full object-cover"
+                            whileHover={{ scale: 1.045 }}
+                            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                            className="h-full w-full object-cover"
                           />
                         ) : null}
                       </Link>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Mail } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { FOOTER_SECTIONS } from "@/data";
 import { siteConfig } from "@/config/site";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/reveal";
 import { HairlineRule } from "@/components/motion/scroll-choreography";
+import { ArchAnchor, ArchLink } from "@/components/motion/arch-interactions";
 import { FooterWordmark } from "./footer-wordmark";
 
 export function Footer() {
@@ -95,12 +95,12 @@ export function Footer() {
                 <ul className="flex flex-col gap-3">
                   {links.map(({ title: linkTitle, href }) => (
                     <li key={linkTitle}>
-                      <Link
+                      <ArchLink
                         href={href}
-                        className="arch-link-draw text-sm font-normal text-muted-foreground hover:text-foreground"
+                        className="text-sm font-normal text-muted-foreground hover:text-foreground"
                       >
                         {linkTitle}
-                      </Link>
+                      </ArchLink>
                     </li>
                   ))}
                 </ul>
@@ -124,20 +124,20 @@ export function Footer() {
                   </p>
                 </li>
                 <li>
-                  <a
+                  <ArchAnchor
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="arch-link-draw text-sm font-normal text-muted-foreground hover:text-foreground"
+                    className="text-sm font-normal text-muted-foreground hover:text-foreground"
                   >
                     {siteConfig.contact.email}
-                  </a>
+                  </ArchAnchor>
                 </li>
                 <li>
-                  <a
+                  <ArchAnchor
                     href={`tel:${siteConfig.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="arch-link-draw text-sm font-normal text-muted-foreground tabular-nums hover:text-foreground"
+                    className="text-sm font-normal text-muted-foreground tabular-nums hover:text-foreground"
                   >
                     {siteConfig.contact.phone}
-                  </a>
+                  </ArchAnchor>
                 </li>
               </ul>
             </div>

@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT } from "@/lib/ease";
 import { cn } from "@/lib/utils";
+import { MotionSpinner } from "@/components/motion/primitives";
 
 export function SimpleLoaderSpinner({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
+    <MotionSpinner
       className={cn(
-        "inline-block size-8 animate-spin rounded-full border-2 border-border border-t-accent",
+        "size-8 rounded-full border-2 border-border border-t-accent",
         className
       )}
     />

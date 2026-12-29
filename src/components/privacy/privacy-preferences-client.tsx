@@ -102,7 +102,7 @@ export function PrivacyPreferencesClient() {
                   acceptAll();
                   toast.success("Accepted All Preferences");
                 }}
-                className="arch-btn-wipe cursor-pointer rounded-xs text-xs font-medium"
+                className="cursor-pointer rounded-xs text-xs font-medium"
               >
                 Accept All
               </Button>

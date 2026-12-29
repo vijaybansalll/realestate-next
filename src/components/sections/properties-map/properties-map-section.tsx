@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { EditorialLink } from "@/components/common/editorial-links";
+import { MotionPing, MotionPulse } from "@/components/motion/primitives";
 import { cn } from "@/lib/utils";
 import type { Property, PropertyFilters } from "@/types";
 
@@ -39,14 +40,14 @@ function MapSectionSkeleton({ compact = false }: { compact?: boolean }) {
     >
       {!compact && (
         <div className="w-full border-b border-border px-5 py-4 sm:px-8">
-          <div className="h-8 w-56 animate-pulse rounded-[4px] bg-secondary" />
+          <MotionPulse className="h-8 w-56 rounded-[4px] bg-secondary" />
         </div>
       )}
-      <div className="flex h-[clamp(24rem,56vh,34rem)] w-full animate-pulse items-center justify-center bg-secondary">
+      <MotionPulse className="flex h-[clamp(24rem,56vh,34rem)] w-full items-center justify-center bg-secondary">
         <span className="text-xs text-muted-foreground">
           Loading interactive map…
         </span>
-      </div>
+      </MotionPulse>
     </div>
   );
 }
@@ -181,7 +182,7 @@ export function PropertiesMapSection({
             <span className="inline-flex items-center gap-2 font-medium text-foreground">
               <span className="relative flex size-2">
                 {!reducedMotion && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
+                  <MotionPing className="absolute inline-flex h-full w-full rounded-full bg-accent/60" />
                 )}
                 <span className="relative inline-flex size-2 rounded-full bg-accent" />
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { ArrowUpRight, Bookmark, Menu, Shield } from "lucide-react";
 import Link from "next/link";
@@ -13,9 +14,15 @@ import {
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { TextRollLabel } from "@/components/motion/scroll-choreography";
+import {
+  ArchArrow,
+  ARCH_WIPE_BG_VARIANTS,
+} from "@/components/motion/arch-interactions";
 import { NAV_ITEMS } from "@/data";
 import type { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
+
+const MotionLink = motion.create(Link);
 
 interface NavigationSheetProps {
   isScrolled?: boolean;
@@ -96,11 +103,14 @@ export function NavigationSheet({
             aria-label="Site Navigation"
           >
             {displayItems.map((item) => (
-              <Link
+              <MotionLink
                 key={item.title}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="arch-arrow-trigger arch-roll-trigger group flex items-center justify-between py-4 font-heading text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors hover:text-accent"
+                initial="rest"
+                whileHover="hover"
+                whileFocus="hover"
+                className="group flex items-center justify-between py-4 font-heading text-2xl font-normal tracking-[-0.02em] text-foreground hover:text-accent"
               >
                 <span className="flex items-center gap-2.5">
                   {item.href === "/admin" && (
@@ -108,13 +118,18 @@ export function NavigationSheet({
                   )}
                   <TextRollLabel>{item.title}</TextRollLabel>
                 </span>
-                <ArrowUpRight className="arch-arrow-icon size-5 text-muted-foreground group-hover:text-accent" />
-              </Link>
+                <ArchArrow>
+                  <ArrowUpRight className="size-5 text-muted-foreground group-hover:text-accent" />
+                </ArchArrow>
+              </MotionLink>
             ))}
-            <Link
+            <MotionLink
               href="/saved"
               onClick={() => setOpen(false)}
-              className="arch-arrow-trigger arch-roll-trigger group flex items-center justify-between py-4 font-heading text-2xl font-normal tracking-[-0.02em] text-foreground transition-colors hover:text-accent"
+              initial="rest"
+              whileHover="hover"
+              whileFocus="hover"
+              className="group flex items-center justify-between py-4 font-heading text-2xl font-normal tracking-[-0.02em] text-foreground hover:text-accent"
             >
               <span className="flex items-center gap-2.5">
                 <Bookmark
@@ -129,8 +144,10 @@ export function NavigationSheet({
                   Saved{savedCount > 0 ? ` (${savedCount})` : ""}
                 </TextRollLabel>
               </span>
-              <ArrowUpRight className="arch-arrow-icon size-5 text-muted-foreground group-hover:text-accent" />
-            </Link>
+              <ArchArrow>
+                <ArrowUpRight className="size-5 text-muted-foreground group-hover:text-accent" />
+              </ArchArrow>
+            </MotionLink>
           </nav>
         </div>
 
@@ -141,14 +158,25 @@ export function NavigationSheet({
             </span>
             <ThemeToggle showLabel />
           </div>
-          <Link
+          <MotionLink
             href="/contact-us"
             onClick={() => setOpen(false)}
-            className="arch-btn-wipe arch-arrow-trigger arch-roll-trigger inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xs bg-primary px-5 py-2.5 text-xs font-medium tracking-wide text-primary-foreground"
+            initial="rest"
+            whileHover="hover"
+            whileFocus="hover"
+            whileTap={{ scale: 0.975 }}
+            className="relative isolate inline-flex min-h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-xs bg-primary px-5 py-2.5 text-xs font-medium tracking-wide text-primary-foreground hover:text-accent-foreground focus-visible:text-accent-foreground"
           >
+            <motion.span
+              aria-hidden="true"
+              variants={ARCH_WIPE_BG_VARIANTS}
+              className="pointer-events-none absolute inset-0 -z-10 bg-accent"
+            />
             <TextRollLabel>Private Inquiry</TextRollLabel>
-            <ArrowUpRight className="arch-arrow-icon size-4" />
-          </Link>
+            <ArchArrow>
+              <ArrowUpRight className="size-4" />
+            </ArchArrow>
+          </MotionLink>
         </div>
       </SheetContent>
     </Sheet>

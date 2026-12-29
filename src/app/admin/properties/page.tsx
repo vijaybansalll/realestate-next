@@ -7,6 +7,7 @@ import { PropertyTable } from "@/components/admin/property-table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/ui/sonner";
+import { MotionSpin } from "@/components/motion/primitives";
 import {
   fetchProperties,
   getInitialProperties,
@@ -360,9 +361,9 @@ export default function PropertiesAdminPage() {
               className="size-9 shrink-0 cursor-pointer text-muted-foreground hover:text-foreground"
               title="Refresh listings"
             >
-              <RefreshCwIcon
-                className={`size-4 ${isLoading ? "animate-spin" : ""}`}
-              />
+              <MotionSpin active={isLoading}>
+                <RefreshCwIcon className="size-4" />
+              </MotionSpin>
             </Button>
 
             <Link

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MotionSpin } from "@/components/motion/primitives";
 import {
   Compass,
   Crosshair,
@@ -440,7 +441,9 @@ export function PropertyLocationPicker({
               className="h-9 cursor-pointer text-xs"
             >
               {isSearching ? (
-                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                <MotionSpin className="mr-1.5">
+                  <Loader2 className="size-3.5" />
+                </MotionSpin>
               ) : (
                 <Search className="mr-1.5 size-3.5" />
               )}
@@ -474,7 +477,9 @@ export function PropertyLocationPicker({
               className="h-9 cursor-pointer text-xs"
             >
               {isLocatingUser ? (
-                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                <MotionSpin className="mr-1.5">
+                  <Loader2 className="size-3.5" />
+                </MotionSpin>
               ) : (
                 <Navigation className="mr-1.5 size-3.5" />
               )}
@@ -682,7 +687,7 @@ export function PropertyLocationPicker({
             className="h-8 cursor-pointer text-xs"
           >
             {isReverseGeocoding ? (
-              <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              <MotionSpin className="mr-1.5"><Loader2 className="size-3.5" /></MotionSpin>
             ) : (
               <Sparkles className="mr-1.5 size-3.5 text-accent" />
             )}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { MotionSpin } from "@/components/motion/primitives";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
 import {
   CheckCircle2,
@@ -348,7 +349,9 @@ export function GoogleMapsPinDialog({
                         className="h-9 shrink-0 cursor-pointer text-xs"
                       >
                         {isResolving ? (
-                          <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                          <MotionSpin className="mr-1.5">
+                      <Loader2 className="size-3.5" />
+                    </MotionSpin>
                         ) : (
                           <ClipboardPaste className="mr-1.5 size-3.5 text-accent" />
                         )}

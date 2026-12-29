@@ -3,14 +3,21 @@
 import { useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { MotionParallax } from "@/components/motion/reveal";
+import {
+  ArchArrow,
+  ARCH_MEDIA_ZOOM_VARIANTS,
+} from "@/components/motion/arch-interactions";
 import { SectionMasthead } from "@/components/common/section-masthead";
 import { ClipWipeFrame } from "@/components/motion/clip-wipe-frame";
 import { getRecentProperties } from "@/lib/recommendations";
 import { cn } from "@/lib/utils";
+
+const MotionLink = motion.create(Link);
 
 /**
  * Balanced alternating 12-column architectural gallery wall (7/5, 5/7, 6/6)
@@ -123,17 +130,28 @@ export function FeaturesBento() {
                       yRange={[slot.yRange[0] * 0.65, slot.yRange[1] * 0.65]}
                       className="relative h-full w-full scale-[1.08]"
                     >
-                      <Image
-                        src={coverImage}
-                        alt={item.title}
-                        fill
-                        sizes={slot.sizes}
-                        unoptimized={
-                          coverImage.startsWith("data:") ||
-                          coverImage.startsWith("blob:")
-                        }
-                        className="arch-media-zoom object-cover object-center"
-                      />
+                      <motion.div
+                        initial="rest"
+                        whileHover="hover"
+                        className="relative h-full w-full overflow-hidden"
+                      >
+                        <motion.div
+                          variants={ARCH_MEDIA_ZOOM_VARIANTS}
+                          className="relative h-full w-full"
+                        >
+                          <Image
+                            src={coverImage}
+                            alt={item.title}
+                            fill
+                            sizes={slot.sizes}
+                            unoptimized={
+                              coverImage.startsWith("data:") ||
+                              coverImage.startsWith("blob:")
+                            }
+                            className="object-cover object-center"
+                          />
+                        </motion.div>
+                      </motion.div>
                     </MotionParallax>
                   </Link>
                 </ClipWipeFrame>
@@ -147,14 +165,19 @@ export function FeaturesBento() {
                       {region}
                     </p>
                   </div>
-                  <Link
+                  <MotionLink
                     href={`/properties/${item.id}`}
                     aria-label={`Open ${item.title}`}
-                    className="arch-arrow-trigger inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground transition-colors hover:text-accent"
+                    initial="rest"
+                    whileHover="hover"
+                    whileFocus="hover"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-foreground hover:text-accent"
                   >
                     <span className="tabular-nums">{item.formattedPrice}</span>
-                    <ArrowUpRight className="arch-arrow-icon size-3.5" />
-                  </Link>
+                    <ArchArrow>
+                      <ArrowUpRight className="size-3.5" />
+                    </ArchArrow>
+                  </MotionLink>
                 </div>
               </article>
             </div>

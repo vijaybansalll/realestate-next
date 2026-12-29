@@ -1,4 +1,5 @@
 import { PropertyCardSkeletonGrid } from "@/components/properties/property-skeletons";
+import { MotionPulse } from "@/components/motion/primitives";
 
 export default function SavedLoading() {
   return (
@@ -12,8 +13,8 @@ export default function SavedLoading() {
           className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/70 via-black/35 to-transparent sm:h-40"
         />
         <div className="space-y-2">
-          <div className="h-4 w-28 animate-pulse rounded-lg bg-white/15" />
-          <div className="h-9 w-64 animate-pulse rounded-lg bg-white/20" />
+          <MotionPulse className="h-4 w-28 rounded-lg bg-white/15" />
+          <MotionPulse className="h-9 w-64 rounded-lg bg-white/20" />
         </div>
       </section>
       <div className="w-full px-5 pt-10 sm:px-8 sm:pt-14 lg:px-14">
