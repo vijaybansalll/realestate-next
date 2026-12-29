@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import { Bookmark } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
+import { MorphLabel } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 
 export interface PropertyDetailActionsProps {
@@ -71,7 +72,7 @@ export function PropertyDetailActions({
         )}
       >
         <Bookmark className={cn("size-3.5", isSaved && "fill-current")} />
-        <span>{isSaved ? "Saved" : "Save residence"}</span>
+        <MorphLabel>{isSaved ? "Saved" : "Save residence"}</MorphLabel>
       </button>
     </div>
   );

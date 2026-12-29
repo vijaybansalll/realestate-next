@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Logo } from "@/components/layout/logo";
 import { ScrollProgressRule } from "@/components/motion/scroll-choreography";
+import { MorphNumber } from "@/components/motion/morph-text";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { NavigationSheet } from "./navigation-sheet";
@@ -262,7 +263,7 @@ function NavbarContent({ initialAuthenticated = false }: NavbarProps) {
                     : "bg-accent text-accent-foreground"
                 )}
               >
-                {savedIds.length}
+                <MorphNumber>{savedIds.length}</MorphNumber>
               </span>
             )}
           </Link>

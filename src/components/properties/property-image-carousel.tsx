@@ -7,6 +7,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import type { UseEmblaCarouselType } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Camera } from "lucide-react";
+import { MorphNumber } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -275,8 +276,9 @@ export function PropertyImageCarousel({
         >
           <span className="flex items-center gap-1 rounded-full border border-image-overlay-foreground/20 bg-image-overlay/80 px-2 py-0.5 text-[11px] font-medium text-image-overlay-foreground shadow-sm backdrop-blur-md">
             <Camera className="size-3 text-accent" />
-            <span>
-              {selectedIndex + 1}/{validImages.length}
+            <span className="tabular-nums">
+              <MorphNumber>{selectedIndex + 1}</MorphNumber>/
+              {validImages.length}
             </span>
           </span>
         </div>

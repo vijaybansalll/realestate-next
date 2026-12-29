@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { MorphNumber } from "@/components/motion/morph-text";
 
 export interface PropertiesPaginationProps {
   currentPage?: number;
@@ -136,11 +137,11 @@ export function PropertiesPagination({
       <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
         <span className="text-xs whitespace-nowrap text-neutral-600 dark:text-neutral-400">
           <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-            {startItem}-{endItem}
+            <MorphNumber>{`${startItem}-${endItem}`}</MorphNumber>
           </span>{" "}
           of{" "}
           <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-            {totalItems}
+            <MorphNumber>{totalItems}</MorphNumber>
           </span>
         </span>
 

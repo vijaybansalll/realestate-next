@@ -6,6 +6,7 @@ import { Check, Share2, Sparkles } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import { MorphLabel } from "@/components/motion/morph-text";
 
 const STAGE_EASE = [0.25, 0.8, 0.25, 1] as const;
 
@@ -138,33 +139,12 @@ export function AdvisorDashboardDemo() {
                   : "border border-border bg-background text-foreground hover:border-accent"
               )}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {shared ? (
-                  <motion.span
-                    key="copied"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18 }}
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    <Check className="size-3.5" />
-                    Link copied
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="share"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18 }}
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    <Share2 className="size-3" />
-                    Share
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              {shared ? (
+                <Check className="size-3.5" />
+              ) : (
+                <Share2 className="size-3" />
+              )}
+              <MorphLabel>{shared ? "Link copied" : "Share"}</MorphLabel>
             </motion.button>
           </div>
 

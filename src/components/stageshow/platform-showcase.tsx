@@ -2,288 +2,323 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArchArrow, ArchLink } from "@/components/motion/arch-interactions";
-import { ArrowUpRight, Bell, Check, MapPin } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  Check,
+  Compass,
+  Hash,
+  Home,
+  MapPin,
+  ShieldCheck,
+  Sun,
+  Trees,
+} from "lucide-react";
+import {
+  MorphLabel,
+  MorphNumber,
+  MorphText,
+} from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
-import { SearchShortlistDemo } from "./demos/search-shortlist-demo";
-import { ViewingBookingDemo } from "./demos/viewing-booking-demo";
-import { AdvisorDashboardDemo } from "./demos/advisor-dashboard-demo";
 
-const BENTO_EASE = [0.22, 1, 0.36, 1] as const;
+const CARD_EASE = [0.22, 1, 0.36, 1] as const;
 
-const MAP_PINS = [
-  {
-    label: "Muskoka",
-    property: "Cedar Point Residence",
-    price: "$6.45M",
-    top: "26%",
-    left: "30%",
-  },
-  {
-    label: "Toronto",
-    property: "Rosedale Glass Pavilion",
-    price: "$4.89M",
-    top: "52%",
-    left: "62%",
-  },
-  {
-    label: "Vancouver",
-    property: "West Vancouver Bluff",
-    price: "$8.20M",
-    top: "30%",
-    left: "74%",
-  },
-  {
-    label: "Montréal",
-    property: "Mount Royal Residence",
-    price: "$5.40M",
-    top: "66%",
-    left: "32%",
-  },
+const ELEVATED_TILE =
+  "bg-white dark:bg-[#1e1e1c] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_0.5px_rgba(0,0,0,0.07),0_6px_18px_-8px_rgba(0,0,0,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_0_0.5px_rgba(255,255,255,0.08),0_8px_24px_-8px_rgba(0,0,0,0.5)]";
+
+const FLAT_TILE =
+  "bg-white dark:bg-[#1e1e1c] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_0.5px_rgba(0,0,0,0.07),0_1px_1.5px_rgba(0,0,0,0.03)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_0_0.5px_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.3)]";
+
+const LAND_TILES = [
+  { label: "Muskoka", lot: "2.4 ac" },
+  { label: "Tofino", lot: "1.8 ac" },
+  { label: "Banff", lot: "3.1 ac" },
 ] as const;
 
-const ALERT_ITEMS = [
-  {
-    title: "New waterfront match",
-    meta: "Muskoka · Under $6.5M",
-    tag: "New",
-    time: "2m ago",
-  },
-  {
-    title: "Price update",
-    meta: "Rosedale Pavilion · Toronto",
-    tag: "Updated",
-    time: "18m ago",
-  },
-  {
-    title: "Open house added",
-    meta: "West Vancouver · Sat 2 PM",
-    tag: "Tour",
-    time: "1h ago",
-  },
+const LIGHT_SAMPLES = [
+  { aspect: "South-West", glazing: 68, hours: "11.5h light" },
+  { aspect: "Lake-Facing", glazing: 74, hours: "10.8h light" },
+  { aspect: "South Ridge", glazing: 62, hours: "12.0h light" },
 ] as const;
 
-function LiveMapTile() {
-  const reducedMotion = Boolean(useReducedMotion());
-  const [active, setActive] = useState(0);
+const FLOORPLAN_SAMPLES = [
+  { spec: "5 BHK · 510 m²", title: "Private Guest Wing", badge: "Turnkey" },
+  { spec: "4 BHK · 420 m²", title: "Double-Height Gallery", badge: "New build" },
+  { spec: "6 BHK · 640 m²", title: "Chef's Entertaining Suite", badge: "Estate" },
+] as const;
+
+const PROVENANCE_SAMPLES = [
+  { title: "Title & survey clear", meta: "Documented ownership", tag: "Verified" },
+  { title: "Envelope inspected", meta: "Roof, stone & glazing", tag: "Passed" },
+  { title: "Mechanicals updated", meta: "Geothermal & radiant", tag: "Current" },
+] as const;
+
+const PROXIMITY_SAMPLES = [
+  { place: "Private Marina", time: 4, note: "Deep-water dock" },
+  { place: "Alpine Trailhead", time: 9, note: "Year-round access" },
+  { place: "Village & Schools", time: 14, note: "Cafés & transit" },
+] as const;
+
+function useIndependentTick(
+  length: number,
+  intervalMs: number,
+  initialDelayMs: number,
+  disabled: boolean
+) {
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion) return;
-    const id = window.setInterval(() => {
-      setActive((prev) => (prev + 1) % MAP_PINS.length);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [reducedMotion]);
+    if (disabled || length <= 1) return;
+    let intervalId: number | undefined;
+    const timeoutId = window.setTimeout(() => {
+      setIndex((prev) => (prev + 1) % length);
+      intervalId = window.setInterval(() => {
+        setIndex((prev) => (prev + 1) % length);
+      }, intervalMs);
+    }, initialDelayMs);
 
-  const pin = MAP_PINS[active];
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+    };
+  }, [length, intervalMs, initialDelayMs, disabled]);
+
+  return index;
+}
+
+function LandAcreageVisual({ reducedMotion }: { reducedMotion: boolean }) {
+  const activeIdx = useIndependentTick(
+    LAND_TILES.length,
+    3100,
+    550,
+    reducedMotion
+  );
 
   return (
-    <div className="relative flex flex-1 flex-col justify-between overflow-hidden bg-secondary/55 p-4 dark:bg-muted/35">
-      {/* Architectural SVG Map Background (waterway + roads + parks) */}
-      <svg
-        viewBox="0 0 400 280"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
-      >
-        {/* Subtle park blocks */}
-        <rect x="28" y="34" width="66" height="44" rx="4" className="fill-[#dde2d4] dark:fill-[#1d221c]" />
-        <rect x="260" y="150" width="84" height="58" rx="4" className="fill-[#dde2d4] dark:fill-[#1d221c]" />
-        <rect x="130" y="196" width="54" height="42" rx="4" className="fill-[#dde2d4] dark:fill-[#1d221c]" />
-
-        {/* Waterway / lake curve */}
-        <path
-          d="M-20,210 C60,180 120,240 210,195 C290,155 340,205 420,170 L420,300 L-20,300 Z"
-          className="fill-[#d4dee6] dark:fill-[#152028]"
-        />
-        <path
-          d="M170,-10 C190,60 155,110 210,195"
-          fill="none"
-          strokeWidth="12"
-          className="stroke-[#d4dee6] dark:stroke-[#152028]"
-        />
-
-        {/* Minor street grid */}
-        <g className="stroke-white/75 dark:stroke-white/8" strokeWidth="1.5" fill="none">
-          <path d="M0,60 L400,60 M0,115 L400,115 M0,165 L400,165" />
-          <path d="M70,0 L70,280 M145,0 L145,280 M230,0 L230,280 M320,0 L320,280" />
-        </g>
-
-        {/* Major arterial roads */}
-        <g className="stroke-white dark:stroke-white/14" strokeWidth="3.5" fill="none">
-          <path d="M-10,92 C120,86 240,126 410,96" />
-          <path d="M108,-10 L118,290" />
-          <path d="M278,-10 L262,290" />
-        </g>
-
-        {/* Brass highlight route */}
-        <path
-          d="M112,92 L272,112"
-          fill="none"
-          stroke="#f59e0b"
-          strokeWidth="1.5"
-          strokeDasharray="4 4"
-          opacity="0.6"
-        />
-      </svg>
-
-      {/* Interactive region pins */}
-      <div className="relative flex-1 min-h-[190px]">
-        {MAP_PINS.map((item, idx) => {
-          const isActive = idx === active;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                setActive(idx);
-              }}
-              style={{ top: item.top, left: item.left }}
+    <div className="flex items-center justify-center gap-2">
+      {LAND_TILES.map((item, idx) => {
+        const isActive = idx === activeIdx;
+        return (
+          <div
+            key={item.label}
+            className={cn(
+              "flex h-[80px] w-[76px] flex-col items-center justify-center gap-1.5 rounded-[11px] transition-all duration-300",
+              ELEVATED_TILE,
+              isActive &&
+                "ring-[1.5px] ring-foreground/80 dark:ring-white/60"
+            )}
+          >
+            <span
               className={cn(
-                "absolute inline-flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[10.5px] font-medium transition-all duration-300",
+                "flex size-7 items-center justify-center rounded-full transition-colors",
                 isActive
-                  ? "z-20 scale-105 border-accent bg-foreground text-background shadow-md"
-                  : "z-10 border-border bg-card/95 text-foreground shadow-sm backdrop-blur-xs hover:border-accent/60"
+                  ? "bg-foreground text-background"
+                  : "bg-foreground/[0.05] text-foreground/65"
               )}
             >
-              <MapPin
-                className={cn(
-                  "size-2.5",
-                  isActive ? "text-[#f0c446]" : "text-accent"
-                )}
-              />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Enhanced Property Focus Card */}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={pin.label}
-          initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
-          transition={{ duration: 0.24, ease: BENTO_EASE }}
-          className="relative z-10 flex items-center gap-3 rounded-[8px] border border-border bg-card/95 p-2 shadow-md backdrop-blur-xs"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/canadian-wooden-house.jpg"
-            alt={pin.property}
-            className="size-11 shrink-0 rounded-[5px] object-cover"
-          />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-medium text-foreground">
-              {pin.property}
-            </p>
-            <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-muted-foreground tabular-nums">
-              <span className="truncate">{pin.label}</span>
-              <span>·</span>
-              <span className="font-medium text-foreground">{pin.price}</span>
-            </p>
+              {isActive ? (
+                <Trees className="size-3.5" />
+              ) : (
+                <MapPin className="size-3.5" />
+              )}
+            </span>
+            <span className="text-[10.5px] font-medium text-foreground/85">
+              {item.label}
+            </span>
+            <span className="text-[9.5px] text-foreground/45 tabular-nums">
+              {item.lot}
+            </span>
           </div>
-          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
-            <ArrowUpRight className="size-3.5" />
-          </span>
-        </motion.div>
-      </AnimatePresence>
+        );
+      })}
     </div>
   );
 }
 
-function LiveAlertsTile() {
-  const reducedMotion = Boolean(useReducedMotion());
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const id = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % ALERT_ITEMS.length);
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, [reducedMotion]);
+function NaturalLightVisual({ reducedMotion }: { reducedMotion: boolean }) {
+  const idx = useIndependentTick(
+    LIGHT_SAMPLES.length,
+    3600,
+    1300,
+    reducedMotion
+  );
+  const sample = LIGHT_SAMPLES[idx];
 
   return (
-    <div className="relative flex flex-1 flex-col justify-between bg-secondary/55 p-4 dark:bg-muted/35">
-      <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-        <span>Active alert feed</span>
-        <span className="inline-flex items-center gap-1.5 text-accent">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Live
+    <div className="flex w-[228px] flex-col gap-2">
+      <div className={cn("rounded-[12px] p-3.5", ELEVATED_TILE)}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground/80">
+            <Sun className="size-3.5 text-amber-500" />
+            <MorphText>{sample.aspect}</MorphText>
+          </span>
+          <span className="rounded-full bg-foreground/[0.06] px-2 py-0.5 text-[9.5px] font-medium text-foreground/70 tabular-nums">
+            <MorphNumber>{sample.glazing}</MorphNumber>% glass
+          </span>
+        </div>
+
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-foreground/[0.08]">
+          <motion.div
+            animate={{ width: `${sample.glazing}%` }}
+            transition={{ duration: 0.65, ease: CARD_EASE }}
+            className="h-full rounded-full bg-amber-500/85"
+          />
+        </div>
+
+        <div className="mt-2.5 flex items-center justify-between text-[10px] text-foreground/55">
+          <span>Passive daylight</span>
+          <span className="font-medium text-foreground/80 tabular-nums">
+            <MorphText>{sample.hours}</MorphText>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FloorPlanVisual({ reducedMotion }: { reducedMotion: boolean }) {
+  const idx = useIndependentTick(
+    FLOORPLAN_SAMPLES.length,
+    4200,
+    2100,
+    reducedMotion
+  );
+  const sample = FLOORPLAN_SAMPLES[idx];
+
+  return (
+    <div className="relative h-[112px] w-[212px]">
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-2 top-3 h-[84px] -rotate-[7deg] rounded-[12px] opacity-85",
+          FLAT_TILE
+        )}
+      />
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-1 top-2 h-[86px] -rotate-[3deg] rounded-[12px] opacity-95",
+          FLAT_TILE
+        )}
+      />
+      <div
+        className={cn(
+          "relative flex h-[92px] rotate-[2.5deg] flex-col justify-between rounded-[12px] p-3.5",
+          ELEVATED_TILE
+        )}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex min-w-0 items-center gap-1.5 text-[10.5px] font-medium text-foreground/60 tabular-nums">
+            <span className="flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-accent/15 text-accent">
+              <Home className="size-2.5" />
+            </span>
+            <span className="truncate">
+              <MorphText>{sample.spec}</MorphText>
+            </span>
+          </span>
+          <span
+            className={cn(
+              "shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-medium text-foreground/70",
+              FLAT_TILE
+            )}
+          >
+            <MorphLabel>{sample.badge}</MorphLabel>
+          </span>
+        </div>
+        <div>
+          <p className="truncate text-[12.5px] font-semibold tracking-tight text-foreground">
+            <MorphText>{sample.title}</MorphText>
+          </p>
+          <div className="mt-2 space-y-1.5">
+            <div className="h-1.5 w-full rounded-full bg-foreground/[0.08]" />
+            <div className="h-1.5 w-[74%] rounded-full bg-foreground/[0.06]" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProvenanceVisual({ reducedMotion }: { reducedMotion: boolean }) {
+  const idx = useIndependentTick(
+    PROVENANCE_SAMPLES.length,
+    3300,
+    800,
+    reducedMotion
+  );
+  const sample = PROVENANCE_SAMPLES[idx];
+
+  return (
+    <div className="flex w-[238px] flex-col gap-2">
+      <div
+        className={cn(
+          "flex items-center gap-2.5 rounded-[12px] px-3 py-2.5",
+          ELEVATED_TILE
+        )}
+      >
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
+          <ShieldCheck className="size-3.5" />
         </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11.5px] font-medium text-foreground/90">
+            <MorphText>{sample.title}</MorphText>
+          </p>
+          <p className="truncate text-[10px] text-foreground/50">
+            <MorphText>{sample.meta}</MorphText>
+          </p>
+        </div>
       </div>
 
-      <div className="my-2 flex flex-1 flex-col justify-center gap-2">
-        {ALERT_ITEMS.map((item, idx) => {
-          const isActive = idx === index;
+      <div className="flex items-center justify-center gap-1.5">
+        {(["Verified", "Passed", "Current"] as const).map((tag) => {
+          const active = sample.tag === tag;
           return (
-            <motion.div
-              key={item.title}
-              animate={
-                reducedMotion
-                  ? undefined
-                  : {
-                      scale: isActive ? 1 : 0.985,
-                      opacity: isActive ? 1 : 0.72,
-                    }
-              }
-              transition={{ duration: 0.3, ease: BENTO_EASE }}
+            <span
+              key={tag}
               className={cn(
-                "flex items-center gap-3 rounded-[8px] border px-3 py-2.5 transition-colors",
-                isActive
-                  ? "border-accent/60 bg-card shadow-sm"
-                  : "border-border/75 bg-card/75"
+                "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-[10px] font-medium transition-colors",
+                active
+                  ? "bg-[#1C1C1E] text-white dark:bg-white dark:text-[#111110]"
+                  : cn("text-foreground/60", FLAT_TILE)
               )}
             >
-              <span
-                className={cn(
-                  "relative flex size-8 shrink-0 items-center justify-center rounded-md",
-                  isActive
-                    ? "bg-accent/15 text-accent"
-                    : "bg-secondary text-muted-foreground"
-                )}
-              >
-                {isActive ? (
-                  <Bell className="size-3.5" />
-                ) : (
-                  <Check className="size-3.5" />
-                )}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-foreground">
-                  {item.title}
-                </p>
-                <p className="mt-0.5 truncate text-[10.5px] text-muted-foreground">
-                  {item.meta}
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-col items-end gap-0.5">
-                <span
-                  className={cn(
-                    "rounded-full px-2 py-0.5 text-[9.5px] font-medium",
-                    isActive
-                      ? "bg-accent text-accent-foreground"
-                      : "bg-secondary text-muted-foreground"
-                  )}
-                >
-                  {item.tag}
-                </span>
-                <span className="text-[9.5px] text-muted-foreground tabular-nums">
-                  {item.time}
-                </span>
-              </div>
-            </motion.div>
+              {active && <Check className="size-2.5 text-emerald-400 dark:text-emerald-600" />}
+              {tag}
+            </span>
           );
         })}
       </div>
+    </div>
+  );
+}
 
-      <div className="flex items-center justify-between border-t border-border/70 pt-2.5 text-[10.5px] text-muted-foreground">
-        <span>Email &amp; instant notifications</span>
-        <span className="font-medium text-foreground">Manage alerts →</span>
+function ProximityVisual({ reducedMotion }: { reducedMotion: boolean }) {
+  const idx = useIndependentTick(
+    PROXIMITY_SAMPLES.length,
+    3850,
+    1700,
+    reducedMotion
+  );
+  const sample = PROXIMITY_SAMPLES[idx];
+
+  return (
+    <div className="flex w-[228px] flex-col gap-2">
+      <div className={cn("rounded-[12px] p-3.5", ELEVATED_TILE)}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground/85">
+            <Compass className="size-3.5 text-accent" />
+            <MorphText>{sample.place}</MorphText>
+          </span>
+          <span className="rounded-full bg-[#1C1C1E] px-2 py-0.5 text-[10px] font-medium text-white tabular-nums dark:bg-white dark:text-[#111110]">
+            <MorphNumber>{sample.time}</MorphNumber> min
+          </span>
+        </div>
+        <p className="mt-2 text-[10.5px] text-foreground/55">
+          <MorphText>{sample.note}</MorphText>
+        </p>
+        <div className="mt-2.5 flex items-center gap-1.5">
+          <div className="h-1 flex-1 rounded-full bg-accent/70" />
+          <div className="h-1 w-8 rounded-full bg-foreground/[0.08]" />
+        </div>
       </div>
     </div>
   );
@@ -292,141 +327,157 @@ function LiveAlertsTile() {
 export function PlatformShowcase() {
   const reducedMotion = Boolean(useReducedMotion());
 
+  const cards = [
+    {
+      title: "Waterfront & Acreage",
+      description:
+        "Private shorelines, forested ravines, and generous land parcels chosen for lasting privacy.",
+      href: "/properties",
+      visual: <LandAcreageVisual reducedMotion={reducedMotion} />,
+    },
+    {
+      title: "Natural Light & Glass",
+      description:
+        "Floor-to-ceiling glazing and solar-aligned orientations that open interiors to every season.",
+      href: "/properties",
+      visual: <NaturalLightVisual reducedMotion={reducedMotion} />,
+    },
+    {
+      title: "Honest Materials",
+      description:
+        "Kiln-dried cedar, quarried limestone, and white oak millwork built to weather gracefully.",
+      href: "/properties",
+      visual: (
+        <div className="flex flex-col items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-foreground/85",
+                FLAT_TILE
+              )}
+            >
+              <Trees className="size-3 text-amber-700 dark:text-amber-400" />
+              Cedar
+            </span>
+            <span
+              className={cn(
+                "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-medium text-foreground/85",
+                FLAT_TILE
+              )}
+            >
+              <Home className="size-3 text-stone-500 dark:text-stone-300" />
+              Limestone
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {["white oak", "radiant", "triple-pane"].map((tag) => (
+              <span
+                key={tag}
+                className={cn(
+                  "inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-medium text-foreground/70",
+                  FLAT_TILE
+                )}
+              >
+                <Hash className="size-2.5 text-foreground/35" />
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "Generous Floor Plans",
+      description:
+        "Thoughtful proportions with double-height living rooms, chef kitchens, and private guest suites.",
+      href: "/properties",
+      visual: <FloorPlanVisual reducedMotion={reducedMotion} />,
+    },
+    {
+      title: "Verified Provenance",
+      description:
+        "Inspected building envelopes, documented mechanical upgrades, and clear ownership titles.",
+      href: "/properties",
+      badge: "Verified",
+      visual: <ProvenanceVisual reducedMotion={reducedMotion} />,
+    },
+    {
+      title: "Connected Locations",
+      description:
+        "Calm residential settings minutes from deep-water marinas, alpine trails, and city centers.",
+      href: "/#locations-map",
+      visual: <ProximityVisual reducedMotion={reducedMotion} />,
+    },
+  ];
+
   return (
     <section
       id="platform-showcase"
       aria-labelledby="platform-showcase-heading"
-      className="relative w-full border-t border-border bg-background px-5 py-16 sm:px-8 sm:py-20 lg:px-14 lg:py-24"
+      className="relative w-full border-t border-border bg-background px-5 py-20 sm:px-8 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-[1040px]">
+        {/* Centered Editorial Heading */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: CARD_EASE }}
+          className="mx-auto flex max-w-[640px] flex-col items-center text-center"
+        >
           <h2
             id="platform-showcase-heading"
-            className="font-heading text-4xl leading-none font-light tracking-[-0.025em] text-foreground sm:text-5xl"
+            className="font-heading text-[32px] leading-[1.1] font-light tracking-[-0.025em] text-balance text-foreground sm:text-[38px] md:text-[42px]"
           >
-            How it works
+            Homes shaped by light, land,
+            <br />
+            and enduring craft.
           </h2>
-          <ArchLink
-            href="/properties"
-            variant="rest"
-            className="gap-1.5 text-sm font-medium text-foreground hover:text-accent"
-          >
-            <span>Explore residences</span>
-            <ArchArrow>
-              <ArrowUpRight className="size-4" />
-            </ArchArrow>
-          </ArchLink>
-        </div>
+          <p className="mt-4 max-w-[500px] text-[15px] leading-6 text-balance text-muted-foreground sm:text-[16px]">
+            Every residence in our Canadian portfolio is selected for
+            architectural merit, generous setting, and timeless materials.
+          </p>
+        </motion.div>
 
-        {/* Row 1: 1 col mobile, 2+1 balanced tablet, 3 cols desktop */}
-        <div className="mt-8 grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {/* 1. Search & filter */}
-          <motion.article
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, ease: BENTO_EASE }}
-            className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card xl:h-[360px]"
-          >
-            <div className="flex shrink-0 items-center justify-between border-b border-border/80 px-5 py-3.5">
-              <h3 className="text-sm font-medium text-foreground">
-                Search &amp; filter
-              </h3>
-              <span className="text-[11px] text-muted-foreground">Live</span>
-            </div>
-            <div className="min-h-0 flex-1">
-              <SearchShortlistDemo />
-            </div>
-          </motion.article>
-
-          {/* 2. Live map atlas */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.06, ease: BENTO_EASE }}
-            className="min-h-[320px] xl:h-[360px]"
-          >
-            <Link
-              href="/#locations-map"
-              className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-border bg-card transition-colors hover:border-accent/60"
+        {/* Uniform 3-column matte grid (Top 6 Real Estate Features) */}
+        <div className="mt-10 grid grid-cols-1 gap-2 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+          {cards.map((card, index) => (
+            <motion.div
+              key={card.title}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.45,
+                delay: (index % 3) * 0.05,
+                ease: CARD_EASE,
+              }}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-border/80 px-5 py-3.5">
-                <span className="text-sm font-medium text-foreground">
-                  Live map atlas
-                </span>
-                <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-              </div>
-              <LiveMapTile />
-            </Link>
-          </motion.div>
-
-          {/* 3. Instant alerts */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.12, ease: BENTO_EASE }}
-            className="md:col-span-2 xl:col-span-1 xl:h-[360px]"
-          >
-            <Link
-              href="/saved"
-              className="group flex h-full flex-col overflow-hidden rounded-[8px] border border-border bg-card transition-colors hover:border-accent/60"
-            >
-              <div className="flex shrink-0 items-center justify-between border-b border-border/80 px-5 py-3.5">
-                <span className="text-sm font-medium text-foreground">
-                  Instant alerts
-                </span>
-                <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-              </div>
-              <LiveAlertsTile />
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Row 2: 2 Self-Descriptive Interactive Showcase Cards */}
-        <div className="mt-5 grid grid-cols-1 items-stretch gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
-          <motion.article
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.04, ease: BENTO_EASE }}
-            className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card lg:col-span-6 lg:h-[420px]"
-          >
-            <div className="shrink-0 border-b border-border/80 px-5 py-4 sm:px-6">
-              <h3 className="text-[15px] font-medium text-foreground">
-                Direct property inquiry
-              </h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Submit questions from any listing page and receive instant
-                confirmation on your phone.
-              </p>
-            </div>
-            <div className="min-h-0 flex-1">
-              <ViewingBookingDemo />
-            </div>
-          </motion.article>
-
-          <motion.article
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.1, ease: BENTO_EASE }}
-            className="flex flex-col overflow-hidden rounded-[8px] border border-border bg-card lg:col-span-6 lg:h-[420px]"
-          >
-            <div className="shrink-0 border-b border-border/80 px-5 py-4 sm:px-6">
-              <h3 className="text-[15px] font-medium text-foreground">
-                Compare &amp; share shortlist
-              </h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Review saved homes side-by-side and send your curated shortlist
-                in one click.
-              </p>
-            </div>
-            <div className="min-h-0 flex-1">
-              <AdvisorDashboardDemo />
-            </div>
-          </motion.article>
+              <Link
+                href={card.href}
+                className="flex h-full flex-col rounded-2xl bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none dark:bg-white/[0.045]"
+              >
+                <div className="flex h-[200px] shrink-0 items-center justify-center px-5 pt-2">
+                  {card.visual}
+                </div>
+                <div className="flex flex-1 flex-col gap-1 p-5 pt-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[17px] font-medium tracking-tight text-foreground/90">
+                      {card.title}
+                    </h3>
+                    {card.badge && (
+                      <span className="inline-flex h-5 shrink-0 items-center rounded-full bg-foreground/10 px-2 text-[11px] font-medium text-foreground/80">
+                        {card.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[13.5px] leading-relaxed text-pretty text-foreground/60">
+                    {card.description}
+                  </p>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

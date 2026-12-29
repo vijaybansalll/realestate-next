@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { MotionStagger, MotionStaggerItem } from "@/components/motion/reveal";
+import { MorphNumber } from "@/components/motion/morph-text";
 import type { Property } from "@/types";
 import {
   ArrowUpRight,
@@ -108,7 +109,7 @@ export function DashboardStats({ properties = [] }: DashboardStatsProps) {
               <div className="mt-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {s.value}
+                    <MorphNumber>{s.value}</MorphNumber>
                   </span>
                   <ArrowUpRight className="size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent group-hover:opacity-100" />
                 </div>

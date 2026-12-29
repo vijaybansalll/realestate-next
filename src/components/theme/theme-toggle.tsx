@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider";
+import { MorphLabel } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {
@@ -76,7 +77,9 @@ export function ThemeToggle({
           )}
         />
       )}
-      {showLabel && <span>{isDark ? "Light Mode" : "Dark Mode"}</span>}
+      {showLabel && (
+        <MorphLabel>{isDark ? "Light Mode" : "Dark Mode"}</MorphLabel>
+      )}
     </button>
   );
 }

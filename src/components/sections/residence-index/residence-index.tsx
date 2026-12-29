@@ -9,6 +9,7 @@ import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { EditorialLink } from "@/components/common/editorial-links";
 import { SectionMasthead } from "@/components/common/section-masthead";
+import { MorphBlur, MorphNumber } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 import type { Property } from "@/types";
 
@@ -275,26 +276,33 @@ export function ResidenceIndex({
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <h3 className="truncate font-heading text-2xl leading-tight font-normal tracking-[-0.015em] text-foreground">
-                            {activeProperty.title}
+                            <MorphBlur>{activeProperty.title}</MorphBlur>
                           </h3>
                           <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                             <MapPin className="size-3.5 shrink-0 text-accent" />
-                            <span className="truncate">{activeRegion}</span>
+                            <span className="truncate">
+                              <MorphBlur>{activeRegion}</MorphBlur>
+                            </span>
                           </p>
                         </div>
                         <span className="shrink-0 text-sm font-medium text-foreground tabular-nums">
-                          {activeProperty.formattedPrice}
+                          <MorphNumber>
+                            {activeProperty.formattedPrice}
+                          </MorphNumber>
                         </span>
                       </div>
 
                       <div className="mt-4 flex items-center gap-5 border-t border-border pt-4 text-xs text-muted-foreground tabular-nums">
                         <span className="inline-flex items-center gap-1.5">
                           <BedDouble className="size-3.5 text-foreground/60" />
-                          {activeProperty.bhk} BHK
+                          <MorphNumber>{activeProperty.bhk}</MorphNumber> BHK
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <Maximize2 className="size-3.5 text-foreground/60" />
-                          {activeProperty.homeAreaSqM} m²
+                          <MorphNumber>
+                            {activeProperty.homeAreaSqM}
+                          </MorphNumber>{" "}
+                          m²
                         </span>
                       </div>
 

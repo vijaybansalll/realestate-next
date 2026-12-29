@@ -32,13 +32,9 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/motion/select";
-import {
-  AdaptiveStepper,
-  AdaptiveStepperDecrement,
-  AdaptiveStepperValue,
-  AdaptiveStepperIncrement,
-} from "@/components/motion/adaptive-stepper";
 import { cn } from "@/lib/utils";
+import { MorphLabel, MorphNumber, MorphText } from "@/components/motion/morph-text";
+import { ClampedSlider } from "@/components/motion/clamped-slider";
 import { LiquidPurposeSelector } from "./liquid-purpose-selector";
 import {
   PROPERTY_TYPE_OPTIONS,
@@ -302,7 +298,7 @@ export function PropertyFiltersSheet({
                 Budget Range
               </label>
               <span className="text-xs font-semibold text-foreground tabular-nums">
-                {formattedBudgetDisplay}
+                <MorphText>{formattedBudgetDisplay}</MorphText>
               </span>
             </div>
 
@@ -364,64 +360,72 @@ export function PropertyFiltersSheet({
             <div className="space-y-4 border-t border-border/70 pt-4">
               {/* Bedrooms & Bathrooms */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <BedDouble className="size-4 text-muted-foreground" />
-                    <div>
-                      <p className="text-xs font-medium text-foreground">
-                        Bedrooms
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {filters.bhk === "all"
-                          ? "Any bedroom count"
-                          : `Minimum ${filters.bhk} BHK`}
-                      </p>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <BedDouble className="size-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-xs font-medium text-foreground">
+                          Bedrooms
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          <MorphText>
+                            {filters.bhk === "all"
+                              ? "Any bedroom count"
+                              : `Minimum ${filters.bhk} BHK`}
+                          </MorphText>
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <AdaptiveStepper
+                  <ClampedSlider
                     size="sm"
                     value={bhkNumber}
                     onValueChange={handleBhkChange}
                     min={0}
                     max={5}
-                  >
-                    <AdaptiveStepperDecrement />
-                    <AdaptiveStepperValue>
-                      {(val) =>
-                        val === 0 ? "Any" : val >= 5 ? "5+ BHK" : `${val} BHK`
-                      }
-                    </AdaptiveStepperValue>
-                    <AdaptiveStepperIncrement />
-                  </AdaptiveStepper>
+                    step={1}
+                    minPillPercent={36}
+                    ariaLabel="Minimum bedrooms"
+                    formatValue={(val) =>
+                      val === 0 ? "Any" : val >= 5 ? "5+ BHK" : `${val} BHK`
+                    }
+                    formatMax={() => "5+ BHK"}
+                  />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-3">
-                  <div className="flex items-center gap-2.5">
-                    <Bath className="size-4 text-muted-foreground" />
-                    <div>
-                      <p className="text-xs font-medium text-foreground">
-                        Bathrooms
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {filters.bathrooms === 0
-                          ? "Any bathroom count"
-                          : `Minimum ${filters.bathrooms}+ baths`}
-                      </p>
+                <div className="space-y-2.5 border-t border-border/70 pt-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <Bath className="size-4 text-muted-foreground" />
+                      <div>
+                        <p className="text-xs font-medium text-foreground">
+                          Bathrooms
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          <MorphText>
+                            {filters.bathrooms === 0
+                              ? "Any bathroom count"
+                              : `Minimum ${filters.bathrooms}+ baths`}
+                          </MorphText>
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <AdaptiveStepper
+                  <ClampedSlider
                     size="sm"
                     value={filters.bathrooms}
                     onValueChange={(val) => onFilterChange("bathrooms", val)}
                     min={0}
                     max={6}
-                  >
-                    <AdaptiveStepperDecrement />
-                    <AdaptiveStepperValue>
-                      {(val) => (val === 0 ? "Any" : `${val}+ Baths`)}
-                    </AdaptiveStepperValue>
-                    <AdaptiveStepperIncrement />
-                  </AdaptiveStepper>
+                    step={1}
+                    minPillPercent={36}
+                    ariaLabel="Minimum bathrooms"
+                    formatValue={(val) =>
+                      val === 0 ? "Any" : `${val}+ Baths`
+                    }
+                    formatMax={() => "6+ Baths"}
+                  />
                 </div>
               </div>
 
@@ -433,7 +437,8 @@ export function PropertyFiltersSheet({
                       Home Living Area
                     </label>
                     <span className="text-xs font-medium text-foreground tabular-nums">
-                      {filters.minHomeArea} m² - {filters.maxHomeArea} m²
+                      <MorphNumber>{filters.minHomeArea}</MorphNumber> m² -{" "}
+                      <MorphNumber>{filters.maxHomeArea}</MorphNumber> m²
                     </span>
                   </div>
                   <Slider
@@ -451,7 +456,8 @@ export function PropertyFiltersSheet({
                       Land Parcel Area
                     </label>
                     <span className="text-xs font-medium text-foreground tabular-nums">
-                      {filters.minLandArea} m² - {filters.maxLandArea} m²
+                      <MorphNumber>{filters.minLandArea}</MorphNumber> m² -{" "}
+                      <MorphNumber>{filters.maxLandArea}</MorphNumber> m²
                     </span>
                   </div>
                   <Slider
@@ -572,22 +578,22 @@ export function PropertyFiltersSheet({
                       />
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <label className="text-xs font-medium text-foreground">
                         Min Parking Spaces
                       </label>
-                      <input
-                        type="number"
+                      <ClampedSlider
+                        size="sm"
                         min={0}
-                        max={500}
-                        value={filters.minParking || 0}
-                        onChange={(e) =>
-                          onFilterChange(
-                            "minParking",
-                            Math.max(0, Number(e.target.value) || 0)
-                          )
+                        max={20}
+                        step={1}
+                        unit="spots"
+                        minPillPercent={40}
+                        ariaLabel="Minimum parking spaces"
+                        value={Math.min(20, filters.minParking || 0)}
+                        onValueChange={(val) =>
+                          onFilterChange("minParking", val)
                         }
-                        className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs text-foreground focus:border-accent focus:outline-none"
                       />
                     </div>
                   </div>
@@ -617,8 +623,11 @@ export function PropertyFiltersSheet({
               onClick={() => onOpenChange?.(false)}
               className="h-10 flex-[1.4] cursor-pointer text-xs font-semibold shadow-md transition-transform active:scale-[0.98]"
             >
-              Apply Filters ({filteredCount}{" "}
-              {filteredCount === 1 ? "Match" : "Matches"})
+              Apply Filters (<MorphNumber>{filteredCount}</MorphNumber>{" "}
+              <MorphLabel>
+                {filteredCount === 1 ? "Match" : "Matches"}
+              </MorphLabel>
+              )
             </Button>
           </div>
         </SheetFooter>

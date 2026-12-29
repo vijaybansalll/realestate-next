@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { MotionSpin } from "@/components/motion/primitives";
+import { MorphLabel } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -391,16 +392,10 @@ function ContactForm() {
         disabled={isSubmitting}
       >
         {isSubmitting ? (
-          <>
-            <MotionSpin className="mr-2"><Loader2 className="size-4" /></MotionSpin>
-            <span>Sending...</span>
-          </>
-        ) : (
-          <>
-            <span>Submit Inquiry</span>
-            <Send className="ml-1.5 size-4" />
-          </>
-        )}
+          <MotionSpin className="mr-2"><Loader2 className="size-4" /></MotionSpin>
+        ) : null}
+        <MorphLabel>{isSubmitting ? "Sending..." : "Submit Inquiry"}</MorphLabel>
+        {!isSubmitting ? <Send className="ml-1.5 size-4" /> : null}
       </Button>
     </form>
   );

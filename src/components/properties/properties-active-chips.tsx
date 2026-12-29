@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { X, SlidersHorizontal } from "lucide-react";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
+import { MorphText } from "@/components/motion/morph-text";
 import { Button } from "@/components/ui/button";
 import type { ActiveChip } from "./use-property-filters";
 
@@ -36,7 +37,7 @@ export function PropertiesActiveChips({
             transition={{ duration: 0.2, ease: MOTION_EASE }}
             className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-border/85 bg-card/90 py-1 pr-1.5 pl-3 text-xs font-medium text-foreground shadow-xs"
           >
-            <span>{chip.label}</span>
+            <MorphText>{chip.label}</MorphText>
             <Button
               type="button"
               variant="ghost"

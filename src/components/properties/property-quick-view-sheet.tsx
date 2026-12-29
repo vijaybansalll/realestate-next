@@ -11,6 +11,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import {
+  MorphLabel,
+  MorphNumber,
+  MorphText,
+} from "@/components/motion/morph-text";
 
 interface PropertyQuickViewSheetProps {
   property: Property | null;
@@ -45,11 +50,15 @@ export function PropertyQuickViewSheet({
         <div className="space-y-5">
           <SheetHeader className="p-0 pr-8 text-left">
             <span className="text-xs font-medium text-muted-foreground">
-              {property.purpose === "buy" ? "For Acquisition" : "Private Lease"}{" "}
+              <MorphLabel>
+                {property.purpose === "buy"
+                  ? "For Acquisition"
+                  : "Private Lease"}
+              </MorphLabel>{" "}
               - <span className="capitalize">{property.type}</span>
             </span>
             <SheetTitle className="mt-1 font-heading text-2xl leading-snug font-normal">
-              {property.title}
+              <MorphText>{property.title}</MorphText>
             </SheetTitle>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5 shrink-0 text-muted-foreground" />
@@ -74,10 +83,11 @@ export function PropertyQuickViewSheet({
           {/* Concise Price & Key Metrics */}
           <div className="flex items-baseline justify-between border-b border-border pb-4">
             <span className="text-2xl font-medium tracking-tight text-foreground">
-              {property.formattedPrice}
+              <MorphNumber>{property.formattedPrice}</MorphNumber>
             </span>
             <span className="text-xs font-medium text-muted-foreground">
-              {property.bhk} BHK - {property.homeAreaSqM} m²
+              <MorphNumber>{property.bhk}</MorphNumber> BHK -{" "}
+              <MorphNumber>{property.homeAreaSqM}</MorphNumber> m²
             </span>
           </div>
 

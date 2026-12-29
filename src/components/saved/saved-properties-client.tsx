@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { PageHero } from "@/components/common";
 import { ArchLink } from "@/components/motion/arch-interactions";
 import { MOTION_EASE, MOTION_SPRING } from "@/components/motion/reveal";
+import { MorphLabel, MorphNumber } from "@/components/motion/morph-text";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -333,7 +334,8 @@ function SavedPropertiesContent() {
                 My Inquiry Follow-Ups
               </span>
               <h2 className="mt-1 font-heading text-2xl font-normal tracking-tight text-foreground">
-                Submitted Viewing &amp; Info Requests ({inquiries.length})
+                Submitted Viewing &amp; Info Requests (
+                <MorphNumber>{inquiries.length}</MorphNumber>)
               </h2>
             </div>
 
@@ -404,9 +406,11 @@ function SavedPropertiesContent() {
                         className="inline-flex cursor-pointer items-center gap-1 font-medium text-muted-foreground hover:text-destructive"
                       >
                         <XCircle className="size-3.5" />
-                        {cancellingId === inq.id
-                          ? "Cancelling..."
-                          : "Cancel Request"}
+                        <MorphLabel>
+                          {cancellingId === inq.id
+                            ? "Cancelling..."
+                            : "Cancel Request"}
+                        </MorphLabel>
                       </button>
                     )}
                   </div>
@@ -429,7 +433,8 @@ function SavedPropertiesContent() {
                   Saved Searches &amp; Updates
                 </span>
                 <h2 className="mt-1 font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
-                  Alert Subscriptions ({savedSearches.length})
+                  Alert Subscriptions (
+                  <MorphNumber>{savedSearches.length}</MorphNumber>)
                 </h2>
               </div>
 
@@ -529,7 +534,8 @@ function SavedPropertiesContent() {
                                 : "border-border bg-background text-muted-foreground"
                             )}
                           >
-                            +{diff.newListings.length} New
+                            +<MorphNumber>{diff.newListings.length}</MorphNumber>{" "}
+                            New
                           </span>
                           <span
                             className={cn(
@@ -539,7 +545,10 @@ function SavedPropertiesContent() {
                                 : "border-border bg-background text-muted-foreground"
                             )}
                           >
-                            {diff.priceChanges.length} Price Changes
+                            <MorphNumber>
+                              {diff.priceChanges.length}
+                            </MorphNumber>{" "}
+                            Price Changes
                           </span>
                           <span
                             className={cn(
@@ -549,7 +558,10 @@ function SavedPropertiesContent() {
                                 : "border-border bg-background text-muted-foreground"
                             )}
                           >
-                            {diff.statusUpdates.length} Status Updates
+                            <MorphNumber>
+                              {diff.statusUpdates.length}
+                            </MorphNumber>{" "}
+                            Status Updates
                           </span>
                         </div>
 
@@ -649,7 +661,8 @@ function SavedPropertiesContent() {
                   Shortlists &amp; Private Notes
                 </span>
                 <h2 className="mt-1 font-heading text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
-                  Bookmarked Estates ({displayedSavedProperties.length})
+                  Bookmarked Estates (
+                  <MorphNumber>{displayedSavedProperties.length}</MorphNumber>)
                 </h2>
               </div>
 

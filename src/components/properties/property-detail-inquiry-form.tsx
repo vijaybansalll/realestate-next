@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { MotionSpin } from "@/components/motion/primitives";
+import { MorphLabel } from "@/components/motion/morph-text";
 import type { Property } from "@/types";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
@@ -249,7 +250,9 @@ export function PropertyDetailInquiryForm({
             <CheckCircle2 className="mb-2 size-10 text-success" />
           )}
           <h4 className="font-heading text-sm font-semibold text-foreground">
-            {cancelled ? "Inquiry Request Cancelled" : "Inquiry Sent"}
+            <MorphLabel>
+              {cancelled ? "Inquiry Request Cancelled" : "Inquiry Sent"}
+            </MorphLabel>
           </h4>
           {confirmationCode && (
             <span className="mt-1 rounded-lg border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground">
@@ -281,7 +284,9 @@ export function PropertyDetailInquiryForm({
                 onClick={handleCancelInquiry}
                 className="cursor-pointer rounded-lg border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-destructive"
               >
-                {cancelling ? "Cancelling..." : "Cancel Request"}
+                <MorphLabel>
+                  {cancelling ? "Cancelling..." : "Cancel Request"}
+                </MorphLabel>
               </button>
             )}
             <button
@@ -456,10 +461,10 @@ export function PropertyDetailInquiryForm({
         {isSubmitting ? (
           <>
             <MotionSpin className="mr-2"><Loader2 className="size-4" /></MotionSpin>
-            <span>Sending Inquiry...</span>
+            <MorphLabel>Sending Inquiry...</MorphLabel>
           </>
         ) : (
-          <span>Send Inquiry</span>
+          <MorphLabel>Send Inquiry</MorphLabel>
         )}
       </Button>
     </form>

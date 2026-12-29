@@ -12,6 +12,7 @@ import {
 } from "@/components/motion/select";
 import { PropertyFiltersSheet } from "./property-filters-sheet";
 import { SORT_OPTIONS } from "./constants";
+import { MorphLabel, MorphNumber } from "@/components/motion/morph-text";
 import { cn } from "@/lib/utils";
 
 export interface PropertiesControlBarProps {
@@ -107,12 +108,17 @@ export function PropertiesControlBar({
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="tabular-nums">
               <strong className="font-medium text-foreground">
-                {filteredCount}
+                <MorphNumber>{filteredCount}</MorphNumber>
               </strong>
               {filteredCount !== totalCount && (
-                <span className="text-muted-foreground"> of {totalCount}</span>
+                <span className="text-muted-foreground">
+                  {" "}
+                  of <MorphNumber>{totalCount}</MorphNumber>
+                </span>
               )}{" "}
-              {filteredCount === 1 ? "residence" : "residences"}
+              <MorphLabel>
+                {filteredCount === 1 ? "residence" : "residences"}
+              </MorphLabel>
             </span>
 
             {activeChipsCount > 0 && (
@@ -122,7 +128,9 @@ export function PropertiesControlBar({
                 className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-accent transition-opacity hover:opacity-75"
               >
                 <X className="size-3" />
-                <span>Clear ({activeChipsCount})</span>
+                <span>
+                  Clear (<MorphNumber>{activeChipsCount}</MorphNumber>)
+                </span>
               </button>
             )}
           </div>

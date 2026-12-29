@@ -15,6 +15,7 @@ import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { getRecentProperties } from "@/lib/recommendations";
 import { EditorialLink } from "@/components/common/editorial-links";
 import { StaggerTitle } from "@/components/motion/stagger-title";
+import { MorphNumber } from "@/components/motion/morph-text";
 import { FeaturedPropertySlide } from "./featured-property-slide";
 import type { Property } from "@/types";
 
@@ -88,7 +89,9 @@ export function FeaturedProperties({
             {properties.length > 0 && (
               <div className="flex items-center gap-3">
                 <span className="text-xs font-medium text-[#f5f4f0] tabular-nums">
-                  {String(activeIndex + 1).padStart(2, "0")}
+                  <MorphNumber>
+                    {String(activeIndex + 1).padStart(2, "0")}
+                  </MorphNumber>
                   <span className="text-[#a8a69e]">
                     {" "}
                     / {String(properties.length).padStart(2, "0")}

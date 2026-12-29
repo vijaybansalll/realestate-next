@@ -30,6 +30,12 @@ import { formatShortPrice } from "@/lib/geo";
 import { triggerLadderNavigation } from "@/lib/transition-chrome";
 import type { Property } from "@/types";
 import { cn } from "@/lib/utils";
+import {
+  MorphBlur,
+  MorphLabel,
+  MorphNumber,
+  MorphText,
+} from "@/components/motion/morph-text";
 
 const PURPOSE_OPTIONS = [
   { value: "all", label: "All" },
@@ -646,35 +652,43 @@ export function NavbarSearchModal({
                                   </div>
                                 )}
                                 <span className="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-black/50 px-2 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase backdrop-blur-sm">
-                                  {previewProperty.purpose === "rent"
-                                    ? "For Lease"
-                                    : "For Sale"}
+                                  <MorphLabel>
+                                    {previewProperty.purpose === "rent"
+                                      ? "For Lease"
+                                      : "For Sale"}
+                                  </MorphLabel>
                                 </span>
                               </div>
 
                               <h3 className="mt-3.5 truncate font-heading text-xl leading-tight font-normal tracking-[-0.015em] text-foreground">
-                                {previewProperty.title}
+                                <MorphBlur>{previewProperty.title}</MorphBlur>
                               </h3>
                               <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">
                                 <MapPin className="size-3 shrink-0 text-accent" />
-                                {previewProperty.location}
+                                <MorphText>{previewProperty.location}</MorphText>
                               </p>
 
                               <div className="mt-3 flex items-center gap-4 border-t border-border/80 pt-3 text-xs text-muted-foreground tabular-nums">
                                 <span className="inline-flex items-center gap-1.5">
                                   <BedDouble className="size-3.5 text-foreground/60" />
-                                  {previewProperty.bhk} BHK
+                                  <MorphNumber>{previewProperty.bhk}</MorphNumber>{" "}
+                                  BHK
                                 </span>
                                 <span className="inline-flex items-center gap-1.5">
                                   <Maximize2 className="size-3.5 text-foreground/60" />
-                                  {previewProperty.homeAreaSqM} m²
+                                  <MorphNumber>
+                                    {previewProperty.homeAreaSqM}
+                                  </MorphNumber>{" "}
+                                  m²
                                 </span>
                               </div>
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-2 pt-3">
                               <span className="text-base font-medium text-foreground tabular-nums">
-                                {previewProperty.formattedPrice}
+                                <MorphNumber>
+                                  {previewProperty.formattedPrice}
+                                </MorphNumber>
                               </span>
                               <button
                                 type="button"

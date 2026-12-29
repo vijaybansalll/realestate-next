@@ -21,6 +21,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
+import { MorphLabel } from "@/components/motion/morph-text";
 import { AdminPageHeader } from "./layout";
 
 export function AdminOverview() {
@@ -106,7 +107,9 @@ export function AdminOverview() {
               className="h-9 w-full cursor-pointer gap-1.5 rounded-[5px] text-xs font-medium sm:w-auto"
             >
               <Mail className="size-3.5" />
-              {isDispatchingAlerts ? "Dispatching…" : "Dispatch Alerts"}
+              <MorphLabel>
+                {isDispatchingAlerts ? "Dispatching…" : "Dispatch Alerts"}
+              </MorphLabel>
             </Button>
             <Link
               href="/admin/properties/new"

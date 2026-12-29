@@ -6,6 +6,7 @@ import { Check, Mail, Send } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import { MorphLabel, MorphText } from "@/components/motion/morph-text";
 
 const STAGE_EASE = [0.25, 0.8, 0.25, 1] as const;
 
@@ -139,7 +140,9 @@ export function ViewingBookingDemo() {
                 )}
               >
                 {step >= 1 ? (
-                  <span className="truncate text-foreground">{DEMO_NAME}</span>
+                  <MorphText className="truncate text-foreground">
+                    {DEMO_NAME}
+                  </MorphText>
                 ) : (
                   <span className="text-muted-foreground/60">Your name</span>
                 )}
@@ -159,7 +162,9 @@ export function ViewingBookingDemo() {
                 )}
               >
                 {step >= 2 ? (
-                  <span className="truncate text-foreground">{DEMO_EMAIL}</span>
+                  <MorphText className="truncate text-foreground">
+                    {DEMO_EMAIL}
+                  </MorphText>
                 ) : (
                   <span className="text-muted-foreground/60">
                     you@example.com
@@ -206,16 +211,13 @@ export function ViewingBookingDemo() {
               )}
             >
               {isSent ? (
-                <>
-                  <Check className="size-3.5" />
-                  <span>Inquiry sent</span>
-                </>
+                <Check className="size-3.5" />
               ) : (
-                <>
-                  <Send className="size-3" />
-                  <span>Send inquiry</span>
-                </>
+                <Send className="size-3" />
               )}
+              <MorphLabel>
+                {isSent ? "Inquiry sent" : "Send inquiry"}
+              </MorphLabel>
             </motion.button>
           </div>
         </div>

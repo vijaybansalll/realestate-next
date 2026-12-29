@@ -14,6 +14,7 @@ import {
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { TextRollLabel } from "@/components/motion/scroll-choreography";
+import { MorphText } from "@/components/motion/morph-text";
 import {
   ArchArrow,
   ARCH_WIPE_BG_VARIANTS,
@@ -141,7 +142,9 @@ export function NavigationSheet({
                   )}
                 />
                 <TextRollLabel>
-                  Saved{savedCount > 0 ? ` (${savedCount})` : ""}
+                  <MorphText>
+                    {savedCount > 0 ? `Saved (${savedCount})` : "Saved"}
+                  </MorphText>
                 </TextRollLabel>
               </span>
               <ArchArrow>

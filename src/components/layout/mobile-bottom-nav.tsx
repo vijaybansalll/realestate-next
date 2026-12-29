@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { Home, Building2, Bookmark, MessageSquare } from "lucide-react";
 import { MOTION_SPRING } from "@/components/motion/reveal";
+import { MorphNumber } from "@/components/motion/morph-text";
 import { useVisitorPreferences } from "@/lib/visitor-preferences";
 import { cn } from "@/lib/utils";
 
@@ -146,7 +147,9 @@ export function MobileBottomNav() {
                 <Icon className={cn("size-4", item.active && "text-accent")} />
                 {item.badge > 0 && (
                   <span className="absolute -top-1 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[8px] font-semibold text-primary-foreground">
-                    {item.badge > 99 ? "99+" : item.badge}
+                    <MorphNumber>
+                      {item.badge > 99 ? "99+" : item.badge}
+                    </MorphNumber>
                   </span>
                 )}
               </span>

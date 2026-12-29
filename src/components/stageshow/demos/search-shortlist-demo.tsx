@@ -6,6 +6,7 @@ import { Check, Heart, MapPin, Search } from "lucide-react";
 import { useProperties } from "@/hooks";
 import { extractRegionLabel } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import { MorphLabel, MorphNumber } from "@/components/motion/morph-text";
 
 const STAGE_EASE = [0.25, 0.8, 0.25, 1] as const;
 
@@ -142,7 +143,7 @@ export function SearchShortlistDemo() {
           className="h-full min-w-0 flex-1 bg-transparent font-medium text-foreground placeholder:font-normal placeholder:text-muted-foreground focus:outline-none"
         />
         <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground tabular-nums">
-          {visibleListings.length} found
+          <MorphNumber>{visibleListings.length}</MorphNumber> found
         </span>
       </div>
 
@@ -201,7 +202,7 @@ export function SearchShortlistDemo() {
                     ) : (
                       <Heart className="size-2.5" />
                     )}
-                    <span>{isSaved ? "Saved" : "Save"}</span>
+                    <MorphLabel>{isSaved ? "Saved" : "Save"}</MorphLabel>
                   </button>
                 </div>
               </motion.div>

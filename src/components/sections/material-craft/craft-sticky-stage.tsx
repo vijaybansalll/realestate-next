@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ARCH_EASE } from "@/components/motion/motion-constants";
+import { MorphBlur, MorphNumber } from "@/components/motion/morph-text";
 
 export interface CraftChapter {
   id: string;
@@ -68,9 +69,11 @@ export function CraftStickyStage({
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4 border-t border-border/70 pt-3">
-        <p className="text-xs text-muted-foreground">{current.caption}</p>
+        <p className="text-xs text-muted-foreground">
+          <MorphBlur>{current.caption}</MorphBlur>
+        </p>
         <span className="shrink-0 text-xs font-medium text-foreground tabular-nums">
-          {activeIndex + 1} / {chapters.length}
+          <MorphNumber>{activeIndex + 1}</MorphNumber> / {chapters.length}
         </span>
       </div>
     </div>
